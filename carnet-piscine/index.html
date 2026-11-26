@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carnet sanitaire piscine gratuit en ligne · Carnet Piscine</title>
+<meta name="description" content="Carnet sanitaire de piscine gratuit, en ligne et imprimable : relevés de pH et de chlore, chlore actif et chlore combiné calculés, valeurs hors limites signalées, carnet du mois prêt pour l'ARS. Pour gîtes, chambres d'hôtes, campings, hôtels et copropriétés. Sans compte.">
+<link rel="canonical" href="https://hbasch.github.io/carnet-piscine/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Carnet sanitaire de piscine, gratuit et en ligne">
+<meta property="og:description" content="Relevés de pH et de chlore, calculs faits pour vous, valeurs hors limites signalées, carnet prêt pour l'ARS. Sans compte, sans installation.">
+<meta property="og:url" content="https://hbasch.github.io/carnet-piscine/">
+<meta name="theme-color" content="#0B6E99">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B6E99'/%3E%3Cpath d='M5 13c3 0 3-2 5.5-2S13 13 16 13s3-2 5.5-2S24 13 27 13M5 19c3 0 3-2 5.5-2S13 19 16 19s3-2 5.5-2S24 19 27 19' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+/* Carnet de bord au bord du bassin : fond de papier quadrillé bleuté, encre bleu piscine,
+   les couleurs des réactifs de trousse d'analyse (rouge de phénol pour le pH, DPD magenta pour le chlore). */
+:root{
+  --bg:#F2F6F8; --paper:#FFFFFF; --ink:#0E2A38; --soft:#4A6371; --line:#D2E0E7; --grid:#E3EDF2;
+  --pool:#0B6E99; --pool-ink:#FFFFFF; --pool-2:#E2F1F7;
+  --dpd:#B5175A; --phenol:#D2581F;
+  --ok:#1D7444; --ok-bg:#E2F3E8; --bad:#B3261E; --bad-bg:#FBE6E3; --warn:#875700; --warn-bg:#FFF0C7;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:12px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1820; --paper:#10232D; --ink:#E5F0F5; --soft:#9CB3BF; --line:#23404E; --grid:#132C38;
+  --pool:#4DB2DF; --pool-ink:#06202C; --pool-2:#12313F; --dpd:#F0679C; --phenol:#FF9563;
+  --ok:#74D39A; --ok-bg:#11301E; --bad:#FF8A80; --bad-bg:#3A1714; --warn:#FFCB62; --warn-bg:#33280F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1820; --paper:#10232D; --ink:#E5F0F5; --soft:#9CB3BF; --line:#23404E; --grid:#132C38;
+  --pool:#4DB2DF; --pool-ink:#06202C; --pool-2:#12313F; --dpd:#F0679C; --phenol:#FF9563;
+  --ok:#74D39A; --ok-bg:#11301E; --bad:#FF8A80; --bad-bg:#3A1714; --warn:#FFCB62; --warn-bg:#33280F; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{margin:0;font-family:var(--display);text-wrap:balance;line-height:1.08}
+p{margin:0}
+a{color:var(--pool);text-underline-offset:3px}
+.num,.mono{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pool);outline-offset:2px}
+
+/* en-tête */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px 6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand svg{flex:none}
+.brand b{font:800 1.25rem/1 var(--display);font-stretch:80%;letter-spacing:.01em;text-transform:uppercase}
+.brand small{display:block;font-size:.78rem;color:var(--soft);margin-top:2px}
+.top nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem}
+.top nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--pool)}
+
+/* ouverture */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:26px 22px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pool)}
+.hero h1{font-size:clamp(2rem,4.6vw,3.35rem);font-weight:800;font-stretch:78%;letter-spacing:-.005em;margin-top:8px}
+.hero h1 em{font-style:normal;color:var(--pool)}
+.lead{font-size:1.08rem;color:var(--soft);max-width:60ch;margin-top:12px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--pool);border-color:var(--pool);color:var(--pool-ink)}
+.btn.small{min-height:36px;padding:0 12px;font-size:.9rem;border-width:1.5px}
+.btn.ghost{border-color:var(--line)}
+.btn:hover{filter:brightness(1.05)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);border-radius:var(--r);background:var(--paper);overflow:hidden}
+.facts div{padding:12px 14px;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){border-right:1px solid var(--line)}
+.facts div:nth-last-child(-n+2){border-bottom:0}
+.facts span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.facts b{font-weight:600;font-size:.98rem}
+
+/* application */
+.app{background:var(--paper);border:2px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 22px 50px -34px rgba(8,40,60,.55)}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:2px solid var(--ink);background:var(--pool-2)}
+.bar .etab{font:800 1.05rem/1.1 var(--display);font-stretch:85%;margin-right:auto;min-width:0}
+.bar .etab small{display:block;font:500 .8rem/1.3 var(--body);color:var(--soft);font-stretch:100%}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.9rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.demo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--warn-bg);color:var(--warn);padding:10px 14px;border-bottom:1px solid var(--line);font-size:.93rem}
+.demo b{color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0}
+.pane{padding:16px;min-width:0}
+.pane+.pane{border-left:1px solid var(--line)}
+.pane h2{font-size:1.25rem;font-weight:800;font-stretch:85%;margin-bottom:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pane h2 small{font:500 .82rem var(--body);color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:.8rem;font-weight:700;color:var(--soft)}
+.field label i{font-style:normal;font-weight:500}
+.field input,.field select,.field textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);padding:8px 10px;font-variant-numeric:tabular-nums}
+.field textarea{min-height:64px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pool);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--pool) 25%,transparent)}
+.span2{grid-column:span 2}.span3{grid-column:1/-1}
+.reag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.reag.ph{background:var(--phenol)}.reag.cl{background:var(--dpd)}
+.calc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:10px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);font-size:.92rem}
+.calc .k{color:var(--soft)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.formfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.hint{font-size:.85rem;color:var(--soft)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.mute{background:var(--bg);color:var(--soft)}
+.today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.stat span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.stat b{display:block;font:800 1.5rem/1.15 var(--display);font-stretch:85%;font-variant-numeric:tabular-nums}
+.stat small{color:var(--soft);font-size:.82rem}
+.alerts{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.alert{border-left:4px solid var(--bad);background:var(--bad-bg);padding:8px 10px;border-radius:6px;font-size:.92rem}
+.alert.okk{border-color:var(--ok);background:var(--ok-bg)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.journal{border-top:2px solid var(--ink);padding:16px}
+.jhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.jhead h2{font-size:1.25rem;font-weight:800;font-stretch:85%;margin-right:auto}
+.jhead select{min-height:40px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);padding:6px 10px}
+.tablebox{overflow-x:auto;border:1.5px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:top}
+th{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);background:var(--bg);position:sticky;top:0}
+td.obs{white-space:normal;min-width:180px;max-width:320px}
+td .bad{color:var(--bad);font-weight:800}
+tbody tr:last-child td{border-bottom:0}
+.empty{padding:18px;color:var(--soft);text-align:center}
+.del{background:none;border:1px solid var(--line);border-radius:7px;padding:3px 8px;cursor:pointer;color:var(--soft);font-size:.8rem}
+.del.armed{border-color:var(--bad);color:var(--bad);font-weight:700}
+.inter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;margin-top:18px}
+.ilist{display:flex;flex-direction:column;gap:6px}
+.iitem{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:.92rem}
+.iitem .d{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.iitem .t{font-weight:700}
+.iitem .x{margin-left:auto}
+.save{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:var(--bg);font-size:.9rem;color:var(--soft)}
+.save .tools{margin-left:auto}
+
+/* contenu */
+.sec{padding-block:42px 0;display:flex;flex-direction:column;gap:16px}
+.sec>h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;font-stretch:80%}
+.sec>p,.sec li{max-width:70ch}
+.sec ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card .ty{font:800 2rem/1 var(--display);font-stretch:75%;color:var(--pool)}
+.card p{font-size:.93rem;color:var(--soft)}
+.limits td,.limits th{white-space:normal}
+.limits td:first-child{font-weight:700}
+.note{font-size:.88rem;color:var(--soft);max-width:75ch}
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq details p{margin-top:8px;color:var(--soft);max-width:72ch}
+.pro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center;background:var(--ink);color:var(--paper);border-radius:16px;padding:22px}
+.pro h2{font-size:1.6rem;font-weight:800;font-stretch:80%}
+.pro p{color:color-mix(in srgb,var(--paper) 80%,transparent);margin-top:8px}
+.pro .mail{font-weight:700;font-size:1.05rem;user-select:all;word-break:break-all}
+.pro .btn{border-color:var(--paper);background:transparent;color:var(--paper)}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:.86rem;color:var(--soft);display:flex;flex-direction:column;gap:6px}
+
+/* fenêtre de réglages */
+dialog{border:2px solid var(--ink);border-radius:16px;padding:0;max-width:min(640px,calc(100vw - 24px));width:100%;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(5,20,30,.55)}
+.dlg{padding:18px;display:flex;flex-direction:column;gap:14px;max-height:85vh;overflow:auto}
+.dlg h2{font-size:1.35rem;font-weight:800;font-stretch:85%}
+.bassin-ed{border:1.5px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:.92rem}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-weight:600;z-index:50;max-width:calc(100vw - 32px)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+  .pane+.pane{border-left:0;border-top:1px solid var(--line)}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inter,.pro{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .today{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr}
+  .bassin-ed{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .facts div{border-right:0!important}
+  .facts div:nth-last-child(2){border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.chip{transition:filter .15s,background .15s}}
+
+/* impression */
+#print{display:none}
+@media print{
+  body{background:#fff!important;color:#000!important;padding:0!important;font-size:10.5pt}
+  body>*:not(#print){display:none!important}
+  #print{display:block!important;color:#000}
+  #print h1{font:800 16pt/1.1 var(--display);font-stretch:85%;margin:0 0 2mm}
+  #print .meta{font-size:9pt;margin-bottom:3mm;color:#222}
+  #print table{width:100%;border-collapse:collapse;font-size:8.6pt}
+  #print th,#print td{border:0.6pt solid #555;padding:1.4mm 1.6mm;white-space:normal;color:#000;background:#fff;position:static;text-transform:none;letter-spacing:0}
+  #print th{font-weight:700;background:#eef4f7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print thead{display:table-header-group}
+  #print tr{break-inside:avoid}
+  #print .blank td{height:8.5mm}
+  #print .foot{font-size:8pt;margin-top:3mm;color:#333}
+  #print .sign{display:flex;gap:20mm;margin-top:5mm;font-size:9pt}
+  #print .bad{font-weight:800;text-decoration:underline}
+  #print .poster{display:flex;flex-direction:column;gap:6mm}
+  #print .poster h1{font-size:34pt}
+  #print .poster .big{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  #print .poster .big div{border:1pt solid #000;border-radius:3mm;padding:4mm}
+  #print .poster .big span{display:block;font-size:11pt}
+  #print .poster .big b{font:800 28pt/1.1 var(--display)}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Carnet Piscine","url":"https://hbasch.github.io/carnet-piscine/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"fr","description":"Carnet sanitaire de piscine gratuit en ligne : relevés de pH et de chlore, calculs du chlore actif et du chlore combiné, carnet imprimable pour l'ARS.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Hadrien Basch"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Qui doit tenir un carnet sanitaire de piscine ?","acceptedAnswer":{"@type":"Answer","text":"Le responsable de toute piscine à usage collectif, publique ou privée : hôtel, camping, gîte, chambre d'hôtes, village vacances, copropriété, établissement de santé. Seules les piscines réservées à l'usage d'une famille en sont dispensées."}},
+{"@type":"Question","name":"Combien de relevés faut-il faire par jour ?","acceptedAnswer":{"@type":"Answer","text":"Au moins un par jour pendant l'ouverture, et deux par jour pour les plus grands établissements. Le pH, le chlore, la température et la transparence sont notés à chaque relevé, l'acide isocyanurique une fois par semaine. Votre ARS précise ce qui s'applique à votre bassin."}},
+{"@type":"Question","name":"Quelles sont les valeurs limites du chlore et du pH ?","acceptedAnswer":{"@type":"Answer","text":"En eau douce : pH entre 6,9 et 7,7 ; chlore libre actif entre 0,4 et 1,4 mg/L, ou chlore disponible entre 2 et 5 mg/L si l'eau est stabilisée (acide isocyanurique égal ou supérieur à 15 mg/L) ; chlore combiné au plus 0,6 mg/L ; acide isocyanurique au plus 75 mg/L (arrêté du 26 mai 2021)."}},
+{"@type":"Question","name":"Un carnet sanitaire numérique est-il accepté ?","acceptedAnswer":{"@type":"Answer","text":"Le texte demande un carnet sanitaire tenu à jour et présenté lors des contrôles, sans imposer le papier. Avec Carnet Piscine, vous imprimez le mois en un clic. En cas de doute, demandez à votre ARS."}},
+{"@type":"Question","name":"Carnet Piscine est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Sans compte et sans publicité. Vos relevés restent dans votre navigateur."}}
+]}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Carnet Piscine, accueil">
+      <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--pool)"/><path d="M5 13c3 0 3-2 5.5-2S13 13 16 13s3-2 5.5-2S24 13 27 13M5 19c3 0 3-2 5.5-2S13 19 16 19s3-2 5.5-2S24 19 27 19" stroke="var(--pool-ink)" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      <span><b>Carnet Piscine</b><small>Carnet sanitaire de piscine en ligne</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#carnet">Remplir le carnet</a>
+      <a href="#vierge">Carnet vierge</a>
+      <a href="#limites">Valeurs limites</a>
+      <a href="#questions">Questions</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Gratuit · sans compte · sans installation</p>
+      <h1>Le carnet sanitaire de votre piscine, <em>rempli en 30 secondes</em> au bord du bassin.</h1>
+      <p class="lead">Pour les gîtes, chambres d'hôtes, campings, hôtels et copropriétés. Notez le pH et le chlore : le chlore actif et le chlore combiné se calculent seuls, une valeur hors limites est signalée tout de suite, et le carnet du mois s'imprime prêt pour un contrôle de l'ARS.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#carnet">Remplir mon carnet</a>
+        <a class="btn" href="#vierge">Imprimer un carnet vierge</a>
+      </div>
+    </div>
+    <div class="facts" aria-label="En bref">
+      <div><span>Valeurs de référence</span><b>Arrêté du 26 mai 2021</b></div>
+      <div><span>Calculs</span><b>Chlore actif et combiné</b></div>
+      <div><span>Impression</span><b>Carnet du mois, affiche</b></div>
+      <div><span>Export</span><b>Tableur (Excel)</b></div>
+      <div><span>Vos données</span><b>Restent sur votre appareil</b></div>
+      <div><span>Sur téléphone</span><b>Au bord du bassin</b></div>
+    </div>
+  </section>
+
+  <section id="carnet" class="app" aria-label="Carnet sanitaire">
+    <div class="bar">
+      <div class="etab" id="etab"></div>
+      <div class="chips" id="bassins" role="group" aria-label="Bassins"></div>
+      <button class="btn small" id="b-reglages" type="button">Réglages</button>
+    </div>
+    <div class="demo" id="demo" hidden>
+      <span><b>Ce sont des relevés d'exemple.</b> Commencez votre carnet pour les effacer et entrer les vôtres.</span>
+      <button class="btn small primary" id="b-start" type="button">Commencer mon carnet</button>
+    </div>
+
+    <div class="cols">
+      <form class="pane" id="form" autocomplete="off">
+        <h2>Nouveau relevé <small id="f-bassin"></small></h2>
+        <div class="grid">
+          <div class="field"><label for="f-date">Date</label><input id="f-date" type="date" required></div>
+          <div class="field"><label for="f-heure">Heure</label><input id="f-heure" type="time" required></div>
+          <div class="field"><label for="f-freq">Baigneurs <i>(du jour)</i></label><input id="f-freq" inputmode="numeric" placeholder="ex. 12"></div>
+          <div class="field"><label for="f-ph"><span class="reag ph" aria-hidden="true"></span>pH</label><input id="f-ph" inputmode="decimal" placeholder="ex. 7,2"></div>
+          <div class="field"><label for="f-cl"><span class="reag cl" aria-hidden="true"></span>Chlore libre <i>mg/L</i></label><input id="f-cl" inputmode="decimal" placeholder="ex. 1,4"></div>
+          <div class="field"><label for="f-ct"><span class="reag cl" aria-hidden="true"></span>Chlore total <i>mg/L</i></label><input id="f-ct" inputmode="decimal" placeholder="ex. 1,7"></div>
+          <div class="field"><label for="f-t">Température <i>°C</i></label><input id="f-t" inputmode="decimal" placeholder="ex. 26"></div>
+          <div class="field"><label for="f-tr">Transparence</label><select id="f-tr"><option value="1">Fond bien visible</option><option value="0">Fond pas visible</option><option value="">Non notée</option></select></div>
+          <div class="field"><label for="f-eau">Eau neuve <i>compteur m³</i></label><input id="f-eau" inputmode="decimal" placeholder="ex. 1,5"></div>
+          <div class="field"><label for="f-cya">Stabilisant <i>mg/L · 1 fois/semaine</i></label><input id="f-cya" inputmode="decimal" placeholder="facultatif"></div>
+          <div class="field"><label for="f-ped">Pédiluve <i>chlore mg/L</i></label><input id="f-ped" inputmode="decimal" placeholder="facultatif"></div>
+          <div class="field"><label for="f-qui">Fait par</label><input id="f-qui" placeholder="Initiales"></div>
+          <div class="field span3"><label for="f-obs">Observations et actions correctives</label><textarea id="f-obs" placeholder="ex. Ajout de 200 g de chlore, lavage du filtre, bassin fermé 1 h"></textarea></div>
+        </div>
+        <div class="calc" id="calc" aria-live="polite"></div>
+        <div class="formfoot">
+          <button class="btn primary" type="submit">Enregistrer le relevé</button>
+          <span class="hint" id="f-msg"></span>
+        </div>
+      </form>
+
+      <div class="pane">
+        <h2>Aujourd'hui <small id="t-date"></small></h2>
+        <div class="today" id="today"></div>
+        <div class="alerts" id="alerts"></div>
+        <h2>Imprimer et exporter</h2>
+        <div class="tools">
+          <button class="btn small" type="button" id="p-mois">Carnet du mois</button>
+          <button class="btn small" type="button" id="p-affiche">Affiche pour les baigneurs</button>
+          <button class="btn small" type="button" id="x-csv">Tableur (Excel)</button>
+        </div>
+        <p class="hint" style="margin-top:8px">Pour un PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.</p>
+      </div>
+    </div>
+
+    <div class="journal">
+      <div class="jhead">
+        <h2>Journal des relevés</h2>
+        <label class="hint" for="j-mois">Mois</label>
+        <select id="j-mois"></select>
+      </div>
+      <div class="tablebox"><table>
+        <thead><tr><th>Date</th><th>Heure</th><th>pH</th><th>Chlore libre</th><th>Chlore total</th><th>Chlore combiné</th><th id="th-act">Chlore actif</th><th>T °C</th><th>Transp.</th><th>Baigneurs</th><th>Eau neuve m³</th><th>Pédiluve</th><th>Observations</th><th>Par</th><th>État</th><th><span class="hint">Retirer</span></th></tr></thead>
+        <tbody id="jbody"></tbody>
+      </table></div>
+
+      <div class="inter">
+        <form id="iform" autocomplete="off">
+          <h2 style="font-size:1.15rem;font-weight:800;font-stretch:85%;margin-bottom:10px">Interventions et entretien</h2>
+          <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <div class="field"><label for="i-date">Date</label><input id="i-date" type="date" required></div>
+            <div class="field"><label for="i-type">Type</label><select id="i-type">
+              <option>Lavage des filtres</option><option>Vidange ou renouvellement d'eau</option><option>Ajout de produit</option><option>Vérification du régulateur</option><option>Prélèvement ARS ou laboratoire</option><option>Incident</option><option>Autre</option></select></div>
+            <div class="field span3"><label for="i-detail">Détail</label><input id="i-detail" placeholder="ex. Chlore lent, 2 galets ; stock restant 6 kg"></div>
+            <div class="field"><label for="i-qui">Fait par</label><input id="i-qui" placeholder="Initiales"></div>
+            <div class="field" style="justify-content:flex-end"><button class="btn small primary" type="submit" style="min-height:44px">Ajouter</button></div>
+          </div>
+        </form>
+        <div>
+          <h2 style="font-size:1.15rem;font-weight:800;font-stretch:85%;margin-bottom:10px">Ce mois-ci</h2>
+          <div class="ilist" id="ilist"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="save">
+      <span id="s-info">Vos relevés restent dans ce navigateur, sur cet appareil.</span>
+      <div class="tools">
+        <button class="btn small ghost" type="button" id="x-json">Sauvegarder (fichier)</button>
+        <label class="btn small ghost" for="r-json" style="cursor:pointer">Restaurer</label>
+        <input type="file" id="r-json" accept="application/json,.json" hidden>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="vierge">
+    <h2>Carnet sanitaire de piscine vierge, à imprimer</h2>
+    <p>Vous préférez le papier, ou il vous faut une feuille de secours au local technique ? Choisissez le mois et le nombre de relevés par jour : la grille s'imprime au format A4 paysage, avec une ligne par relevé et les colonnes demandées par l'arrêté.</p>
+    <div class="row">
+      <div class="field" style="width:auto"><label for="v-mois">Mois</label><input id="v-mois" type="month"></div>
+      <div class="field" style="width:auto"><label for="v-n">Relevés par jour</label><select id="v-n"><option value="1">1</option><option value="2" selected>2</option></select></div>
+      <button class="btn primary" type="button" id="p-vierge" style="align-self:flex-end">Imprimer le carnet vierge</button>
+    </div>
+  </section>
+
+  <section class="sec" id="qui">
+    <h2>Qui doit tenir un carnet sanitaire de piscine ?</h2>
+    <p>Toute piscine à usage collectif, publique ou privée, a un carnet sanitaire tenu par la personne responsable du bassin. C'est le cas d'un gîte ou d'une chambre d'hôtes dès que la piscine est ouverte aux clients, d'un camping, d'un hôtel, d'un village vacances, d'une copropriété ou d'un cabinet de kinésithérapie. Seule la piscine réservée à une famille en est dispensée. Depuis la réforme de 2021, les bassins sont classés en quatre types.</p>
+    <div class="cards">
+      <div class="card"><span class="ty">A</span><b>Grands établissements</b><p>Hébergements touristiques de plus de 150 personnes, et piscines ouvertes au public de plus de 100 baigneurs.</p></div>
+      <div class="card"><span class="ty">B</span><b>Établissements moyens</b><p>Hébergements touristiques de 16 à 150 personnes, établissements de santé et médico-sociaux, cabinets de kinésithérapie.</p></div>
+      <div class="card"><span class="ty">C</span><b>Habitations collectives</b><p>Piscines de copropriété ou de lotissement, réservées aux résidents et au personnel.</p></div>
+      <div class="card"><span class="ty">D</span><b>Petits hébergements</b><p>Gîtes, chambres d'hôtes et locations de 15 personnes ou moins.</p></div>
+    </div>
+    <p class="note">Classement d'après les documents d'information des ARS sur la réglementation des piscines à usage collectif. Un bassin de type C équipé d'un bain à remous est traité comme un type B.</p>
+  </section>
+
+  <section class="sec" id="contenu">
+    <h2>Que faut-il noter dans le carnet sanitaire ?</h2>
+    <ul>
+      <li>Les résultats des analyses de surveillance : pH, chlore libre, chlore total et chlore combiné, température, transparence.</li>
+      <li>La fréquentation de chaque jour.</li>
+      <li>Les relevés quotidiens des compteurs d'eau neuve.</li>
+      <li>Les vérifications techniques, le lavage des filtres, les vidanges, le stock de désinfectant et les incidents.</li>
+      <li>La vérification des régulateurs automatiques, s'il y en a.</li>
+      <li>Les mesures prises quand une valeur sort des limites.</li>
+    </ul>
+    <p class="note">D'après l'article 4 de l'arrêté du 26 mai 2021 relatif au contrôle sanitaire et à la surveillance des eaux de piscine.</p>
+  </section>
+
+  <section class="sec" id="frequence">
+    <h2>Combien de relevés par jour ?</h2>
+    <p>Au moins un relevé par jour d'ouverture, et deux pour les plus grands établissements, dont un avant l'arrivée des baigneurs. Le pH, le chlore, la température et la transparence sont notés à chaque relevé, l'acide isocyanurique (stabilisant) une fois par semaine, le chlore du pédiluve une fois par jour. Avec un régulateur automatique, la fréquence peut être réduite, sans descendre sous un relevé par jour. Votre ARS vous indique ce qui s'applique à votre bassin : réglez le nombre de relevés attendus dans les réglages du carnet.</p>
+  </section>
+
+  <section class="sec" id="limites">
+    <h2>Valeurs limites de l'eau de piscine</h2>
+    <div class="tablebox"><table class="limits">
+      <thead><tr><th>Paramètre</th><th>Limite de qualité</th><th>Quand elle s'applique</th></tr></thead>
+      <tbody>
+        <tr><td>pH</td><td>entre 6,9 et 7,7</td><td>Eau douce traitée au chlore</td></tr>
+        <tr><td>pH</td><td>entre 7,5 et 8,2</td><td>Eau de mer ou fortement minéralisée</td></tr>
+        <tr><td>Chlore libre actif</td><td>entre 0,4 et 1,4 mg/L</td><td>Eau non stabilisée (acide isocyanurique sous 15 mg/L)</td></tr>
+        <tr><td>Chlore disponible</td><td>entre 2 et 5 mg/L</td><td>Eau stabilisée (acide isocyanurique à 15 mg/L ou plus)</td></tr>
+        <tr><td>Chlore combiné</td><td>0,6 mg/L au plus</td><td>Hors eau de mer</td></tr>
+        <tr><td>Acide isocyanurique</td><td>75 mg/L au plus</td><td>Tous les bassins</td></tr>
+        <tr><td>Température</td><td>36 °C au plus (référence 33 °C)</td><td>Bains à remous</td></tr>
+        <tr><td>Transparence</td><td>voir parfaitement le fond</td><td>Lignes de nage ou repère sombre de 30 cm visibles</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Arrêté du 26 mai 2021 relatif aux limites et références de qualité des eaux de piscine, modifié par l'arrêté du 19 décembre 2025. Ces valeurs sont données à titre d'aide : votre ARS reste la référence pour votre bassin.</p>
+  </section>
+
+  <section class="sec" id="actif">
+    <h2>Comment se calcule le chlore actif ?</h2>
+    <p>Le chlore libre mesuré avec une pastille DPD 1 contient deux formes : l'acide hypochloreux, qui désinfecte vraiment, et l'ion hypochlorite, beaucoup moins efficace. La part d'acide hypochloreux, appelée chlore actif, dépend du pH et de la température : plus le pH monte, plus elle baisse. À 25 °C, elle vaut environ 69 % à pH 7,2 mais seulement 41 % à pH 7,7.</p>
+    <p>Exemple : avec 1,6 mg/L de chlore libre à pH 7,2 et 25 °C, le chlore actif est de 1,10 mg/L, dans les limites. Le carnet fait ce calcul à chaque relevé, ainsi que le chlore combiné (chlore total moins chlore libre, mesuré avec la pastille DPD 3), responsable de l'odeur de chlore et des yeux qui piquent.</p>
+  </section>
+
+  <section class="sec" id="questions">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
+      <details><summary>C'est vraiment gratuit ?</summary><p>Oui, sans compte et sans publicité. Le carnet tourne entièrement dans votre navigateur.</p></details>
+      <details><summary>Où sont enregistrés mes relevés ?</summary><p>Dans le navigateur de l'appareil que vous utilisez, nulle part ailleurs. Personne d'autre ne les voit. Pensez à faire une sauvegarde (fichier) de temps en temps, et à l'emporter si vous changez de téléphone : le bouton « Restaurer » la recharge.</p></details>
+      <details><summary>Un carnet sanitaire numérique est-il accepté lors d'un contrôle ?</summary><p>Le texte demande un carnet tenu à jour et présenté aux agents de contrôle, sans imposer le papier. Vous pouvez montrer l'écran ou imprimer le carnet du mois. En cas de doute, posez la question à votre ARS.</p></details>
+      <details><summary>Ma piscine de gîte ou de chambre d'hôtes est-elle concernée ?</summary><p>Oui, dès qu'elle est ouverte à vos clients : c'est une piscine à usage collectif, de type D si vous accueillez 15 personnes ou moins. Elle doit aussi être déclarée en mairie avant son ouverture.</p></details>
+      <details><summary>Je mets du stabilisant dans l'eau. Quelle valeur suivre ?</summary><p>Si l'acide isocyanurique atteint 15 mg/L, la référence n'est plus le chlore libre actif mais le chlore disponible, entre 2 et 5 mg/L. Cochez « Eau stabilisée » dans les réglages du bassin : le carnet applique la bonne limite.</p></details>
+      <details><summary>Je peux l'utiliser sur mon téléphone au bord du bassin ?</summary><p>Oui. Ouvrez cette page sur votre téléphone, puis « Ajouter à l'écran d'accueil » dans le menu du navigateur : le carnet s'ouvre comme une appli.</p></details>
+      <details><summary>Plusieurs personnes font les relevés. Comment faire ?</summary><p>Pour l'instant, chaque appareil garde son propre carnet. Le plus simple : une tablette ou un téléphone dédié au bassin. Une version partagée entre plusieurs appareils est à l'étude, écrivez-moi si elle vous intéresse.</p></details>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="pro">
+      <div>
+        <h2>Plusieurs bassins, plusieurs saisonniers ?</h2>
+        <p>Je prépare une version partagée : le même carnet sur tous les téléphones de l'équipe, un rappel si un relevé manque, une alerte par mail quand une valeur sort des limites. Dites-moi ce qu'il vous faudrait.</p>
+      </div>
+      <div class="row" style="flex-direction:column;align-items:flex-start;gap:8px">
+        <span class="mail">hadrienbasch@gmail.com</span>
+        <a class="btn" href="mailto:hadrienbasch@gmail.com?subject=Carnet%20Piscine%20%3A%20version%20partag%C3%A9e">Écrire un mail</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Carnet Piscine</b>, fait par Hadrien Basch, à Saint-Laurent-en-Royans (Drôme). Contact : hadrienbasch@gmail.com.</p>
+    <p>Hébergement : GitHub Pages (GitHub Inc., 88 Colin P. Kelly Jr Street, San Francisco, CA 94107, États-Unis). Aucune donnée personnelle n'est collectée : vos relevés restent dans votre navigateur. La page charge une police depuis Google Fonts.</p>
+    <p>Outil d'aide à la tenue du carnet. Il ne remplace pas les consignes de votre ARS ni les analyses du contrôle sanitaire.</p>
+  </footer>
+</div>
+
+<div id="print" aria-hidden="true"></div>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <form class="dlg" id="dform" method="dialog">
+    <h2 id="dlg-t">Réglages du carnet</h2>
+    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="field"><label for="d-etab">Établissement</label><input id="d-etab" placeholder="ex. Gîte des Tilleuls"></div>
+      <div class="field"><label for="d-prp">Personne responsable</label><input id="d-prp" placeholder="Nom"></div>
+    </div>
+    <div id="d-bassins" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div class="row">
+      <button class="btn small" type="button" id="d-add">Ajouter un bassin</button>
+      <span class="hint" style="margin-left:auto"></span>
+      <button class="btn small" type="button" id="d-cancel">Annuler</button>
+      <button class="btn small primary" type="submit" id="d-ok">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+'use strict';
+const KEY = 'carnet-piscine-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fr = (v, n = 1) => v == null || isNaN(v) ? '' : Number(v).toFixed(n).replace('.', ',');
+const num = v => { if (v == null) return null; const s = String(v).trim().replace(',', '.'); if (s === '') return null; const x = parseFloat(s); return isNaN(x) ? null : x; };
+const uid = () => Math.random().toString(36).slice(2, 10);
+const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const moisLabel = ym => { const [y, m] = ym.split('-'); return `${MOIS[+m-1]} ${y}`; };
+const dfr = s => { const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; };
+
+/* ----- chimie ----- */
+// part d'acide hypochloreux (HOCl) dans le chlore libre, selon le pH et la température (pKa de Morris)
+function partActive(ph, t){ const T = t + 273.15; const pKa = 3000/T - 10.0686 + 0.0253*T; return 1/(1 + Math.pow(10, ph - pKa)); }
+function derive(r, b){
+  const o = {};
+  if (r.cl != null && r.ct != null) o.cc = Math.max(0, Math.round((r.ct - r.cl)*100)/100);
+  if (!b.stab && b.eau !== 'mer' && r.cl != null && r.ph != null && r.t != null) o.ca = Math.round(r.cl*partActive(r.ph, r.t)*100)/100;
+  return o;
+}
+function evaluate(r, b){
+  const d = derive(r, b), e = {};
+  const mer = b.eau === 'mer';
+  if (r.ph != null){ const [lo, hi] = mer ? [7.5, 8.2] : [6.9, 7.7]; e.ph = r.ph >= lo && r.ph <= hi; }
+  if (!mer){
+    if (d.cc != null) e.cc = d.cc <= 0.6;
+    if (b.stab){ if (r.cl != null) e.cl = r.cl >= 2 && r.cl <= 5; }
+    else if (d.ca != null) e.ca = d.ca >= 0.4 && d.ca <= 1.4;
+  }
+  if (r.cya != null) e.cya = r.cya <= 75;
+  if (b.remous && r.t != null) e.t = r.t <= 36;
+  if (r.tr === 0) e.tr = false; else if (r.tr === 1) e.tr = true;
+  const bad = Object.keys(e).filter(k => e[k] === false);
+  return {d, e, bad, n:Object.keys(e).length};
+}
+const LAB = {ph:'pH', cc:'chlore combiné', ca:'chlore actif', cl:'chlore disponible', cya:'stabilisant', t:'température', tr:'transparence'};
+
+/* ----- données ----- */
+function exampleData(){
+  const b = {id:'ex1', nom:'Piscine extérieure', type:'D', eau:'douce', stab:false, remous:false, freq:1};
+  const now = new Date(), day = k => { const d = new Date(now); d.setDate(d.getDate() - k); return iso(d); };
+  const R = (k, h, ph, cl, ct, t, f, eau, obs, qui) => ({id:uid(), b:'ex1', date:day(k), heure:h, ph, cl, ct, t, tr:1, freq:f, eau, cya:null, ped:null, obs, qui});
+  return {v:1, example:true, etab:'Gîte des Tilleuls (exemple)', prp:'M. Martin', bassins:[b], cur:'ex1',
+    releves:[
+      R(0, '09:20', 7.3, 1.4, 1.7, 26, 6, 0.8, '', 'JM'),
+      R(1, '09:05', 7.8, 0.9, 1.6, 27, 9, 1.2, 'pH trop haut : ajout de 300 g de pH moins, bassin fermé 1 h, nouveau relevé à 10 h 30 conforme.', 'JM'),
+      R(2, '09:30', 7.2, 1.6, 1.9, 25.5, 4, 0.6, '', 'CL'),
+      R(3, '09:15', 7.4, 1.2, 1.5, 25, 7, 0.9, '', 'JM')
+    ],
+    inter:[{id:uid(), b:'ex1', date:day(2), type:'Lavage des filtres', detail:'Contre-lavage 3 min, rinçage 1 min', qui:'JM'}]};
+}
+function blankData(){ const b = {id:uid(), nom:'Piscine', type:'D', eau:'douce', stab:false, remous:false, freq:1}; return {v:1, example:false, etab:'', prp:'', bassins:[b], cur:b.id, releves:[], inter:[]}; }
+function load(){ try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && Array.isArray(j.bassins) && j.bassins.length) return j; } catch(e){} return exampleData(); }
+let S = load();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch(e){ toast("Impossible d'enregistrer sur cet appareil (navigation privée ?). Faites une sauvegarde fichier."); return false; } }
+const bassin = () => S.bassins.find(b => b.id === S.cur) || S.bassins[0];
+
+/* ----- interface ----- */
+let toastT;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
+
+function renderBar(){
+  $('#etab').innerHTML = `${esc(S.etab || 'Mon établissement')}<small>${S.prp ? 'Responsable : ' + esc(S.prp) : 'Ajoutez le nom du responsable dans les réglages'}</small>`;
+  $('#bassins').innerHTML = S.bassins.map(b => `<button type="button" class="chip" data-b="${b.id}" aria-pressed="${b.id === S.cur}">${esc(b.nom)}</button>`).join('');
+  $('#demo').hidden = !S.example;
+  const b = bassin();
+  $('#f-bassin').textContent = `${b.nom} · type ${b.type}${b.stab ? ' · eau stabilisée' : ''}${b.eau === 'mer' ? ' · eau de mer' : ''}`;
+  $('#th-act').textContent = b.stab ? 'Chlore dispo.' : 'Chlore actif';
+}
+
+function cell(v, ok, n){ const s = fr(v, n); if (s === '') return '<span class="hint">·</span>'; return ok === false ? `<span class="bad">${s}</span>` : s; }
+function stateP(ev){ if (!ev.n) return '<span class="pill mute">Incomplet</span>'; return ev.bad.length ? `<span class="pill bad">Hors limites</span>` : '<span class="pill ok">Conforme</span>'; }
+
+function months(){
+  const set = new Set(S.releves.filter(r => r.b === S.cur).map(r => r.date.slice(0, 7)));
+  set.add(iso(new Date()).slice(0, 7));
+  return [...set].sort().reverse();
+}
+function renderJournal(){
+  const sel = $('#j-mois'), keep = sel.value, ms = months();
+  sel.innerHTML = ms.map(m => `<option value="${m}">${moisLabel(m)}</option>`).join('');
+  sel.value = ms.includes(keep) ? keep : ms[0];
+  const b = bassin(), m = sel.value;
+  const rows = S.releves.filter(r => r.b === S.cur && r.date.startsWith(m)).sort((a, c) => (c.date + c.heure).localeCompare(a.date + a.heure));
+  $('#jbody').innerHTML = rows.length ? rows.map(r => {
+    const ev = evaluate(r, b), d = ev.d, e = ev.e;
+    const act = b.stab ? cell(r.cl, e.cl, 2) : cell(d.ca, e.ca, 2);
+    return `<tr><td>${dfr(r.date)}</td><td>${esc(r.heure)}</td><td>${cell(r.ph, e.ph, 1)}</td><td>${cell(r.cl, null, 2)}</td><td>${cell(r.ct, null, 2)}</td><td>${cell(d.cc, e.cc, 2)}</td><td>${act}</td><td>${cell(r.t, e.t, 1)}</td><td>${r.tr === 1 ? 'Oui' : r.tr === 0 ? '<span class="bad">Non</span>' : '<span class="hint">·</span>'}</td><td>${r.freq == null ? '<span class="hint">·</span>' : r.freq}</td><td>${cell(r.eau, null, 1)}</td><td>${cell(r.ped, null, 1)}</td><td class="obs">${esc(r.obs)}</td><td>${esc(r.qui)}</td><td>${stateP(ev)}</td><td><button type="button" class="del" data-del="${r.id}">Retirer</button></td></tr>`;
+  }).join('') : `<tr><td colspan="16" class="empty">Aucun relevé en ${moisLabel(m)} pour ce bassin.</td></tr>`;
+  const its = S.inter.filter(i => i.b === S.cur && i.date.startsWith(m)).sort((a, c) => c.date.localeCompare(a.date));
+  $('#ilist').innerHTML = its.length ? its.map(i => `<div class="iitem"><span class="d">${dfr(i.date)}</span><span><span class="t">${esc(i.type)}</span>${i.detail ? ' · ' + esc(i.detail) : ''}${i.qui ? ' <span class="hint">(' + esc(i.qui) + ')</span>' : ''}</span><button type="button" class="del x" data-idel="${i.id}">Retirer</button></div>`).join('') : '<p class="hint">Aucune intervention notée ce mois-ci.</p>';
+}
+
+function renderToday(){
+  const b = bassin(), today = iso(new Date());
+  $('#t-date').textContent = new Date().toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+  const rs = S.releves.filter(r => r.b === S.cur && r.date === today).sort((a, c) => a.heure.localeCompare(c.heure));
+  const all = S.releves.filter(r => r.b === S.cur).sort((a, c) => (c.date + c.heure).localeCompare(a.date + a.heure));
+  const last = all[0];
+  const evL = last ? evaluate(last, b) : null;
+  const done = rs.length, need = b.freq || 1;
+  $('#today').innerHTML = `
+    <div class="stat"><span>Relevés du jour</span><b>${done} / ${need}</b><small>${done >= need ? 'Fait pour aujourd\'hui' : 'À faire : ' + (need - done)}</small></div>
+    <div class="stat"><span>Dernier pH</span><b>${last ? fr(last.ph, 1) || '·' : '·'}</b><small>${last ? dfr(last.date) + ' à ' + esc(last.heure) : 'Aucun relevé'}</small></div>
+    <div class="stat"><span>${b.stab ? 'Chlore dispo.' : 'Chlore actif'}</span><b>${last ? (b.stab ? fr(last.cl, 2) : fr(evL.d.ca, 2)) || '·' : '·'}</b><small>${b.stab ? 'limite 2 à 5 mg/L' : 'limite 0,4 à 1,4 mg/L'}</small></div>`;
+  const al = [];
+  if (done < need) al.push(`<div class="alert">${need - done === 1 ? 'Un relevé reste' : (need - done) + ' relevés restent'} à faire aujourd'hui pour ${esc(b.nom)}.</div>`);
+  if (last && evL.bad.length) al.push(`<div class="alert">Dernier relevé hors limites : ${evL.bad.map(k => LAB[k]).join(', ')}. Notez l'action corrective dans les observations.</div>`);
+  if (last && !evL.bad.length && done >= need) al.push('<div class="alert okk">Tout est en ordre pour aujourd\'hui.</div>');
+  $('#alerts').innerHTML = al.join('');
+}
+
+function render(){ renderBar(); renderToday(); renderJournal(); liveCalc(); }
+
+/* ----- saisie ----- */
+function readForm(){
+  const tr = $('#f-tr').value;
+  return {date:$('#f-date').value, heure:$('#f-heure').value, ph:num($('#f-ph').value), cl:num($('#f-cl').value), ct:num($('#f-ct').value), t:num($('#f-t').value),
+    tr:tr === '' ? null : +tr, freq:num($('#f-freq').value), eau:num($('#f-eau').value), cya:num($('#f-cya').value), ped:num($('#f-ped').value),
+    obs:$('#f-obs').value.trim(), qui:$('#f-qui').value.trim()};
+}
+function liveCalc(){
+  const r = readForm(), b = bassin(), ev = evaluate(r, b), d = ev.d, e = ev.e, out = [];
+  const p = (label, val, ok, unit, lim) => out.push(`<span><span class="k">${label}</span> <b class="num">${val}</b>${unit ? ' ' + unit : ''} ${ok === true ? '<span class="pill ok">OK</span>' : ok === false ? `<span class="pill bad">hors limites ${lim}</span>` : ''}</span>`);
+  if (r.ph != null) p('pH', fr(r.ph, 1), e.ph, '', b.eau === 'mer' ? '7,5 à 8,2' : '6,9 à 7,7');
+  if (d.cc != null) p('Chlore combiné', fr(d.cc, 2), e.cc, 'mg/L', '≤ 0,6');
+  if (b.stab && r.cl != null) p('Chlore disponible', fr(r.cl, 2), e.cl, 'mg/L', '2 à 5');
+  if (!b.stab && d.ca != null) p('Chlore actif', fr(d.ca, 2), e.ca, 'mg/L', '0,4 à 1,4');
+  if (r.cya != null) p('Stabilisant', fr(r.cya, 0), e.cya, 'mg/L', '≤ 75');
+  if (r.tr === 0) out.push('<span class="pill bad">Fond pas visible</span>');
+  $('#calc').innerHTML = out.length ? out.join('') : '<span class="hint">Entrez le pH, le chlore libre, le chlore total et la température : le chlore actif et le chlore combiné s\'affichent ici.</span>';
+}
+function resetForm(){
+  const n = new Date();
+  $('#f-date').value = iso(n); $('#f-heure').value = hm(n);
+  ['#f-ph','#f-cl','#f-ct','#f-t','#f-freq','#f-eau','#f-cya','#f-ped','#f-obs'].forEach(s => $(s).value = '');
+  $('#f-tr').value = '1';
+  liveCalc();
+}
+$('#form').addEventListener('input', liveCalc);
+$('#form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const r = readForm();
+  if (!r.date || !r.heure){ toast('Indiquez la date et l\'heure du relevé.'); return; }
+  if (r.ph == null && r.cl == null){ toast('Entrez au moins le pH ou le chlore libre.'); return; }
+  if (r.ph != null && (r.ph < 4 || r.ph > 10)){ toast('Ce pH semble faux. Vérifiez la valeur (entre 6 et 9 en général).'); return; }
+  if (r.cl != null && r.ct != null && r.ct + 0.001 < r.cl){ toast('Le chlore total ne peut pas être plus bas que le chlore libre.'); return; }
+  if (S.example) startReal(false);
+  r.id = uid(); r.b = S.cur; S.releves.push(r);
+  const qui = r.qui; save(); render(); resetForm(); $('#f-qui').value = qui;
+  const ev2 = evaluate(r, bassin());
+  toast(ev2.bad.length ? 'Relevé enregistré. Attention : ' + ev2.bad.map(k => LAB[k]).join(', ') + ' hors limites.' : 'Relevé enregistré.');
+});
+$('#iform').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const i = {id:uid(), b:S.cur, date:$('#i-date').value, type:$('#i-type').value, detail:$('#i-detail').value.trim(), qui:$('#i-qui').value.trim()};
+  if (!i.date){ toast('Indiquez la date.'); return; }
+  if (S.example) startReal(false);
+  i.b = S.cur; S.inter.push(i); save(); $('#i-detail').value = ''; render(); toast('Intervention ajoutée.');
+});
+
+/* suppression en deux temps, sans boîte de dialogue */
+document.addEventListener('click', ev => {
+  const btn = ev.target.closest('[data-del],[data-idel]');
+  if (!btn) return;
+  if (!btn.classList.contains('armed')){ btn.classList.add('armed'); btn.textContent = 'Confirmer ?'; setTimeout(() => { if (btn.isConnected){ btn.classList.remove('armed'); btn.textContent = 'Retirer'; } }, 3000); return; }
+  if (btn.dataset.del) S.releves = S.releves.filter(r => r.id !== btn.dataset.del);
+  else S.inter = S.inter.filter(i => i.id !== btn.dataset.idel);
+  save(); render(); toast('Retiré du carnet.');
+});
+$('#bassins').addEventListener('click', ev => { const c = ev.target.closest('[data-b]'); if (!c) return; S.cur = c.dataset.b; save(); render(); });
+$('#j-mois').addEventListener('change', renderJournal);
+
+/* ----- démarrer pour de vrai ----- */
+function startReal(open){
+  const keep = S.example ? null : S;
+  S = keep || blankData();
+  save(); render(); resetForm();
+  if (open) openDlg();
+}
+$('#b-start').addEventListener('click', () => startReal(true));
+
+/* ----- réglages ----- */
+let draft = null;
+function bassinEd(b, i){
+  return `<div class="bassin-ed" data-i="${i}">
+    <div class="field"><label for="d-nom-${i}">Nom du bassin</label><input id="d-nom-${i}" data-k="nom" value="${esc(b.nom)}"></div>
+    <div class="field"><label for="d-type-${i}">Type</label><select id="d-type-${i}" data-k="type">
+      ${[['A','A · plus de 150 personnes'],['B','B · 16 à 150 personnes, santé'],['C','C · copropriété, résidents'],['D','D · 15 personnes ou moins']].map(([v, l]) => `<option value="${v}"${b.type === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="field"><label for="d-freq-${i}">Relevés par jour</label><select id="d-freq-${i}" data-k="freq"><option value="1"${b.freq == 1 ? ' selected' : ''}>1</option><option value="2"${b.freq == 2 ? ' selected' : ''}>2</option></select></div>
+    <div class="field"><label for="d-eau-${i}">Eau</label><select id="d-eau-${i}" data-k="eau"><option value="douce"${b.eau !== 'mer' ? ' selected' : ''}>Eau douce</option><option value="mer"${b.eau === 'mer' ? ' selected' : ''}>Eau de mer ou très minéralisée</option></select></div>
+    <label class="check"><input type="checkbox" data-k="stab"${b.stab ? ' checked' : ''}> Eau stabilisée (acide isocyanurique à 15 mg/L ou plus)</label>
+    <label class="check"><input type="checkbox" data-k="remous"${b.remous ? ' checked' : ''}> Bain à remous (spa)</label>
+    ${draft.bassins.length > 1 ? `<button type="button" class="del" data-rm="${i}" style="justify-self:start">Supprimer ce bassin</button>` : ''}
+  </div>`;
+}
+function paintDlg(){ $('#d-bassins').innerHTML = draft.bassins.map(bassinEd).join(''); }
+function openDlg(){
+  draft = JSON.parse(JSON.stringify({etab:S.etab, prp:S.prp, bassins:S.bassins}));
+  $('#d-etab').value = draft.etab || ''; $('#d-prp').value = draft.prp || '';
+  paintDlg();
+  const d = $('#dlg'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+}
+$('#b-reglages').addEventListener('click', openDlg);
+$('#d-bassins').addEventListener('input', ev => {
+  const box = ev.target.closest('[data-i]'), k = ev.target.dataset.k; if (!box || !k) return;
+  const b = draft.bassins[+box.dataset.i];
+  b[k] = ev.target.type === 'checkbox' ? ev.target.checked : (k === 'freq' ? +ev.target.value : ev.target.value);
+});
+$('#d-bassins').addEventListener('click', ev => {
+  const rm = ev.target.closest('[data-rm]'); if (!rm) return;
+  if (!rm.classList.contains('armed')){ rm.classList.add('armed'); rm.textContent = 'Confirmer : ses relevés seront retirés'; return; }
+  draft.bassins.splice(+rm.dataset.rm, 1); paintDlg();
+});
+$('#d-add').addEventListener('click', () => { draft.bassins.push({id:uid(), nom:'Bassin ' + (draft.bassins.length + 1), type:draft.bassins[0] ? draft.bassins[0].type : 'D', eau:'douce', stab:false, remous:false, freq:1}); paintDlg(); });
+$('#d-cancel').addEventListener('click', () => $('#dlg').close());
+$('#dform').addEventListener('submit', ev => {
+  ev.preventDefault();
+  // relire les champs (sélecteurs et cases) au moment d'enregistrer
+  document.querySelectorAll('#d-bassins [data-i]').forEach(box => { const b = draft.bassins[+box.dataset.i]; box.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k; b[k] = el.type === 'checkbox' ? el.checked : (k === 'freq' ? +el.value : el.value); }); b.nom = (b.nom || '').trim() || 'Bassin'; });
+  if (S.example){ S = blankData(); }
+  S.etab = $('#d-etab').value.trim(); S.prp = $('#d-prp').value.trim();
+  const ids = new Set(draft.bassins.map(b => b.id));
+  S.bassins = draft.bassins;
+  S.releves = S.releves.filter(r => ids.has(r.b)); S.inter = S.inter.filter(i => ids.has(i.b));
+  if (!ids.has(S.cur)) S.cur = S.bassins[0].id;
+  save(); $('#dlg').close(); render(); toast('Réglages enregistrés.');
+});
+
+/* ----- sauvegarde fichier ----- */
+function download(name, text, type){
+  const blob = new Blob([text], {type}); const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+$('#x-json').addEventListener('click', () => { download(`carnet-piscine-sauvegarde-${iso(new Date())}.json`, JSON.stringify(S, null, 1), 'application/json'); toast('Sauvegarde téléchargée.'); });
+$('#r-json').addEventListener('change', ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { try { const j = JSON.parse(rd.result); if (!j || !Array.isArray(j.bassins) || !Array.isArray(j.releves)) throw 0; j.inter = j.inter || []; j.example = false; S = j; if (!S.bassins.find(b => b.id === S.cur)) S.cur = S.bassins[0].id; save(); render(); toast(`Carnet restauré : ${S.releves.length} relevés.`); } catch(e){ toast('Ce fichier n\'est pas une sauvegarde de Carnet Piscine.'); } ev.target.value = ''; };
+  rd.readAsText(f);
+});
+$('#x-csv').addEventListener('click', () => {
+  const b = bassin(), sep = ';';
+  const head = ['Date','Heure','pH','Chlore libre (mg/L)','Chlore total (mg/L)','Chlore combiné (mg/L)', b.stab ? 'Chlore disponible (mg/L)' : 'Chlore actif (mg/L)','Température (°C)','Transparence','Baigneurs','Eau neuve (m³)','Stabilisant (mg/L)','Pédiluve (mg/L)','Observations','Fait par','État'];
+  const rows = S.releves.filter(r => r.b === S.cur).sort((a, c) => (a.date + a.heure).localeCompare(c.date + c.heure)).map(r => {
+    const ev = evaluate(r, b), d = ev.d;
+    return [dfr(r.date), r.heure, fr(r.ph, 1), fr(r.cl, 2), fr(r.ct, 2), fr(d.cc, 2), b.stab ? fr(r.cl, 2) : fr(d.ca, 2), fr(r.t, 1), r.tr === 1 ? 'oui' : r.tr === 0 ? 'non' : '', r.freq == null ? '' : r.freq, fr(r.eau, 1), fr(r.cya, 0), fr(r.ped, 1), r.obs, r.qui, ev.n ? (ev.bad.length ? 'Hors limites : ' + ev.bad.map(k => LAB[k]).join(', ') : 'Conforme') : 'Incomplet'];
+  });
+  const q = v => { const s = String(v == null ? '' : v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = '﻿' + [head, ...rows].map(r => r.map(q).join(sep)).join('\r\n');
+  download(`carnet-piscine-${b.nom.toLowerCase().replace(/[^a-z0-9]+/gi, '-')}.csv`, csv, 'text/csv;charset=utf-8');
+  toast('Fichier tableur téléchargé.');
+});
+
+/* ----- impression ----- */
+function printJob(html, landscape){
+  const st = document.createElement('style'); st.id = 'pagestyle';
+  st.textContent = `@page{size:A4 ${landscape ? 'landscape' : 'portrait'};margin:10mm}`;
+  document.head.appendChild(st);
+  $('#print').innerHTML = html;
+  const done = () => { st.remove(); $('#print').innerHTML = ''; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => window.print(), 50);
+}
+const LIM = b => b.eau === 'mer' ? 'pH 7,5 à 8,2 (eau de mer).' : `pH 6,9 à 7,7 · ${b.stab ? 'chlore disponible 2 à 5 mg/L' : 'chlore libre actif 0,4 à 1,4 mg/L'} · chlore combiné 0,6 mg/L au plus · acide isocyanurique 75 mg/L au plus${b.remous ? ' · température 36 °C au plus' : ''}.`;
+const headCols = b => `<tr><th>Date</th><th>Heure</th><th>pH</th><th>Chlore libre</th><th>Chlore total</th><th>Chlore combiné</th><th>${b.stab ? 'Chlore disponible' : 'Chlore actif'}</th><th>T °C</th><th>Transp.</th><th>Baigneurs</th><th>Eau neuve m³</th><th>Observations, actions correctives</th><th>Visa</th></tr>`;
+$('#p-mois').addEventListener('click', () => {
+  const b = bassin(), m = $('#j-mois').value;
+  const rows = S.releves.filter(r => r.b === S.cur && r.date.startsWith(m)).sort((a, c) => (a.date + a.heure).localeCompare(c.date + c.heure));
+  const its = S.inter.filter(i => i.b === S.cur && i.date.startsWith(m)).sort((a, c) => a.date.localeCompare(c.date));
+  const body = rows.map(r => { const ev = evaluate(r, b), d = ev.d, e = ev.e; const c = (v, ok, n) => { const s = fr(v, n); return ok === false ? `<span class="bad">${s}</span>` : s; };
+    return `<tr><td>${dfr(r.date)}</td><td>${esc(r.heure)}</td><td>${c(r.ph, e.ph, 1)}</td><td>${fr(r.cl, 2)}</td><td>${fr(r.ct, 2)}</td><td>${c(d.cc, e.cc, 2)}</td><td>${b.stab ? c(r.cl, e.cl, 2) : c(d.ca, e.ca, 2)}</td><td>${c(r.t, e.t, 1)}</td><td>${r.tr === 1 ? 'oui' : r.tr === 0 ? '<span class="bad">non</span>' : ''}</td><td>${r.freq == null ? '' : r.freq}</td><td>${fr(r.eau, 1)}</td><td>${esc(r.obs)}</td><td>${esc(r.qui)}</td></tr>`; }).join('');
+  const ih = its.length ? `<h1 style="font-size:12pt;margin-top:5mm">Interventions et entretien</h1><table><thead><tr><th>Date</th><th>Type</th><th>Détail</th><th>Visa</th></tr></thead><tbody>${its.map(i => `<tr><td>${dfr(i.date)}</td><td>${esc(i.type)}</td><td>${esc(i.detail)}</td><td>${esc(i.qui)}</td></tr>`).join('')}</tbody></table>` : '';
+  printJob(`<h1>Carnet sanitaire de piscine · ${esc(moisLabel(m))}</h1>
+    <div class="meta">${esc(S.etab || 'Établissement')} · Bassin : ${esc(b.nom)} (type ${b.type}${b.stab ? ', eau stabilisée' : ''}${b.eau === 'mer' ? ', eau de mer' : ''}) · Responsable : ${esc(S.prp || '……………………')}</div>
+    <table><thead>${headCols(b)}</thead><tbody>${body || '<tr><td colspan="13">Aucun relevé ce mois-ci.</td></tr>'}</tbody></table>${ih}
+    <p class="foot">Limites de qualité (arrêté du 26 mai 2021) : ${LIM(b)} Les valeurs soulignées sont hors limites. Chlore combiné = chlore total − chlore libre. Chlore actif calculé selon le pH et la température. Imprimé le ${dfr(iso(new Date()))} avec Carnet Piscine.</p>
+    <div class="sign"><span>Visa du responsable :</span><span>Date :</span></div>`, true);
+});
+$('#p-vierge').addEventListener('click', () => {
+  const ym = $('#v-mois').value || iso(new Date()).slice(0, 7), n = +$('#v-n').value;
+  const [y, mo] = ym.split('-').map(Number); const days = new Date(y, mo, 0).getDate();
+  const b = S.example ? {nom:'', type:'', stab:false, eau:'douce'} : bassin();
+  let rows = '';
+  for (let d = 1; d <= days; d++) for (let k = 0; k < n; k++) rows += `<tr class="blank"><td>${pad(d)}/${pad(mo)}</td><td>${n === 2 ? (k ? 'soir' : 'matin') : ''}</td>${'<td></td>'.repeat(11)}</tr>`;
+  printJob(`<h1>Carnet sanitaire de piscine · ${esc(moisLabel(ym))}</h1>
+    <div class="meta">Établissement : ${esc(S.example ? '' : S.etab) || '……………………………………'} · Bassin : ${esc(b.nom) || '……………………'} · Type : ${b.type || '……'} · Responsable : ${esc(S.example ? '' : S.prp) || '……………………'}</div>
+    <table><thead>${headCols(b)}</thead><tbody>${rows}</tbody></table>
+    <p class="foot">Limites de qualité (arrêté du 26 mai 2021), eau douce : pH 6,9 à 7,7 · chlore libre actif 0,4 à 1,4 mg/L, ou chlore disponible 2 à 5 mg/L si l'eau est stabilisée · chlore combiné 0,6 mg/L au plus · acide isocyanurique 75 mg/L au plus. Notez aussi le lavage des filtres, les vidanges, le stock de produits et chaque action corrective. Modèle gratuit : hbasch.github.io/carnet-piscine</p>`, true);
+});
+$('#p-affiche').addEventListener('click', () => {
+  const b = bassin();
+  const last = S.releves.filter(r => r.b === S.cur).sort((a, c) => (c.date + c.heure).localeCompare(a.date + a.heure))[0];
+  if (!last){ toast('Enregistrez d\'abord un relevé pour ce bassin.'); return; }
+  const ev = evaluate(last, b), d = ev.d;
+  printJob(`<div class="poster">
+    <h1>Qualité de l'eau</h1>
+    <div style="font-size:16pt">${esc(S.etab || '')} · ${esc(b.nom)}</div>
+    <div style="font-size:12pt">Dernier relevé : ${dfr(last.date)} à ${esc(last.heure)}${last.qui ? ' · par ' + esc(last.qui) : ''}</div>
+    <div class="big">
+      <div><span>pH</span><b>${fr(last.ph, 1) || '·'}</b><span>limite ${b.eau === 'mer' ? '7,5 à 8,2' : '6,9 à 7,7'}</span></div>
+      <div><span>${b.stab ? 'Chlore disponible' : 'Chlore actif'} (mg/L)</span><b>${(b.stab ? fr(last.cl, 2) : fr(d.ca, 2)) || '·'}</b><span>limite ${b.stab ? '2 à 5' : '0,4 à 1,4'}</span></div>
+      <div><span>Chlore combiné (mg/L)</span><b>${fr(d.cc, 2) || '·'}</b><span>limite 0,6 au plus</span></div>
+      <div><span>Température de l'eau</span><b>${last.t != null ? fr(last.t, 1) + ' °C' : '·'}</b><span>${last.tr === 1 ? 'Transparence : fond bien visible' : last.tr === 0 ? 'Transparence : insuffisante' : ''}</span></div>
+    </div>
+    <div style="font-size:13pt;font-weight:700">${ev.n ? (ev.bad.length ? 'Valeurs hors limites : ' + ev.bad.map(k => LAB[k]).join(', ') + '. Mesures en cours.' : 'Eau conforme aux limites de qualité.') : ''}</div>
+    <div style="border:1pt dashed #000;border-radius:3mm;padding:6mm;font-size:11pt;min-height:60mm">Résultats du dernier contrôle sanitaire de l'ARS (à agrafer ici) :</div>
+    <div style="font-size:9pt">Limites de qualité : arrêté du 26 mai 2021. Affiche imprimée le ${dfr(iso(new Date()))}.</div></div>`, false);
+});
+
+/* ----- démarrage ----- */
+const d0 = new Date();
+$('#i-date').value = iso(d0); $('#v-mois').value = iso(d0).slice(0, 7);
+resetForm(); render();
+})();
+</script>
+</body>
+</html>
