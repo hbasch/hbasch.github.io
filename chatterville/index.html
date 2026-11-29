@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatterville · Hadrien Basch</title>
+<meta name="description" content="Chatterville : un jeu pour apprendre l'anglais en parlant aux habitants d'une petite ville en 3D, dans le navigateur du téléphone.">
+<meta property="og:title" content="Chatterville · Hadrien Basch">
+<meta property="og:description" content="Apprendre l'anglais en parlant aux habitants d'une petite ville en 3D.">
+<meta property="og:image" content="https://hbasch.github.io/img/chatterville-matin.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23111'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='26' fill='%23fff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="entete">
+<div class="conteneur">
+<a class="nom" href="../">Hadrien Basch</a>
+<nav aria-label="Navigation principale">
+<a href="../#portfolio">Portfolio</a>
+<a href="../#profil">À propos</a>
+<a href="mailto:hadrienbasch@gmail.com">Contact</a>
+</nav>
+</div>
+</header>
+
+<main class="conteneur" style="max-width: 1080px">
+<p class="fil"><span><a href="../">Portfolio</a> / Chatterville</span><span>Projet à la une</span></p>
+<h1 class="projet-titre">Chatterville</h1>
+<div class="chapeau">
+<p class="lede">Un jeu pour apprendre l'anglais en parlant aux habitants d'une petite ville en 3D. On joue dans le navigateur du téléphone, cinq minutes par jour, et la ville grandit avec ce que l'on sait dire.</p>
+<dl class="fiche">
+<div><dt>Rôle</dt><dd>Fondateur : design, code, 3D</dd></div>
+<div><dt>Année</dt><dd>2026</dd></div>
+<div><dt>Statut</dt><dd>Prototype jouable</dd></div>
+<div><dt>Plateforme</dt><dd>Navigateur mobile</dd></div>
+<div><dt>Technologies</dt><dd>three.js, Web Speech, Supabase</dd></div>
+<div><dt>Lien</dt><dd><a href="https://hbasch.github.io/petite-ville/">Essayer le prototype ↗</a></dd></div>
+</dl>
+</div>
+
+<img class="visuel" src="../img/chatterville-matin.jpg" alt="La place de Chatterville le matin, avec la fontaine et le marché" style="object-position: center 62%" width="1080" height="1350">
+
+<section class="bloc">
+<h2>Le constat</h2>
+<div class="corps"><p>Les applis d'anglais font surtout lire et toucher l'écran. Or on apprend une langue en la parlant, et parler à voix haute devant une machine reste gênant. Les jeux de ville qui existent tournent sur PC ou en réalité virtuelle, loin du téléphone.</p></div>
+</section>
+
+<section class="bloc">
+<h2>L'idée</h2>
+<div class="corps"><p>Une ville à soi qui grandit avec ton anglais. Chaque phrase que tu sais dire ouvre un quartier : la place, le magasin, le parc, la gare, le port, puis la mairie. Pas de publicité, pas de punition si l'on s'absente, et parler n'est jamais obligatoire.</p></div>
+</section>
+
+<div class="paire">
+<figure><img src="../img/chatterville-rosa.jpg" alt="Rosa, une habitante de Chatterville, en pâte à modeler" loading="lazy"><figcaption>Rosa, la fleuriste : « Hi! Would you like some flowers? »</figcaption></figure>
+<figure><img src="../img/chatterville-nuit.jpg" alt="La place de Chatterville la nuit, éclairée par des guirlandes" loading="lazy"><figcaption>L'heure du jeu est l'heure réelle : la place s'allume le soir.</figcaption></figure>
+</div>
+
+<section class="bloc">
+<h2>Ce que j'ai construit</h2>
+<div class="corps">
+<ol class="points">
+<li><span class="num">01</span><h3>Une ville qui tient dans un téléphone</h3><p>Rendu three.js en pâte à modeler, caméra de trois quarts, quartiers chargés à la demande, moins de 150 000 triangles par scène.</p></li>
+<li><span class="num">02</span><h3>La voix au centre</h3><p>Une reconnaissance vocale indulgente, qui accepte les sons proches et relance l'écoute quand une phrase n'est pas finie. On peut aussi répondre en touchant.</p></li>
+<li><span class="num">03</span><h3>Un feuilleton</h3><p>Les habitants vivent une histoire sur plusieurs semaines. Le chapitre 1, « Sans rien », est jouable en version débutant et confirmé.</p></li>
+<li><span class="num">04</span><h3>Des habitants qui parlent</h3><p>Personnages modélisés avec Meshy, voix enregistrées avec ElevenLabs, comptes et progression sur Supabase.</p></li>
+</ol>
+</div>
+</section>
+
+<div class="identite-bloc">
+<img src="../img/chatterville-logo.jpg" alt="Logo de Chatterville : une bulle de dialogue en pâte à modeler avec une petite maison" loading="lazy">
+<div>
+<p class="surtitre">Identité</p>
+<p>Une bulle de dialogue en pâte à modeler, une palette douce et des formes rondes. Tout est fait pour donner envie d'ouvrir la bouche.</p>
+</div>
+</div>
+
+<section class="bloc">
+<h2>Où en est le projet</h2>
+<div class="corps">
+<div class="etapes">
+<div><p class="quand">Novembre 2026</p><p>Chapitre 1 jouable, place refaite</p></div>
+<div><p class="quand">Décembre 2026</p><p>Marché de Noël et lancement sur Instagram</p></div>
+<div><p class="quand">Ensuite</p><p>Magasin, studio à meubler, deuxième quartier</p></div>
+</div>
+<div class="actions">
+<a class="bouton" href="https://hbasch.github.io/petite-ville/">Essayer le prototype</a>
+<a class="bouton clair" href="https://github.com/hbasch/petite-ville">Voir le code</a>
+</div>
+</div>
+</section>
+
+<a class="suivant" href="../sabotage/">
+<span class="haut"><span>Projet suivant</span><span>Jeu sur la Résistance</span></span>
+<span class="bas"><span class="grand">Sabotage →</span><img src="../img/sabotage-rue.jpg" alt="" loading="lazy"></span>
+</a>
+</main>
+
+<footer class="pied">
+<div class="conteneur">
+<span>© 2026 Hadrien Basch</span>
+<a href="mailto:hadrienbasch@gmail.com">hadrienbasch@gmail.com</a>
+</div>
+</footer>
+
+</body>
+</html>

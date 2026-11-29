@@ -22,7 +22,7 @@
   if(pied){
     pied.innerHTML='<p class="sig hand">Fait avec soin, bénévolement.</p>'+
       '<p>Gratuit, sans publicité, sans compte et sans cookies. Ce que tu écris reste sur ton téléphone ou ton ordinateur : rien n\'est envoyé sur internet.</p>'+
-      '<nav><a href="../">Tous les outils</a><a href="../coupdepouce/confidentialite.html">Confidentialité</a><a href="../coupdepouce/mentions-legales.html">Mentions légales</a><a href="mailto:hadrienbasch@gmail.com">Une erreur ? Écris-moi</a>'+
+      '<nav><a href="../outils.html">Tous les outils</a><a href="../coupdepouce/confidentialite.html">Confidentialité</a><a href="../coupdepouce/mentions-legales.html">Mentions légales</a><a href="mailto:hadrienbasch@gmail.com">Une erreur ? Écris-moi</a>'+
       (document.body.dataset.stocke?'<button type="button" id="toutEffacer">Tout effacer de cet appareil</button>':'')+'</nav>';
     const w=document.getElementById("toutEffacer");
     if(w)w.onclick=()=>{if(w.dataset.sure!=="1"){w.dataset.sure="1";w.textContent="Appuie encore pour confirmer";return}
