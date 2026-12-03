@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Hadrien Basch</title>
+<meta name="description" content="Écrire à Hadrien Basch : formulaire de contact et adresse mail.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23111'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='26' fill='%23fff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="entete">
+<div class="conteneur">
+<a class="nom" href="./">Hadrien Basch</a>
+<nav aria-label="Navigation principale">
+<a href="https://www.linkedin.com/in/hadrien-basch-390b62192/">LinkedIn</a>
+<a href="https://www.artstation.com/hbasch">ArtStation</a>
+<a href="contact.html" aria-current="page">Contact</a>
+</nav>
+</div>
+</header>
+
+<main class="conteneur contact">
+<p class="fil"><a href="./">← Portfolio</a></p>
+<h1 class="projet-titre">Contact</h1>
+
+<div class="contact-grille">
+<div class="contact-infos">
+<p class="lede">Un projet, une mission, une question : écris-moi, je réponds sous quelques jours.</p>
+<dl class="fiche">
+<div><dt>Mail</dt><dd><a href="mailto:hadrienbasch@gmail.com">hadrienbasch@gmail.com</a></dd></div>
+<div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hadrien-basch-390b62192/">Hadrien Basch</a></dd></div>
+<div><dt>ArtStation</dt><dd><a href="https://www.artstation.com/hbasch">hbasch</a></dd></div>
+<div><dt>GitHub</dt><dd><a href="https://github.com/hbasch">hbasch</a></dd></div>
+</dl>
+</div>
+
+<div>
+<p id="merci" class="merci" hidden>Merci, ton message est bien parti. Je te réponds vite.</p>
+<form id="formulaire" class="formulaire" action="https://formsubmit.co/hadrienbasch@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Nouveau message depuis hbasch.github.io">
+<input type="hidden" name="_next" value="https://hbasch.github.io/contact.html?envoye=1">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Nom<input type="text" name="nom" required autocomplete="name"></label>
+<label>Mail<input type="email" name="email" required autocomplete="email"></label>
+<label>Message<textarea name="message" rows="7" required></textarea></label>
+<button class="bouton" type="submit">Envoyer</button>
+</form>
+</div>
+</div>
+</main>
+
+<footer class="pied">
+<div class="conteneur">
+<span>© 2026 Hadrien Basch</span>
+<a href="mailto:hadrienbasch@gmail.com">hadrienbasch@gmail.com</a>
+</div>
+</footer>
+
+<script>
+if (new URLSearchParams(location.search).has('envoye')) {
+  document.getElementById('merci').hidden = false;
+  document.getElementById('formulaire').hidden = true;
+}
+</script>
+</body>
+</html>

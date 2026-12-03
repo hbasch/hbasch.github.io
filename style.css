@@ -114,3 +114,20 @@ a:hover { color: #555; }
   .profil { max-width: none; }
   .une-image { min-height: 240px; }
 }
+
+/* Contact */
+.contact .fil { justify-content: flex-start; }
+.contact-grille { display: flex; flex-wrap: wrap; gap: 32px 64px; margin-top: 28px; }
+.contact-infos { flex: 1 1 300px; display: flex; flex-direction: column; gap: 24px; }
+.contact-infos .lede { margin: 0; font-size: 19px; line-height: 1.45; }
+.contact-infos .fiche { flex: none; }
+.contact-grille > div:last-child { flex: 1 1 360px; max-width: 560px; }
+.formulaire { display: flex; flex-direction: column; gap: 14px; }
+.formulaire label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #6b6b6b; }
+.formulaire input, .formulaire textarea { font: inherit; font-size: 15px; color: #111; padding: 10px 12px; border: 1px solid #cfcfcf; border-radius: 6px; background: #fff; }
+.formulaire input:focus, .formulaire textarea:focus { outline: 2px solid #111; outline-offset: 1px; border-color: #111; }
+.formulaire textarea { resize: vertical; }
+.formulaire .bouton { align-self: flex-start; border: 0; cursor: pointer; font-family: inherit; }
+.piege { position: absolute; left: -9999px; }
+.merci { margin: 0; padding: 16px; background: #f2f2f2; border-radius: 6px; }
+.entete nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
