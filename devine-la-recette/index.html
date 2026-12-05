@@ -48,12 +48,15 @@ h1{font:700 clamp(30px,6vw,46px)/1.05 "Cabin Sketch",cursive;margin:0;color:var(
 .meta .tag{color:var(--mus)}
 .chalk{font-family:Kalam,cursive}
 .q{font:700 clamp(20px,3.6vw,26px)/1.2 Kalam,cursive;margin:10px 0 14px;color:var(--chalk)}
-ol.ing{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px 22px}
-ol.ing li{font:400 clamp(19px,3vw,23px)/1.35 Kalam,cursive;padding:4px 0;border-bottom:1px dashed #ffffff22;display:flex;gap:10px}
-ol.ing li span.n{color:var(--mus);font-weight:700;flex:none;width:1.4em}
-ol.ing li.hid{color:#ffffff40;filter:blur(.4px)}
-ol.ing li.new{animation:write .6s ease-out}
-@keyframes write{from{clip-path:inset(0 100% 0 0);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+ol.ing{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px 14px}
+ol.ing li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.ic{width:100%;max-width:130px;aspect-ratio:1;background:#fff;border-radius:16px;display:grid;place-items:center;box-shadow:0 6px 14px #0006}
+.ic img{width:62%;height:62%;object-fit:contain}
+.lb{font:400 17px/1.25 Kalam,cursive;color:var(--chalk)}
+ol.ing li.hid .ic{background:#ffffff14;border:2px dashed #ffffff40;box-shadow:none;font:700 44px "Cabin Sketch",cursive;color:#ffffff55}
+ol.ing li.hid .lb{color:#ffffff55}
+ol.ing li.new .ic{animation:pop .45s ease-out}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
 .pts{margin-top:14px;font:700 16px Kalam,cursive;color:var(--dim)}
 .pts b{color:var(--mus)}
 .fb{margin-top:14px;font:700 clamp(20px,3.4vw,26px)/1.25 Kalam,cursive;min-height:1.3em}
@@ -156,6 +159,20 @@ const L=[
 ["Pastel de nata",["cannelle","zeste de citron","jaunes d'œufs","crème","pâte feuilletée en petites tartelettes"],["pastel de nata","pasteis de nata","pastel"]],
 ["Bortsch",["aneth","crème aigre","chou","betterave"],["bortsch","borscht","borsch","bortch"]]]}
 ];
+const IC=[[/sauce poisson|kecap|tahini|tamarin|vinaigre|cumin|cannelle|muscade|girofle|genievre|vanille|safran|levure|\bpoivre\b|paprika s/,"jar"],
+[/creme patissiere/,"custard"],[/beurre/,"butter"],[/\bsel\b/,"salt"],[/sucre|cassonade/,"ice"],[/\boeufs?\b|jaune|blancs/,"egg"],
+[/pomme(s)? de terre/,"potato"],[/citron vert/,"lime"],[/citron|zeste/,"lemon"],[/olive/,"olive"],[/tomate|ketchup/,"tomato"],
+[/fromage|mozzarella|emmental|gruyere|parmesan|reblochon|\btome\b|mascarpone/,"cheese-wedge"],
+[/\blait\b|creme|bechamel/,"glass-of-milk"],[/pate a pain|pate levee|barque/,"flatbread"],[/\bpate\b|filo/,"pie"],[/farine/,"sheaf-of-rice"],
+[/biscuit/,"cookie"],[/pain|crouton/,"bread"],[/oignon|echalote|poireau/,"onion"],[/\bail\b/,"garlic"],[/carotte/,"carrot"],[/champignon/,"mushroom"],
+[/poivron/,"bell-pepper"],[/aubergine/,"eggplant"],[/courgette|concombre|cornichon/,"cucumber"],[/avocat/,"avocado"],
+[/thym|basilic|persil|coriandre|laurier|aneth|fenouil/,"herb"],[/piment|paprika/,"hot-pepper"],[/pommes/,"red-apple"],[/banane/,"banana"],
+[/chocolat|cacao/,"chocolate-bar"],[/miel|sirop/,"honey-pot"],[/crevette/,"shrimp"],[/poisson|anchois|thon|haddock|rascasse/,"fish"],[/moule/,"oyster"],
+[/lardon|\blard\b|jambon|couenne/,"bacon"],[/saucisse/,"hot-dog"],[/poulet|dinde|canard/,"poultry-leg"],[/veau|boeuf|agneau|steak/,"cut-of-meat"],
+[/nouilles|spaghetti/,"spaghetti"],[/\briz\b/,"cooked-rice"],[/cacahuete|pistache|noix|sesame/,"peanuts"],[/haricots verts|petits pois|germes/,"pea-pod"],
+[/haricot|pois chiche/,"beans"],[/\bvin\b|riesling/,"wine-glass"],[/rhum/,"tumbler-glass"],[/cafe/,"hot-beverage"],[/\bchou\b/,"leafy-green"],
+[/prune/,"cherries"],[/bouillon|betterave/,"pot-of-food"],[/sauce/,"jar"]];
+const icon=t=>{const x=t.toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ");for(const[r,f]of IC)if(r.test(x))return f;return "bowl-with-spoon"};
 const PER=5,$=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").split(" ").filter(w=>w&&!["la","le","les","de","du","des","a","l","au","aux","d","un","une","en"].includes(w)).join(" ");
 const lev=(a,b)=>{const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[m][n]};
@@ -178,7 +195,7 @@ function draw(fresh){const ing=S.cur[1],c=ing.length;
   $("prog").textContent=`Recette ${S.i+1} / ${PER}`;
   $("q").textContent=S.done?S.cur[0]:`${c} ingrédients. Quel est ce plat ?`;
   const vis=S.done?c:S.shown;
-  $("ing").innerHTML=ing.map((t,k)=>k<vis?`<li class="${!fresh&&k==S.lastNew?'new':''}"><span class="n">${k+1}.</span>${esc(t)}</li>`:`<li class="hid"><span class="n">${k+1}.</span>? ? ? ? ?</li>`).join("");
+  $("ing").innerHTML=ing.map((t,k)=>k<vis?`<li class="${!fresh&&k==S.lastNew?'new':''}"><span class="ic"><img src="img/${icon(t)}.png" alt=""></span><span class="lb">${esc(t)}</span></li>`:`<li class="hid"><span class="ic">?</span><span class="lb">Ingrédient ${k+1}</span></li>`).join("");
   $("pts").innerHTML=S.done?"":`En jeu : <b>${pts()}</b> points`}
 function reveal(){if(S.shown<S.cur[1].length-1){S.lastNew=S.shown;S.shown++;draw(false);if(L[S.lv].mode=="txt")ctrl(true);return true}return false}
 function ctrl(keep){const l=L[S.lv],can=S.shown<S.cur[1].length-1;
