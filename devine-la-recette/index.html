@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devine la recette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@700&family=Kalam:wght@400;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bistrot convivial, un peu taquin
+   IDEA: l'ardoise du jour, écrite à la craie, cadre en bois
+   PICTURE: l'ardoise elle-même, ingrédients qui s'écrivent un à un
+   COLOUR and TYPE: vert ardoise, craie, rouge tomate, jaune moutarde ; Cabin Sketch + Kalam + Nunito
+   LAYOUT: barre de score fine, ardoise au centre, réponses dessous */
+:root{color-scheme:dark;--bg:#2b1d14;--slate:#1f2d26;--slate2:#263830;--chalk:#f1efe6;--dim:#a9b5ad;--red:#e2483d;--mus:#f2c94c;--wood:#7a4a2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 50% 0,#3d2a1c,var(--bg) 70%);color:var(--chalk);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:0}
+:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:860px;margin:0 auto;padding:18px max(4vw,14px) 40px}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font:700 clamp(30px,6vw,46px)/1.05 "Cabin Sketch",cursive;margin:0;color:var(--chalk);text-wrap:balance}
+.hud{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#0006;border:1px solid #fff2;border-radius:99px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.pill b{color:var(--mus)}
+.hearts{color:var(--red);letter-spacing:2px}
+</style>
+<div class="wrap">
+<div class="top">
+  <h1>Devine la recette</h1>
+  <div class="hud">
+    <span class="pill" id="lvl">Niveau 1</span>
+    <span class="pill">Score <b id="score">0</b></span>
+    <span class="pill hearts" id="lives" aria-label="vies"></span>
+  </div>
+</div>
+
+<style>
+.board{position:relative;background:linear-gradient(160deg,var(--slate2),var(--slate) 60%);border:16px solid var(--wood);border-image:linear-gradient(135deg,#9a6238,#5c341b 50%,#8a5530) 1;box-shadow:0 18px 40px #0009,inset 0 0 60px #0007;padding:clamp(18px,4vw,34px);min-height:380px}
+.board::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,#ffffff05 0 2px,transparent 2px 9px);mix-blend-mode:screen}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:700 15px Kalam,cursive;color:var(--dim)}
+.meta .tag{color:var(--mus)}
+.chalk{font-family:Kalam,cursive}
+.q{font:700 clamp(20px,3.6vw,26px)/1.2 Kalam,cursive;margin:10px 0 14px;color:var(--chalk)}
+ol.ing{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px 22px}
+ol.ing li{font:400 clamp(19px,3vw,23px)/1.35 Kalam,cursive;padding:4px 0;border-bottom:1px dashed #ffffff22;display:flex;gap:10px}
+ol.ing li span.n{color:var(--mus);font-weight:700;flex:none;width:1.4em}
+ol.ing li.hid{color:#ffffff40;filter:blur(.4px)}
+ol.ing li.new{animation:write .6s ease-out}
+@keyframes write{from{clip-path:inset(0 100% 0 0);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+.pts{margin-top:14px;font:700 16px Kalam,cursive;color:var(--dim)}
+.pts b{color:var(--mus)}
+.fb{margin-top:14px;font:700 clamp(20px,3.4vw,26px)/1.25 Kalam,cursive;min-height:1.3em}
+.fb.ok{color:#9fe08a}.fb.ko{color:#ff8a7f}
+</style>
+<div class="board" id="board">
+  <div class="meta"><span class="tag" id="cat"></span><span id="prog"></span></div>
+  <div class="q" id="q">Ardoise du jour</div>
+  <ol class="ing" id="ing"></ol>
+  <div class="pts" id="pts"></div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+</div>
+
+<style>
+.ctrl{margin-top:18px;display:grid;gap:12px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.choices{grid-template-columns:minmax(0,1fr)}}
+.ch{background:var(--chalk);color:#1f2d26;font-weight:800;font-size:17px;padding:10px 14px;text-align:left;box-shadow:0 3px 0 #b9b39f}
+.ch:hover{transform:translateY(-1px)}
+.ch.good{background:#9fe08a}.ch.bad{background:#ff8a7f}
+.ch:disabled{cursor:default;transform:none}
+.guess{display:flex;gap:10px}
+.guess input{flex:1;min-height:48px;font-size:17px;padding:10px 14px;border-radius:10px;border:2px solid #fff3;background:#0005;color:var(--chalk)}
+.guess input::placeholder{color:#ffffff70}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{padding:10px 18px;font-weight:800}
+.p{background:var(--red);color:#fff;box-shadow:0 3px 0 #9b2a22}
+.s{background:#0005;color:var(--chalk);border:2px solid #fff3}
+.y{background:var(--mus);color:#2b1d14;box-shadow:0 3px 0 #a9852a}
+.btn:disabled{opacity:.4;cursor:default}
+.help{font-size:14px;color:var(--dim);margin:0}
+</style>
+<div class="ctrl" id="ctrl"></div>
+
+<style>
+.ov{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:5}
+.ov[hidden]{display:none}
+.card{background:var(--slate);border:10px solid var(--wood);max-width:520px;width:100%;padding:26px;text-align:center;box-shadow:0 20px 50px #000a}
+.card h2{font:700 clamp(28px,6vw,40px)/1.05 "Cabin Sketch",cursive;margin:0 0 10px}
+.card p{font:400 18px/1.45 Kalam,cursive;margin:0 0 16px;color:var(--chalk)}
+.card .big{font:700 52px/1 "Cabin Sketch",cursive;color:var(--mus);margin:6px 0 12px}
+.lvls{text-align:left;font:400 16px/1.5 Kalam,cursive;margin:0 0 18px;padding-left:1.2em;color:var(--dim)}
+.lvls b{color:var(--chalk)}
+</style>
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
+</div>
+
+<script>
+{
+const L=[
+{n:"Facile",d:"Les grands classiques. QCM, 3 ingrédients visibles au départ.",mode:"qcm",start:3,r:[
+["Crêpes",["sel","beurre fondu","lait","œufs","farine"],["crepe","crepes"]],
+["Omelette",["poivre","sel","beurre","œufs battus"],["omelette","omelette nature"]],
+["Pizza margherita",["huile d'olive","basilic","sauce tomate","mozzarella","pâte à pain étalée"],["pizza","margherita","pizza margherita","pizza margarita"]],
+["Croque-monsieur",["beurre","béchamel","emmental râpé","jambon blanc","pain de mie"],["croque monsieur","croque"]],
+["Spaghetti bolognaise",["carotte","oignon","concentré de tomate","bœuf haché","spaghetti"],["bolognaise","spaghetti bolognaise","spaghettis bolognaise","pates bolognaise"]],
+["Mousse au chocolat",["une pincée de sel","sucre","blancs montés en neige","chocolat noir"],["mousse au chocolat","mousse chocolat"]],
+["Hamburger",["oignon","cornichon","ketchup","steak haché","pain rond brioché"],["burger","hamburger","cheeseburger"]],
+["Pain perdu",["cannelle","sucre","lait","œufs","pain rassis"],["pain perdu","french toast"]],
+["Salade niçoise",["huile d'olive","haricots verts","olives noires","œufs durs","thon","anchois"],["nicoise","salade nicoise"]]]},
+{n:"Moyen",d:"Cuisine française. QCM, mais seulement 2 ingrédients au départ.",mode:"qcm",start:2,r:[
+["Quiche lorraine",["muscade","crème fraîche","œufs","lardons","pâte brisée"],["quiche","quiche lorraine"]],
+["Ratatouille",["thym","huile d'olive","poivron","aubergine","courgette","tomate"],["ratatouille"]],
+["Bœuf bourguignon",["laurier","carottes","champignons de Paris","lardons","vin rouge","bœuf à braiser"],["bourguignon","boeuf bourguignon"]],
+["Gratin dauphinois",["ail","muscade","lait","crème","pommes de terre en lamelles"],["gratin dauphinois","dauphinois","gratin"]],
+["Blanquette de veau",["clou de girofle","citron","champignons","jaune d'œuf","crème","veau"],["blanquette","blanquette de veau"]],
+["Tarte Tatin",["beurre","pâte","sucre caramélisé","pommes cuites à l'envers"],["tatin","tarte tatin"]],
+["Soupe à l'oignon",["thym","bouillon","vin blanc","gruyère gratiné","pain grillé","oignons"],["soupe a l oignon","soupe oignon","gratinee"]],
+["Crème brûlée",["vanille","jaunes d'œufs","crème liquide","cassonade caramélisée au chalumeau"],["creme brulee"]],
+["Moules marinières",["persil","échalote","beurre","vin blanc","moules"],["moules marinieres","moules mariniere","moules"]]]},
+{n:"Voyage",d:"Plats du monde. À toi de taper la réponse. Une erreur dévoile un ingrédient.",mode:"txt",start:2,r:[
+["Paella",["poivron","petits pois","poulet","crevettes","safran","riz rond"],["paella","paella valenciana"]],
+["Moussaka",["cannelle","oignon","tomate","agneau haché","béchamel","aubergines"],["moussaka","moussaka grecque"]],
+["Guacamole",["sel","coriandre","piment","oignon rouge","citron vert","avocat"],["guacamole","guaca"]],
+["Pad thaï",["cacahuètes","tamarin","sauce poisson","germes de soja","crevettes","nouilles de riz sautées"],["pad thai","padthai"]],
+["Tiramisu",["sucre","œufs","cacao","café","biscuits à la cuillère","mascarpone"],["tiramisu"]],
+["Houmous",["cumin","ail","citron","tahini","pois chiches"],["houmous","hummus","houmous libanais","humus"]],
+["Risotto",["parmesan","vin blanc","échalote","bouillon versé louche par louche","riz arborio"],["risotto"]],
+["Gaspacho",["vinaigre de xérès","pain rassis","ail","concombre","poivron","tomates (servi froid)"],["gaspacho","gazpacho"]],
+["Chili con carne",["cumin","piment","tomate","haricots rouges","bœuf haché"],["chili","chili con carne"]]]},
+{n:"Terroir",d:"Spécialités régionales. Réponse tapée, 1 seul ingrédient au départ.",mode:"txt",start:1,r:[
+["Tartiflette",["vin blanc","oignon","lardons","pommes de terre","reblochon"],["tartiflette"]],
+["Aligot",["ail","crème","beurre","purée de pommes de terre","tome fraîche qui file"],["aligot"]],
+["Pissaladière",["thym","olives noires","anchois","oignons confits","pâte à pain"],["pissaladiere"]],
+["Bouillabaisse",["fenouil","safran","croûtons à la rouille","rascasse","poissons de roche"],["bouillabaisse"]],
+["Kouign-amann",["sucre","pâte levée","beurre demi-sel (énormément)"],["kouign amann","kouign aman","kouignamann"]],
+["Cassoulet",["ail","couenne","saucisse de Toulouse","confit de canard","haricots lingots"],["cassoulet"]],
+["Choucroute garnie",["baies de genièvre","riesling","lard fumé","saucisses de Strasbourg","chou fermenté"],["choucroute","choucroute garnie","choucroute alsacienne"]],
+["Piperade",["piment d'Espelette","ail","oignon","tomate","poivrons verts"],["piperade"]],
+["Far breton",["rhum","lait","œufs","farine","pruneaux"],["far","far breton","far aux pruneaux"]]]},
+{n:"Chef",d:"Cuisines du monde pointues. 1 ingrédient, réponse tapée, et ça pique.",mode:"txt",start:1,r:[
+["Bigos",["baies de genièvre","champignons séchés","prunes séchées","saucisse kiełbasa","chou fermenté et chou frais"],["bigos"]],
+["Mole poblano",["graines de sésame","cannelle","chocolat noir","piments séchés (ancho, mulato)","dinde"],["mole","mole poblano"]],
+["Khachapuri",["beurre","jaune d'œuf cru","fromage sulguni","pain en forme de barque"],["khachapuri","hachapuri","khatchapouri"]],
+["Shakshuka",["cumin","paprika","poivron","sauce tomate","œufs pochés dans la sauce"],["shakshuka","chakchouka","shakchouka"]],
+["Baklava",["cannelle","sirop","miel","pistaches","pâte filo"],["baklava","baklawa"]],
+["Cullen skink",["lait","poireau","pommes de terre","haddock fumé"],["cullen skink"]],
+["Osso buco",["zeste de citron (gremolata)","vin blanc","tomate","jarret de veau tranché"],["osso buco","ossobuco","osso bucco"]],
+["Nasi goreng",["oignons frits","kecap manis","œuf au plat","riz frit"],["nasi goreng"]],
+["Pastel de nata",["cannelle","zeste de citron","jaunes d'œufs","crème","pâte feuilletée en petites tartelettes"],["pastel de nata","pasteis de nata","pastel"]],
+["Bortsch",["aneth","crème aigre","chou","betterave"],["bortsch","borscht","borsch","bortch"]]]}
+];
+const PER=5,$=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").split(" ").filter(w=>w&&!["la","le","les","de","du","des","a","l","au","aux","d","un","une","en"].includes(w)).join(" ");
+const lev=(a,b)=>{const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[m][n]};
+const match=(inp,r)=>{const x=norm(inp);if(!x)return false;return [r[0],...r[2]].map(norm).some(a=>{if(x==a)return true;const t=Math.max(1,Math.floor(a.length/6));if(lev(x,a)<=t)return true;return x.length>=5&&(x.includes(a)&&a.length>=5)})};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let best=0;try{best=+localStorage.getItem("recette-best")||0}catch(e){}
+let S;
+function newGame(){S={lv:0,i:0,score:0,lives:3,deck:[],cur:null,shown:0,done:false,found:0};startLevel()}
+function startLevel(){S.deck=shuf(L[S.lv].r).slice(0,PER);S.i=0;if(S.lv>0)S.lives=Math.min(3,S.lives+1);intro()}
+function intro(){const l=L[S.lv];show(`<h2>Niveau ${S.lv+1} · ${l.n}</h2><p>${l.d}</p>${S.lv>0?'<p>+1 vie offerte.</p>':''}<button class="btn p" id="go">C'est parti</button>`);$("go").onclick=()=>{hide();round()};$("go").focus()}
+function round(){const l=L[S.lv];S.cur=S.deck[S.i];S.shown=Math.min(l.start,S.cur[1].length-1);S.done=false;
+  if(l.mode=="qcm"){const others=shuf(l.r.filter(r=>r!==S.cur)).slice(0,3);S.opts=shuf([S.cur,...others])}
+  $("fb").textContent="";$("fb").className="fb";draw(true);ctrl()}
+function pts(){const c=S.cur[1].length;return (S.lv+1)*10*(c-S.shown+1)}
+function draw(fresh){const ing=S.cur[1],c=ing.length;
+  $("lvl").textContent=`Niveau ${S.lv+1} · ${L[S.lv].n}`;$("score").textContent=S.score;
+  $("lives").textContent="♥".repeat(S.lives)+"♡".repeat(Math.max(0,3-S.lives));$("lives").setAttribute("aria-label",S.lives+" vies");
+  $("cat").textContent=L[S.lv].mode=="qcm"?"Choisis la bonne recette":"Tape le nom du plat";
+  $("prog").textContent=`Recette ${S.i+1} / ${PER}`;
+  $("q").textContent=S.done?S.cur[0]:`${c} ingrédients. Quel est ce plat ?`;
+  const vis=S.done?c:S.shown;
+  $("ing").innerHTML=ing.map((t,k)=>k<vis?`<li class="${!fresh&&k==S.lastNew?'new':''}"><span class="n">${k+1}.</span>${esc(t)}</li>`:`<li class="hid"><span class="n">${k+1}.</span>? ? ? ? ?</li>`).join("");
+  $("pts").innerHTML=S.done?"":`En jeu : <b>${pts()}</b> points`}
+function reveal(){if(S.shown<S.cur[1].length-1){S.lastNew=S.shown;S.shown++;draw(false);if(L[S.lv].mode=="txt")ctrl(true);return true}return false}
+function ctrl(keep){const l=L[S.lv],can=S.shown<S.cur[1].length-1;
+  if(S.done){$("ctrl").innerHTML=`<div class="row"><button class="btn p" id="nx">${S.lives<=0?"Voir le résultat":S.i+1>=PER?(S.lv+1>=L.length?"Voir le résultat":"Niveau suivant"):"Recette suivante"}</button></div>`;$("nx").onclick=next;$("nx").focus();return}
+  if(l.mode=="qcm"){$("ctrl").innerHTML=`<div class="choices">${S.opts.map((r,k)=>`<button class="ch" data-k="${k}">${esc(r[0])}</button>`).join("")}</div><div class="row"><button class="btn y" id="more" ${can?"":"disabled"}>Un ingrédient de plus</button></div><p class="help">Chaque ingrédient dévoilé fait baisser les points. Une mauvaise réponse coûte une vie.</p>`;
+    $("ctrl").querySelectorAll(".ch").forEach(b=>b.onclick=()=>pick(+b.dataset.k,b))}
+  else{const v=keep&&$("in")?$("in").value:"";$("ctrl").innerHTML=`<form class="guess" id="gf"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nom de la recette…" aria-label="Ta réponse"><button class="btn p">Valider</button></form><div class="row"><button class="btn y" id="more" ${can?"":"disabled"}>Un ingrédient de plus</button><button class="btn s" id="give">Je donne ma langue au chat</button></div><p class="help">Les fautes d'orthographe légères et les accents sont tolérés. Une mauvaise réponse dévoile un ingrédient ; quand tout est dévoilé, elle coûte une vie. Abandonner coûte une vie.</p>`;
+    $("in").value=v;$("gf").onsubmit=e=>{e.preventDefault();guess($("in").value)};$("give").onclick=()=>lose("Abandon.");$("in").focus()}
+  $("more").onclick=()=>{reveal();if(l.mode=="qcm")ctrl()}}
+function win(){const p=pts();S.score+=p;S.found++;S.done=true;draw(false);$("fb").className="fb ok";$("fb").textContent=`Bravo ! +${p} points`;ctrl()}
+function lose(msg){S.lives--;S.done=true;draw(false);$("fb").className="fb ko";$("fb").textContent=`${msg} C'était : ${S.cur[0]}.`;ctrl()}
+function pick(k,b){if(S.done)return;const ok=S.opts[k]===S.cur;$("ctrl").querySelectorAll(".ch").forEach((x,j)=>{x.disabled=true;if(S.opts[j]===S.cur)x.classList.add("good")});if(!ok)b.classList.add("bad");setTimeout(()=>ok?win():lose("Raté."),450)}
+function guess(v){if(S.done||!v.trim())return;if(match(v,S.cur))return win();
+  if(reveal()){$("fb").className="fb ko";$("fb").textContent=`« ${v.trim()} » ? Non. Un indice de plus.`;$("in").value="";$("in").focus()}
+  else lose("Toujours pas.")}
+function next(){if(S.lives<=0)return end(false);S.i++;if(S.i>=PER){S.lv++;if(S.lv>=L.length)return end(true);return startLevel()}round()}
+function end(won){const rec=S.score>best;if(rec){best=S.score;try{localStorage.setItem("recette-best",best)}catch(e){}}
+  show(`<h2>${won?"Toque d'or !":"Fin du service"}</h2><p>${won?"Tu as passé les 5 niveaux.":`Tu t'es arrêté au niveau ${S.lv+1} (${L[S.lv].n}).`} ${S.found} recette${S.found>1?"s":""} trouvée${S.found>1?"s":""}.</p><div class="big">${S.score}</div><p>${rec?"Nouveau record !":`Record : ${best}`}</p><button class="btn p" id="again">Rejouer</button>`);$("again").onclick=newGame;$("again").focus()}
+function show(h){$("card").innerHTML=h;$("ov").hidden=false}
+function hide(){$("ov").hidden=true}
+show(`<h2>Devine la recette</h2><p>Des ingrédients s'écrivent à la craie. Trouve le plat avec le moins d'indices possible.</p><ol class="lvls">${L.map((l,k)=>`<li><b>${l.n}</b> : ${l.d}</li>`).join("")}</ol><p>3 vies, 5 recettes par niveau.${best?` Record : ${best}.`:""}</p><button class="btn p" id="st">Commencer</button>`);
+$("st").onclick=newGame;
+}
+</script>
+</body>
+</html>
