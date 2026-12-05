@@ -98,6 +98,7 @@ ol.ing li.new .ic{animation:pop .45s ease-out}
 .card h2{font:700 clamp(28px,6vw,40px)/1.05 "Cabin Sketch",cursive;margin:0 0 10px}
 .card p{font:400 18px/1.45 Kalam,cursive;margin:0 0 16px;color:var(--chalk)}
 .card .big{font:700 52px/1 "Cabin Sketch",cursive;color:var(--mus);margin:6px 0 12px}
+.pick{display:grid;gap:8px;text-align:left}.pick .btn{display:grid;gap:2px;padding:10px 14px;text-align:left}.pick small{font-weight:500;font-size:14px;opacity:.85}.card{max-height:calc(100vh - 32px);overflow:auto}
 .lvls{text-align:left;font:400 16px/1.5 Kalam,cursive;margin:0 0 18px;padding-left:1.2em;color:var(--dim)}
 .lvls b{color:var(--chalk)}
 </style>
@@ -181,9 +182,9 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ra
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let best=0;try{best=+localStorage.getItem("recette-best")||0}catch(e){}
 let S;
-function newGame(){S={lv:0,i:0,score:0,lives:3,deck:[],cur:null,shown:0,done:false,found:0};startLevel()}
-function startLevel(){S.deck=shuf(L[S.lv].r).slice(0,PER);S.i=0;if(S.lv>0)S.lives=Math.min(3,S.lives+1);intro()}
-function intro(){const l=L[S.lv];show(`<h2>Niveau ${S.lv+1} · ${l.n}</h2><p>${l.d}</p>${S.lv>0?'<p>+1 vie offerte.</p>':''}<button class="btn p" id="go">C'est parti</button>`);$("go").onclick=()=>{hide();round()};$("go").focus()}
+function newGame(lv=0){S={lv,i:0,score:0,lives:3,deck:[],cur:null,shown:0,done:false,found:0};startLevel()}
+function startLevel(){S.deck=shuf(L[S.lv].r).slice(0,PER);S.i=0;if(S.i0===undefined)S.i0=S.lv;if(S.i0!==S.lv)S.lives=Math.min(3,S.lives+1);intro()}
+function intro(){const l=L[S.lv];show(`<h2>Niveau ${S.lv+1} · ${l.n}</h2><p>${l.d}</p>${S.i0!==S.lv?'<p>+1 vie offerte.</p>':''}<button class="btn p" id="go">C'est parti</button>`);$("go").onclick=()=>{hide();round()};$("go").focus()}
 function round(){const l=L[S.lv];S.cur=S.deck[S.i];S.shown=Math.min(l.start,S.cur[1].length-1);S.done=false;
   if(l.mode=="qcm"){const others=shuf(l.r.filter(r=>r!==S.cur)).slice(0,3);S.opts=shuf([S.cur,...others])}
   $("fb").textContent="";$("fb").className="fb";draw(true);ctrl()}
@@ -213,11 +214,13 @@ function guess(v){if(S.done||!v.trim())return;if(match(v,S.cur))return win();
   else lose("Toujours pas.")}
 function next(){if(S.lives<=0)return end(false);S.i++;if(S.i>=PER){S.lv++;if(S.lv>=L.length)return end(true);return startLevel()}round()}
 function end(won){const rec=S.score>best;if(rec){best=S.score;try{localStorage.setItem("recette-best",best)}catch(e){}}
-  show(`<h2>${won?"Toque d'or !":"Fin du service"}</h2><p>${won?"Tu as passé les 5 niveaux.":`Tu t'es arrêté au niveau ${S.lv+1} (${L[S.lv].n}).`} ${S.found} recette${S.found>1?"s":""} trouvée${S.found>1?"s":""}.</p><div class="big">${S.score}</div><p>${rec?"Nouveau record !":`Record : ${best}`}</p><button class="btn p" id="again">Rejouer</button>`);$("again").onclick=newGame;$("again").focus()}
+  show(`<h2>${won?"Toque d'or !":"Fin du service"}</h2><p>${won?"Tu as passé les 5 niveaux.":`Tu t'es arrêté au niveau ${S.lv+1} (${L[S.lv].n}).`} ${S.found} recette${S.found>1?"s":""} trouvée${S.found>1?"s":""}.</p><div class="big">${S.score}</div><p>${rec?"Nouveau record !":`Record : ${best}`}</p>${picker()}`);bindPick();$("again").focus()}
 function show(h){$("card").innerHTML=h;$("ov").hidden=false}
 function hide(){$("ov").hidden=true}
-show(`<h2>Devine la recette</h2><p>Des ingrédients s'écrivent à la craie. Trouve le plat avec le moins d'indices possible.</p><ol class="lvls">${L.map((l,k)=>`<li><b>${l.n}</b> : ${l.d}</li>`).join("")}</ol><p>3 vies, 5 recettes par niveau.${best?` Record : ${best}.`:""}</p><button class="btn p" id="st">Commencer</button>`);
-$("st").onclick=newGame;
+function picker(){return `<p>Commence où tu veux :</p><div class="pick">${L.map((l,k)=>`<button class="btn ${k?'s':'p'}" data-lv="${k}"><b>${k+1}. ${l.n}</b><small>${l.d}</small></button>`).join("")}</div>`}
+function bindPick(){const bs=$("card").querySelectorAll("[data-lv]");bs.forEach(b=>b.onclick=()=>newGame(+b.dataset.lv));bs[0].focus()}
+show(`<h2>Devine la recette</h2><p>Des ingrédients apparaissent un par un. Trouve le plat avec le moins d'indices possible. 3 vies, 5 recettes par niveau, les niveaux s'enchaînent.${best?` Record : ${best}.`:""}</p>${picker()}`);
+bindPick();
 }
 </script>
 </body>
