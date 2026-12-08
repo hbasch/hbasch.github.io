@@ -262,3 +262,16 @@ a:hover { color: var(--accent); }
 .lecture { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(245,243,239,.92); transition: transform .3s, background .3s; }
 .lecture::after { content: ""; position: absolute; left: 22px; top: 18px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent var(--encre); }
 .carte:hover .lecture { transform: scale(1.08); background: #fff; }
+
+/* Film à la une : premier film en pleine largeur */
+.films-grille > li:first-child { grid-column: 1 / -1; }
+.films-grille > li:first-child .carte { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 48px); align-content: center; }
+.films-grille > li:first-child .carte-img { grid-row: 1 / span 3; }
+.films-grille > li:first-child .carte-meta { align-self: end; }
+.films-grille > li:first-child .carte-titre { font-size: clamp(26px, 3vw, 36px); }
+@media (max-width: 760px) {
+  .films-grille > li:first-child .carte { display: block; }
+}
+@media (max-width: 560px) {
+  .films-grille { grid-template-columns: minmax(0, 1fr); }
+}
