@@ -282,3 +282,9 @@ a:hover { color: var(--accent); }
 .lien-cv { font-size: 15px; color: var(--encre); text-decoration: underline; text-underline-offset: 3px; }
 .lien-cv:hover { color: var(--accent); }
 .carte-liens { display: flex; gap: 18px; }
+.carte-annexe { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+.affiche { flex: none; display: block; width: 72px; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 0 var(--ligne); transition: transform .3s; }
+.affiche:hover { transform: translateY(-2px); }
+.affiche img { display: block; width: 100%; height: auto; }
+.carte-annexe .carte-liens { flex-direction: column; gap: 6px; }
+.carte-annexe .carte-lien { margin-top: 0; }
