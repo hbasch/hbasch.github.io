@@ -65,7 +65,7 @@ a:hover { color: var(--accent); }
 .doux { color: var(--doux); }
 .hero h1, .titre-section, .etude-texte h3, .apropos-texte .grand, .appel h2, .savoirs h3, .projet-titre, .suivant .grand, .sigle { font-variation-settings: 'SOFT' 0, 'WONK' 0; font-weight: 350; }
 .hero-bas { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 40px; margin-top: clamp(28px, 4vw, 48px); }
-.faits { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 36px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--doux); }
+.faits { display: grid; grid-template-columns: repeat(4, auto); gap: 8px 36px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--doux); }
 .faits li { border-left: 1px solid var(--ligne); padding-left: 12px; }
 .faits b { display: block; font-weight: 600; font-size: 17px; color: var(--encre); }
 .hero-visuel { margin-top: clamp(32px, 5vw, 64px); margin-bottom: 0; }
@@ -147,6 +147,8 @@ a:hover { color: var(--accent); }
 .pied.sombre a:hover { color: var(--fond); }
 
 @media (max-width: 980px) {
+  .faits { grid-template-columns: repeat(2, auto); }
+  .grille-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .savoirs { grid-template-columns: minmax(0, 1fr); }
 }
@@ -162,7 +164,9 @@ a:hover { color: var(--accent); }
   .entete nav { gap: 14px; font-size: 14px; }
   .entete nav a[href="#apropos"] { display: none; }
   .sigle { width: 28px; height: 28px; font-size: 14px; }
-  .grille { grid-template-columns: minmax(0, 1fr); }
+  .grille, .films-grille { grid-template-columns: minmax(0, 1fr); }
+  .grille-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .grille-4 .carte-desc { display: none; }
   .faits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; width: 100%; }
   .actions { width: 100%; }
   .actions .bouton { flex: 1 1 auto; }
@@ -245,6 +249,14 @@ a:hover { color: var(--accent); }
 
 /* Films */
 .films { padding-top: clamp(80px, 11vw, 144px); }
+.films-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.films-grille .carte-titre { font-size: 24px; }
+.unreal { padding-top: clamp(80px, 11vw, 144px); }
+.grille-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 18px; }
+.grille-4 .carte-titre { font-size: 17px; }
+.grille-4 .carte-desc { font-size: 14px; }
+.lien-section { text-decoration: none; }
+.lien-section:hover { color: var(--accent); }
 .films-intro { margin: -12px 0 clamp(24px, 4vw, 40px); max-width: 60ch; font-size: 17px; color: var(--doux); }
 .carte-img.video { aspect-ratio: 16 / 9; background: #111; }
 .lecture { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(245,243,239,.92); transition: transform .3s, background .3s; }
