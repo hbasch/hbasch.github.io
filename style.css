@@ -62,7 +62,8 @@ a:hover { color: #555; }
 
 .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(150px, 31%), 1fr)); gap: 24px 12px; margin: 0; padding: 0; list-style: none; }
 .vignette { display: flex; flex-direction: column; gap: 6px; text-decoration: none; min-width: 0; }
-.vignette .cadre { display: block; aspect-ratio: 1; overflow: hidden; background: #efefef; border-radius: 4px; }
+.vignette .cadre { display: block; position: relative; aspect-ratio: 1; overflow: hidden; background: #efefef; border-radius: 4px; }
+.vignette .badge { position: absolute; top: 8px; left: 8px; background: #111; color: #fff; font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 4px; }
 .vignette img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .vignette:hover img { transform: scale(1.05); }
 .vignette .nom-projet { font-size: 15px; font-weight: 500; line-height: 1.3; }
