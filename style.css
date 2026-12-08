@@ -281,3 +281,4 @@ a:hover { color: var(--accent); }
 .cv-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .lien-cv { font-size: 15px; color: var(--encre); text-decoration: underline; text-underline-offset: 3px; }
 .lien-cv:hover { color: var(--accent); }
+.carte-liens { display: flex; gap: 18px; }
