@@ -50,6 +50,8 @@ a:hover { color: #555; }
 .une-image { display: block; position: relative; flex: 1 1 380px; min-width: 0; min-height: 300px; overflow: hidden; }
 .une-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transition: transform .5s; }
 .une-image:hover img { transform: scale(1.03); }
+/* image montrée en entier (titre dessiné dans l'image) : la hauteur suit le format de l'image */
+.une-image.entiere { min-height: 0; flex: 1 1 380px; align-self: flex-start; }
 .une .texte { flex: 1 1 300px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; }
 .une .texte p { margin: 0; }
 .une .surtitre { font-size: 12px; font-weight: 500; color: #6b6b6b; }
@@ -111,8 +113,20 @@ a:hover { color: #555; }
 .suivant:hover .grand { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
 @media (max-width: 640px) {
-  .profil { max-width: none; }
   .une-image { min-height: 240px; }
+  .une-image.entiere { min-height: 0; }
+  /* téléphone : le menu tient sur une ligne, et les projets passent avant compétences et logiciels */
+  .conteneur { padding-left: 16px; padding-right: 16px; }
+  .entete nav { gap: 14px; font-size: 13px; }
+  .accueil { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 24px; padding-top: 20px; }
+  .profil { display: contents; }
+  .profil .identite { order: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .profil .identite p { flex: 1 1 100%; }
+  .profil .identite .bouton { flex: 1 1 100%; }
+  .monogramme { width: 48px; height: 48px; font-size: 16px; }
+  .profil h1 { margin: 0; }
+  .portfolio { order: 1; flex: none; }
+  .profil > div:not(.identite) { order: 2; }
 }
 
 /* Contact */
