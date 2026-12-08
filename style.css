@@ -275,3 +275,5 @@ a:hover { color: var(--accent); }
 @media (max-width: 560px) {
   .films-grille { grid-template-columns: minmax(0, 1fr); }
 }
+.carte-lien { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.carte-lien:hover { color: var(--encre); }
