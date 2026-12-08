@@ -288,3 +288,8 @@ a:hover { color: var(--accent); }
 .affiche img { display: block; width: 100%; height: auto; }
 .carte-annexe .carte-liens { flex-direction: column; gap: 6px; }
 .carte-annexe .carte-lien { margin-top: 0; }
+.carte-titre, .carte-meta > span:first-child { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 560px) {
+  .entete nav a[href$="#apropos"], .entete nav a[href$="Hadrien-Basch-CV.pdf"] { display: none; }
+  .grille-4 .carte-meta { font-size: 12px; }
+}
