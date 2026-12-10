@@ -3,5 +3,6 @@ Chaque dossier ici est jouable. Le code source de chaque version est dans `tes-o
 
 - v2 : commit e61b993
 - v3 : commit 548fd8d
-- v4 : voir « T'es où v4 » dans l'historique
-- v5 : voir « T'es où v5 » dans l'historique
+- v4 : commit 71429db
+- v5 : commit 5d5156f
+- v6 : commit 1a84736
