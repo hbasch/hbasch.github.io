@@ -54,14 +54,14 @@ a:hover { color: var(--accent); }
 
 /* Titres de section */
 .etiquette-section { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
-.titre-section { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.1; letter-spacing: -.01em; }
+.titre-section { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.1; letter-spacing: 0; }
 .entete-section { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; padding-bottom: 20px; margin-bottom: clamp(24px, 4vw, 40px); border-bottom: 1px solid var(--encre); }
 .num { margin: 0; font-size: 13px; font-weight: 500; color: var(--doux); letter-spacing: .02em; }
 
 /* Accroche */
 .hero { padding-top: clamp(40px, 8vw, 104px); }
 .hero .sur { margin: 0 0 18px; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-.hero h1 { margin: 0; max-width: 22ch; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 6vw, 84px); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+.hero h1 { margin: 0; max-width: 22ch; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 6vw, 84px); line-height: 1.08; letter-spacing: 0; text-wrap: balance; }
 .doux { color: var(--doux); }
 .hero h1, .titre-section, .etude-texte h3, .apropos-texte .grand, .appel h2, .savoirs h3, .projet-titre, .suivant .grand, .sigle { font-weight: 500; }
 .hero-bas { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 40px; margin-top: clamp(28px, 4vw, 48px); }
@@ -93,7 +93,7 @@ a:hover { color: var(--accent); }
 .etude-img.clair { background: #fff; }
 .etude-img.clair img { aspect-ratio: auto; }
 .etude-img:hover img { transform: scale(1.03); }
-.etude-texte h3 { margin: 10px 0 16px; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 4.6vw, 58px); line-height: 1.05; letter-spacing: -.01em; }
+.etude-texte h3 { margin: 10px 0 16px; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 4.6vw, 58px); line-height: 1.05; letter-spacing: 0; }
 .etude-texte .desc { margin: 0; font-size: 18px; line-height: 1.65; color: #2c2a27; max-width: 46ch; }
 .fiche-etude { margin: 24px 0 28px; display: grid; gap: 0; font-size: 15px; }
 .fiche-etude div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--ligne); }
@@ -137,7 +137,7 @@ a:hover { color: var(--accent); }
 /* Appel à contact */
 .appel { margin-top: clamp(80px, 11vw, 144px); background: var(--encre); color: var(--fond); }
 .appel .conteneur { padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(56px, 8vw, 104px); }
-.appel h2 { margin: 0; max-width: 16ch; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 84px); line-height: 1.08; letter-spacing: -.015em; }
+.appel h2 { margin: 0; max-width: 16ch; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 84px); line-height: 1.08; letter-spacing: 0; }
 .appel h2 .doux { color: #a8a298; }
 .appel-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: clamp(28px, 4vw, 48px); }
 .appel .mail { color: var(--fond); font-size: clamp(20px, 2.4vw, 28px); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
@@ -183,7 +183,7 @@ a:hover { color: var(--accent); }
 .fil { margin: 32px 0 0; font-size: 13px; color: var(--doux); display: flex; justify-content: space-between; gap: 16px; }
 .fil a { color: var(--doux); text-decoration: none; }
 .fil a:hover { color: var(--encre); }
-.projet-titre { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(46px, 7vw, 92px); line-height: 1.02; font-weight: 400; letter-spacing: -.015em; }
+.projet-titre { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(46px, 7vw, 92px); line-height: 1.02; font-weight: 400; letter-spacing: 0; }
 .chapeau { display: flex; flex-wrap: wrap; gap: 24px 48px; margin-top: 24px; }
 .chapeau .lede { flex: 999 1 460px; min-width: 0; margin: 0; font-size: 19px; line-height: 1.45; }
 .fiche { flex: 1 1 320px; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; font-size: 14px; }
@@ -217,7 +217,7 @@ a:hover { color: var(--accent); }
 .suivant { display: block; margin-top: 72px; text-decoration: none; border-top: 1px solid var(--encre); padding-top: 12px; }
 .suivant .haut { display: flex; justify-content: space-between; font-size: 13px; color: var(--doux); }
 .suivant .bas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 12px; }
-.suivant .grand { flex: 999 1 300px; font-family: var(--serif); font-size: clamp(34px, 4.6vw, 58px); font-weight: 400; letter-spacing: -.01em; line-height: 1.08; }
+.suivant .grand { flex: 999 1 300px; font-family: var(--serif); font-size: clamp(34px, 4.6vw, 58px); font-weight: 400; letter-spacing: 0; line-height: 1.08; }
 .suivant img { flex: 0 1 240px; width: 240px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; }
 .suivant:hover .grand { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
