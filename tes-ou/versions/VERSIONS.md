@@ -6,3 +6,4 @@ Chaque dossier ici est jouable. Le code source de chaque version est dans `tes-o
 - v4 : commit 71429db
 - v5 : commit 5d5156f
 - v6 : commit 1a84736
+- v7 : commit 8e1c0d4
