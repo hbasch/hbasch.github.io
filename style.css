@@ -310,7 +310,7 @@ a:hover { color: var(--accent); }
 .jx-gravite > *:not(.jx-ui) { visibility: hidden; }
 .jx-couche { position: fixed; inset: 0; z-index: 90; cursor: grab; touch-action: none; }
 .jx-couche:active { cursor: grabbing; }
-.jx-objet { will-change: transform; user-select: none; }
+.jx-objet { will-change: transform; user-select: none; list-style: none; }
 .jx-objet.carte, .jx-objet.etude-img, .jx-objet img { background-color: var(--fond); }
 /* Personnage */
 .jx-perso { position: absolute; left: 0; top: 0; z-index: 110; width: 22px; height: 36px; pointer-events: none; transform-origin: 11px 18px; }

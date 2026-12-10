@@ -103,7 +103,7 @@
         raf = requestAnimationFrame(boucle);
       };
       raf = requestAnimationFrame(boucle);
-      secoue = e => { if (e.code === 'Space' && !enSaisie()) { e.preventDefault(); items.forEach(({ b }) => M.Body.applyForce(b, b.position, { x: (Math.random() - .5) * .05 * b.mass, y: -.08 * b.mass })); } };
+      secoue = e => { if (e.code === 'Space' && !enSaisie()) { e.preventDefault(); items.forEach(({ b }) => { M.Body.setVelocity(b, { x: (Math.random() - .5) * 14, y: -10 - Math.random() * 14 }); M.Body.setAngularVelocity(b, (Math.random() - .5) * .3); }); } };
       document.addEventListener('keydown', secoue);
     }
     let secoue = () => {};
@@ -142,7 +142,7 @@
     const sauter = () => { if (S.sol || S.sauts < 2) { S.vy = S.sol ? -13 : -11; S.sol = false; S.sauts++; } };
     function on() {
       majPlates();
-      S.x = scrollX + Math.min(140, innerWidth / 4); S.y = scrollY + 60; S.vx = 0; S.vy = 0; S.sauts = 0;
+      const h = [...document.querySelectorAll('h1, h2, .carte')].find(e => { const r = e.getBoundingClientRect(); return r.top > 40 && r.top < innerHeight - 60; }); const hr = h ? h.getBoundingClientRect() : { left: 140, top: 160 }; S.x = scrollX + hr.left + 30; S.y = scrollY + hr.top - 90; S.vx = 0; S.vy = 0; S.sauts = 0;
       p = el('div', 'jx-ui jx-perso', `<svg viewBox="0 0 22 36" width="22" height="36" aria-hidden="true">
         <rect class="jx-cam" x="13" y="11" width="9" height="6" rx="1"/><circle class="jx-obj" cx="21" cy="14" r="2"/>
         <circle class="jx-tete" cx="10" cy="6" r="5"/><rect class="jx-casq" x="4.5" y="0.5" width="11" height="3.5" rx="1.5"/>
@@ -195,8 +195,8 @@
       p.classList.toggle('jx-air', !S.sol);
       // La caméra suit
       const vy = S.y - scrollY;
-      if (vy > innerHeight * .65) scrollTo(scrollX, scrollY + (vy - innerHeight * .65) * .2);
-      else if (vy < innerHeight * .3) scrollTo(scrollX, scrollY - (innerHeight * .3 - vy) * .2);
+      if (vy > innerHeight * .65) scrollTo({ top: scrollY + (vy - innerHeight * .65) * .2, behavior: 'instant' });
+      else if (vy < innerHeight * .3) scrollTo({ top: scrollY - (innerHeight * .3 - vy) * .2, behavior: 'instant' });
       raf = requestAnimationFrame(boucle);
     }
     function off() {
