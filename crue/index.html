@@ -223,7 +223,7 @@ function makeTemplates(gltf){
     for(const o of meshes){o.material=mudMaterial(o.material,box,level);o.castShadow=true;o.receiveShadow=true;
       const ol=new THREE.Mesh(o.geometry,OUTLINE);ol.raycast=noRay;o.add(ol);}
     T[key]={node,box};}}
-function part(key){const d=DATA[key],g=new THREE.Group();g.add(T[key].node.clone());g.userData={part:true,key,name:d[0],mass:d[1],vol:d[2]};return g;}
+function part(key){const d=DATA[key],g=new THREE.Group();g.add(T[key].node.clone());g.userData={part:true,key,name:d[0],mass:d[1],vol:d[2],fl:1};return g;}
 const partOf=o=>{while(o&&!o.userData.part)o=o.parent;return o;};
 
 /* ---------- physique (Rapier) ---------- */
@@ -242,7 +242,7 @@ function rebuild(e){for(const en of e.entries)world.removeCollider(en.col,false)
     const col=world.createCollider(RAPIER.ColliderDesc.cuboid(.18,.4,.18).setTranslation(c.x,c.y,c.z).setDensity(px.mass/.1037).setSensor(true),e.body);
     e.entries.push({px,c,h:new THREE.Vector3(.18,.4,.18),vol:0,mass:px.mass,col});}
   if(e.raft){box.makeEmpty();for(const en of e.entries)if(en.p){v.copy(en.c).sub(en.h);box.expandByPoint(v);v.copy(en.c).add(en.h);box.expandByPoint(v);}
-    e.lbox=box.clone();const s=box.getSize(v);e.rad=Math.max(s.x,s.z)*.5;}}
+    e.lbox=box.clone();const s=box.getSize(v);e.rad=Math.max(s.x,s.z)*.5;if(seatGeo)updateSeats();}}
 function detach(far,why){far.getWorldPosition(v2);far.getWorldQuaternion(qT);raft.g.remove(far);for(const c of[...far.children])if(c.userData.glue)far.remove(c);rebuild(raft);
   const g=new THREE.Group();g.position.copy(v2);g.quaternion.copy(qT);far.position.set(0,0,0);far.quaternion.identity();g.add(far);scene.add(g);makeBody(g,.55);checkPax();fx.splash(v2,10,.8);partsLost++;
   toast(why+' : '+far.userData.name.toLowerCase()+' arraché'+(/e$/.test(far.userData.name)&&far.userData.name!=='Frigo'?'e':''),2);}
@@ -250,13 +250,13 @@ function removeEnt(e){world.removeRigidBody(e.body);const i=ents.indexOf(e);if(i
 function forces(e){const b=e.body,t=b.translation(),q=b.rotation();qT.set(q.x,q.y,q.z,q.w);mT.makeRotationFromQuaternion(qT);const E=mT.elements;
   const com=b.worldCom(),lv=b.linvel(),av=b.angvel(),M=b.mass();b.resetForces(true);b.resetTorques(true);
   flowAt(t.z,fl);const cw=current*e.cf*(1+clamp(slopeAt(t.z)*30,0,2.4))*(1+.7*beton(t.z))*(shallowAt(t.x,t.z)?.55:1);
-  for(const en of e.entries){if(en.vol<=0)continue;
+  for(const en of e.entries){if(en.vol<=0)continue;const vv=en.vol*(en.p?en.p.userData.fl:1);
     v.copy(en.c).applyQuaternion(qT).add(t);const hy=Math.abs(E[1])*en.h.x+Math.abs(E[5])*en.h.y+Math.abs(E[9])*en.h.z;
     const wlv=wl(v.z)+wave(v.x,v.z,time),f=clamp((wlv-(v.y-hy))/(2*hy),0,1);if(f<=0)continue;
     const rx=v.x-com.x,ry=v.y-com.y,rz=v.z-com.z;
     const vx=lv.x+av.y*rz-av.z*ry,vy=lv.y+av.z*rx-av.x*rz,vz=lv.z+av.x*ry-av.y*rx;
-    const cd=(en.mass+25)*.7*f,cv=1.3*Math.sqrt(9810*en.vol/(2*hy)*(en.mass+5))*Math.min(1,f*6);
-    b.addForceAtPoint({x:(fl.x*cw-vx)*cd,y:9810*en.vol*f-vy*cv,z:(fl.z*cw-vz)*cd},{x:v.x,y:v.y,z:v.z},true);}
+    const cd=(en.mass+25)*.7*f,cv=1.3*Math.sqrt(9810*vv/(2*hy)*(en.mass+5))*Math.min(1,f*6);
+    b.addForceAtPoint({x:(fl.x*cw-vx)*cd,y:9810*vv*f-vy*cv,z:(fl.z*cw-vz)*cd},{x:v.x,y:v.y,z:v.z},true);}
   const ch=chanAt(t.x,t.z),u=t.x-ch.c,lim=Math.max(.15,ch.w-(e.rad||.5)-.25);
   if(Math.abs(u)>lim)b.addForce({x:(-Math.sign(u)*(Math.abs(u)-lim)*30-lv.x*2)*M,y:0,z:0},true);
   return M;}
@@ -408,17 +408,17 @@ function spawnLoose(key,x,z,yaw=R()*Math.PI*2,lying=R()<.5){const g=new THREE.Gr
   if(key==='porte')p.rotation.x=-Math.PI/2;else if(key==='frigo')p.rotation.z=Math.PI/2;else if(['bidon','jerrican'].includes(key)&&lying)p.rotation.z=Math.PI/2;
   g.add(p);g.position.set(x,wl(z),z);g.rotation.y=yaw;scene.add(g);g.position.y=floatY(g,p.userData.mass,p.userData.vol);return makeBody(g,.55);}
 function floatY(g,mass,vol){g.updateMatrixWorld(true);box.setFromObject(g);const H=box.max.y-box.min.y,f=clamp(mass/(vol*1000),.08,.9);return g.position.y+(wl(g.position.z)-f*H-box.min.y);}
-const LOOSE=['planche','planche','rondin','palette','palette','bidon','bidon','bidon','frigo','pneu','porte','porte','tole','bouee','jerrican'];
+const FLOATS=['bidon','bidon','bouee','jerrican','palette','pneu'];const LOOSE=['planche','planche','rondin','palette','palette','bidon','bidon','bidon','frigo','pneu','porte','porte','tole','bouee','jerrican'];
 function buildRaft(){const g=new THREE.Group();g.position.set(cxAt(Z0),wl(Z0),Z0);scene.add(g);
-  const sz=T.palette.box.getSize(new THREE.Vector3());for(const sd of[-.5,.5]){const p=part('palette');p.position.x=sd*sz.x;p.userData.base=true;g.add(p);}
-  const strapM=new THREE.MeshStandardMaterial({color:'#b8402e',roughness:.7});for(const dz of[-.28,.28]){const st=new THREE.Mesh(new THREE.BoxGeometry(sz.x*2+.04,sz.y+.04,.06),strapM);st.position.set(0,T.palette.box.getCenter(new THREE.Vector3()).y,dz*sz.z);st.raycast=noRay;g.add(st);}
+  const sz=T.palette.box.getSize(new THREE.Vector3());for(const sd of[-.5,.5]){const p=part('palette');p.position.z=sd*sz.z;p.userData.base=true;g.add(p);}
+  const strapM=new THREE.MeshStandardMaterial({color:'#b8402e',roughness:.7});for(const dx of[-.3,.3]){const st=new THREE.Mesh(new THREE.BoxGeometry(.06,sz.y+.04,sz.z*2+.04),strapM);st.position.set(dx*sz.x,T.palette.box.getCenter(new THREE.Vector3()).y,0);st.raycast=noRay;g.add(st);}
   g.position.y=floatY(g,50,.26);
   raft=makeBody(g,1);raft.raft=true;rebuild(raft);
-  const items=[['bidon',3.0,1.2],['bidon',-3.1,.6],['bidon',2.8,-2.4],['bidon',-2.9,-2.2],['palette',.6,3.6],['palette',-1.6,-3.6],['palette',3.4,3.4],['planche',3.6,-.6],['porte',-3.6,2.6],['pneu',.9,-3.8],['jerrican',-1.6,3.9],['rondin',-4.2,-.6]];
+  const items=[['bidon',3.0,1.2],['bidon',-3.1,.6],['bidon',2.8,-2.4],['bidon',-2.9,-2.2],['bidon',4.4,-1],['bidon',-4.4,1.6],['palette',.6,3.6],['palette',-1.6,-3.6],['palette',3.4,3.4],['palette',-3.6,4.2],['planche',3.6,-.6],['planche',-.4,-4.8],['porte',-3.6,2.6],['porte',1.8,5],['pneu',.9,-3.8],['pneu',4.2,1.6],['jerrican',-1.6,3.9],['bouee',2,-4.6],['tole',-4.4,-3.6],['rondin',-4.2,-.6]];
   for(const[k,dx,dz]of items)spawnLoose(k,g.position.x+dx,Z0+dz,Math.round(R()*4)*Math.PI/2,true);}
 function raftParts(){return raft.g.children.filter(c=>c.userData.part);}
-function raftStats(){let m=0,vol=0,n=0;for(const p of raftParts()){m+=p.userData.mass;vol+=p.userData.vol;n++;}
-  let pm=0,pn=0;for(const p of pax)if(p.state==='raft'){pm+=p.mass;pn++;}return{n,m,vol,pm,pn,load:(m+pm)/(vol*1000)};}
+function raftStats(){let m=0,vol=0,n=0;for(const p of raftParts()){m+=p.userData.mass;vol+=p.userData.vol*p.userData.fl;n++;}
+  let pm=0,pn=0;for(const p of pax)if(p.state==='raft'){pm+=p.mass;pn++;}return{n,m,vol,pm,pn,load:(m+pm)/(vol*1000),marge:Math.round(vol*1000-m-pm)};}
 
 /* ---------- interface ---------- */
 const tip=$('tip'),msg=$('msg');let msgT=0;
@@ -427,20 +427,20 @@ let hudKey='';
 function hud(){const s=raftStats(),p=clamp((raft.g.position.z-Z0)/(LEN-Z0),0,1);
   const load=s.load<.45?'bonne':s.load<.75?'chargé':s.load<1?'à fleur d’eau':'il coule';
   const lost=pax.filter(p=>p.state==='lost').length;
-  const k=[s.n,Math.round(s.m),s.pn,load,lost].join('|');
+  const k=[s.n,Math.round(s.m),s.pn,load,lost,Math.round(s.marge/5)].join('|');
   if(k!==hudKey){hudKey=k;const b=document.createElement('b');b.textContent='Radeau';$('sRaft').replaceChildren(b,' · '+s.n+' pièces · '+Math.round(s.m+s.pm)+' kg');
     $('sPax').textContent=phase==='build'?'':'Passagers à bord : '+s.pn+(lost?' · perdus : '+lost:'');
-    $('sLoad').textContent='Flottaison : '+load;$('warn').textContent=s.load>=.75?'Trop lourd : ajoute des bidons ou retire du poids.':'';}
+    $('sLoad').textContent='Flottaison : '+load+' · marge '+(s.marge>0?'+':'')+s.marge+' kg';$('warn').textContent=s.load>=.75?'Trop lourd : ajoute des bidons ou retire du poids.':'';}
   $('prog').style.width=(p*100).toFixed(1)+'%';}
 let tutoStep=0;
 const TUTO=['<b>Avant la crue.</b> La rivière est encore calme. Clique sur un <b>bidon</b> qui flotte pour l’attraper.',
   'Le <b>socle</b> (deux palettes sanglées de rouge) ne se démonte pas. Vise-le : l’objet se pose sur la <b>face visée</b> (dessus ou côté). Pour le glisser <b>dessous</b>, maintiens <b>Maj</b>. Clique pour coller.',
   'Bien. <b>R</b> tourne l’objet, <b>T</b> le bascule. Construis un radeau d’au moins <b>6 pièces</b>. Les bidons dessous le font flotter.',
-  'Ton radeau tient. Trois choses comptent sur la rivière : de la place pour les gens, un faible tirant d’eau pour les hauts-fonds, de la largeur pour les rapides. On ne peut pas tout avoir.'];
+  'Attention : en route, les bidons rouillés fuient et le bois se gorge d’eau. Repêche des flotteurs et colle-les pendant la descente. Trois choses comptent sur la rivière : de la place pour les gens, un faible tirant d’eau pour les hauts-fonds, de la largeur pour les rapides. On ne peut pas tout avoir.'];
 function raftSpecs(){const s=raftStats(),lbx=raft.lbox;if(!lbx)return null;const sz=lbx.getSize(v3.set(0,0,0));
   let area=0;for(const p of raftParts()){const k=p.userData.key;if(!['palette','porte','planche','tole'].includes(k))continue;box.copy(T[k].box).applyMatrix4(p.matrix);
     if(box.max.y>lbx.max.y-.2){const d=box.getSize(v2);area+=d.x*d.z;}}
-  const places=Math.max(0,Math.floor(area/.75)-pax.filter(p=>p.state==='raft').length),draft=wl(raft.g.position.z)-(raft.g.position.y+lbx.min.y),wid=Math.min(sz.x,sz.z);
+  const places=seats.filter(m=>m.visible).length,draft=wl(raft.g.position.z)-(raft.g.position.y+lbx.min.y),wid=Math.min(sz.x,sz.z);
   return{places,draft,wid,load:s.load};}
 let tutoKey='';
 function tuto(){const s=raftStats();
@@ -448,8 +448,8 @@ function tuto(){const s=raftStats();
   if(tutoStep===1&&s.n>=3)tutoStep=2;
   if(tutoStep===2&&s.n>=7)tutoStep=3;
   const r=raftSpecs();let html=TUTO[tutoStep];
-  if(r){const ok=(c)=>c?'✔':'·';const pl=r.places,dr=Math.round(r.draft*100),wd=r.wid.toFixed(1).replace('.',',');
-    html+=`<span class="obj">${ok(pl>=3)} <b>${pl}</b> place${pl>1?'s':''} assises <i>(passagers : 3 au moins)</i><br>${ok(dr<=38)} tirant d’eau <b>${dr} cm</b> <i>(hauts-fonds : ${Math.round(SH_DEPTH*100)} max, compte le poids des passagers)</i><br>${ok(r.wid>=2.3)} largeur <b>${wd} m</b> <i>(rapides : 2,3 m pour ne pas chavirer)</i></span>`;}
+  if(r){const ok=(c)=>c?'✔':'·';const pl=r.places,dr=Math.max(1,Math.round(r.draft*100)),wd=r.wid.toFixed(1).replace('.',',');
+    html+=`<span class="obj">${ok(pl>=3)} <b>${pl}</b> place${pl>1?'s':''} assises <i>(coussins orange · passagers : 3 au moins)</i><br>${ok(dr<=38)} tirant d’eau <b>${dr} cm</b> <i>(hauts-fonds : ${Math.round(SH_DEPTH*100)} max, compte le poids des passagers)</i><br>${ok(r.wid>=2.3)} largeur <b>${wd} m</b> <i>(rapides : 2,3 m pour ne pas chavirer)</i></span>`;}
   if(html!==tutoKey){tutoKey=html;$('tutoTxt').innerHTML=html;}}
 
 /* ---------- attraper et coller ---------- */
@@ -524,7 +524,7 @@ addEventListener('pointermove',e=>{setNdc(e);tip.style.left=Math.min(mouse.x+16,
   if(!held){const n=performance.now();if(n-lastHover>80){lastHover=n;hover();}}});
 let lastHover=0;
 function hover(){const t=phase==='load'?null:pickTarget();if(!t){tip.style.display='none';cv.style.cursor='';return;}
-  if(t.raftPart){tip.textContent=t.raftPart.userData.name+' · cliquer pour détacher';cv.style.cursor='grab';}
+  if(t.raftPart){const u=t.raftPart.userData;tip.textContent=u.name+(u.fl<.97?' · flotte à '+Math.round(u.fl*100)+' %':'')+(u.base?' · socle':' · cliquer pour détacher');cv.style.cursor='grab';}
   else{const far=dist2Raft(t.e.g)>REACH,d=t.p.userData;cv.style.cursor=far?'not-allowed':'grab';
     tip.textContent=d.name+' · '+d.mass+' kg · '+(d.mass/d.vol<1000?'flotte':'coule')+(far?' · trop loin':'');}
   tip.style.display='block';}
@@ -566,7 +566,20 @@ const NOTES=[[Z0+4,'Avant les grandes pluies, la rivière tient dans son lit. Un
   [300,'Deuxième gorge. Ici la rivière creuse depuis des milliers d’années ; elle ne s’assagit que là où la vallée s’ouvre.'],
   [FORKS[2][0]+6,'Quand une rivière est rendue à sa plaine, la même pluie fait une crue plus basse et plus longue, qui recharge les nappes au lieu de filer vers la mer.']];
 let zEnd=0,noteI=0,noteT=0;function noteShow(t){$('noteTxt').textContent=t;$('note').style.display='block';noteT=9;}let scrape=0,scrapeT=0,partsLost=0,forkSaid=-1,wakeT=0,sinkT=0,floodT=0,hitCd=0,tiltT=0,prevV=new THREE.Vector3(),stepAcc=0;const fwd=new THREE.Vector3(),tgt=new THREE.Vector3(),rightV=new THREE.Vector3();
-function freeSpot(){raft.g.updateMatrixWorld(true);const lb2=raft.lbox,top=lb2.max.y+2,parts=raftParts();let best=null,bd=1e9;
+function seatSpots(){const parts=raftParts(),cand=[];if(!raft.lbox)return cand;const comL=raft.g.worldToLocal(v3.copy(raft.body.worldCom()));
+  const bx=parts.map(p=>{p.updateMatrix();return{k:p.userData.key,b:T[p.userData.key].box.clone().applyMatrix4(p.matrix)};});
+  for(const a of bx){if(!['palette','porte','planche','tole','frigo'].includes(a.k))continue;const b=a.b,y=b.max.y;
+    for(let x=b.min.x+.2;x<=b.max.x-.2+1e-3;x+=.2)for(let z=b.min.z+.2;z<=b.max.z-.2+1e-3;z+=.2){
+      if(bx.some(o=>o!==a&&o.b.max.y>y+.05&&x>o.b.min.x-.15&&x<o.b.max.x+.15&&z>o.b.min.z-.15&&z<o.b.max.z+.15))continue;
+      cand.push({s:new THREE.Vector3(x,y,z),d:Math.hypot(x-comL.x,z-comL.z)-y*.01});}}
+  cand.sort((a,b)=>a.d-b.d);const out=[];for(const c of cand)if(out.every(o=>Math.hypot(o.x-c.s.x,o.z-c.s.z)>.8))out.push(c.s);return out;}
+const seatGeo=new THREE.CylinderGeometry(.17,.19,.07,14),seatMat=new THREE.MeshStandardMaterial({color:'#c9772f',roughness:.8});let seats=[];
+function updateSeats(){for(const m of seats)raft.g.remove(m);seats=[];if(!raft.lbox)return;
+  for(const sp of seatSpots()){const m=new THREE.Mesh(seatGeo,seatMat);m.position.copy(sp);m.position.y+=.035;m.raycast=noRay;m.userData.seat=true;
+    const o=new THREE.Mesh(seatGeo,OUTLINE);o.raycast=noRay;m.add(o);raft.g.add(m);seats.push(m);}
+  for(const m of seats)m.visible=!pax.some(p=>(p.state==='raft'||p.state==='jump')&&p.spot.distanceTo(m.position)<.5);}
+function freeSpot(){const fr=seats.find(m=>!pax.some(p=>(p.state==='raft'||p.state==='jump')&&p.spot.distanceTo(m.position)<.5));if(fr){const s=fr.position.clone();s.y-=.035;return s;}return null;}
+function freeSpotOld(){raft.g.updateMatrixWorld(true);const lb2=raft.lbox,top=lb2.max.y+2,parts=raftParts();let best=null,bd=1e9;
   const comL=raft.g.worldToLocal(v3.copy(raft.body.worldCom()));
   for(let x=lb2.min.x+.25;x<=lb2.max.x-.2;x+=.35)for(let z=lb2.min.z+.25;z<=lb2.max.z-.2;z+=.35){
     v.set(x,top,z);raft.g.localToWorld(v);ray.set(v,v2.set(0,-1,0));const h=ray.intersectObjects(parts,true)[0];if(!h)continue;
@@ -587,7 +600,7 @@ function updatePax(dt){const rp=raft.g.position;
       if(phase==='flood'){const dz=m.position.z-rp.z;
         if(!p.called&&dz>-2&&dz<22){p.called=true;const side=(m.position.x-cxAt(m.position.z))<0?'droite':'gauche';toast(p.isle?p.name+' est coincé sur l’île, côté haut-fond':p.name+' appelle à l’aide sur la rive '+side,2.6);audio.call();}
         const d=Math.hypot(m.position.x-rp.x,m.position.z-rp.z);
-        if(d<(raft.rad||1)+2.2&&!board(p)&&time-p.refused>4){p.refused=time;toast('Pas de place pour '+p.name.toLowerCase().replace(/^une? /,'')+' : ajoute une surface plane',2.4);}}}
+        if(d<(raft.rad||1)+2.2&&!board(p)&&time-p.refused>4){p.refused=time;toast('Pas de coussin libre pour '+p.name.toLowerCase().replace(/^une? /,'')+' : colle une palette ou une porte à plat',2.4);}}}
     else if(p.state==='jump'){const k=clamp((time-p.t0)/.6,0,1);v.copy(p.spot);raft.g.localToWorld(v);m.position.lerpVectors(p.from,v,k);m.position.y+=Math.sin(k*Math.PI)*.9;
       if(k>=1){p.state='raft';rebuild(raft);fx.puff(m.position,5);audio.chime();}}
     else if(p.state==='raft'){v.copy(p.spot);raft.g.localToWorld(v);m.position.copy(v);}
@@ -680,10 +693,12 @@ function step(dt){
     if(e.g.position.y<wl(z)-2.5||(phase==='flood'&&z<zR-30)){removeEnt(e);scene.remove(e.g);}}
   const lv=raft.body.linvel();v.set(lv.x,lv.y,lv.z);hitCd-=dt;
   if(phase==='flood'&&floodT>10&&prevV.distanceTo(v)>1.1&&hitCd<0&&obs.some(o=>Math.hypot(o.x-raft.g.position.x,o.z-raft.g.position.z)<(raft.rad||1)+2)){hitCd=1.2;const parts=raftParts();
-    if(parts.some(p=>!p.userData.base)&&R()<.55){const com=raft.body.worldCom();let far=null,fd=-1;for(const p of parts){if(p.userData.base)continue;p.getWorldPosition(v2);const d=v2.distanceTo(com);if(d>fd){fd=d;far=p;}}
+    {const o=obs.reduce((a,b)=>Math.hypot(a.x-raft.g.position.x,a.z-raft.g.position.z)<Math.hypot(b.x-raft.g.position.x,b.z-raft.g.position.z)?a:b);let nr=null,nd=1e9;
+      for(const p of parts){p.getWorldPosition(v2);const d=Math.hypot(v2.x-o.x,v2.z-o.z);if(d<nd){nd=d;nr=p;}}if(nr)damage(nr,.3,'Choc');}
+    if(parts.some(p=>!p.userData.base)&&prevV.distanceTo(v)>2.2&&R()<.35){const com=raft.body.worldCom();let far=null,fd=-1;for(const p of parts){if(p.userData.base)continue;p.getWorldPosition(v2);const d=v2.distanceTo(com);if(d>fd){fd=d;far=p;}}
       far.getWorldPosition(v2);far.getWorldQuaternion(qT);raft.g.remove(far);for(const c of[...far.children])if(c.userData.glue)far.remove(c);rebuild(raft);
-      const g=new THREE.Group();g.position.copy(v2);g.quaternion.copy(qT);far.position.set(0,0,0);far.quaternion.identity();g.add(far);scene.add(g);makeBody(g,.55);checkPax();fx.splash(v2,16,1);audio.thud();shake=.32;partsLost++;
-      toast('Choc ! '+far.userData.name+' se détache',1.8);}else{toast('Choc !',1);audio.thud();shake=.22;}}
+      const g=new THREE.Group();g.position.copy(v2);g.quaternion.copy(qT);far.position.set(0,0,0);far.quaternion.identity();g.add(far);scene.add(g);makeBody(g,.55);checkPax();fx.splash(v2,16,1);audio.thud();shake=.08;partsLost++;
+      toast('Choc ! '+far.userData.name+' se détache',1.8);}else{audio.thud();shake=.05;}}
   prevV.copy(v);
   for(const b of beavers){b.ph+=dt*.5;const x=b.x+Math.cos(b.ph)*b.r*.5,z=b.z+Math.sin(b.ph)*b.r;b.g.position.set(x,wl(z)-.06+Math.sin(time*3+b.ph)*.015,z);
     b.g.rotation.y=Math.atan2(-Math.sin(b.ph)*b.r*.5,Math.cos(b.ph)*b.r);b.slap-=dt;b.g.userData.tail.rotation.x=Math.max(0,b.slap)*4;
@@ -696,7 +711,7 @@ function step(dt){
   {const z=raft.g.position.z;FORKS.forEach(([a,b],i)=>{if(phase==='flood'&&forkSaid<i&&z>a-24&&z<a){forkSaid=i;
       toast('L’île approche · bras '+(SHALLOW[i]<0?'droit':'gauche')+' : haut-fond, passe si ton radeau est léger · l’autre : rochers',4);}});
     scrape=0;if(phase==='flood'&&raft.lbox&&shallowAt(raft.g.position.x,z)){const draft=wl(z)-(raft.g.position.y+raft.lbox.min.y);
-      if(draft>SH_DEPTH){scrape=clamp((draft-SH_DEPTH)*5,.3,1);shake=Math.max(shake,.05*scrape);scrapeT-=dt;audio.scrape(scrape);
+      if(draft>SH_DEPTH){scrape=clamp((draft-SH_DEPTH)*5,.3,1);scrapeT-=dt;audio.scrape(scrape);
         if(scrapeT<0){scrapeT=2.2;const fk=FORKS.findIndex(([a,b])=>z>a&&z<b);let low=null,ly=-1;for(const p of raftParts()){if(p.userData.base)continue;if(p.userData.mass>ly){ly=p.userData.mass;low=p;}}
           if(low&&!scraped[fk]&&scrape>.6){scraped[fk]=1;detach(low,'Le fond racle');}else toast('Ça racle : ton radeau cale trop profond (tirant d’eau '+Math.round(draft*100)+' cm, max '+Math.round(SH_DEPTH*100)+')',1.8);}}}}
   const up=v.set(0,1,0).applyQuaternion(raft.g.quaternion).y;
@@ -704,12 +719,14 @@ function step(dt){
       for(const p of pax)if(p.state==='raft'){v.copy(p.spot);raft.g.localToWorld(v);const d=v.distanceTo(com);if(d>fd){fd=d;far=p;}}
       far.state='water';far.u=far.m.position.x-cxAt(far.m.position.z);far.sd=chanAt(far.m.position.x,far.m.position.z).s;rebuild(raft);fx.splash(far.m.position,18,1);toast(far.name+' tombe à l’eau : vite, repêche !',2.4);}}else tiltT=0;
   if(phase==='flood'){const loose=ents.length-1;if(loose<8&&zR>Z0+4){const z=Math.min(LEN-8,zR+rr(26,50)),ch=chanAt(0,z,R()<.5?-1:1);let x=ch.c+rr(-ch.w+1.2,ch.w-1.2);if(gorge(z)<.1&&!RAPIDS.some(([a])=>z>a-12&&z<a+8))
-      if(!obs.some(o=>Math.abs(o.z-z)<3&&Math.abs(o.x-x)<1.6))spawnLoose(LOOSE[Math.floor(R()*LOOSE.length)],x,z);}}
+      if(!obs.some(o=>Math.abs(o.z-z)<3&&Math.abs(o.x-x)<1.6)){const L=R()<.55?FLOATS:LOOSE;spawnLoose(L[Math.floor(R()*L.length)],x,z);}}}
   updatePax(dt);
   for(let i=glueT.length-1;i>=0;i--){const g=glueT[i];g.t+=dt;g.m.scale.setScalar(Math.max(.01,1-g.t/.8));if(g.t>=.8){g.m.parent&&g.m.parent.remove(g.m);glueT.splice(i,1);}}
   for(let i=pop.length-1;i>=0;i--){const p=pop[i];p.t+=dt;const k=1+Math.sin(Math.min(1,p.t/.3)*Math.PI)*.04;p.o.scale.setScalar(k);if(p.t>=.3){p.o.scale.setScalar(1);pop.splice(i,1);}}
-  if(phase==='flood'){const topY=raft.g.position.y+(raft.lbox?raft.lbox.max.y:0);sinkT=topY<wl(raft.g.position.z)-.05?sinkT+dt:0;
-    if(sinkT>5){phase='end';if(held)dropHeld();$('fin').querySelector('h2').textContent='Naufrage';
+  if(phase==='flood'){wear(dt);const topY=raft.g.position.y+(raft.lbox?raft.lbox.max.y:0),awash=topY<wl(raft.g.position.z)+.02;sinkT=topY<wl(raft.g.position.z)-.35?sinkT+dt:0;
+    awashT=awash?awashT+dt:0;if(awashT>3){awashT=0;const on=pax.filter(p=>p.state==='raft');if(on.length){const f=on[Math.floor(R()*on.length)];f.state='water';f.u=f.m.position.x-cxAt(f.m.position.z);f.sd=chanAt(f.m.position.x,f.m.position.z).s;rebuild(raft);fx.splash(f.m.position,14,1);
+        toast('Le radeau est sous l’eau : '+f.name.toLowerCase()+' glisse. Colle des flotteurs !',2.6);}else toast('Le radeau s’enfonce : attrape des bidons ou des bouées',2.2);}
+    if(sinkT>10){phase='end';if(held)dropHeld();$('fin').querySelector('h2').textContent='Naufrage';
       $('finTxt').textContent='Le radeau a coulé. Trop lourd pour ses flotteurs : ajoute des bidons sous le plancher.';for(const id of['note','help','map','msg'])$(id).style.display='none';$('fin').style.display='block';}}
   if(phase==='flood'&&(zR>LEN-12||zEnd)){phase='end';if(held)dropHeld();const s=raftStats(),tot=pax.length;
     const WD=new Set(['rondin','planche','palette','porte']);let kg=0;for(const q of raftParts())if(!WD.has(q.userData.key))kg+=q.userData.mass;kg=Math.round(kg);const stars=(s.pn>=tot-1?1:0)+(s.pn>=Math.ceil(tot/2)?1:0)+(gifts>0?1:0);
@@ -813,7 +830,11 @@ const audio=(()=>{let ctx=null,river,rainG,master;const noise=(sec,brown)=>{cons
     castor(){if(!sample('castor',.7)){burst(.09,'bandpass',900,.5,1.5);burst(.4,'lowpass',700,.15);}},
     call(){if(!sample('appel'+(1+Math.floor(Math.random()*2)),.6))tone(600,.22,.06,'triangle',1.25),setTimeout(()=>tone(720,.28,.05,'triangle',1.2),200);}};})();
 addEventListener('pointerdown',()=>{audio.start();cycleSnd();},{once:true});addEventListener('keydown',()=>{audio.start();cycleSnd();},{once:true});
-let shake=0;const glueT=[];
+let shake=0,awashT=0;const glueT=[],rapidHit={};
+const SOAK={palette:[.0022,.55],porte:[.0022,.55],planche:[.0018,.55],rondin:[.001,.6],frigo:[.004,.3],pneu:[.0006,.7],bidon:[.0035,.2]};
+function damage(p,k,why){const u=p.userData;if(u.base)k*=.4;u.fl=Math.max(.1,u.fl-k);toast(why+' : '+u.name.toLowerCase()+' ne flotte plus qu’à '+Math.round(u.fl*100)+' %',2.2);}
+function wear(dt){for(const p of raftParts()){const w=SOAK[p.userData.key];if(w&&p.userData.fl>w[1]){const o=p.userData.fl;p.userData.fl=Math.max(w[1],o-w[0]*dt);if(o>=.5&&p.userData.fl<.5)toast((p.userData.key==='bidon'?'Un bidon rouillé fuit':p.userData.name+' gorgé d’eau')+' : il ne porte plus que la moitié. Remplace-le en route',2.6);}}
+  const z=raft.g.position.z;RAPIDS.forEach(([a],i)=>{if(!rapidHit[i]&&z>a+2&&z<a+8){rapidHit[i]=1;const ps=raftParts();damage(ps[Math.floor(R()*ps.length)],.22,'Les rapides cognent');}});}
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);makeRTP();});
 window.__c={endNow(){zEnd=1},get cur(){return current},get t(){return time},cxAt,chO,chW,wl,get partsLost(){return partsLost},get scrape(){return scrape},controls,get ents(){return ents},get raft(){return raft},camera,get held(){return held},pax};
 
@@ -825,7 +846,7 @@ Promise.all([RAPIER.init(),new Promise((ok,ko)=>new GLTFLoader().load('debris.js
   const clock=new THREE.Clock();let first=true;
   renderer.setAnimationLoop(()=>{let dt=Math.min(clock.getDelta(),.05);if(paused)dt=0;else if(phase==='end')dt*=.3;
     if(dt>0)step(dt);follow(dt);controls.update();
-    const lvr=raft.body.linvel(),spd=Math.hypot(lvr.x,lvr.z),rk=rapidK(raft.g.position.z+2);shake=Math.max(shake*Math.pow(.02,dt),phase==='flood'?rk*.05:0);
+    const lvr=raft.body.linvel(),spd=Math.hypot(lvr.x,lvr.z),rk=rapidK(raft.g.position.z+2);shake=shake*Math.pow(.02,dt);
     camera.fov+=(52+Math.min(7,spd*2.2)+rk*4-camera.fov)*Math.min(1,dt*2);camera.updateProjectionMatrix();
     audio.update(spd,rk,rain.material.opacity);
     const so=v3.set(rr(-1,1),rr(-1,1),rr(-1,1)).multiplyScalar(shake);camera.position.add(so);
