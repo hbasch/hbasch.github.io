@@ -14,15 +14,15 @@ export function action(p, S, j, mode) {
   if (!S || j.mort) return null; const sol = p.H(j.x, j.z), jy = j.y ?? sol, pres = (o, d) => dist(o, j) < d && Math.abs((o.y ?? p.H(o.x, o.z)) - jy) < 1.7, bout = (q) => Math.hypot(q[0] - j.x, q[2] - j.z);
   const porte = S.objets.find((o) => o.q === j.id), pE = dist(j, p.etabli) < ZONE_E, pM = dist(j, p.centre) < ZONE_M;
   if (porte) {
-    if (pE && porte.t === 'billet') return { a: 'ranimer', o: porte, x: `Partager ton souffle avec ${porte.nom}`, tenir: true };
+    if (pE && porte.t === 'billet') return { a: 'ranimer', o: porte, x: `Ranimer ${porte.nom}`, tenir: true };
     if (pE && porte.t.startsWith('o_')) return { a: 'etabli', o: porte, x: `Poser ${NOMS[porte.t]} sur l'établi` };
     if (pM && porte.t.startsWith('m_')) return { a: 'inserer', o: porte, x: `Installer ${NOMS[porte.t]} dans la machine` };
     if (porte.t === 'echelle') { const q = poseEchelle(p.H, j); if (q) return { a: 'echelle', o: porte, q, x: q.x }; }
     if (porte.t === 'corde') {
-      if (!porte.anc) return jy - sol > 0.5 ? null : { a: 'ancrer', o: porte, x: 'Attacher la corde ici' }; const A = porte.anc, b = [j.x, jy + 2.3, j.z], l = Math.hypot(A[0] - b[0], A[1] - b[1], A[2] - b[2]);
-      if (l < 4) return { a: 'detacher', o: porte, x: 'Détacher la corde', faible: true }; if (l > LONG_CORDE) return { a: 'non', x: `Corde trop courte : ${Math.round(l)} m sur ${LONG_CORDE}`, faible: true }; return libreCorde(p.H, A, b) ? { a: 'tendre', o: porte, b, x: `Tendre la corde (${Math.round(l)} m)` } : { a: 'non', x: 'La corde toucherait le sol. Prends de la hauteur.', faible: true };
+      if (!porte.anc) return jy - sol > 0.5 || p.vide(j.x, j.z) ? null : { a: 'ancrer', o: porte, x: 'Attacher la corde ici' }; const A = porte.anc, b = [j.x, jy + 2.3, j.z], l = Math.hypot(A[0] - b[0], A[1] - b[1], A[2] - b[2]);
+      if (l < 4) return { a: 'detacher', o: porte, x: 'Détacher la corde', faible: true }; if (p.vide(j.x, j.z)) return null; if (l > LONG_CORDE) return { a: 'non', x: `Corde trop courte : ${Math.round(l)} m sur ${LONG_CORDE}`, faible: true }; return libreCorde(p.H, A, b) ? { a: 'tendre', o: porte, b, x: `Tendre la corde (${Math.round(l)} m)` } : { a: 'non', x: 'La corde toucherait le sol. Prends de la hauteur.', faible: true };
     }
-    return { a: 'lacher', o: porte, x: `Lâcher ${porte.t === 'billet' ? `le billet de ${porte.nom}` : NOMS[porte.t]}`, faible: true };
+    if (p.vide(j.x, j.z)) return null; return { a: 'lacher', o: porte, x: `Lâcher ${porte.t === 'billet' ? `le billet de ${porte.nom}` : NOMS[porte.t]}`, faible: true };
   }
   if (pE && paire(S.etabli)) return { a: 'assembler', x: `Assembler ${NOMS[paire(S.etabli)]}`, tenir: true };
   if (pM && mode === 'machine' && S.faits.length === S.besoin.length) return { a: 'demarrer', x: 'Tourner la manivelle ensemble', tenir: true };
@@ -39,13 +39,15 @@ export class Regles {
     Object.assign(this, { p, joueurs, opts, diffuser, prive, finir }); const h = hasard(p.graine ^ 0x51ed), hum = this.humains(); this.s = 0; this.n = 1;
     const nb = opts.mode === 'machine' ? [0, 2, 3, 3, 3, 4, 4][hum.length] : 0, mods = Object.keys(RECETTES).sort(() => h() - 0.5).slice(0, nb), lieux = p.reperes.filter((o) => !['machine', 'etabli'].includes(o.cle)).sort(() => h() - 0.5);
     const obj = [], mettre = (t, x, z, ou) => obj.push({ i: this.n++, t, x: +x.toFixed(2), z: +z.toFixed(2), q: null, ...(ou ? { ou } : {}) }), autour = (L, r0, r1) => { for (let e = 0; e < 90; e++) { const a = h() * 6.28, r = r0 + h() * (r1 - r0) + e * 0.03, x = L.x + Math.cos(a) * r, z = L.z + Math.sin(a) * r; if (degage(p, x, z, 0.6) && !p.zone(x, z) && p.cables.every((c) => Math.hypot(c.a[0] - x, c.a[2] - z) > 3 && Math.hypot(c.b[0] - x, c.b[2] - z) > 3)) return [x, z]; } return [L.x + r0, L.z]; };
-    const tables = p.plateaux.filter((q) => q.rampe === null).sort(() => h() - 0.5), fonds = p.ravins.slice().sort(() => h() - 0.5); let nT = 0, nF = 0, nL = 0;
-    mods.flatMap((m) => RECETTES[m]).map((t) => [h(), t]).sort((a, b) => a[0] - b[0]).forEach(([, t], k) => { // une pièce sur trois en haut d'une table rocheuse, une sur trois au fond d'un ravin
-      if (k % 3 === 0 && tables[nT]) { const q = tables[nT++]; for (let e = 0; e < 40; e++) { const a = h() * 6.28, r = h() * q.r * 0.6, x = q.x + Math.cos(a) * r, z = q.z + Math.sin(a) * r; if (degage(p, x, z, 0.7) && p.cables.every((c) => Math.hypot(c.a[0] - x, c.a[2] - z) > 2.4)) return mettre(t, x, z, 'falaise'); } return mettre(t, q.x, q.z, 'falaise'); }
-      if (k % 3 === 1 && fonds[nF]) { const q = fonds[nF++], u = (h() - 0.5) * q.l * 0.35, v = -0.9 * Math.sin(u * 0.3 + q.f); return mettre(t, q.x + q.c * u - q.s * v, q.z + q.s * u + q.c * v, 'ravin'); }
-      mettre(t, ...autour(lieux[nL++ % lieux.length], lieux[(nL - 1) % lieux.length].r + 1.6, lieux[(nL - 1) % lieux.length].r + 4.2)); });
-    for (const t of ['echelle', 'echelle', 'corde']) mettre(t, ...autour(p.etabli, 4.2, 6.5)); for (const q of p.ravins) if (q.chemin) { const [a, b] = q.chemin, l = Math.hypot(b.x - a.x, b.z - a.z), k = -7.5; mettre('echelle', ...autour({ x: q.x + (b.x - a.x) / l * k, z: q.z + (b.z - a.z) / l * k }, 0.2, 2)); } mettre('corde', ...autour(lieux[nL % lieux.length], lieux[nL % lieux.length].r + 2, lieux[nL % lieux.length].r + 4)); mettre('corde', ...autour(lieux[(nL + 1) % lieux.length], lieux[(nL + 1) % lieux.length].r + 2, lieux[(nL + 1) % lieux.length].r + 4));
-    this.S = { objets: obj, struct: [], etabli: [], faits: [], reveils: [], besoin: mods, bocaux: [], bulles: departs(p, 26, 0x77, 12, RAYON - 6).map(([x, z]) => ({ x, z, la: true, t: 0 })) };
+    const libreIci = (x, z) => degage(p, x, z, 0.6) && p.cables.every((c) => Math.hypot(c.a[0] - x, c.a[2] - z) > 2.6 && Math.hypot(c.b[0] - x, c.b[2] - z) > 2.6), sur = (q, r) => { for (let e = 0; e < 90; e++) { const a = h() * 6.28, d = Math.sqrt(h()) * r, x = q.x + Math.cos(a) * d, z = q.z + Math.sin(a) * d; if (libreIci(x, z)) return [x, z]; } return null; };
+    const tables = p.plateaux.slice().sort(() => h() - 0.5), seuls = p.ilots.filter((q) => q.seul && !p.vide(q.x, q.z)).sort(() => h() - 0.5); let nT = 0, nS = 0, nL = 0;
+    mods.flatMap((m) => RECETTES[m]).map((t) => [h(), t]).sort((a, b) => a[0] - b[0]).forEach(([, t], k) => { // une pièce sur trois en haut d'un rocher, une sur trois sur un îlot perdu, une sur trois près d'un lieu
+      if (k % 3 === 0) for (; nT < tables.length;) { const q = tables[nT++], c = sur(q, q.r * 0.55); if (c) return mettre(t, ...c, 'falaise'); }
+      if (k % 3 === 1) for (; nS < seuls.length;) { const c = sur(seuls[nS++], 6); if (c) return mettre(t, ...c, 'ilot'); }
+      const L = lieux[nL++ % lieux.length]; mettre(t, ...autour(L, L.r + 1.6, L.r + 4.2)); });
+    // du matériel partout : deux ou trois outils par îlot
+    for (const t of ['echelle', 'echelle', 'echelle', 'corde', 'corde']) mettre(t, ...autour(p.etabli, 4.2, 8)); p.ilots.slice(1).forEach((q, k) => { for (const t of k % 2 ? ['echelle', 'corde'] : ['corde', 'echelle', 'echelle']) { const c = sur(q, q.lieu ? q.lieu.r + 7 : 7); if (c) mettre(t, ...c); } });
+    this.S = { objets: obj, struct: p.poses.map((q) => ({ i: this.n++, m: 'pont', a: q.a.map((v) => +v.toFixed(2)), b: q.b.map((v) => +v.toFixed(2)) })), etabli: [], faits: [], reveils: [], besoin: mods, bocaux: [], bulles: departs(p, 26, 0x77, 12, RAYON - 6).map(([x, z]) => ({ x, z, la: true, t: 0 })) };
     this.trav = { e: 0, m: 0 }; this.envoi = {}; this.voix = []; this.proch = { voleur: entre(30, 50), oreilles: entre(35, 55), bernard: entre(14, 22), coup: 0 };
     if (opts.controleur) { const l = p.reperes.slice(1).sort((a, b) => Math.min(...joueurs.map((j) => dist(j, b))) - Math.min(...joueurs.map((j) => dist(j, a))))[0], [x, z] = this.libre(l.x, l.z, l.r + 2); this.c = { x, z, cap: 0, e: 0, t: 0, dort: 60, but: null }; }
     if (opts.traitre && hum.length >= 3) { this.traitre = hum[Math.floor(Math.random() * hum.length)]; prive(this.traitre.id, { t: 'role' }); }
@@ -59,6 +61,8 @@ export class Regles {
     const c = this.c; if (!c || c.dort > 0 || (j && (j.silence || 0) > this.s)) return; if (j) { j.bruyant = this.s; if (r >= 8) Object.assign(j, { bx: x, bz: z, bt: this.s }); } const d = Math.hypot(x - c.x, z - c.z); if (d > r) return;
     if (c.e === 1 && d > Math.hypot(c.but.x - c.x, c.but.z - c.z) * 1.4 + 2) return; const er = d * 0.1, a = Math.random() * 6.28; c.but = { x: x + Math.cos(a) * er, z: z + Math.sin(a) * er }; c.e = 1; c.t = this.s + 18;
   }
+  // tomber dans un gouffre : à plusieurs on part en fumée, seul on perd un souffle et on remonte une fois
+  chute(j, x, z) { if (j.mort || this.s < (j.graceC || 0)) return; if (Number.isFinite(x) && Number.isFinite(z) && !this.p.vide(x, z)) j.sur = [x, z]; else j.sur = this.libre(j.x, j.z, 3); j.graceC = this.s + 1.5; j.x = j.sur[0]; j.z = j.sur[1]; j.y = this.p.H(j.x, j.z); if (j === this.traitre || this.humains().length === 1 && !j.troue) { if (j !== this.traitre) j.troue = true; j.grace = this.s + 5; this.diffuser({ t: 'repeche', id: j.id, x: j.x, z: j.z }); } else this.tuer(j, true); }
   bond(j) { if (!j.mort) this.bruit(j.x, j.z, 8, j); }
   cri(j, n) { if (!j.mort) this.bruit(j.x, j.z, 24, j); }
   agir(j, debut) {
@@ -74,9 +78,9 @@ export class Regles {
     if (A.a === 'assembler' || A.a === 'ranimer') j.tient = 'e'; if (A.a === 'demarrer') j.tient = 'm'; if (A.a === 'reveiller') { j.tient = 'r'; j.lieu = A.l.cle; }
     this.publier();
   }
-  poser(j) { const o = this.S.objets.find((x) => x.q === j.id); j.porte = null; if (o) { o.q = null; delete o.anc; delete o.ou; o.x = +(j.x - Math.sin(j.cap) * 0.9).toFixed(2); o.z = +(j.z - Math.cos(j.cap) * 0.9).toFixed(2); if (!degage(this.p, o.x, o.z, 0.2) || Math.abs(this.p.H(o.x, o.z) - this.p.H(j.x, j.z)) > 0.8) [o.x, o.z] = [+j.x.toFixed(2), +j.z.toFixed(2)]; } }
+  poser(j) { const o = this.S.objets.find((x) => x.q === j.id); j.porte = null; if (o) { o.q = null; delete o.anc; delete o.ou; o.x = +(j.x - Math.sin(j.cap) * 0.9).toFixed(2); o.z = +(j.z - Math.cos(j.cap) * 0.9).toFixed(2); if (!degage(this.p, o.x, o.z, 0.2) || Math.abs(this.p.H(o.x, o.z) - this.p.H(j.x, j.z)) > 0.8 || this.p.vide(o.x, o.z)) [o.x, o.z] = [+j.x.toFixed(2), +j.z.toFixed(2)]; if (this.p.vide(o.x, o.z)) { const [x, z] = j.sur ?? this.libre(j.x, j.z, 2); o.x = +x.toFixed(2); o.z = +z.toFixed(2); } } }
   parti(j) { this.poser(j); this.S.objets = this.S.objets.filter((o) => !(o.t === 'billet' && o.de === j.id)); this.publier(); }
-  tuer(j) { this.poser(j); j.mort = true; j.tient = null; j.morts = (j.morts || 0) + 1; this.S.objets.push({ i: this.n++, t: 'billet', x: +j.x.toFixed(2), z: +j.z.toFixed(2), q: null, de: j.id, nom: j.nom }); this.diffuser({ t: 'mort', id: j.id }); this.publier(); }
+  tuer(j, chute) { this.poser(j); j.mort = true; j.tient = null; j.morts = (j.morts || 0) + 1; this.S.objets.push({ i: this.n++, t: 'billet', x: +j.x.toFixed(2), z: +j.z.toFixed(2), q: null, de: j.id, nom: j.nom }); this.diffuser({ t: 'mort', id: j.id, chute: !!chute }); this.publier(); }
   bocal(j, son) { if (j.mort || !(j.bocaux ??= 1)) return; j.bocaux--; this.S.bocaux.push({ i: this.n++, x: +j.x.toFixed(2), z: +j.z.toFixed(2), q: j.id, a: j.i, son, depuis: this.s }); this.publier(); }
   ouvrir(b) { this.S.bocaux = this.S.bocaux.filter((x) => x !== b); this.diffuser({ t: 'ouvre', x: b.x, z: b.z, son: b.son, a: b.a, q: b.q }); this.bruit(b.x, b.z, 40); this.publier(); }
   ouvrirLeMien(j) { const b = this.S.bocaux.find((x) => x.q === j.id); if (b) this.ouvrir(b); }
@@ -113,11 +117,11 @@ export class Regles {
     if (c.e < 2 && c.but) {
       const v = c.e === 1 ? 2.7 : 1.2, dx = c.but.x - c.x, dz = c.but.z - c.z, d = Math.hypot(dx, dz) || 1; let vx = dx / d, vz = dz / d;
       for (const o of this.p.obstacles) { const a = c.x - o.x, b = c.z - o.z, q = Math.hypot(a, b) || 1, r = o.r + 0.6; if (q < r + 0.5 && vx * a + vz * b < 0) { const cote = c.contourne === o ? c.sens : (c.sens = -b * vx + a * vz >= 0 ? 1 : -1); c.contourne = o; vx = -b / q * cote + a / q * 0.15; vz = a / q * cote + b / q * 0.15; if (Math.hypot(c.but.x - o.x, c.but.z - o.z) < r + 0.3) { c.but.x = c.x; c.but.z = c.z; } } }
-      const H = this.p.H, pasS = (a, b) => H(c.x + a, c.z + b) - H(c.x, c.z), L = Math.max(0.35, v * dt); if (pasS(vx * L, vz * L) > 0.2 + L * 0.9) { if (c.e === 1) { c.e = 2; c.t = s + 4; } c.but = null; return; } // falaise : il renonce
+      const H = this.p.HC, pasS = (a, b) => H(c.x + a, c.z + b) - H(c.x, c.z), L = Math.max(0.35, v * dt); if (pasS(vx * L, vz * L) > 0.2 + L * 0.9) { if (c.e === 1) { c.e = 2; c.t = s + 4; } c.but = null; return; } // falaise : il renonce
       c.x += vx * v * dt; c.z += vz * v * dt; for (const o of this.p.obstacles) { const a = c.x - o.x, b = c.z - o.z, q = Math.hypot(a, b) || 1, r = o.r + 0.5; if (q < r) { c.x = o.x + a / q * r; c.z = o.z + b / q * r; } }
       const w = Math.atan2(-vx, -vz); let e = (w - c.cap) % 6.2832; if (e > Math.PI) e -= 6.2832; if (e < -Math.PI) e += 6.2832; c.cap += e * Math.min(1, dt * 5);
     }
     // il ne voit rien : à côté de lui, est en danger celui qui fait du bruit, ou qui est resté là où il a appelé
-    const v = cibles.find((j) => dist(j, c) < 1.25 && Math.abs((j.y ?? this.p.H(j.x, j.z)) - this.p.H(c.x, c.z)) < 2.2 && (j.grace || 0) < s && (j.silence || 0) < s && (s - (j.bruyant ?? -9) < 0.6 || c.e === 1 && s - (j.bt ?? -99) < 14 && Math.hypot(j.x - j.bx, j.z - j.bz) < 1.5 || j.bouge === 3 && dist(j, c) < 0.9)); if (v && (v.y ?? 0) - this.p.H(c.x, c.z) > 0.45) { if (c.e !== 2) { c.e = 2; c.but = null; c.t = s + 4; } } else if (v) { c.e = 2; c.but = null; c.t = s + 4; if (v.troue) this.tuer(v); else { v.troue = true; v.grace = s + 12; c.dort = 9; this.diffuser({ t: 'troue', id: v.id }); } } // premier coup de pince : un avertissement
+    const v = cibles.find((j) => dist(j, c) < 1.25 && Math.abs((j.y ?? this.p.H(j.x, j.z)) - this.p.HC(c.x, c.z)) < 2.2 && (j.grace || 0) < s && (j.silence || 0) < s && (s - (j.bruyant ?? -9) < 0.6 || c.e === 1 && s - (j.bt ?? -99) < 14 && Math.hypot(j.x - j.bx, j.z - j.bz) < 1.5 || j.bouge === 3 && dist(j, c) < 0.9)); if (v && (v.y ?? 0) - this.p.HC(c.x, c.z) > 0.45) { if (c.e !== 2) { c.e = 2; c.but = null; c.t = s + 4; } } else if (v) { c.e = 2; c.but = null; c.t = s + 4; if (v.troue) this.tuer(v); else { v.troue = true; v.grace = s + 12; c.dort = 9; this.diffuser({ t: 'troue', id: v.id }); } } // premier coup de pince : un avertissement
   }
 }

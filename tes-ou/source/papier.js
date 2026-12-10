@@ -1,6 +1,6 @@
 // Version téléphone : un théâtre de papier. Chaque objet est une carte imprimée à partir du modèle Blender.
 import * as THREE from 'three';
-import { U, COMMUN, DESSIN, TAILLE, nuee, TOUFFE, carteSol, guirlandes, LUM, halos, M_FEUILLE, palette, lueur, SOL_V, RELIEF, poserRelief, grille, corde } from './rendu.js'; export { aube, echelle, corde } from './rendu.js'; import { L } from './langue.js';
+import { U, COMMUN, DESSIN, TAILLE, nuee, TOUFFE, carteSol, guirlandes, LUM, halos, M_FEUILLE, palette, lueur, SOL_V, RELIEF, poserRelief, grille, corde, pont } from './rendu.js'; export { aube, echelle, corde, pont, grappin, cible } from './rendu.js'; import { L } from './langue.js';
 import { RAYON } from './plan.js';
 const FICHES = {}, chargees = {}; let lieuCourant; const COUL = ['#e4472f', '#2e6fd0', '#f0b429', '#2c9a68', '#9450b8', '#ee7fa8'];
 const V_COL = (c) => Math.max(0, COUL.indexOf(c));
@@ -23,18 +23,18 @@ void main(){vec4 t=lire(vU);if(t.a<.5)discard;vec3 b=pow(t.rgb,vec3(2.2));vec3 v
 const M_CARTE = new THREE.ShaderMaterial({ uniforms: UC, side: THREE.DoubleSide, vertexShader: CARTE_V, fragmentShader: CARTE_F });
 const M_FANT = new THREE.ShaderMaterial({ uniforms: UC, side: THREE.DoubleSide, vertexShader: CARTE_V, fragmentShader: CARTE_F.replace('if(t.a<.5)discard;', 'if(t.a<.5||trame(.5)<.5)discard;t.rgb=mix(t.rgb,vec3(.85,.92,1.),.75);') });
 const EAU_V = `varying vec3 vP; void main(){vec4 p=modelMatrix*vec4(position,1.);vP=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`;
-const M_SOLP = new THREE.ShaderMaterial({ uniforms: U, vertexShader: SOL_V, fragmentShader: COMMUN + DESSIN + CALQUE + /* glsl */`varying vec3 vP,vN; uniform sampler2D uCarte;
+const M_SOLP = new THREE.ShaderMaterial({ uniforms: U, vertexShader: SOL_V, fragmentShader: COMMUN + DESSIN + CALQUE + /* glsl */`varying vec3 vP,vN; varying float vF; uniform sampler2D uCarte;
 void main(){vec3 v=vP-cameraPosition;float d=length(v);v/=d;vec2 q=vP.xz;vec3 m=texture2D(uCarte,q/${TAILLE.toFixed(1)}+.5).rgb;vec3 mo=texture2D(uCarte,(q+vec2(.22,-.22))/${TAILLE.toFixed(1)}+.5).rgb;
 float on=(bruit(q*1.1)-.5)*.22,fi=bruit(q*vec2(38.,9.))*.5+bruit(q*vec2(7.,31.))*.5;float e=m.r+on;vec3 ve=mix(uSC[0],uSC[1],step(.52,bruit(q*.33)));ve=mix(ve,uSC[2],step(.74,bruit(q*.27+20.)));
 vec3 kr=uSC[3]*1.1;vec2 g=fract(q*1.5)-.5;kr=mix(kr,uSC[4],step(length(g+vec2(alea(floor(q*1.5))-.5)*.5),.2));
-vec3 b=mix(ve*(1.-.25*smoothstep(.36,.5,mo.r+on)),kr,step(.5,e));b=mix(b,vec3(.92),step(.45,e)*step(e,.5));vec3 no=normalize(vN);float rai=(1.-no.y)*2.1+on*.5;float ba=vP.y*1.3+bruit(q*.35)*2.2;vec3 ro=mix(uSC[3],uOmbre*.8,.42)*(mod(floor(ba),2.)<.5?1.15:.85);ro=mix(ro,vec3(.9),smoothstep(.05,.02,min(fract(ba),1.-fract(ba)))*.5);b=mix(b,ro,step(.5,rai));b=mix(b,vec3(.95),smoothstep(.08,.05,abs(rai-.5)));b*=.45+.55*smoothstep(-5.,-.8,vP.y);b*=.9+.16*fi;vec3 c=b*(.84+.16*step(.0,dot(no,uSol)))*(vec3(.80,.82,.9)+uChaud*.2+lampes(vP,vec3(0.,1.,0.),1.)*.3)*mix(.55,1.,step(.72,m.g));c=mix(c,brume(v),calque(vP,d));c=mix(c,uOmbre*.16+c*.3,(1.-smoothstep(-4.2,-.6,vP.y))*.55);gl_FragColor=vec4(c,1.);
+vec3 b=mix(ve*(1.-.25*smoothstep(.36,.5,mo.r+on)),kr,step(.5,e));b=mix(b,vec3(.92),step(.45,e)*step(e,.5));vec3 no=normalize(vN);float rai=(1.-no.y)*2.1+on*.5;float ba=vP.y*1.3+bruit(q*.35)*2.2;vec3 ro=mix(uSC[3],uOmbre*.8,.42)*(mod(floor(ba),2.)<.5?1.15:.85);ro=mix(ro,vec3(.9),smoothstep(.05,.02,min(fract(ba),1.-fract(ba)))*.5);b=mix(b,ro,step(.5,rai));b=mix(b,vec3(.95),smoothstep(.08,.05,abs(rai-.5)));b*=.6+.4*smoothstep(9.,1.,vF);b*=.9+.16*fi;vec3 c=b*(.84+.16*step(.0,dot(no,uSol)))*(vec3(.80,.82,.9)+uChaud*.2+lampes(vP,vec3(0.,1.,0.),1.)*.3)*mix(.55,1.,step(.72,m.g));c=enfume(c,vP,v,vF,d);c=mix(c,brume(v),calque(vP,d));gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }` });
 const M_CIELP = new THREE.ShaderMaterial({ uniforms: U, side: THREE.BackSide, depthWrite: false, vertexShader: `varying vec3 vD; void main(){vD=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}`, fragmentShader: COMMUN + DESSIN + CALQUE + `varying vec3 vD; void main(){vec3 d=normalize(vD);vec3 c=papier(d);c*=.96+.06*bruit(d.xy*160.);gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }` });
 const M_HERBEP = new THREE.ShaderMaterial({ uniforms: { ...U, uS: { value: 18 } }, side: THREE.DoubleSide, vertexShader: COMMUN + RELIEF + /* glsl */`attribute vec4 aO; uniform sampler2D uCarte; uniform float uS; varying vec3 vC; varying vec3 vP;
-void main(){vec2 w=cameraPosition.xz+mod(aO.xy-cameraPosition.xz+uS*.5,uS)-uS*.5;vec3 m=texture2D(uCarte,w/${TAILLE.toFixed(1)}+.5).rgb;float h=.45*(1.-step(.16,m.r))*step(.7,m.g)*(.6+.6*aO.w);float hy=haut(w);if(abs(haut(w+vec2(.45,0.))-hy)+abs(haut(w+vec2(0.,.45))-hy)>.38)h=0.;if(h<.05)w+=vec2(0.,900.);float a=aO.z*6.28,c=cos(a),s=sin(a);vec3 p=position*vec3(2.2,h,2.2);p.xz=mat2(c,s,-s,c)*p.xz;p.x+=.03*sin(uT*1.4+w.x)*position.y;vP=vec3(w.x,hy,w.y)+p;vC=mix(uSC[0]*.75,uSC[1]*1.1,aO.w);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+void main(){vec2 w=cameraPosition.xz+mod(aO.xy-cameraPosition.xz+uS*.5,uS)-uS*.5;vec3 m=texture2D(uCarte,w/${TAILLE.toFixed(1)}+.5).rgb;float h=.45*(1.-step(.16,m.r))*step(.7,m.g)*(.6+.6*aO.w);vec2 h2=haut2(w);float hy=h2.x;if(h2.y-h2.x>.5||abs(haut(w+vec2(.45,0.))-hy)+abs(haut(w+vec2(0.,.45))-hy)>.38)h=0.;if(h<.05)w+=vec2(0.,900.);float a=aO.z*6.28,c=cos(a),s=sin(a);vec3 p=position*vec3(2.2,h,2.2);p.xz=mat2(c,s,-s,c)*p.xz;p.x+=.03*sin(uT*1.4+w.x)*position.y;vP=vec3(w.x,hy,w.y)+p;vC=mix(uSC[0]*.75,uSC[1]*1.1,aO.w);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
   fragmentShader: COMMUN + DESSIN + CALQUE + `varying vec3 vC,vP; void main(){vec3 v=vP-cameraPosition;float d=length(v);gl_FragColor=vec4(mix(vC*1.0,brume(v/d),calque(vP,d)),1.);
 #include <colorspace_fragment>
 }` });
@@ -47,9 +47,9 @@ class Cartes { // toutes les cartes d'un lieu en un seul affichage : très lége
   changer(i, nom, e = 1, rot = -99) { const f = FICHES[nom]; this.R.setXYZW(i, ...f.r); this.D.setXYZ(i, f.w * e, f.h * e, rot); this.R.needsUpdate = this.D.needsUpdate = true; }
 }
 export function construire(p, { cloture = true } = {}) {
-  const monde = new THREE.Group(), K = new Cartes(1500), anims = [], lum = [], hl = [], ab = p.monde === 'abysse', w = { monde }; palette(p.monde || 'foire'); U.uCarte.value?.dispose(); U.uCarte.value = carteSol(p); poserRelief(p); const H = p.H ?? (() => 0);
+  const monde = new THREE.Group(), K = new Cartes(1500), anims = [], lum = [], hl = [], ab = p.monde === 'abysse', w = { monde }; palette(p.monde || 'foire'); U.uCarte.value?.dispose(); U.uCarte.value = carteSol(p); poserRelief(p); const H = p.HC ?? p.H ?? (() => 0);
   const ciel = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 20), M_CIELP); ciel.frustumCulled = false; ciel.renderOrder = -1;
-  monde.add(ciel, grille(M_SOLP, 150), K.mesh, nuee(TOUFFE, M_HERBEP, 800, 18), nuee(ab ? new THREE.IcosahedronGeometry(0.07, 1) : new THREE.PlaneGeometry(0.14, 0.09), M_FEUILLE, 36)); if (!ab) monde.add(guirlandes(p, true));
+  const pres = grille(M_SOLP, 150), large = grille(M_SOLP, 200, 1.2); large.visible = false; w.clair = () => { pres.visible = false; large.visible = true; }; monde.add(ciel, pres, large, K.mesh, nuee(TOUFFE, M_HERBEP, 800, 18), nuee(ab ? new THREE.IcosahedronGeometry(0.07, 1) : new THREE.PlaneGeometry(0.14, 0.09), M_FEUILLE, 36)); if (!ab) monde.add(guirlandes(p, true));
   for (const o of [...p.reperes, ...p.decors]) {
     const cle = o.cle || o.type, v = Math.floor((o.teinte || 0) * 3), e = ['arbre', 'corail', 'algues'].includes(cle) ? 0.95 + (o.teinte * 7 % 1) * 0.5 : 1; let nom = { tente: 'tente' + v, stand: 'stand' + v, arbre: 'arbre' + v, manege: 'manege_0', roue: 'roue_0', fontaine: 'fontaine_0', corail: 'corail' + v, source: 'source_0', machine: 'machine_0' }[cle] || cle;
     if (cle === 'etang') { const f = FICHES.etang, g = new THREE.PlaneGeometry(f.w, f.h).rotateX(-Math.PI / 2), m = new THREE.Mesh(g, M_PLAT); const uv = g.attributes.uv; for (let i = 0; i < 4; i++) uv.setXY(i, f.r[0] + uv.getX(i) * f.r[2], f.r[1] + (1 - uv.getY(i)) * f.r[3]); m.position.set(o.x, 0.05 + (o.y0 || 0), o.z); monde.add(m); for (let i = 0; i < 9; i++) { const a = i * 0.698 + 0.3; K.ajouter('roseaux', o.x + Math.cos(a) * 5, o.y0 || 0, o.z + Math.sin(a) * 5, 0.8 + (i % 3) * 0.2); } continue; }
@@ -57,7 +57,7 @@ export function construire(p, { cloture = true } = {}) {
     const c = Math.cos(o.rot), s = Math.sin(o.rot); for (const [x, y, z, r, k, f, h] of LUM[cle] || []) { const q = new THREE.Color(k), a = [o.x + x * c + z * s, y + (o.y0 || 0), o.z - x * s + z * c]; lum.push({ p: new THREE.Vector3(...a), r, c: new THREE.Vector3(q.r, q.g, q.b).multiplyScalar(f * 1.5) }); if (h && (cle === 'lampe' || cle === 'meduse')) hl.push([o.x, (o.y0 || 0) + (cle === 'lampe' ? 3.5 : 2.8), o.z, h, k]); }
   }
   for (const q of p.panneaux || []) { const i = K.ajouter('panneau', q.x, q.y0 || 0, q.z); const t = new THREE.Sprite(new THREE.SpriteMaterial({ map: etiquette(L(q.nom), '#7a4a35') })); t.scale.set(1.35, 0.3375, 1); t.renderOrder = 3; t.visible = false; monde.add(t); (w.fleches ||= []).push({ i, t, q }); }
-  for (const c of p.cables || []) monde.add(corde(c.a, c.b, '#e0402f'));
+  for (const c of p.cables || []) monde.add(corde(c.a, c.b, '#e0402f')); for (const q of p.ponts || []) monde.add(pont(q.a, q.b, q.l));
   const pousses = []; w.planter = (nom, x, z, e, quand = 0, f = {}) => { if (K.g.instanceCount > 1480) return; const v = Math.floor((f.teinte ?? Math.random()) * 3), n = ['arbre', 'corail'].includes(nom) ? nom + v : nom; pousses.push({ i: K.ajouter(n, x, H(x, z), z, 0.001), n, e, t: U.uT.value + quand }); };
   if (cloture) { const R = RAYON + 0.5, n = Math.ceil(2 * Math.PI * R / (ab ? 3.4 : 3.02)); for (let i = 0; i < n; i++) { const a = i / n * 6.2832; K.ajouter(ab ? 'falaise' : 'cloture', Math.cos(a) * R, H(Math.cos(a) * R, Math.sin(a) * R), Math.sin(a) * R, 1, -a - Math.PI / 2); } }
   if (hl.length) monde.add(halos(hl)); let der = -1, tic = 0; const ba = ab ? Array.from({ length: 10 }, () => K.ajouter('poisson', 0, -9, 0)) : [];

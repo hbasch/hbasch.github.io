@@ -1,34 +1,47 @@
 // Le terrain : collines, falaises, ravins ; et ce qu'on y pose (échelles, cordes). Même calcul chez tous les joueurs.
 const lisse = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, hyp = Math.hypot;
 export const PAS = 0.5; // une hauteur tous les 50 cm
+export const FOND = 30; // profondeur des gouffres
+// Le charbon a été creusé partout : il reste des îlots de roche, séparés par des gouffres que la fumée remplit.
 export function relief(p, h, R) {
-  const { reperes, allees, centre, etabli } = p, lieux = reperes.filter((o) => o !== centre && o !== etabli), loinC = (x, z, m) => hyp(x, z) > m, segs = allees.map(([a, b]) => [a.x, a.z, b.x, b.z]);
+  const { reperes, allees, centre, etabli } = p, lieux = reperes.filter((o) => o !== centre && o !== etabli), segs = allees.map(([a, b]) => [a.x, a.z, b.x, b.z]);
   const dAllee = (x, z) => Math.min(...segs.map(([ax, az, bx, bz]) => { const dx = bx - ax, dz = bz - az, k = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); return hyp(x - ax - dx * k, z - az - dz * k); }));
-  const phi = [h() * 6, h() * 6, h() * 6, h() * 6], plateaux = [], ravins = [];
-  // deux ou trois lieux lointains perchés, une rampe côté chemin
-  for (const [a, b] of allees.slice(4, 7)) plateaux.push({ x: b.x, z: b.z, r: b.r + 7.5, h: 3.6 + h() * 0.8, rampe: Math.atan2(a.z - b.z, a.x - b.x), f: h() * 6, lieu: b });
-  // tables rocheuses sans rampe : échelle, corde, ou copains
-  const H4 = [3.4, 2.0, 4.2, 3.2, 2.0, 3.8]; for (let k = 0, e = 0; k < H4.length && e < 1500; e++) { const a = h() * 6.28, d = 30 + Math.sqrt(h()) * (R - 46), x = Math.cos(a) * d, z = Math.sin(a) * d, r = 5.5 + h() * 3.5; if (lieux.every((o) => hyp(o.x - x, o.z - z) > o.r + r + 9) && plateaux.every((q) => hyp(q.x - x, q.z - z) > q.r + r + 14) && dAllee(x, z) > r + 3.5 && hyp(etabli.x - x, etabli.z - z) > r + 10) { plateaux.push({ x, z, r, h: H4[k], rampe: null, f: h() * 6 }); k++; } }
-  // ravins : trois coupent un chemin, trois sont dans la nature
-  const ravin = (x, z, ang, l, w) => { const q = { x, z, ang, l, w, p: 4.6, f: h() * 6, c: Math.cos(ang), s: Math.sin(ang) }; for (let u = -l / 2; u <= l / 2; u += 3) { const X = x + q.c * u, Z = z + q.s * u; if (!loinC(X, Z, 27) || hyp(X, Z) > R - 7 || lieux.some((o) => hyp(o.x - X, o.z - Z) < o.r + 6.5) || plateaux.some((o) => hyp(o.x - X, o.z - Z) < o.r + (o.rampe === null ? 5 : 16)) || ravins.some((o) => { const du = (X - o.x) * o.c + (Z - o.z) * o.s, dv = -(X - o.x) * o.s + (Z - o.z) * o.c; return Math.abs(du) < o.l / 2 + 6 && Math.abs(dv) < 12; })) return false; } ravins.push(q); return true; };
-  const melange = allees.slice(0, 9).map((a) => [h(), a]).sort((a, b) => a[0] - b[0]).map((a) => a[1]); for (const [a, b] of melange) { if (ravins.length >= 3) break; for (let e = 0; e < 14; e++) { const k = 0.42 + h() * 0.2, dir = Math.atan2(b.z - a.z, b.x - a.x); if (ravin(a.x + (b.x - a.x) * k, a.z + (b.z - a.z) * k, dir + 1.57 + (h() - 0.5) * 0.5, 30 + h() * 10, 4 + h() * 0.8)) { ravins.at(-1).chemin = [a, b]; break; } } }
-  for (let e = 0; ravins.length < 6 && e < 500; e++) { const a = h() * 6.28, d = 40 + h() * (R - 60); ravin(Math.cos(a) * d, Math.sin(a) * d, h() * 3.14, 28 + h() * 16, 4 + h() * 1.2); }
-  const colline = (x, z) => 0.75 * Math.sin(x * 0.052 + phi[0]) * Math.cos(z * 0.047 + phi[1]) + 0.45 * Math.sin(x * 0.11 + z * 0.06 + phi[2]) + 0.3 * Math.sin(z * 0.13 - x * 0.05 + phi[3]);
-  const plats = [{ o: centre, r: 24, v: 0 }, { o: etabli, r: 5, v: 0 }, ...lieux.map((o) => ({ o, r: o.r + 2.5, v: colline(o.x, o.z) }))];
+  const phi = Array.from({ length: 10 }, () => h() * 6.28);
+  // un îlot par lieu, et d'autres entre eux
+  const ilots = [{ x: 0, z: 0, r: 13, v: 0, lieu: centre }, ...lieux.map((o, i) => ({ x: o.x, z: o.z, r: o.r * 0.6, v: i < 4 ? h() * 2.5 : 1 + h() * 5, lieu: o }))];
+  // moins de gouffres, mais de vrais : un lieu lointain sur deux est sur la même terre que celui qui y mène
+  ilots.forEach((q, i) => { q.g = i; }); allees.filter(([a, b]) => a !== centre && b !== centre && b !== etabli).forEach(([a, b], i) => { if (i % 2 === 0) ilots.find((q) => q.lieu === b).g = ilots.find((q) => q.lieu === a).g; });
+  for (let k = 0, e = 0; k < 9 && e < 3000; e++) { const a = h() * 6.28, d = 48 + Math.sqrt(h()) * (R - 56), x = Math.cos(a) * d, z = Math.sin(a) * d; if (ilots.every((q) => hyp(q.x - x, q.z - z) > (q.lieu ? 24 + q.r : 25))) { const t = h() * 6.5; if (k < 5) ilots.push({ x, z, r: 1 + h() * 2, v: t, g: 100 + k, seul: true }); else { let m = null; for (const q of ilots) if (q.lieu && q.lieu !== centre && (!m || hyp(q.x - x, q.z - z) < hyp(m.x - x, m.z - z))) m = q; ilots.push({ x, z, r: 2, v: t * 0.6, g: m.g }); }; k++; } }
+  const tord = (x, z) => [x + 3.4 * Math.sin(z * 0.09 + phi[4]) + 1.5 * Math.sin(z * 0.23 + x * 0.1 + phi[5]), z + 3.4 * Math.sin(x * 0.085 + phi[6]) + 1.5 * Math.sin(x * 0.21 - z * 0.08 + phi[7])];
+  // distance au bord d'îlot le plus proche, et hauteur moyenne alentour
+  const voisins = (x, z) => { const c = hyp(x, z), f = lisse(24, 34, c), [X, Z] = tord(x, z); x += (X - x) * f; z += (Z - z) * f; let a = 1e9, b = 1e9, g = -1, v = 0, w = 0; for (const q of ilots) { q.d = hyp(q.x - x, q.z - z) - q.r; if (q.d < a) { a = q.d; g = q.g; } } for (const q of ilots) if (q.g !== g && q.d < b) b = q.d; for (const q of ilots) if (q.d < a + 26) { const k = Math.exp((a - q.d) / 4.5); v += q.v * k; w += k; } return [(b - a) / 2, v / w]; };
+  // là où un chemin traverse un gouffre, le passage est étroit
+  const passages = []; for (const [a, b] of allees) { if (b === etabli) continue; const l = hyp(b.x - a.x, b.z - a.z); let dans = false, m = null; for (let u = a.r + 2; u < l - b.r - 2; u += 0.5) { const x = a.x + (b.x - a.x) * u / l, z = a.z + (b.z - a.z) * u / l, e = voisins(x, z)[0]; if (e < 2.2) { if (!dans || e < m.e) m = { x, z, e, dir: [(b.x - a.x) / l, (b.z - a.z) / l], a, b }; dans = true; } else if (dans) { passages.push(m); dans = false; } } }
+  const large = (x, z) => { let w = 9 + 3 * Math.sin(x * 0.045 + phi[8]) * Math.cos(z * 0.05 + phi[9]) + 1.5 * Math.sin(x * 0.13 - z * 0.11 + phi[4]); for (const q of passages) { const d = hyp(x - q.x, z - q.z); if (d < 22) w += (6 - w) * lisse(22, 9, d); } return w; };
+  const colline = (x, z) => 0.6 * Math.sin(x * 0.052 + phi[0]) * Math.cos(z * 0.047 + phi[1]) + 0.35 * Math.sin(x * 0.11 + z * 0.06 + phi[2]) + 0.25 * Math.sin(z * 0.13 - x * 0.05 + phi[3]);
+  const bordDe = (x, z) => voisins(x, z)[0] - large(x, z) / 2; // > 0 : sur la roche
+  // tables rocheuses à escalader
+  const plateaux = [], H4 = [4.2, 3.2, 5.6, 2.2, 4.8, 3.6, 5.2, 2.2, 4.4, 6, 3.4]; for (let k = 0, e = 0; k < H4.length && e < 2500; e++) { const a = h() * 6.28, d = 30 + Math.sqrt(h()) * (R - 42), x = Math.cos(a) * d, z = Math.sin(a) * d, r = 4 + h() * 2.6; if (bordDe(x, z) > r + 1.6 && lieux.every((o) => hyp(o.x - x, o.z - z) > o.r + r + 4.5) && plateaux.every((q) => hyp(q.x - x, q.z - z) > q.r + r + 5) && dAllee(x, z) > r + 2.2 && hyp(etabli.x - x, etabli.z - z) > r + 8) { plateaux.push({ x, z, r, h: H4[k], rampe: null, f: h() * 6 }); k++; } }
+  const plats = [{ o: centre, r: 22, v: 0 }, { o: etabli, r: 5, v: 0 }, ...lieux.map((o) => ({ o, r: o.r + 2, v: voisins(o.x, o.z)[1] }))];
   const brut = (x, z) => {
-    let y = colline(x, z); for (const q of plats) { const d = hyp(x - q.o.x, z - q.o.z); if (d < q.r + 8) y += (q.v - y) * lisse(q.r + 8, q.r, d); } y *= lisse(R + 2, R - 7, hyp(x, z));
-    for (const q of plateaux) { const dx = x - q.x, dz = z - q.z, d = hyp(dx, dz); if (d > q.r * 1.25 + q.h * 3.2 + 4) continue; const a = Math.atan2(dz, dx), bord = q.r * (1 + 0.1 * Math.sin(3 * a + q.f) + 0.05 * Math.sin(7 * a + q.f * 2)); let t = lisse(bord + 0.5, bord - 0.5, d); if (q.rampe !== null) { const c = Math.cos(q.rampe), s = Math.sin(q.rampe), u = dx * c + dz * s, v = Math.abs(-dx * s + dz * c), L = q.h * 2.9; if (u > 0) t = Math.max(t, Math.max(0, Math.min(1, 1 - (u - q.r * 0.92) / L)) * lisse(3.6, 2.7, v)); } y += q.h * t; }
-    for (const q of ravins) { const dx = x - q.x, dz = z - q.z, u = dx * q.c + dz * q.s, v = -dx * q.s + dz * q.c + 0.9 * Math.sin(u * 0.3 + q.f); if (Math.abs(u) > q.l / 2 || Math.abs(v) > q.w) continue; y -= q.p * lisse(q.w / 2 + 0.5, q.w / 2 - 0.5, Math.abs(v)) * Math.min(1, (q.l / 2 - Math.abs(u)) / 8.5); }
-    return y;
+    const [e, v] = voisins(x, z); let y = v + colline(x, z); for (const q of plats) { const d = hyp(x - q.o.x, z - q.o.z); if (d < q.r + 7) y += (q.v - y) * lisse(q.r + 7, q.r, d); } const c = hyp(x, z), bo = lisse(R + 1, R - 5, c); y *= bo;
+    const dessus = y, w = large(x, z); for (const q of plateaux) { const dx = x - q.x, dz = z - q.z, d = hyp(dx, dz); if (d > q.r * 1.3 + 1) continue; const a = Math.atan2(dz, dx); y += q.h * lisse(1, -0, (d - q.r * (1 + 0.1 * Math.sin(3 * a + q.f) + 0.05 * Math.sin(7 * a + q.f * 2)) + 0.5)); }
+    y -= FOND * lisse(w / 2 + 0.75, w / 2 - 0.75, e) * lisse(R - 1.2, R - 3, c) * lisse(24, 26, c); return [y, dessus];
   };
-  const N = Math.ceil(2 * (R + 6) / PAS) + 1, G = new Float32Array(N * N), O = -(N - 1) * PAS / 2; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) G[j * N + i] = brut(O + i * PAS, O + j * PAS);
-  const H = (x, z) => { const u = Math.max(0, Math.min(N - 1.001, (x - O) / PAS)), v = Math.max(0, Math.min(N - 1.001, (z - O) / PAS)), i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * N + i; return (G[k] * (1 - a) + G[k + 1] * a) * (1 - b) + (G[k + N] * (1 - a) + G[k + N + 1] * a) * b; };
+  const N = Math.ceil(2 * (R + 6) / PAS) + 1, G = new Float32Array(N * N), D = new Float32Array(N * N), O = -(N - 1) * PAS / 2; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const q = brut(O + i * PAS, O + j * PAS); G[j * N + i] = q[0]; D[j * N + i] = q[1]; }
+  const lire = (T) => (x, z) => { const u = Math.max(0, Math.min(N - 1.001, (x - O) / PAS)), v = Math.max(0, Math.min(N - 1.001, (z - O) / PAS)), i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * N + i; return (T[k] * (1 - a) + T[k + 1] * a) * (1 - b) + (T[k + N] * (1 - a) + T[k + N + 1] * a) * b; }, H = lire(G), dessus = lire(D);
+  const vide = (x, z) => H(x, z) < dessus(x, z) - 1.4, HC = (x, z) => Math.max(H(x, z), dessus(x, z) - 0.15); // HC : là où marche le Contrôleur, sur la fumée
+  const bord = (x, z, r = 2) => { for (let k = 0; k < 8; k++) if (vide(x + Math.cos(k * 0.785) * r, z + Math.sin(k * 0.785) * r)) return true; return vide(x, z); };
   const pente = (x, z, r = 0.8) => { const y = H(x, z); return Math.max(Math.abs(H(x + r, z) - y), Math.abs(H(x - r, z) - y), Math.abs(H(x, z + r) - y), Math.abs(H(x, z - r) - y)) / r; };
-  const zone = (x, z) => plateaux.some((q) => q.rampe === null && hyp(x - q.x, z - q.z) < q.r * 1.16 + 0.6) ? 'falaise' : ravins.some((q) => { const dx = x - q.x, dz = z - q.z; return Math.abs(dx * q.c + dz * q.s) < q.l / 2 && Math.abs(-dx * q.s + dz * q.c) < q.w / 2 + 1.6; }) ? 'ravin' : null;
-  // câbles d'origine : on redescend des hauteurs d'une traite
-  const cables = [], tendre = (x, z, X, Z) => { const a = [x, H(x, z) + 2.5, z], b = [X, H(X, Z) + 2.3, Z]; return libreCorde(H, a, b) ? { a, b } : null; };
-  for (const q of plateaux) { if (cables.length >= 6) break; if (q.rampe === null && q.h < 3) continue; const versC = Math.atan2(-q.z, -q.x); let fait = null; for (const da of [0, 0.35, -0.35, 0.7, -0.7, 1.1, -1.1]) { const a = versC + da, c = Math.cos(a), s = Math.sin(a), x = q.x + c * (q.r * 0.84 - 1), z = q.z + s * (q.r * 0.84 - 1); if (q.rampe !== null && Math.cos(a - q.rampe) > 0.9) continue; for (const L of q.rampe !== null ? [58, 48, 38] : [40, 32, 26]) { const X = x + c * L, Z = z + s * L; if (hyp(X, Z) > R - 8 || !loinC(X, Z, 25) || zone(X, Z) || pente(X, Z) > 0.4 || lieux.some((o) => hyp(o.x - X, o.z - Z) < o.r + 3)) continue; if ((fait = tendre(x, z, X, Z))) break; } if (fait) break; } if (fait) cables.push(fait); }
-  return { N, O, G, H, pente, zone, plateaux, ravins, cables };
+  const surTable = (x, z) => plateaux.some((q) => hyp(x - q.x, z - q.z) < q.r * 1.16 + 0.6);
+  const ilotDe = (x, z) => { let m = null, dm = 1e9; const [X, Z] = tord(x, z), f = lisse(24, 34, hyp(x, z)); for (const q of ilots) { const d = hyp(q.x - x - (X - x) * f, q.z - z - (Z - z) * f) - q.r; if (d < dm) { dm = d; m = q; } } return m; };
+  const zone = (x, z) => surTable(x, z) ? 'falaise' : bord(x, z, 2.2) ? 'vide' : null;
+  // passages tout faits sur les chemins : un pont, une échelle, une corde, ou rien
+  const rive = (q, s) => { for (let u = 0; u < 12; u += 0.1) { const x = q.x + q.dir[0] * u * s, z = q.z + q.dir[1] * u * s; if (!vide(x, z) && pente(x, z, 0.5) < 0.9) return [x + q.dir[0] * 0.5 * s, 0, z + q.dir[1] * 0.5 * s]; } return null; }, ponts = [], poses = [], cables = [], types = ['pont', 'echelle', 'pont', 'corde', 'rien', 'pont', 'echelle', 'rien', 'corde']; let nt = Math.floor(h() * 9);
+  for (const q of passages) { const a = rive(q, -1), b = rive(q, 1); if (!a || !b) continue; a[1] = H(a[0], a[2]); b[1] = H(b[0], b[2]); q.rives = [a, b]; q.type = types[nt++ % types.length]; if (q.type === 'pont') ponts.push({ m: 'pont', l: 1.1, a, b }); if (q.type === 'echelle') poses.push({ m: 'pont', a, b }); if (q.type === 'corde') cables.push({ a: [a[0] - q.dir[0] * 0.8, H(a[0] - q.dir[0] * 0.8, a[2] - q.dir[1] * 0.8) + 2.4, a[2] - q.dir[1] * 0.8], b: [b[0] + q.dir[0] * 0.8, H(b[0] + q.dir[0] * 0.8, b[2] + q.dir[1] * 0.8) + 2.4, b[2] + q.dir[1] * 0.8] }); }
+  // grandes cordes entre îlots, hors des chemins
+  for (let e = 0, k = 0; k < 15 && e < 9000; e++) { const a = h() * 6.28, d = 32 + Math.sqrt(h()) * (R - 40), x = Math.cos(a) * d, z = Math.sin(a) * d, t = h() * 6.28, l = 13 + h() * 13, X = x + Math.cos(t) * l, Z = z + Math.sin(t) * l; if (hyp(X, Z) > R - 6 || hyp(X, Z) < 28 || pente(x, z) > 0.4 || pente(X, Z) > 0.4 || vide(x, z) || vide(X, Z) || !bord(x, z, 3.5) || !bord(X, Z, 3.5) || ilotDe(x, z).g === ilotDe(X, Z).g) continue; if (cables.some((c) => hyp(c.a[0] - x, c.a[2] - z) < 12 || hyp(c.b[0] - X, c.b[2] - Z) < 10) || passages.some((q) => hyp(q.x - x, q.z - z) < 11) || lieux.some((o) => hyp(o.x - x, o.z - z) < o.r + 2.5 || hyp(o.x - X, o.z - Z) < o.r + 2.5)) continue; const A = [x, H(x, z) + 2.4, z], B = [X, H(X, Z) + 2.4, Z]; if (!libreCorde(H, A, B)) continue; cables.push({ a: A, b: B }); k++; }
+  return { N, O, G, D, H, HC, dessus, vide, bord, pente, zone, plateaux, ilots, ilotDe, passages, ponts, poses, cables };
 }
 // Une corde tendue ne doit pas toucher le sol
 export function libreCorde(H, a, b) { const n = Math.ceil(hyp(a[0] - b[0], a[2] - b[2]) / 1); for (let k = 1; k < n; k++) { const t = k / n; if (a[1] + (b[1] - a[1]) * t - H(a[0] + (b[0] - a[0]) * t, a[2] + (b[2] - a[2]) * t) < 1.15) return false; } return true; }
@@ -36,8 +49,21 @@ export function libreCorde(H, a, b) { const n = Math.ceil(hyp(a[0] - b[0], a[2] 
 export function poseEchelle(H, j) {
   const dx = -Math.sin(j.cap), dz = -Math.cos(j.cap), y0 = H(j.x, j.z), P = (s) => [j.x + dx * s, H(j.x + dx * s, j.z + dz * s), j.z + dz * s]; if (Math.abs((j.y ?? y0) - y0) > 0.6) return null;
   for (let s = 0.3; s <= 2.2; s += 0.15) { const q = P(s), d = q[1] - y0;
-    if (d > 0.9) { const haut = P(s + 1.3), dh = haut[1] - y0; if (dh < 1.2 || dh > 5.4) return null; const pied = P(Math.max(0.05, s - 0.75)); return { m: 'mur', a: pied, b: [q[0] + dx * 0.75, haut[1], q[2] + dz * 0.75], x: "Dresser l'échelle" }; }
-    if (d < -0.9) { for (let t = s + 1; t <= s + 6.4; t += 0.15) { const r = P(t); if (Math.abs(r[1] - y0) < 1.1 && Math.abs(P(t + 0.5)[1] - r[1]) < 0.5) return { m: 'pont', a: P(s - 0.75), b: P(t + 0.45), x: "Poser l'échelle en pont" }; } const bas = P(s + 1.3), dh = y0 - bas[1]; if (dh > 1.2 && dh < 5.4) return { m: 'mur', a: [q[0] + dx * 0.75, bas[1], q[2] + dz * 0.75], b: P(s - 0.6), x: "Descendre l'échelle" }; return null; } }
+    if (d > 0.9) { const haut = P(s + 1.3), dh = haut[1] - y0; if (dh < 1.2 || dh > 6.6) return null; const pied = P(Math.max(0.05, s - 0.75)); return { m: 'mur', a: pied, b: [q[0] + dx * 0.75, haut[1], q[2] + dz * 0.75], x: "Dresser l'échelle" }; }
+    if (d < -0.9) { for (let t = s + 1; t <= s + 8.6; t += 0.15) { const r = P(t); if (Math.abs(r[1] - y0) < 2.4 && Math.abs(P(t + 0.5)[1] - r[1]) < 0.5) return { m: 'pont', a: P(s - 0.75), b: P(t + 0.45), x: "Poser l'échelle en pont" }; } const bas = P(s + 1.3), dh = y0 - bas[1]; if (dh > 1.2 && dh < 6.6) return { m: 'mur', a: [q[0] + dx * 0.75, bas[1], q[2] + dz * 0.75], b: P(s - 0.6), x: "Descendre l'échelle" }; return null; } }
   return null;
 }
 export const LONG_CORDE = 34;
+
+// Grappin : ce que l'on touche en visant, et où l'on se pose. Le bord d'en face, une table rocheuse, un arbre.
+export const LONG_GRAPPIN = 15, HAUTEURS = { arbre: 4.2, algues: 3.5, lampe: 3.6, tente: 3.6, stand: 3, rocher: 2.6, poteau: 2.5, caisses: 0.95, ballot: 0.95, corail: 1.2 };
+export function viserGrappin(p, x, y, z, cap, tang) {
+  for (const [da, dt] of [[0, 0], [0, 0.07], [0, -0.07], [0.07, 0], [-0.07, 0], [0, 0.15], [0, -0.15], [0.14, 0], [-0.14, 0], [0, 0.26], [0, -0.26], [0.12, -0.2], [-0.12, -0.2]]) {
+    const t = tang + dt, c = cap + da, dx = -Math.sin(c) * Math.cos(t), dz = -Math.cos(c) * Math.cos(t), dy = Math.sin(t), n = hyp(dx, dz) || 1, proches = p.obstacles.filter((o) => HAUTEURS[o.type] && hyp(o.x - x, o.z - z) < LONG_GRAPPIN + 2);
+    for (let s = 0.6; s <= LONG_GRAPPIN; s += 0.2) {
+      const X = x + dx * s, Y = y + dy * s, Z = z + dz * s, o = proches.find((q) => hyp(q.x - X, q.z - Z) < Math.max(0.35, q.r) && Y > q.y0 && Y < q.y0 + HAUTEURS[q.type]), sol = p.H(X, Z); if (!o && Y > sol) continue;
+      if (s < 3.2) break; if (o) { for (const k of [1, 1.6]) { const r = o.r + 0.5 * k, lx = o.x - dx / n * r, lz = o.z - dz / n * r; if (!p.vide(lx, lz) && p.pente(lx, lz, 0.5) < 0.9) return { o: [X, Y, Z], b: [lx, p.H(lx, lz), lz] }; } break; }
+      for (let k = 0.3; k < 2.6; k += 0.2) { const lx = X + dx / n * k, lz = Z + dz / n * k, ly = p.H(lx, lz); if (ly - Y > 3.2) break; if (!p.vide(lx, lz) && p.pente(lx, lz, 0.45) < 0.8 && ly > Y - 1) return { o: [lx, ly + 0.05, lz], b: [lx + dx / n * 0.4, p.H(lx + dx / n * 0.4, lz + dz / n * 0.4), lz + dz / n * 0.4] }; } break;
+    }
+  } return null;
+}
