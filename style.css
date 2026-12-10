@@ -357,16 +357,16 @@ a:hover { color: var(--accent); }
 .jx-details table { width: 100%; border-collapse: collapse; margin: 8px 0; }
 .jx-details th { text-align: left; font-weight: 500; color: #999; padding: 3px 0; }
 .jx-details td { background: #121212; border: 1px solid #000; padding: 2px 5px; font-family: ui-monospace, Consolas, monospace; }
-.jx-details td.jx-x { border-left: 2px solid #e04040; } .jx-details td.jx-y { border-left: 2px solid #4cc04c; } .jx-details td.jx-z { border-left: 2px solid #3a7bff; }
+.jx-details td.jx-tx { border-left: 2px solid #e04040; } .jx-details td.jx-ty { border-left: 2px solid #4cc04c; } .jx-details td.jx-tz { border-left: 2px solid #3a7bff; }
 .jx-vide { color: #777; }
 .jx-stats { position: fixed; left: 12px; top: 48px; z-index: 130; font: 12px/1.5 ui-monospace, Consolas, monospace; color: #7fff7f; text-shadow: 0 1px 2px #000; background: rgba(0,0,0,.55); padding: 6px 9px; border-radius: 4px; }
 .jx-gizmo { position: fixed; left: 0; top: 0; z-index: 125; width: 0; height: 0; display: none; }
 .jx-gizmo > div { position: absolute; touch-action: none; }
 .jx-ax { cursor: pointer; }
-.jx-x { left: 0; top: -3px; width: 80px; height: 6px; background: #e04040; border-radius: 3px; }
-.jx-x::after { content: ""; position: absolute; right: -10px; top: -5px; border: 8px solid transparent; border-left: 12px solid #e04040; }
-.jx-y { left: -3px; top: 0; width: 6px; height: 80px; background: #4cc04c; border-radius: 3px; }
-.jx-y::after { content: ""; position: absolute; bottom: -10px; left: -5px; border: 8px solid transparent; border-top: 12px solid #4cc04c; }
+.jx-gizmo .jx-x { left: 0; top: -3px; width: 80px; height: 6px; background: #e04040; border-radius: 3px; }
+.jx-gizmo .jx-x::after { content: ""; position: absolute; right: -10px; top: -5px; border: 8px solid transparent; border-left: 12px solid #e04040; }
+.jx-gizmo .jx-y { left: -3px; top: 0; width: 6px; height: 80px; background: #4cc04c; border-radius: 3px; }
+.jx-gizmo .jx-y::after { content: ""; position: absolute; bottom: -10px; left: -5px; border: 8px solid transparent; border-top: 12px solid #4cc04c; }
 .jx-centre { left: -9px; top: -9px; width: 18px; height: 18px; background: #f5d020; border-radius: 3px; cursor: move; }
 .jx-anneau { left: -60px; top: -60px; width: 120px; height: 120px; border: 6px solid #3a7bff; border-radius: 50%; box-sizing: border-box; cursor: grab; display: none; }
 .jx-cube { left: 60px; top: 60px; width: 18px; height: 18px; background: #fff; border: 2px solid #222; cursor: nwse-resize; display: none; }

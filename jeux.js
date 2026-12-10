@@ -309,8 +309,8 @@
       if (!sel) { d.innerHTML = '<p class="jx-vide">Clique un objet du niveau.</p>'; return; }
       const n = nom(sel), s = st(sel), r = sel.getBoundingClientRect();
       d.innerHTML = `<p class="jx-type">${n.type}</p><p class="jx-label">${n.label}</p>${n.txt ? `<p class="jx-txt">« ${n.txt} »</p>` : ''}
-        <table><tr><th>Location</th><td class="jx-x">${s.x.toFixed(0)}</td><td class="jx-y">${s.y.toFixed(0)}</td><td>0</td></tr>
-        <tr><th>Rotation</th><td>0</td><td>0</td><td class="jx-z">${s.r.toFixed(0)}°</td></tr>
+        <table><tr><th>Location</th><td class="jx-tx">${s.x.toFixed(0)}</td><td class="jx-ty">${s.y.toFixed(0)}</td><td>0</td></tr>
+        <tr><th>Rotation</th><td>0</td><td>0</td><td class="jx-tz">${s.r.toFixed(0)}°</td></tr>
         <tr><th>Scale</th><td colspan="3">${s.s.toFixed(2)}</td></tr>
         <tr><th>Bounds</th><td colspan="3">${r.width.toFixed(0)} × ${r.height.toFixed(0)}</td></tr></table>
         <p class="jx-mob">Mobility : <b>Movable</b></p>`;
