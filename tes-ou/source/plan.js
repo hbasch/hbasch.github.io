@@ -1,6 +1,6 @@
 export const RAYON = 115;
 export function hasard(graine) { let a = graine >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-const MACHINE = { nom: 'La machine', le: 'de la machine', r: 3.5, y: 2 }, ETABLI = { nom: 'Établi', le: "de l'établi", r: 1.5, y: 1 };
+const MACHINE = { nom: 'La Souffleuse', le: 'de la Souffleuse', r: 3.5, y: 2 }, ETABLI = { nom: 'Établi', le: "de l'établi", r: 1.5, y: 1 };
 // `son` : seuls quelques repères font du bruit, et seulement de près (portée en mètres).
 export const MONDES = {
   foire: { nom: 'La fête foraine', reperes: {
@@ -17,6 +17,13 @@ export const MONDES = {
     coquille: { nom: 'Coquillage', le: 'du grand coquillage', r: 3.1, y: 1 }, phare: { nom: 'Phare', le: 'du phare englouti', r: 2.5, haut: true, y: 8 }, tramway: { nom: 'Tramway', le: 'du tramway', r: 2.4, haut: true, y: 2 } },
     decors: [['rocher', 60, 1.4, true], ['amphores', 32, 1.1, false], ['ancre', 18, 0.7, false], ['corail', 130, 0.8, false], ['algues', 210, 0.5, false], ['etoiles', 110, 0.01, false]], lampe: 'meduse', bord: 'falaise', allee: 'un chemin de sable', herbe: 'les algues' },
 };
+// Sur quoi on peut grimper (hauteur en mètres)
+export const HAUT = { caisses: 0.95, ballot: 0.95, banc: 0.55, amphores: 0.7, corail: 0.8 };
+// Ce que chaque lieu raconte quand on le réveille
+export const SOUVENIRS = {
+  manege: "Les chevaux de bois tournaient au charbon. On disait toujours : encore un tour.", roue: "De là-haut, on voyait la montagne. Puis la fumée. Puis plus rien.", etang: "Les grenouilles ont prévenu les premières. On a cru qu'elles chantaient.", clocher: "La cloche sonnait l'alerte tous les soirs. On s'y est habitué.", groupe: "Sur la plaque : « Rien qu'une nuit de plus. » On l'a changée cent fois.", chien: "Le chien est parti avant tout le monde. Il avait senti.", radio: "Ici dormait le mécanicien de la Souffleuse. Il disait : une machine, ça se répare à plusieurs.", carillon: "Un arbre a poussé entre les manèges. Personne ne l'avait planté.", fontaine: "L'eau était gratuite. Puis il a fallu un billet. Puis l'air aussi.",
+  epave: "Un manège en forme de bateau. Il rêvait de la mer. La mer est venue.", baleine: "Elle est venue voir la fête. Elle n'a pas trouvé la sortie.", cloche_plongee: "Ici on vendait l'air au verre. Le grand verre coûtait deux billets.", poulpe: "La pieuvre a repris la caisse. Elle ne rend pas la monnaie.", cabine: "Le téléphone sonne encore. Quelqu'un demande si tout va bien.", source: "Ici la mer bout un peu. On disait que c'était normal.", coquille: "Colle ton oreille. On n'entend pas la mer, on entend la fête.", phare: "Il prévenait les bateaux du danger. Pour nous, personne n'a allumé.", tramway: "Terminus. Le dernier passager a gardé la place de son ami.",
+};
 // Le plan dépend seulement de la graine et du monde : tous les joueurs ont le même lieu.
 export function plan(graine, monde = 'foire') {
   const h = hasard(graine), M = MONDES[monde], cles = Object.keys(M.reperes).slice(1);
@@ -29,7 +36,9 @@ export function plan(graine, monde = 'foire') {
   const libre = (x, z, r, m = 1.6) => Math.hypot(x, z) < RAYON - r - 1 && tout.every((o) => Math.hypot(o.x - x, o.z - z) > o.r + r + m), poser = (type, x, z, r, haut, rot) => { const o = { type, x, z, r, haut, rot, teinte: h() }; decors.push(o); tout.push(o); };
   for (const [a, b] of allees) { const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz); for (const [k, s] of Array.from({ length: Math.max(1, Math.round(l / 15)) }, (_, i, n = Math.max(1, Math.round(l / 15))) => [(i + 0.7) / (n + 0.4), i % 2 ? -1 : 1])) { const x = a.x + dx * k - dz / l * 2.2 * s, z = a.z + dz * k + dx / l * 2.2 * s; if (libre(x, z, 0.3, 0.6)) poser(M.lampe, x, z, M.lampe === 'lampe' ? 0.25 : 0.01, false, h() * 6.28); } }
   for (const [type, n, r, haut] of M.decors) for (let k = 0, e = 0; k < n && e < 5000; e++) { const a = h() * 6.28, d = (['arbre', 'algues'].includes(type) ? Math.sqrt(0.06 + 0.94 * h() ** 0.75) : Math.sqrt(h())) * RAYON, x = Math.cos(a) * d, z = Math.sin(a) * d; if ((r < 0.1 || !surAllee(p, x, z, 1.4 + r)) && libre(x, z, Math.max(r, 0.4))) { poser(type, x, z, r, haut, ['tente', 'stand', 'banc'].includes(type) ? Math.atan2(-x, -z) + (h() - 0.5) : h() * 6.28); k++; } }
-  p.obstacles = tout.filter((o) => !o.mou && o.r > 0.05); return p;
+  const surPlace = (x, z) => Math.hypot(x - f[0] * 10, z - f[1] * 10) < 8 || Math.hypot(x - f[0] * 18, z - f[1] * 18) < 6.5; // la place du banquet reste dégagée
+  p.panneaux = allees.flatMap(([a, b]) => { const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz), q = (o, v, s, c = 2.5) => { const k = o.r + (o === centre ? 5.5 : 4.5), x = o.x + dx / l * k * s - dz / l * c, z = o.z + dz / l * k * s + dx / l * c; if (surPlace(x, z) && c > 0) return q(o, v, s, -2.5); return { x, z, cache: surPlace(x, z), nom: v.nom, rot: Math.atan2(-dz * s, dx * s) }; }; return [q(a, b, 1), q(b, a, -1)]; }).filter((x) => !x.cache);
+  for (const o of tout) o.h = HAUT[o.type] ?? 0; p.obstacles = tout.filter((o) => !o.mou && o.r > 0.05); return p;
 }
 export const degage = (p, x, z, m = 1) => p.obstacles.every((o) => Math.hypot(o.x - x, o.z - z) > o.r + m) && Math.hypot(p.etang.x - x, p.etang.z - z) > p.etang.r + 1.5 && Math.hypot(x, z) < RAYON - 2;
 export function departs(p, n, g = 0x9e37, min = RAYON * 0.6, max = RAYON - 9) { // n points libres, le plus loin possible les uns des autres
