@@ -56,8 +56,8 @@ async function rendre(duree, f) {
   return b;
 }
 
-// Même volume perçu pour tous les sons enregistrés
-function egaliser(b) { let m = 0, e = 0, n = 0; const x = b.getChannelData(0); for (const v of x) { const a = Math.abs(v); m = Math.max(m, a); if (a > 0.01) { e += v * v; n++; } } const g = Math.min(0.95 / (m || 1), 0.2 / (Math.sqrt(e / (n || 1)) || 1)); for (let c = 0; c < b.numberOfChannels; c++) { const y = b.getChannelData(c); for (let i = 0; i < y.length; i++) y[i] *= g; } return b; }
+// Sons enregistrés en boucle : début et fin choisis pour un raccord inaudible (voir sons.py)
+export const enregistres = new Set(); const BOUCLES = { manege: [0.15, 15.66], fontaine: [0.15, 7.66] };
 const note = (n) => 440 * 2 ** ((n - 69) / 12);
 const RECETTES = {
   canard: [0.75, (o) => { for (const [t, d] of [[0, 0.2], [0.27, 0.36]]) { const a = o.filtre('bandpass', 1150, 2.2), b = o.filtre('bandpass', 2300, 3); o.osc('sawtooth', 300, t, d, 1, { f1: 215, dest: a }); o.osc('sawtooth', 302, t, d, 0.6, { f1: 213, dest: b }); o.bruit(t, d, 0.12, 'bandpass', 1800, 1); } }],
@@ -94,7 +94,7 @@ export async function initAudio() {
   for (let k = 0; k < 2; k++) { const x = ir.getChannelData(k); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / x.length) ** 4; }
   reverb.buffer = ir; reverbEnvoi = ctx.createGain(); reverbEnvoi.gain.value = 0.22; reverbEnvoi.connect(reverb).connect(maitre);
   await Promise.all(Object.entries(RECETTES).map(async ([k, [d, f]]) => {
-    try { const r = await fetch(`sons/${k}.mp3`); if (!r.ok) throw 0; tampons[k] = egaliser(await ctx.decodeAudioData(await r.arrayBuffer())); } catch { tampons[k] = await rendre(d, f); } // son de secours synthétisé
+    try { const r = await fetch(`sons/${k}.mp3`); if (!r.ok) throw 0; tampons[k] = await ctx.decodeAudioData(await r.arrayBuffer()); enregistres.add(k); } catch { tampons[k] = await rendre(d, f); } // son de secours synthétisé
   }));
   return ctx;
 }
@@ -120,7 +120,8 @@ export class Source {
   }
   jouer(nom, { vitesse = 1, v = 1, boucle = false, quand = 0 } = {}) {
     const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = tampons[nom]; s.loop = boucle; s.playbackRate.value = vitesse; g.gain.value = v;
-    s.connect(g).connect(this.entree); s.start(ctx.currentTime + quand, boucle ? Math.random() * s.buffer.duration : 0); this.son = s; return s;
+    if (boucle && enregistres.has(nom)) [s.loopStart, s.loopEnd] = BOUCLES[nom];
+    s.connect(g).connect(this.entree); s.start(ctx.currentTime + quand, boucle ? 0.2 + Math.random() * (s.buffer.duration - 0.6) : 0); this.son = s; return s;
   }
   couper() { try { this.son?.stop(); } catch { /* déjà arrêté */ } this.pan.disconnect(); this.entree.disconnect(); this.rev.disconnect(); sources.delete(this); }
 }
