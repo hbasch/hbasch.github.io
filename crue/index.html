@@ -759,7 +759,7 @@ const audio=(()=>{let ctx=null,river,rainG,master;const noise=(sec,brown)=>{cons
     const g=ctx.createGain(),t=ctx.currentTime;g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(master);s.start();}
   function tone(fr,dur,gain,type='sine',slide=1){if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type=type;o.frequency.setValueAtTime(fr,t);o.frequency.exponentialRampToValueAtTime(fr*slide,t+dur);
     g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(master);o.start();o.stop(t+dur);}
-  const S={},NAMES=['appel1','appel2'];let sRiver,sRap,sRain,scrT=0;
+  const S={},NAMES=['riviere','rapides','pluie','plouf','toc','choc','monte','appel1','appel2','castor'];let sRiver,sRap,sRain,scrT=0;
   function sample(name,gain=1,rate=1){const b=S[name];if(!ctx||!b)return false;const s=ctx.createBufferSource();s.buffer=b;s.playbackRate.value=rate;const g=ctx.createGain();g.gain.value=gain;s.connect(g).connect(master);s.start();return true;}
   function sloop(b){const s=ctx.createBufferSource();s.buffer=b;s.loop=true;const g=ctx.createGain();g.gain.value=0;s.connect(g).connect(master);s.start(0,Math.random()*b.duration*.5);return g;}
   return{start(){if(ctx)return;try{ctx=new AudioContext();master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination);
@@ -767,9 +767,9 @@ const audio=(()=>{let ctx=null,river,rainG,master;const noise=(sec,brown)=>{cons
       for(const n of NAMES)fetch('sons/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>ctx.decodeAudioData(a)).then(b=>{S[n]=b;
         if(n==='riviere')sRiver=sloop(b);if(n==='rapides')sRap=sloop(b);if(n==='pluie')sRain=sloop(b);}).catch(()=>{});}catch(e){ctx=null;}},
     update(speed,rk,rain){if(!ctx)return;const t=ctx.currentTime;
-      if(sRiver){river.g.gain.setTargetAtTime(0,t,.3);sRiver.gain.setTargetAtTime(.35+speed*.06,t,.4);}else{river.g.gain.setTargetAtTime(.18+speed*.05+rk*.35,t,.3);river.f.frequency.setTargetAtTime(330+speed*140+rk*900,t,.3);}
-      if(sRap)sRap.gain.setTargetAtTime(rk*.8,t,.3);
-      if(sRain){rainG.g.gain.setTargetAtTime(0,t,.3);sRain.gain.setTargetAtTime(rain*.5,t,.5);}else rainG.g.gain.setTargetAtTime(rain*.07,t,.5);},
+      if(sRiver){river.g.gain.setTargetAtTime(0,t,.3);sRiver.gain.setTargetAtTime(.26+speed*.05,t,.4);}else{river.g.gain.setTargetAtTime(.18+speed*.05+rk*.35,t,.3);river.f.frequency.setTargetAtTime(330+speed*140+rk*900,t,.3);}
+      if(sRap)sRap.gain.setTargetAtTime(rk*.6,t,.3);
+      if(sRain){rainG.g.gain.setTargetAtTime(0,t,.3);sRain.gain.setTargetAtTime(rain*.4,t,.5);}else rainG.g.gain.setTargetAtTime(rain*.07,t,.5);},
     splash(k=1){if(!sample('plouf',.5*k,.9+Math.random()*.25))burst(.35+.2*k,'bandpass',700+Math.random()*500,.35*k,.8);},
     clonk(){if(!sample('toc',.45,.95+Math.random()*.1)){tone(190,.14,.16,'triangle',.85);burst(.03,'highpass',2500,.05);}},
     chime(){if(!sample('monte',.6))tone(523,.18,.12);setTimeout(()=>tone(784,.3,.1),110);},
