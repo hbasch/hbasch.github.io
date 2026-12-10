@@ -59,7 +59,7 @@ async function rendre(duree, f) {
 // Sons enregistrés en boucle : début et fin choisis pour un raccord inaudible (voir sons.py)
 export const enregistres = new Set(); const BOUCLES = { manege: [0.15, 15.66], fontaine: [0.15, 7.66] };
 const note = (n) => 440 * 2 ** ((n - 69) / 12);
-const MP3 = new Set(['canard', 'cloche', 'klaxon', 'hibou', 'ocarina', 'sifflet', 'manege', 'etang', 'clocher', 'fontaine', 'herbe', 'gravier', 'eau', 'retrouve', 'fini']);
+const MP3 = new Set(['canard', 'cloche', 'klaxon', 'hibou', 'ocarina', 'sifflet', 'manege', 'etang', 'clocher', 'fontaine', 'retrouve', 'fini']);
 const RECETTES = {
   canard: [0.75, (o) => { for (const [t, d] of [[0, 0.2], [0.27, 0.36]]) { const a = o.filtre('bandpass', 1150, 2.2), b = o.filtre('bandpass', 2300, 3); o.osc('sawtooth', 300, t, d, 1, { f1: 215, dest: a }); o.osc('sawtooth', 302, t, d, 0.6, { f1: 213, dest: b }); o.bruit(t, d, 0.12, 'bandpass', 1800, 1); } }],
   cloche: [1.5, (o) => { for (const t of [0, 0.3, 0.6]) { o.frappe('square', 562, t, 0.8, 0.5, o.filtre('bandpass', 900, 0.7)); o.frappe('square', 845, t, 0.6, 0.5, o.filtre('bandpass', 1500, 0.7)); o.bruit(t, 0.03, 0.8, 'highpass', 2500); } }],
@@ -76,13 +76,9 @@ const RECETTES = {
   etang: [7, (o) => { for (const [t, p] of [[0.1, 1], [0.55, 1], [1.9, 0.8], [2.2, 0.8], [2.5, 0.8], [3.7, 1.25], [4.6, 1], [5, 1], [5.9, 0.8]]) for (let k = 0; k < 6; k++) o.osc('sawtooth', 190 * p, t + k * 0.035, 0.03, 0.6, { dest: o.filtre('bandpass', 1250 * p, 3), att: 0.004, rel: 0.02 }); o.bruit(0, 7, 0.02, 'bandpass', 900, 0.5, undefined, false); }],
   clocher: [11, (o) => { for (const t of [0, 2.2, 4.4]) [[0.5, 5, 0.3], [1, 4.5, 0.5], [1.19, 3, 0.35], [1.5, 2.5, 0.25], [2, 2.5, 0.35], [2.74, 1.3, 0.2], [4.1, 0.7, 0.12]].forEach(([m, d, v]) => o.frappe('sine', 330 * m, t, d, v)); }],
   fontaine: [4, (o) => { o.bruit(0, 4, 0.3, 'bandpass', 1500, 0.4, undefined, false); for (let i = 0; i < 60; i++) { const t = Math.random() * 3.8, f = 600 + Math.random() * 1500; o.osc('sine', f, t, 0.06, 0.14, { f1: f * 1.5 }); } }],
-  herbe: [0.16, (o) => o.bruit(0, 0.15, 0.5, 'bandpass', 900, 0.7)],
-  gravier: [0.2, (o) => { for (let i = 0; i < 7; i++) o.bruit(i * 0.018, 0.05, 0.3 + Math.random() * 0.5, 'bandpass', 2200 + Math.random() * 2500, 1.5); }],
-  eau: [0.4, (o) => { o.bruit(0, 0.35, 0.5, 'bandpass', 900, 0.8); o.osc('sine', 500, 0.05, 0.12, 0.4, { f1: 1200 }); }],
   retrouve: [1.1, (o) => [72, 76, 79, 84].forEach((n, i) => { o.frappe('triangle', note(n), i * 0.09, 0.7, 0.4); o.frappe('sine', note(n) * 2, i * 0.09, 0.4, 0.2); })],
   fini: [2.6, (o) => [[0, 60], [0, 67], [0.2, 72], [0.4, 76], [0.6, 79], [0.95, 77], [1.15, 79], [1.35, 84], [1.35, 76], [1.35, 72]].forEach(([t, n]) => { o.osc('sawtooth', note(n), t, t > 1.3 ? 1.1 : 0.22, 0.25, { dest: o.filtre('lowpass', 2500), vib: 5 }); })],
   // Le Contrôleur : pas lourd, pince à billets, reniflement dans le pavillon, coup de tampon
-  pasC: [0.5, (o) => { o.frappe('sine', 62, 0, 0.4, 1); o.bruit(0, 0.09, 0.5, 'lowpass', 420, 0.7); o.bruit(0.1, 0.16, 0.14, 'bandpass', 2600, 3); }],
   pince: [0.3, (o) => { for (const t of [0, 0.11]) { o.bruit(t, 0.02, 1, 'bandpass', 3100 - t * 6000, 3); o.frappe('square', 1850 - t * 4000, t, 0.05, 0.25); } }],
   renifle: [1.5, (o) => { for (const [t, d] of [[0, 0.22], [0.32, 0.22], [0.66, 0.6]]) o.bruit(t, d, 0.7, 'bandpass', 640, 4, undefined, false); o.osc('sawtooth', 92, 0.66, 0.7, 0.18, { f1: 70, att: 0.2, rel: 0.3, dest: o.filtre('lowpass', 500, 4) }); }],
   tampon: [1.4, (o) => { o.frappe('sine', 48, 0, 0.9, 1); o.bruit(0, 0.12, 0.9, 'lowpass', 900, 0.7); for (const f of [185, 196, 277]) o.osc('sawtooth', f, 0.05, 1.2, 0.14, { f1: f * 0.5, rel: 0.8, dest: o.filtre('lowpass', 1300) }); }],
@@ -104,10 +100,19 @@ const RECETTES = {
   baleine: [7, (o) => { const f = o.filtre('lowpass', 900, 2); for (const [t, d, a, b] of [[0, 2.4, 130, 240], [2.2, 1.9, 260, 160], [4.2, 2.6, 170, 92]]) { o.osc('triangle', a, t, d, 0.6, { f1: b, att: 0.6, rel: 0.9, vib: 6, vibF: 4, dest: f }); o.osc('sine', a * 2.01, t, d, 0.22, { f1: b * 2, att: 0.6, rel: 0.9, vib: 9, vibF: 3 }); } }],
   cabine: [3.4, (o) => { const f = o.filtre('bandpass', 1500, 0.8); for (const t of [0, 1.8]) for (let i = 0; i < 22; i++) { o.frappe('sine', i % 2 ? 1170 : 1460, t + i * 0.05, 0.2, 0.35, f); } }],
   source: [5, (o) => { o.bruit(0, 5, 0.12, 'lowpass', 260, 1, undefined, false); for (let i = 0; i < 46; i++) { const t = Math.random() * 4.7, g = 160 + Math.random() * 420; o.osc('sine', g, t, 0.09 + Math.random() * 0.12, 0.2, { f1: g * 2.1 }); } }],
-  sable: [0.22, (o) => o.bruit(0, 0.2, 0.5, 'lowpass', 1100, 0.6)],
+  // Pas : plusieurs versions de chaque, douces, tirées au sort sans jamais répéter la même deux fois de suite
+  ...Object.fromEntries([0, 1, 2, 3, 4].flatMap((k) => [
+    ['herbe' + k, [0.24, (o) => { const f = o.filtre('lowpass', 1500 + k * 160, 0.5); o.osc('sine', 88 + k * 7, 0, 0.09, 0.12, { f1: 60, att: 0.02, rel: 0.06 }); for (let i = 0; i < 3; i++) doux(o, i * (0.028 + k * 0.004), 0.1 + i * 0.02, 0.5 - i * 0.12, 700 + k * 130 + i * 260, 0.7, f); }]],
+    ['gravier' + k, [0.26, (o) => { const f = o.filtre('lowpass', 2300, 0.5); doux(o, 0, 0.13, 0.5, 420 + k * 40, 0.7, f); for (let i = 0; i < 4 + k % 3; i++) doux(o, 0.015 + Math.random() * 0.11, 0.035, 0.16 + Math.random() * 0.16, 1100 + Math.random() * 1000, 1.6, f); }]],
+    ['sable' + k, [0.3, (o) => { doux(o, 0, 0.24, 0.6, 340 + k * 55, 0.6, o.filtre('lowpass', 900, 0.5)); doux(o, 0.05, 0.16, 0.25, 800 + k * 90, 0.8, o.filtre('lowpass', 1300, 0.5)); }]],
+    ['eau' + k, [0.34, (o) => { doux(o, 0, 0.26, 0.4, 600 + k * 70, 0.6, o.filtre('lowpass', 1500, 0.5)); o.osc('sine', 330 + k * 45, 0.07, 0.11, 0.2, { f1: 620 + k * 50, att: 0.03, rel: 0.05 }); }]],
+    ['pasC' + k, [0.42, (o) => { o.osc('sine', 104 - k * 5, 0, 0.2, 0.55, { f1: 72, att: 0.018, rel: 0.14 }); doux(o, 0, 0.1, 0.35, 360 + k * 45, 0.8, o.filtre('lowpass', 800, 0.5)); doux(o, 0.12 + k * 0.012, 0.15, 0.13, 950 + k * 120, 1.2, o.filtre('lowpass', 1700, 0.5)); }]],
+  ])),
   // L'orchestre : une valse en la mineur de 16 mesures, une partie par instrument (14,4 s, en boucle)
   ...Object.fromEntries([0, 1, 2, 3, 4, 5, 'T'].map((k) => ['orch' + k, [16 * 0.9, (o) => partition(o, k)]])),
 };
+// Souffle à l'attaque progressive : un frottement, pas un claquement
+function doux(o, t, d, v, freq, q, dest) { const g = o.c.createGain(), s = o.c.createBufferSource(), f = o.c.createBiquadFilter(); s.buffer = bruitTampon(o.c, d); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + d * 0.28); g.gain.exponentialRampToValueAtTime(0.0005, t + d); s.connect(f).connect(g).connect(dest); s.start(t); }
 function partition(o, qui) {
   const T = 0.3, A = [57, 60, 64], D = [62, 65, 69], G = [55, 59, 62], C = [60, 64, 67], F = [53, 57, 60], E = [56, 59, 64], acc = [A, A, D, D, G, G, C, C, F, F, D, D, E, E, A, E];
   const chant = [[76, 2], [77, 1], [76, 2], [72, 1], [74, 2], [77, 1], [81, 3], [79, 2], [77, 1], [74, 2], [71, 1], [76, 2], [79, 1], [84, 3], [81, 2], [79, 1], [77, 2], [81, 1], [77, 2], [74, 1], [69, 3], [71, 2], [74, 1], [80, 2], [76, 1], [81, 1], [76, 1], [72, 1], [71, 3]];
@@ -216,3 +221,5 @@ export function orchestre() {
   const VOL = [0.62, 0.17, 0.34, 0.18, 0.19, 0.11], tb = lancer('orchT', musique);
   return { partie(i, src) { let sortie = musique, p = null; if (src) { p = ctx.createPanner(); p.panningModel = 'HRTF'; p.distanceModel = 'inverse'; p.refDistance = 5; p.rolloffFactor = 1.1; p.connect(musique); sortie = p; src.suiveur = p; src.placer(src.x, src.z); } const x = lancer('orch' + i, sortie); return { regler: (k) => x.regler(k, VOL[i]) }; }, tambour(k) { tb.regler(k, 0.36); }, couper() { l.forEach((x) => x.couper()); } };
 }
+
+const dernier = {}; export function pas(sol) { let k; do k = Math.floor(Math.random() * 5); while (k === dernier[sol]); dernier[sol] = k; return sol + k; }

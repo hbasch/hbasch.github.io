@@ -320,7 +320,7 @@ const touches = new Set(); let joy = null, regard = null;
 addEventListener('keydown', (e) => {
   if (e.target.matches('input,select')) return; touches.add(e.code); if (!partie) return;
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.repeat) return;
-  if (e.code === 'Space') appeler(); if (e.code === 'KeyE') agir(true); if (e.code === 'KeyB') bocal(); if (e.code === 'KeyC') { moi.discret = !moi.discret; } if (e.code === 'KeyF' && moi.traitre) demander({ t: 'faux' }); if (e.code === 'KeyM' || e.key === 'm') basculerMuet(); const n = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].indexOf(e.code); if (n >= 0) envoyerMot(n);
+  if (e.code === 'Space') appeler(); if (e.code === 'KeyE') agir(true); if (e.code === 'KeyB') bocal(); if (e.key === 'n' || e.key === 'N') basculerMusique(); if (e.code === 'KeyC') { moi.discret = !moi.discret; } if (e.code === 'KeyF' && moi.traitre) demander({ t: 'faux' }); if (e.code === 'KeyM' || e.key === 'm') basculerMuet(); const n = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].indexOf(e.code); if (n >= 0) envoyerMot(n);
 });
 addEventListener('keyup', (e) => { touches.delete(e.code); if (e.code === 'KeyE') agir(false); }); addEventListener('blur', () => { touches.clear(); agir(false); });
 for (const [n, d] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false], ['pointerleave', false]]) $('#agir').addEventListener(n, () => agir(d)); $('#agir').addEventListener('contextmenu', (e) => e.preventDefault()); $('#bocal').onclick = bocal; $('#faux').onclick = () => demander({ t: 'faux' });
@@ -342,7 +342,7 @@ function bouger(dt) {
   moi.x += (dx * c + dz * s) * v * dt; moi.z += (-dx * s + dz * c) * v * dt;
   for (const o of partie.p.obstacles) { const a = moi.x - o.x, b = moi.z - o.z, d = Math.hypot(a, b), r = o.r + 0.4; if (d < r && d > 0) { moi.x = o.x + a / d * r; moi.z = o.z + b / d * r; } }
   const d = Math.hypot(moi.x, moi.z); if (d > RAYON - 0.6) { moi.x *= (RAYON - 0.6) / d; moi.z *= (RAYON - 0.6) / d; }
-  foulee += v * l * dt; if (foulee > 1.8 && !moi.mort) { foulee = 0; if (moi.course) A.direct(solSous(moi.x, moi.z), 0.03, false, 0.9 + Math.random() * 0.2); }
+  foulee += v * l * dt; if (foulee > 1.8 && !moi.mort) { foulee = 0; if (moi.course) A.direct(A.pas(solSous(moi.x, moi.z)), 0.022, false, 0.9 + Math.random() * 0.2); }
 }
 function solSous(x, z) { const e = partie.p.etang; return Math.hypot(x - e.x, z - e.z) < e.r ? 'eau' : partie.monde === 'abysse' ? 'sable' : surAllee(partie.p, x, z) ? 'gravier' : 'herbe'; }
 
@@ -357,7 +357,7 @@ function image(now) {
     if (hote && j.bot && j.suit) { const a = P.joueurs.find((x) => x.id === j.suit), d = Math.hypot(a.x - j.x, a.z - j.z), vise = 1.6 + (i % 3) * 0.3; j.bouge = d > vise + 0.2 ? 2 : 0; if (j.bouge) { const k = Math.min(1, dt * 5.8 / d); j.tx = j.x + (a.x - j.x) * k; j.tz = j.z + (a.z - j.z) * k; j.x = j.tx; j.z = j.tz; } j.tcap = Math.atan2(-(a.x - j.x), -(a.z - j.z)); }
     const k = 1 - Math.exp(-dt * 12); j.x += (j.tx - j.x) * k; j.z += (j.tz - j.z) * k; let dc = (j.tcap - j.cap) % 6.2832; if (dc > Math.PI) dc -= 6.2832; if (dc < -Math.PI) dc += 6.2832; j.cap += dc * k;
     const u = j.corps.userData, d = Math.hypot(j.x - moi.x, j.z - moi.z), dO = Math.hypot(j.x - O.x, j.z - O.z); j.corps.position.set(j.x, 0, j.z); j.corps.rotation.y = j.cap; j.corps.visible = d < R.U.uVue.value && d > 0.75; u.etiq.material.opacity = Math.max(0, Math.min(1, (R.U.uVue.value * 0.7 - d) / 2)); if (j.corps.visible) { j.corps.updateMatrixWorld(); u.animer(dt, s, j.bouge, R.cam); }
-    if (j.bouge) { j.foulee = (j.foulee || 0) + dt * (j.bouge === 2 ? 3.1 : 1.95); if (j.foulee > 1) { j.foulee = 0; if (dO < 6 && j.bouge < 3 && !j.mort) j.pieds.jouer(solSous(j.x, j.z), { v: j.bouge === 2 ? 1 : 0.5 }); } }
+    if (j.bouge) { j.foulee = (j.foulee || 0) + dt * (j.bouge === 2 ? 3.1 : 1.95); if (j.foulee > 1) { j.foulee = 0; if (dO < 6 && j.bouge < 3 && !j.mort) j.pieds.jouer(A.pas(solSous(j.x, j.z)), { v: j.bouge === 2 ? 0.5 : 0.28, vitesse: 0.94 + Math.random() * 0.12 }); } }
     if (Math.abs(j.x - j.src.x) + Math.abs(j.z - j.src.z) > 0.01) { j.src.placer(j.x, j.z); j.pieds.placer(j.x, j.z); } voix.get(j.id)?.s.placer(j.x, j.z);
   });
   for (const f of P.fonds) if (f.s.proch && s > f.s.proch) { const [a, b] = f.o.son.toutes; f.s.proch = s + a + Math.random() * (b - a); f.s.jouer(f.o.cle); }
@@ -366,7 +366,7 @@ function image(now) {
   const C = P.ctl; if (C?.but) {
     const [x, z, c, e] = C.but, k = C.x > 900 ? 1 : 1 - Math.exp(-dt * 9); const ax = C.x; C.x += (x - C.x) * k; C.z += (z - C.z) * k; let dc = (c - C.cap) % 6.2832; if (dc > Math.PI) dc -= 6.2832; if (dc < -Math.PI) dc += 6.2832; C.cap += dc * k; const d = Math.hypot(C.x - moi.x, C.z - moi.z), dO = Math.hypot(C.x - O.x, C.z - O.z);
     C.g.position.set(C.x, 0, C.z); C.g.rotation.y = C.cap; C.g.visible = d < R.U.uVue.value * 1.05; if (C.g.visible) { C.g.updateMatrixWorld(); C.g.userData.animer(dt, s, e === 1 ? 1 : 0, R.cam, e); } C.s.placer(C.x, C.z);
-    if (e < 3 && s > C.pas) { C.n = (C.n || 0) + 1; if (e === 2) C.pas = s + 0.5; else { C.pas = s + (e === 1 ? 0.6 : 1.1); if (dO < 24) { C.s.jouer('pasC', { v: e === 1 ? 1 : 0.7 }); if (C.n % 2 === 0) C.s.jouer('pince', { v: 0.6, quand: 0.16 }); sousTitre('ctl', '<i class="rond"></i>', `Contrôleur ${dO < 8 ? 'tout près' : dO < 16 ? 'proche' : 'au loin'}`, dO < 16); } } }
+    if (e < 3 && s > C.pas) { C.n = (C.n || 0) + 1; if (e === 2) C.pas = s + 0.5; else { C.pas = s + (e === 1 ? 0.6 : 1.1); if (dO < 24) { C.s.jouer(A.pas('pasC'), { v: e === 1 ? 0.5 : 0.34, vitesse: 0.95 + Math.random() * 0.1 }); if (C.n % 2 === 0) C.s.jouer('pince', { v: 0.34, quand: 0.16 }); sousTitre('ctl', '<i class="rond"></i>', `Contrôleur ${dO < 8 ? 'tout près' : dO < 16 ? 'proche' : 'au loin'}`, dO < 16); } } }
     $('#danger').style.opacity = !moi.mort && !moi.traitre && e < 3 ? Math.max(0, Math.min(1, (13 - d) / 9)).toFixed(2) : 0;
   }
   if (P.w.machine) { P.w.machine.p = P.trav[1]; } volerVoix(now); if (now - (P.act || 0) > 70) { P.act = now; majAction(); majObjectif(); }
@@ -437,10 +437,12 @@ function ouvrirRegles() {
   const I = (k) => `<img src="${vign[k]}" alt="">`, E = tactile ? 'Le bouton blanc' : '<kbd>E</kbd>', e = tactile ? 'le bouton' : '<kbd>E</kbd>', mach = opts.mode === 'machine';
   $('#texteRegles').innerHTML = `<h2>${mach ? 'Le but : réparer la machine' : 'Le but : se retrouver'}</h2>${mach ? `<p>Une grosse machine est en panne au centre du lieu. Ses pièces sont éparpillées dans la brume.</p><ol><li>${I('o_engrenage')}<div><b>1. Trouver</b>Les pièces brillent par terre. ${E} pour en ramasser une. Tu n'en portes qu'une à la fois.</div></li><li>${I('m_rouage')}<div><b>2. Assembler</b>Pose-les sur l'établi. Quand une paire est complète, maintiens ${e}.</div></li><li>${I('m_phare')}<div><b>3. Installer</b>Porte l'objet assemblé à la machine et pose-le dessus.</div></li><li>${I('m_chaudiere')}<div><b>4. Démarrer</b>Quand tout est posé, venez tous à la machine et maintenez ${e} ensemble. Gagné.</div></li></ol><p>En haut de l'écran, une phrase te dit toujours quoi faire.</p>` : '<p>Vous êtes perdus chacun de votre côté. Vous gagnez quand vous êtes tous côte à côte.</p>'}
 <div class="duo"><div><h2>Tes amis</h2><p>On ne se voit pas de loin, mais on s'entend. ${tactile ? 'Le bouton rouge' : '<kbd>Espace</kbd>'} fait jouer ton instrument : les autres entendent de quel côté tu es. Côte à côte, vos instruments jouent ensemble : plus vous êtes, plus la musique est complète.</p><button class="b s p" data-son="ami">Écouter un ami</button></div><div><h2>Le Contrôleur</h2><p>Il est aveugle et marche vers le bruit : appels, course, marteau. S'il approche, ne bouge plus${tactile ? '' : ', ou avance accroupi avec <kbd>C</kbd>'}. La première fois, il troue ton billet. La deuxième, tu meurs. Un ami peut te ranimer à l'établi.</p><button class="b s p" data-son="ctl">Écouter le Contrôleur</button></div></div>`;
-  $('#regles').showModal(); $('#regles').scrollTop = 0; mem.ecrire('vu4', 1); $$('[data-son]').forEach((b) => { b.onclick = () => { const l = b.dataset.son === 'ami' ? [['canard', 0.4, 0]] : [['pasC', 0.7, 0], ['pasC', 0.7, 600], ['pince', 0.5, 760], ['pasC', 0.7, 1200], ['pasC', 0.7, 1800], ['pince', 0.5, 1960]]; for (const [n, v, t] of l) setTimeout(() => A.direct(n, v), t); }; });
+  $('#regles').showModal(); $('#regles').scrollTop = 0; mem.ecrire('vu4', 1); $$('[data-son]').forEach((b) => { b.onclick = () => { const l = b.dataset.son === 'ami' ? [['canard', 0.4, 0]] : [['pasC', 0.35, 0], ['pasC', 0.35, 600], ['pince', 0.25, 760], ['pasC', 0.35, 1200], ['pasC', 0.35, 1800], ['pince', 0.25, 1960]]; for (const [n, v, t] of l) setTimeout(() => A.direct(n === 'pasC' ? A.pas(n) : n, v), t); }; });
 }
 $('#fermerRegles').onclick = () => $('#regles').close(); $$('.voirRegles').forEach((b) => { b.onclick = ouvrirRegles; }); $('#voirBilan').onclick = () => { if (partie?.banquet) finir(partie.banquet.m); };
-$('#mus').value = mem.lire('mus', 0.6); $('#mus').oninput = (e) => { mem.ecrire('mus', e.target.value); A.volumeMusique(+e.target.value); };
+let volM = +mem.lire('mus', 0.6); // musique : un curseur, et un bouton pour tout couper
+function reglerMusique(v) { if (v > 0) mem.ecrire('musAvant', v); volM = v; mem.ecrire('mus', v); A.volumeMusique(v); $('#mus').value = v; $$('.musique').forEach((b) => { b.setAttribute('aria-pressed', v > 0); b.querySelector('span').textContent = v > 0 ? 'Musique : oui' : 'Musique : non'; }); }
+const basculerMusique = () => reglerMusique(volM > 0 ? 0 : +mem.lire('musAvant', 0.6) || 0.6); $('#mus').oninput = (e) => reglerMusique(+e.target.value); $$('.musique').forEach((b) => { b.onclick = basculerMusique; }); reglerMusique(volM);
 
 // ---------- Branchements ----------
 $('#nom').value = mem.lire('nom', ''); accueil(); document.body.dataset.ecran = 'accueil';
