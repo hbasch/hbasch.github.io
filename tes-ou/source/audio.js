@@ -1,4 +1,4 @@
-// Tous les sons sont synthétisés : aucun fichier audio à charger.
+// Instruments et repères : sons ElevenLabs (sons/*.mp3). Le reste est synthétisé ici.
 const SR = 44100;
 export const INSTRUMENTS = [
   { cle: 'canard', nom: 'Canard', verbe: 'fait coin-coin' },
@@ -59,6 +59,7 @@ async function rendre(duree, f) {
 // Sons enregistrés en boucle : début et fin choisis pour un raccord inaudible (voir sons.py)
 export const enregistres = new Set(); const BOUCLES = { manege: [0.15, 15.66], fontaine: [0.15, 7.66] };
 const note = (n) => 440 * 2 ** ((n - 69) / 12);
+const MP3 = new Set(['canard', 'cloche', 'klaxon', 'hibou', 'ocarina', 'sifflet', 'manege', 'etang', 'clocher', 'fontaine', 'herbe', 'gravier', 'eau', 'retrouve', 'fini']);
 const RECETTES = {
   canard: [0.75, (o) => { for (const [t, d] of [[0, 0.2], [0.27, 0.36]]) { const a = o.filtre('bandpass', 1150, 2.2), b = o.filtre('bandpass', 2300, 3); o.osc('sawtooth', 300, t, d, 1, { f1: 215, dest: a }); o.osc('sawtooth', 302, t, d, 0.6, { f1: 213, dest: b }); o.bruit(t, d, 0.12, 'bandpass', 1800, 1); } }],
   cloche: [1.5, (o) => { for (const t of [0, 0.3, 0.6]) { o.frappe('square', 562, t, 0.8, 0.5, o.filtre('bandpass', 900, 0.7)); o.frappe('square', 845, t, 0.6, 0.5, o.filtre('bandpass', 1500, 0.7)); o.bruit(t, 0.03, 0.8, 'highpass', 2500); } }],
@@ -80,6 +81,30 @@ const RECETTES = {
   eau: [0.4, (o) => { o.bruit(0, 0.35, 0.5, 'bandpass', 900, 0.8); o.osc('sine', 500, 0.05, 0.12, 0.4, { f1: 1200 }); }],
   retrouve: [1.1, (o) => [72, 76, 79, 84].forEach((n, i) => { o.frappe('triangle', note(n), i * 0.09, 0.7, 0.4); o.frappe('sine', note(n) * 2, i * 0.09, 0.4, 0.2); })],
   fini: [2.6, (o) => [[0, 60], [0, 67], [0.2, 72], [0.4, 76], [0.6, 79], [0.95, 77], [1.15, 79], [1.35, 84], [1.35, 76], [1.35, 72]].forEach(([t, n]) => { o.osc('sawtooth', note(n), t, t > 1.3 ? 1.1 : 0.22, 0.25, { dest: o.filtre('lowpass', 2500), vib: 5 }); })],
+  // Le Contrôleur : pas lourd, pince à billets, reniflement dans le pavillon, coup de tampon
+  pasC: [0.5, (o) => { o.frappe('sine', 62, 0, 0.4, 1); o.bruit(0, 0.09, 0.5, 'lowpass', 420, 0.7); o.bruit(0.1, 0.16, 0.14, 'bandpass', 2600, 3); }],
+  pince: [0.3, (o) => { for (const t of [0, 0.11]) { o.bruit(t, 0.02, 1, 'bandpass', 3100 - t * 6000, 3); o.frappe('square', 1850 - t * 4000, t, 0.05, 0.25); } }],
+  renifle: [1.5, (o) => { for (const [t, d] of [[0, 0.22], [0.32, 0.22], [0.66, 0.6]]) o.bruit(t, d, 0.7, 'bandpass', 640, 4, undefined, false); o.osc('sawtooth', 92, 0.66, 0.7, 0.18, { f1: 70, att: 0.2, rel: 0.3, dest: o.filtre('lowpass', 500, 4) }); }],
+  tampon: [1.4, (o) => { o.frappe('sine', 48, 0, 0.9, 1); o.bruit(0, 0.12, 0.9, 'lowpass', 900, 0.7); for (const f of [185, 196, 277]) o.osc('sawtooth', f, 0.05, 1.2, 0.14, { f1: f * 0.5, rel: 0.8, dest: o.filtre('lowpass', 1300) }); }],
+  coeur: [0.6, (o) => { o.frappe('sine', 58, 0, 0.22, 1); o.frappe('sine', 50, 0.2, 0.3, 0.7); }],
+  // Objets, établi, machine
+  objet: [1.3, (o) => { o.frappe('sine', 1568, 0, 0.9, 0.4); o.frappe('sine', 2349, 0.12, 0.9, 0.3); o.frappe('triangle', 784, 0, 0.3, 0.15); }],
+  prendre: [0.35, (o) => { o.osc('triangle', 420, 0, 0.12, 0.6, { f1: 880 }); o.bruit(0, 0.05, 0.4, 'highpass', 2500); }],
+  poser: [0.4, (o) => { o.frappe('triangle', 190, 0, 0.25, 0.9); o.bruit(0, 0.06, 0.7, 'lowpass', 1400); }],
+  marteau: [0.5, (o) => { o.frappe('square', 1240, 0, 0.3, 0.16); o.frappe('sine', 2790, 0, 0.35, 0.3); o.frappe('triangle', 170, 0, 0.14, 0.9); o.bruit(0, 0.02, 0.9, 'highpass', 2200); }],
+  installe: [1.2, (o) => { o.frappe('triangle', 110, 0, 0.5, 1); o.bruit(0, 0.1, 0.6, 'lowpass', 1800); [60, 67, 72].forEach((n, i) => o.osc('square', note(n), 0.18 + i * 0.12, 0.5, 0.16, { att: 0.03, rel: 0.2, dest: o.filtre('lowpass', 2200) })); }],
+  manivelle: [0.8, (o) => { for (let i = 0; i < 5; i++) o.bruit(i * 0.13, 0.04, 0.6, 'bandpass', 1500 + i * 120, 5); o.osc('sawtooth', 55, 0, 0.75, 0.5, { f1: 82, att: 0.1, rel: 0.2, dest: o.filtre('lowpass', 420) }); }],
+  // Étrangetés
+  bulle: [0.7, (o) => { o.osc('sine', 260, 0, 0.16, 0.8, { f1: 1500 }); for (let i = 0; i < 5; i++) o.osc('sine', 700 + i * 190, 0.15 + i * 0.07, 0.08, 0.35, { f1: 1300 + i * 260 }); }],
+  bocalPose: [0.5, (o) => { o.frappe('sine', 1320, 0, 0.35, 0.5); o.frappe('sine', 3310, 0, 0.2, 0.25); o.osc('sine', 520, 0.12, 0.1, 0.5, { f1: 210 }); }],
+  bocalOuvre: [0.45, (o) => { o.osc('sine', 210, 0, 0.07, 0.9, { f1: 760 }); o.bruit(0.04, 0.2, 0.3, 'highpass', 3000); }],
+  oreilles: [1.3, (o) => { o.osc('sine', 300, 0, 1.2, 0.5, { f1: 1200, att: 0.2, rel: 0.5, vib: 40, vibF: 7 }); o.osc('sine', 1210, 0, 1.2, 0.4, { f1: 296, att: 0.2, rel: 0.5, vib: 40, vibF: 5 }); }],
+  ranime: [1.4, (o) => [60, 64, 67, 72, 76, 84].forEach((n, i) => { o.osc('triangle', note(n), i * 0.1, 0.6, 0.35, { att: 0.02, rel: 0.4 }); })],
+  // La fête engloutie
+  baleine: [7, (o) => { const f = o.filtre('lowpass', 900, 2); for (const [t, d, a, b] of [[0, 2.4, 130, 240], [2.2, 1.9, 260, 160], [4.2, 2.6, 170, 92]]) { o.osc('triangle', a, t, d, 0.6, { f1: b, att: 0.6, rel: 0.9, vib: 6, vibF: 4, dest: f }); o.osc('sine', a * 2.01, t, d, 0.22, { f1: b * 2, att: 0.6, rel: 0.9, vib: 9, vibF: 3 }); } }],
+  cabine: [3.4, (o) => { const f = o.filtre('bandpass', 1500, 0.8); for (const t of [0, 1.8]) for (let i = 0; i < 22; i++) { o.frappe('sine', i % 2 ? 1170 : 1460, t + i * 0.05, 0.2, 0.35, f); } }],
+  source: [5, (o) => { o.bruit(0, 5, 0.12, 'lowpass', 260, 1, undefined, false); for (let i = 0; i < 46; i++) { const t = Math.random() * 4.7, g = 160 + Math.random() * 420; o.osc('sine', g, t, 0.09 + Math.random() * 0.12, 0.2, { f1: g * 2.1 }); } }],
+  sable: [0.22, (o) => o.bruit(0, 0.2, 0.5, 'lowpass', 1100, 0.6)],
 };
 
 export async function initAudio() {
@@ -94,7 +119,7 @@ export async function initAudio() {
   for (let k = 0; k < 2; k++) { const x = ir.getChannelData(k); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / x.length) ** 4; }
   reverb.buffer = ir; reverbEnvoi = ctx.createGain(); reverbEnvoi.gain.value = 0.22; reverbEnvoi.connect(reverb).connect(maitre);
   await Promise.all(Object.entries(RECETTES).map(async ([k, [d, f]]) => {
-    try { const r = await fetch(`sons/${k}.mp3`); if (!r.ok) throw 0; tampons[k] = await ctx.decodeAudioData(await r.arrayBuffer()); enregistres.add(k); } catch { tampons[k] = await rendre(d, f); } // son de secours synthétisé
+    try { if (!MP3.has(k)) throw 0; const r = await fetch(`sons/${k}.mp3`); if (!r.ok) throw 0; tampons[k] = await ctx.decodeAudioData(await r.arrayBuffer()); enregistres.add(k); } catch { tampons[k] = await rendre(d, f); } // son de secours synthétisé
   }));
   return ctx;
 }
@@ -119,8 +144,8 @@ export class Source {
     if (p.positionX) { p.positionX.setTargetAtTime(x, t, 0.03); p.positionY.setTargetAtTime(y, t, 0.03); p.positionZ.setTargetAtTime(z, t, 0.03); } else p.setPosition(x, y, z);
   }
   jouer(nom, { vitesse = 1, v = 1, boucle = false, quand = 0 } = {}) {
-    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = tampons[nom]; s.loop = boucle; s.playbackRate.value = vitesse; g.gain.value = v;
-    if (boucle && enregistres.has(nom)) [s.loopStart, s.loopEnd] = BOUCLES[nom];
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = typeof nom === 'string' ? tampons[nom] : nom; s.loop = boucle; s.playbackRate.value = vitesse; g.gain.value = v;
+    if (boucle && enregistres.has(nom) && BOUCLES[nom]) [s.loopStart, s.loopEnd] = BOUCLES[nom];
     s.connect(g).connect(this.entree); s.start(ctx.currentTime + quand, boucle ? 0.2 + Math.random() * (s.buffer.duration - 0.6) : 0); this.son = s; return s;
   }
   couper() { try { this.son?.stop(); } catch { /* déjà arrêté */ } this.pan.disconnect(); this.entree.disconnect(); this.rev.disconnect(); sources.delete(this); }
@@ -160,3 +185,12 @@ export function etouffer(x, z, cap, obstacles) {
 export function volumeAmbiance(v) { volAmb = v; if (ctx) ambiance.gain.setTargetAtTime(v, ctx.currentTime, 0.1); }
 export function effacer(duree = 2.2) { const t = ctx.currentTime, g = ambiance.gain; g.cancelScheduledValues(t); g.setTargetAtTime(volAmb * 0.12, t, 0.08); g.setTargetAtTime(volAmb, t + duree, 0.6); }
 export function niveau(noeud) { const a = ctx.createAnalyser(), b = new Float32Array(256); a.fftSize = 256; noeud.connect(a); return () => { a.getFloatTimeDomainData(b); let m = 0; for (const v of b) m = Math.max(m, Math.abs(v)); return m; }; }
+
+// L'eau renvoie davantage le son que le brouillard
+export function lieu(monde) { if (ctx) reverbEnvoi.gain.setTargetAtTime(monde === 'abysse' ? 0.5 : 0.22, ctx.currentTime, 0.2); }
+// Petits extraits de voix (bocal, voleur de voix) : 12 kHz, 8 bits logarithmiques, en texte
+const F = 12000, MU = 255;
+export function coder(x, sr) { const p = sr / F, n = Math.floor(x.length / p), o = new Uint8Array(n); let m = 0.05; for (const v of x) m = Math.max(m, Math.abs(v)); for (let i = 0; i < n; i++) { let a = 0, c = 0; for (let k = Math.floor(i * p); k < (i + 1) * p && k < x.length; k++) { a += x[k]; c++; } a = a / (c || 1) / m * 0.9; o[i] = Math.round((Math.sign(a) * Math.log(1 + MU * Math.abs(a)) / Math.log(1 + MU) + 1) * 127.5); } let t = ''; for (let i = 0; i < n; i += 8000) t += String.fromCharCode(...o.subarray(i, i + 8000)); return btoa(t); }
+export function decoder(t) { const b = atob(t), n = b.length; if (!n || n > F * 6) return null; const a = ctx.createBuffer(1, n, F), x = a.getChannelData(0); for (let i = 0; i < n; i++) { const v = b.charCodeAt(i) / 127.5 - 1; x[i] = Math.sign(v) * ((1 + MU) ** Math.abs(v) - 1) / MU; } return a; }
+// Écoute continue de son propre micro : `prendre(s)` rend les dernières secondes
+export function carnet(noeud) { const sr = ctx.sampleRate, n = sr * 4, r = new Float32Array(n); let k = 0; const p = ctx.createScriptProcessor(2048, 1, 1), z = ctx.createGain(); z.gain.value = 0; noeud.connect(p); p.connect(z).connect(maitre); p.onaudioprocess = (e) => { const x = e.inputBuffer.getChannelData(0); for (let i = 0; i < x.length; i++) r[(k + i) % n] = x[i]; k += x.length; }; return { prendre(s) { const l = Math.min(Math.floor(s * sr), k, n), o = new Float32Array(l); for (let i = 0; i < l; i++) o[i] = r[(k - l + i + n * 8) % n]; return coder(o, sr); }, couper() { p.disconnect(); } }; }

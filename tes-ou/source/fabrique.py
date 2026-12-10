@@ -14,15 +14,33 @@ MATS = [(k, '#' + v) for k, v in dict(
     Blue='2D6CC9', BlueD='1F478F', Yellow='FFC53A', Green='2FA071', GreenD='1F7057', Pink='FF8FB0', Purple='7D55B5', Teal='35AFA8', Orange='F48A2E', Gold='F2BC4B', White='FBFAF6',
     Skin='F3C39B', Blush='EE9E86', Ink='1E2440', Boot='4A3A48', Sage='86AD6E', Flower='FF7FA6', Clay='C9694A', Water='6FC3D3',
     Bark='8A5A44', BarkDark='5E3A3C', LeafShadow='C2572F', Leaf='EB8A35', LeafLight='FFC04A', LeafDry='D9432F', PineS='23605A', Pine='2F8069', PineL='58A97C', Grass='8DB268', Hay='EBC565', HayD='C9983F',
-    Lamp='FFD98A', LampR='FF6A55', LampB='7FC4FF', LampG='9BE88A', LampP='FF9BD0', Teinte='F4F4F4', TeinteD='C6C6CC', Navy='28305C').items()]
-EMIS = {'Lamp': 255, 'LampR': 235, 'LampB': 235, 'LampG': 225, 'LampP': 235}
+    Lamp='FFD98A', LampR='FF6A55', LampB='7FC4FF', LampG='9BE88A', LampP='FF9BD0', Sable='E9C98F', SableD='C79A62', Corail='FF6F61', CorailD='C9434F', Rose='F9A7C0', Abysse='1B4E63', Nacre='F3E3F2', Lilas='B79AE0', Rouille='A6532F', RouilleD='74351F', Cuivre='D9823B', Laiton='E8B23F', Verre='BFE9E6', Os='F0E6CE', OsD='CDBD9A', Encre='141529', Vert='3E8E7E', VertL='7CCBA2', LampC='7DF3E0', LampV='C8FF7A', Teinte='F4F4F4', TeinteD='C6C6CC', Navy='28305C').items()]
+EMIS = {'LampC': 240, 'LampV': 235, 'Lamp': 255, 'LampR': 235, 'LampB': 235, 'LampG': 225, 'LampP': 235}
 OBJ = []
 class At(W.Workshop):
     def __init__(s, seed=1): super().__init__(MATS, seed); s.amp = []
+    def lathe(s, profile, mat, sides=8, *a, **k):
+        q = list(profile) # les profils doux sont arrondis, les arêtes franches gardées
+        if max(r for z, r in q) > .1:
+            for tour in range(2 if len(q) < 7 else 1):
+                n = [q[0]]
+                for A, B, C in zip(q, q[1:], q[2:]):
+                    u, v = Vector((B[0] - A[0], B[1] - A[1])), Vector((C[0] - B[0], C[1] - B[1]))
+                    if u.length > .03 and v.length > .03 and u.angle(v) < 1.15 and B[1] > 1e-6: f = min(.25, .6 * min(u.length, v.length)); n += [tuple(B[i] - u[i] * .25 for i in (0, 1)), tuple(B[i] + v[i] * .25 for i in (0, 1))]
+                    else: n.append(B)
+                q = n + [q[-1]]
+        return super().lathe(q, mat, {5: 10, 6: 12, 7: 16, 8: 18}.get(sides, sides * 2 if sides <= 12 else sides + 10), *a, **k)
+    def tube(s, points, radius, mat, sides=6, smooth=1): return super().tube(points, radius, mat, sides + 3, max(2, smooth * 2) if len(points) > 2 else 1)
 AMP = {}
+def roche(w, p, r, m, *a, **k):
+    vs = sphere(w, p, r, m, 9, .8, 8); f = w.rand(0, 9); c = Vector(p)
+    for v in vs: d = v.co - c; l = d.length; v.co = c + d * (1 + .13 * math.sin(d.x / r * 2.6 + f) + .1 * math.sin(d.y / r * 3.1 + f * 2) + .07 * math.sin(d.z / r * 4 + f))
+    return vs
+P.rock = roche
+def anneau(w, R0, r, m, rot, pos): vs = w.tube([(math.cos(k / 24 * 6.2832) * R0, math.sin(k / 24 * 6.2832) * R0, 0) for k in range(25)], r, m, 4, .5); return w.move(vs, rot, pos)
 def fin(w, nom): AMP[nom] = w.amp; o, r = w.build(nom, 'Foire'); OBJ.append(o); return o
 B8 = lambda r, z0, z1, n=4: [(z0 + (z1 - z0) * i / n, r * math.sin(math.pi * (0.06 + 0.88 * i / n))) for i in range(n + 1)]
-def boule(w, p, r, m, s=8): return w.lathe([(-r, 0), (-r * .7, r * .72), (0, r), (r * .7, r * .72), (r, 0)], m, s, pos=p)
+def boule(w, p, r, m, s=8): return w.lathe([(-r * math.cos(math.pi * i / 6), r * math.sin(math.pi * i / 6) if 0 < i < 6 else 0) for i in range(7)] if r > .07 else [(-r, 0), (-r * .7, r * .72), (0, r), (r * .7, r * .72), (r, 0)], m, s, pos=p)
 def ampoule(w, p, m='Lamp', r=.07): w.amp.append([round(p[0], 3), round(p[2], 3), round(-p[1], 3), r, dict(MATS)[m]]); return boule(w, p, r, m, 6)
 def jupe(w, n, r0, z0, r1, z1, mats, ep=.07, pos=(0, 0, 0), creux=0.0, seg=3, tour=0.0):
     """Toile tendue en panneaux alternés, légèrement creusée entre les mâts."""
@@ -47,6 +65,12 @@ def fanion(w, p, h, mat, m2='Iron'):
     vs = list(w.bm.verts)[-6:]
     for v in vs: v.co += Vector((p[0], p[1] + .03, p[2] + h - .5))
 
+def sphere(w, p, r, m, s=9, ec=1.0, n=7): return w.lathe([(-r * ec * math.cos(math.pi * i / n), r * math.sin(math.pi * i / n) if 0 < i < n else 0) for i in range(n + 1)], m, s, pos=p)
+def houppier(w, c, r, mats, n=7, sec=None):
+    x, y, z = c; sphere(w, (x, y, z), r * .8, mats[1], 9, .85)
+    for k in range(n): a = k / n * 6.283 + w.rand(-.2, .2); h = w.rand(-.35, .5); q = r * .62; sphere(w, (x + math.cos(a) * q, y + math.sin(a) * q, z + h * r), r * w.rand(.42, .58), mats[0] if h < -.1 else mats[1] if h < .28 else mats[2], 8, .9, 6)
+    sphere(w, (x + .05, y, z + r * .55), r * .5, mats[2], 8, .85, 6)
+    if sec: [P.leaf(w, (x + math.cos(k * 2.4) * r * 1.02, y + math.sin(k * 2.4) * r * 1.02, z + w.rand(-.4, .5) * r), (math.cos(k * 2.4), math.sin(k * 2.4), .4), .34, .2, .03, sec) for k in range(5)]
 # ---------- Manège ----------
 w = At(3)
 w.lathe([(0, 5.15), (.16, 5.15), (.16, 4.95), (.34, 4.9)], 'RedD', 20); w.lathe([(.34, 4.75), (.42, 4.75)], 'Plank', 20)
@@ -181,7 +205,7 @@ w.bush((1.45, -.9, 3.2), .42, 'Pink'); w.cylinder((1.45, -.9, 3.05), .05, .5, 'C
 w = At(42); stand(w, 'Blue', 'Orange'); texte(w, 'CANARDS', .42, (0, -1.11, 3.22), 'BlueD', .98) # pêche aux canards
 w.box((0, -.15, 1.1), (2.7, .75, .22), 'BlueD', .1); w.box((0, -.15, 1.2), (2.5, .58, .06), 'Water', .08)
 def canard(w, p, e=1.0, tour=0):
-    n0 = w.mark(); w.lathe([(-.1, .05), (-.07, .13), (.02, .16), (.1, .1)], 'Yellow', 8); w.box((0, -.17, .07), (.12, .13, .09), 'Yellow', .03, (30, 0, 0), .5); boule(w, (0, .09, .18), .095, 'Yellow'); w.box((0, .21, .165), (.1, .1, .045), 'Orange', .02); [boule(w, (s * .05, .165, .21), .018, 'Ink', 5) for s in (-1, 1)]
+    n0 = w.mark(); w.lathe([(-.11, 0), (-.1, .06), (-.07, .125), (.0, .16), (.07, .135), (.11, .07), (.12, 0)], 'Yellow', 11); w.box((0, -.17, .07), (.12, .13, .09), 'Yellow', .03, (30, 0, 0), .5); sphere(w, (0, .09, .18), .1, 'Yellow', 10, 1, 9); w.box((0, .21, .165), (.1, .1, .045), 'Orange', .02); [boule(w, (s * .05, .165, .21), .018, 'Ink', 5) for s in (-1, 1)]
     vs = w.since(n0)[0]
     for v in vs: v.co *= e
     w.move(vs, (0, 0, tour), p)
@@ -193,7 +217,7 @@ fin(w, 'stand2')
 def arbre(nom, seed, mats, h, feuille, n, sec='LeafDry'):
     w = At(seed); pts = [(0, 0, -.1), (.05, 0, h * .3), (-.06, .06, h * .62), (.05, .02, h * .8)]; P.tube_radii(w, pts, [.36, .26, .2, .15], 'Bark', 7); w.lathe([(-.1, .55), (.12, .42), (.35, .28)], 'Bark', 7); bouts = [(0, 0, h + .3, 1.0)]
     for k in range(4): a = k * 1.571 + w.rand(-.3, .3); t = (math.cos(a) * w.rand(.9, 1.2), math.sin(a) * w.rand(.9, 1.2), h + w.rand(-.25, .25)); P.tube_radii(w, P.branch_arc(w, (0, 0, h * .6), t, .18, 3), [.13, .1, .08, .05], 'Bark', 5); bouts.append((*t, w.rand(.72, .9)))
-    for x, y, z, r in bouts: P.leaf_cloud(w, (x, y, z), r, n, feuille, .85, .05, True, mats, sec)
+    for x, y, z, r in bouts: houppier(w, (x, y, z), r, mats, 5, sec)
     w.lean(w.bm.verts, 0, h + 1, .12, .06); return fin(w, nom)
 arbre('arbre0', 50, ('LeafShadow', 'Leaf', 'LeafLight'), 2.5, .5, 42); arbre('arbre1', 51, ('PineS', 'Pine', 'PineL'), 2.9, .5, 42, 'LeafLight')
 w = At(52) # sapin en étages
@@ -206,7 +230,7 @@ w.lean(w.bm.verts, 0, 4.5, .12, .05); fin(w, 'arbre2')
 w = At(53) # grand arbre à carillon
 P.tube_radii(w, [(0, 0, -.1), (.1, 0, 1.4), (-.1, .1, 2.8), (0, 0, 3.7)], [.65, .46, .36, .26], 'Bark', 8); w.lathe([(-.1, 1.0), (.14, .75), (.5, .5)], 'Bark', 8); bts = [(0, 0, 5.2, 1.35)]
 for k in range(5): a = k * 1.257; t = (math.cos(a) * 2.0, math.sin(a) * 2.0, 4.3 + w.rand(-.2, .4)); P.tube_radii(w, P.branch_arc(w, (0, 0, 2.6), t, .3, 4), [.24, .2, .15, .11, .07], 'Bark', 6); bts.append((*t, 1.1))
-for x, y, z, r in bts: P.leaf_cloud(w, (x, y, z), r, 60, .55, .8, .05, True, ('LeafShadow', 'Flower', 'Pink'), 'LeafLight')
+for x, y, z, r in bts: houppier(w, (x, y, z), r, ('LeafShadow', 'Flower', 'Pink'), 6, 'LeafLight')
 for k in range(10): a = k / 10 * 6.283 + .2; q = 1.2 + (k % 3) * .4; w.cylinder((math.cos(a) * q, math.sin(a) * q, 3.1), .012, 1.0, 'Ink', 4); L = .45 + (k % 4) * .16; w.cylinder((math.cos(a) * q, math.sin(a) * q, 2.6 - L / 2), .06, L, ['Gold', 'StoneL'][k % 2], 6)
 for k in range(6): a = k / 6 * 6.283 + .7; w.cylinder((math.cos(a) * 1.75, math.sin(a) * 1.75, 2.95), .012, .9, 'Ink', 4); w.lathe([(2.2, .08), (2.25, .2), (2.5, .2), (2.56, .08)], ['LampR', 'Lamp', 'LampP'][k % 3], 8, pos=(math.cos(a) * 1.75, math.sin(a) * 1.75, 0))
 fin(w, 'grand_arbre')
@@ -255,7 +279,7 @@ for k in range(5): per += [(s * lx, -.9 + k * .45) for s in (-1, 1)]
 for ligne, z, t in (("T'ES OÙ ?", 3.18, 2.75),):
     cu = bpy.data.curves.new('t', 'FONT'); cu.body = ligne; cu.font = bpy.data.fonts.load(ICI + '/bungee.ttf'); cu.size = t; cu.align_x = 'CENTER'; cu.extrude = .17; cu.resolution_u = 2; o = bpy.data.objects.new('t', cu); bpy.context.scene.collection.objects.link(o); dg = bpy.context.evaluated_depsgraph_get(); me = o.evaluated_get(dg).to_mesh(); m = w.mark(); w.bm.from_mesh(me); vs, fs = w.since(m)
     if max(v.co.x for v in vs) > 3.75: e = 3.75 / max(v.co.x for v in vs); [setattr(v, 'co', Vector((v.co.x * e, v.co.y * e, v.co.z))) for v in vs]
-    w.paint(fs, 'Cream'); [w.paint([f], 'Yellow') for f in fs if abs(f.normal.z) < .5]; w.move(vs, (90, 0, 0), (0, -.42, z)); bpy.data.objects.remove(o)
+    w.paint(fs, 'Lamp'); [w.paint([f], 'Yellow') for f in fs if abs(f.normal.z) < .5]; w.move(vs, (90, 0, 0), (0, -.42, z)); bpy.data.objects.remove(o)
 fin(w, 'enseigne')
 
 # ---------- Personnage (regard vers +Y, soit -Z en jeu) ----------
@@ -273,33 +297,48 @@ w = At(86); w.lathe([(-.1, .13), (0, .2), (.2, .2), (.36, .17), (.42, .05)], 'Wo
 w = At(87); w.lathe([(-.1, .06), (.1, .11), (.35, .11), (.46, .06)], 'Blue', 7, (-90, 0, 0)); w.lathe([(0, .07), (.1, .07)], 'Gold', 7, pos=(0, .22, .08)); fin(w, 'inst4')
 w = At(88); w.lathe([(-.08, .16), (.08, .16)], 'Red', 10, (0, 90, 0), (0, .12, 0)); w.box((0, .33, .09), (.15, .3, .12), 'Red', .02); w.box((0, .16, .16), (.1, .08, .03), 'Ink'); w.lathe([(-.03, .07), (.03, .07)], 'Gold', 7, (0, 90, 0), (0, -.08, 0)); fin(w, 'inst5')
 
-# ---------- Export : triangles à plat, couleur + ombre de contact + lumière propre ----------
+exec(open(ICI + '/fabrique2.py').read())
+
+# ---------- Export : surfaces lissées, normales de contour, couleur + ombre de contact + lumière propre ----------
 random.seed(1); RAYS = []
-for k in range(28): u, v = (k + .5) / 28, (k * .618034) % 1; r = math.sqrt(u); RAYS.append((r * math.cos(6.283 * v), r * math.sin(6.283 * v), math.sqrt(1 - u)))
-sol = {o.name for o in OBJ} - {'manege_toit', 'cheval0', 'cheval1', 'cheval2', 'roue_jante', 'nacelle0', 'nacelle1', 'nacelle2', 'cloche_clocher', 'bras', 'jambe', 'corps'} - {f'inst{k}' for k in range(6)}
-tete, corps, tot = [], bytearray(), 0
+for k in range(24): u, v = (k + .5) / 24, (k * .618034) % 1; r = math.sqrt(u); RAYS.append((r * math.cos(6.283 * v), r * math.sin(6.283 * v), math.sqrt(1 - u)))
+FLOTTE = {'manege_toit', 'cheval0', 'cheval1', 'cheval2', 'roue_jante', 'nacelle0', 'nacelle1', 'nacelle2', 'cloche_clocher', 'bras', 'jambe', 'corps', 'casque', 'machine_roue', 'meduse', 'poisson', 'perle'} | {f'inst{k}' for k in range(6)}
+FIN = {o.name for o in OBJ if o.name.startswith(('inst', 'o_', 'm_', 'ctl_')) or o.name in ('bocal', 'billet', 'corps', 'bras', 'jambe', 'chien', 'casque', 'poisson')}
+tete, corps, tot, nv = [], bytearray(), 0, 0
 HEX = [tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) for _, h in MATS]
 for o in OBJ:
-    me = o.data; me.calc_loop_triangles(); V = [v.co.copy() for v in me.vertices]; bvh = BVHTree.FromPolygons(V, [tuple(t.vertices) for t in me.loop_triangles]); D = []; memo = {}
+    flotte = o.name in FLOTTE or o.name.startswith(('o_', 'm_', 'ctl_'))
+    b = o.modifiers.new('b', 'BEVEL'); b.width = .012 if o.name in FIN else .03; b.segments = 1; b.limit_method = 'ANGLE'; b.angle_limit = math.radians(48); b.use_clamp_overlap = True
+    for p in o.data.polygons: p.use_smooth = True
+    n = o.modifiers.new('n', 'WEIGHTED_NORMAL'); n.keep_sharp = False; n.weight = 60
+    me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); me.calc_loop_triangles(); V = [v.co.copy() for v in me.vertices]; CN = [c.vector.copy() for c in me.corner_normals]; bvh = BVHTree.FromPolygons(V, [tuple(t.vertices) for t in me.loop_triangles])
+    moy = {} # normale moyenne par position : sert à gonfler la coque du contour sans trou
     for t in me.loop_triangles:
-        n = t.normal.copy()
-        if n.length < .5 or t.area < 1e-6: continue
-        if o.name in sol and n.z < -.9 and max(V[i].z for i in t.vertices) < .06: continue
-        c = sum((V[i] for i in t.vertices), Vector()) / 3; m = t.material_index; nom = MATS[m][0]; e = EMIS.get(nom, 0); tu = Vector((0, 0, 1)) if abs(n.z) < .9 else Vector((1, 0, 0)); tu = n.cross(tu).normalized(); tv = n.cross(tu)
-        for i in t.vertices:
-            cle = (i, round(n.x, 2), round(n.y, 2), round(n.z, 2)); ao = memo.get(cle)
+        for i in t.vertices: c = tuple(round(x, 3) for x in V[i]); moy[c] = moy.get(c, Vector()) + t.normal * t.area
+    S, idx, memo = {}, [], {}
+    for t in me.loop_triangles:
+        if t.area < 1e-7: continue
+        if not flotte and t.normal.z < -.9 and max(V[i].z for i in t.vertices) < .06: continue
+        c = sum((V[i] for i in t.vertices), Vector()) / 3; m = t.material_index; nom = MATS[m][0]; e = EMIS.get(nom, 0)
+        for i, l in zip(t.vertices, t.loops):
+            n = CN[l]
+            if n.dot(t.normal) < .2: n = t.normal
+            q = tuple(round(x * 12) for x in n); cle = (i, q); ao = memo.get(cle)
             if ao is None:
-                p = V[i].lerp(c, .12) + n * .012; occ = 0
+                tu = n.cross(Vector((0, 0, 1)) if abs(n.z) < .9 else Vector((1, 0, 0))).normalized(); tv = n.cross(tu); p = V[i].lerp(c, .12) + n * .015; occ = 0
                 if not e:
                     for x, y, z in RAYS:
-                        d = tu * x + tv * y + n * z; h = bvh.ray_cast(p, d, 1.5); k = (1 - h[3] / 1.5) if h[0] is not None else 0
-                        if o.name in sol and d.z < -.05: s = -p.z / d.z; k = max(k, (1 - s / 1.5) if 0 <= s < 1.5 else 0)
+                        d = tu * x + tv * y + n * z; h = bvh.ray_cast(p, d, 1.4); k = (1 - h[3] / 1.4) if h[0] is not None else 0
+                        if not flotte and d.z < -.05: u = -p.z / d.z; k = max(k, (1 - u / 1.4) if 0 <= u < 1.4 else 0)
                         occ += k
-                ao = memo[cle] = max(40, int(255 * (1 - min(.85, occ / len(RAYS) * 1.25))))
-            D.append((V[i].x, V[i].z, -V[i].y, *HEX[m], ao, e, 1 if nom.startswith('Teinte') else 0))
-    mx = max(max(abs(d[0]), abs(d[1]), abs(d[2])) for d in D); q = 32000 / mx; tete.append([o.name, len(D), mx / 32000, AMP[o.name]]); tot += len(D) // 3
-    for d in D: corps += struct.pack('<3h6B', *(int(round(a * q)) for a in d[:3]), *d[3:])
-    print(o.name, len(D) // 3)
+                ao = memo[cle] = max(40, int(255 * (1 - min(.85, occ / len(RAYS) * 1.2))))
+            k = (i, q, m, ao); j = S.get(k)
+            if j is None: g = moy[tuple(round(x, 3) for x in V[i])]; g = g.normalized() if g.length > 1e-9 else n; j = S[k] = len(S), (V[i].x, V[i].z, -V[i].y), (n.x, n.z, -n.y), (g.x, g.z, -g.y), (*HEX[m], ao, e, 1 if nom.startswith('Teinte') else 0)
+            idx.append(j[0])
+    vs = [x[1:] for x in S.values()]; mx = max(max(map(abs, v[0])) for v in vs); tete.append([o.name, len(vs), len(idx), mx / 32000, AMP[o.name]]); tot += len(idx) // 3; nv += len(vs)
+    for v in vs: corps += struct.pack('<3h3b3b6B', *(int(round(a / mx * 32000)) for a in v[0]), *(int(round(max(-1, min(1, a)) * 127)) for a in v[1]), *(int(round(a * 127)) for a in v[2]), *v[3])
+    for i in idx: corps += struct.pack('<I', i)
+    print(o.name, len(idx) // 3)
 j = json.dumps(tete).encode(); j += b' ' * ((4 - len(j) % 4) % 4)
-open(ICI + '/modeles.bin', 'wb').write(struct.pack('<I', len(j)) + j + corps); print('TOTAL', tot, 'triangles', len(corps) // 1024, 'Ko')
+open(ICI + '/modeles.bin', 'wb').write(struct.pack('<I', len(j)) + j + corps); print('TOTAL', tot, 'triangles', nv, 'sommets', len(corps) // 1024, 'Ko')
 bpy.ops.wm.save_as_mainfile(filepath=ICI + '/foire.blend')
