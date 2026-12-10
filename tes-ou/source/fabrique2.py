@@ -111,3 +111,28 @@ w = At(220); sphere(w, (0, 0, 0), .2, 'Orange', 8, .9); v = list(w.bm.verts)
 for x in v: x.co.y *= 1.7; x.co.x *= .6
 w.box((0, -.42, 0), (.05, .26, .34), 'Yellow', .04, (0, 0, 0), .8); w.box((0, .0, .2), (.04, .26, .14), 'Yellow', .03); [sphere(w, (s * .11, .2, .05), .045, 'Cream', 6, 1, 4) for s in (-1, 1)]; [sphere(w, (s * .14, .215, .05), .022, 'Encre', 5, 1, 4) for s in (-1, 1)]; fin(w, 'poisson')
 w = At(221); w.lathe([(1.08, .34), (1.2, .4), (1.3, .37)], 'Laiton', 10); [w.tube([(math.cos(a) * .58, math.sin(a) * .58, 1.3), (math.cos(a) * .66, math.sin(a) * .66, 1.75), (math.cos(a) * .4, math.sin(a) * .4, 2.45), (0, 0, 2.62)], .03, 'Laiton', 4, 2) for a in (0, 1.571, 3.142, 4.712)]; w.lathe([(1.28, .58), (1.34, .61), (1.4, .58)], 'Laiton', 12); w.tube([(.2, -.45, .7), (.35, -.6, 1.3), (.2, -.45, 1.5)], .05, 'Encre', 5, 2); fin(w, 'casque')
+
+# ---------- Le banquet : une longue nappe, les plats, les chandeliers (les convives sont derrière, côté +Y) ----------
+w = At(300); L = 5.2
+w.box((0, 0, 1.0), (2 * L, 1.5, .12), 'Cream', .05); jn = 26
+for k in range(jn): # nappe plissée
+    x = -L + (k + .5) * 2 * L / jn; w.box((x, -.76, .62), (2 * L / jn * .98, .08 + .05 * (k % 2), .74), ['Red', 'Cream'][k % 2], .03)
+[w.box((s * L, 0, .62), (.08, 1.5, .74), 'Red', .03) for s in (-1, 1)]; [w.box((x, 0, .32), (.2, 1.0, .64), 'DarkWood', .04) for x in (-4.4, -1.5, 1.5, 4.4)]; w.box((0, 0, 1.07), (2 * L - .3, .5, .03), 'Yellow', .01)
+def plat(x, y, r=.34, m='White'): w.lathe([(1.07, r * .6), (1.1, r), (1.13, r * 1.02), (1.11, r * .7)], m, 11, pos=(x, y, 0))
+for k in range(7): x = (k - 3) * 1.42; plat(x, .5, .27); w.lathe([(1.07, .07), (1.1, .02), (1.24, .02), (1.3, .09), (1.46, .1), (1.47, .07)], 'Verre', 8, pos=(x + .4, .42, 0)); w.box((x - .36, .5, 1.085), (.04, .3, .02), 'StoneL', 0)
+# pièce montée
+[w.lathe([(1.1 + i * .34, r), (1.4 + i * .34, r), (1.43 + i * .34, r * .9)], m, 12, pos=(0, -.1, 0)) for i, (r, m) in enumerate([(.62, 'Rose'), (.46, 'Cream'), (.3, 'Rose'), (.16, 'Cream')])]
+for i, r in enumerate((.62, .46, .3)): [sphere(w, (math.cos(a) * r * .86, -.1 + math.sin(a) * r * .86, 1.47 + i * .34), .06, ['Red', 'Yellow'][j % 2], 6, 1, 5) for j, a in enumerate([q * 6.283 / (12 - 3 * i) for q in range(12 - 3 * i)])]
+sphere(w, (0, -.1, 2.56), .12, 'Red', 8)
+# poulet, gelée, fruits, pain, pastèque, saucisses
+plat(-1.5, -.25, .5, 'StoneL'); sphere(w, (-1.5, -.25, 1.36), .3, 'Cuivre', 10, .85); [(sphere(w, (-1.5 + s * .26, -.42, 1.3), .14, 'Cuivre', 8), w.bar((-1.5 + s * .3, -.5, 1.32), (-1.5 + s * .4, -.68, 1.42), (.06, .06), 'Os')) for s in (-1, 1)]
+plat(1.5, -.25, .46, 'StoneL'); w.lathe([(1.12, .4), (1.3, .38), (1.5, .3), (1.62, .16), (1.64, 0)], 'VertL', 12, pos=(1.5, -.25, 0)); [w.lathe([(1.12, .12), (1.36, .1), (1.46, .05)], 'Vert', 6, pos=(1.5 + math.cos(a) * .34, -.25 + math.sin(a) * .34, 0)) for a in [k * .785 for k in range(8)]]; sphere(w, (1.5, -.25, 1.7), .08, 'Red', 7)
+w.lathe([(1.07, .2), (1.12, .1), (1.2, .1), (1.3, .46), (1.36, .5), (1.33, .4)], 'Laiton', 12, pos=(3.5, -.2, 0)); [sphere(w, (3.5 + math.cos(k * 2.4) * .26, -.2 + math.sin(k * 2.4) * .26, 1.46 + (k % 2) * .06), .15, ['Red', 'Orange', 'VertL', 'Yellow'][k % 4], 8) for k in range(7)]; sphere(w, (3.5, -.2, 1.66), .16, 'Red', 8); [sphere(w, (3.5 + math.sin(k * 2) * .1 + .34, -.5 + math.cos(k * 2) * .06, 1.42 - k * .055), .07, 'Purple', 6, 1, 5) for k in range(7)]
+w.box((-3.5, -.2, 1.12), (1.3, .55, .07), 'DarkWood', .03); [sphere(w, (-3.95 + k * .3, -.2, 1.27), .17, 'Hay', 9, .9) for k in range(4)]; [w.box((-3.95 + k * .3, -.2, 1.43), (.04, .22, .03), 'HayD', .01, (0, 0, 24)) for k in range(4)]
+w.lathe([(1.07, .3), (1.11, .34), (1.16, .33)], 'Blue', 10, pos=(4.6, -.3, 0)); [w.lathe([(-.16, .02), (-.12, .07), (.12, .07), (.16, .02)], 'Corail', 8, (0, 90, 30 + k * 50), (4.6, -.3, 1.2 + k * .06)) for k in range(4)]
+for x, m in ((-2.5, 'Pine'), (2.55, 'Pine'), (-4.7, 'Purple')): w.lathe([(1.07, .12), (1.45, .12), (1.56, .05), (1.75, .045), (1.76, .06), (1.8, .06)], m, 9, pos=(x, -.35, 0)); w.lathe([(1.18, .125), (1.36, .125)], 'Cream', 9, pos=(x, -.35, 0))
+for x in (-.95 * 2.35, .95 * 2.35): # chandeliers
+    w.lathe([(1.07, .2), (1.12, .16), (1.16, .05), (1.5, .04), (1.6, .07), (1.9, .04)], 'Laiton', 9, pos=(x, .1, 0)); w.tube([(x - .4, .1, 1.82), (x - .36, .1, 1.62), (x, .1, 1.56), (x + .36, .1, 1.62), (x + .4, .1, 1.82)], .035, 'Laiton', 5, 2)
+    for d, z in ((-.4, 1.8), (0, 1.9), (.4, 1.8)): w.lathe([(z, .05), (z + .3, .045)], 'Cream', 7, pos=(x + d, .1, 0)); ampoule(w, (x + d, .1, z + .37), 'Lamp', .065)
+fin(w, 'banquet')
+w = At(301); w.box((0, 0, .55), (.8, .75, .1), 'Wood', .04); [w.box((x, y, .28), (.1, .1, .55), 'DarkWood', .02) for x in (-.33, .33) for y in (-.3, .3)]; [w.box((x, .33, 1.2), (.1, .1, 1.3), 'DarkWood', .02) for x in (-.35, .35)]; [w.box((0, .33, z), (.66, .07, .2), 'Wood', .04) for z in (1.0, 1.35, 1.72)]; w.box((0, .33, 1.95), (.5, .1, .16), 'Laiton', .06); fin(w, 'chaise')

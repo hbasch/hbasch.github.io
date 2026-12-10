@@ -16,7 +16,7 @@ export function action(p, S, j, mode) {
     return { a: 'lacher', o: porte, x: `Lâcher ${porte.t === 'billet' ? `le billet de ${porte.nom}` : NOMS[porte.t]}`, faible: true };
   }
   if (pE && paire(S.etabli)) return { a: 'assembler', x: `Assembler ${NOMS[paire(S.etabli)]}`, tenir: true };
-  if (pM && mode === 'machine' && S.faits.length === S.besoin.length) return { a: 'demarrer', x: 'Tourner la manivelle, tous ensemble', tenir: true };
+  if (pM && mode === 'machine' && S.faits.length === S.besoin.length) return { a: 'demarrer', x: 'Tourner la manivelle ensemble', tenir: true };
   const o = S.objets.filter((x) => !x.q && dist(x, j) < 2.4).sort((a, b) => dist(a, j) - dist(b, j))[0];
   return o ? { a: 'prendre', o, x: `Prendre ${o.t === 'billet' ? `le billet de ${o.nom}` : NOMS[o.t]}` } : null;
 }
@@ -25,9 +25,9 @@ export class Regles {
   constructor({ p, joueurs, opts, diffuser, prive, finir }) {
     Object.assign(this, { p, joueurs, opts, diffuser, prive, finir }); const h = hasard(p.graine ^ 0x51ed), hum = this.humains(); this.s = 0; this.n = 1;
     const nb = opts.mode === 'machine' ? [0, 2, 3, 3, 3, 4, 4][hum.length] : 0, mods = Object.keys(RECETTES).sort(() => h() - 0.5).slice(0, nb), lieux = p.reperes.filter((o) => !['machine', 'etabli'].includes(o.cle)).sort(() => h() - 0.5);
-    this.S = { objets: mods.flatMap((m) => RECETTES[m]).map((t, k) => { const L = lieux[k % lieux.length]; let x = L.x, z = L.z; for (let e = 0; e < 60; e++) { const a = h() * 6.28, r = L.r + 1.4 + h() * 2.6 + e * 0.05; x = L.x + Math.cos(a) * r; z = L.z + Math.sin(a) * r; if (degage(p, x, z, 0.6)) break; } return { i: this.n++, t, x: +x.toFixed(2), z: +z.toFixed(2), q: null }; }), etabli: [], faits: [], besoin: mods, bocaux: [], bulles: departs(p, 8, 0x77, 12, RAYON - 6).map(([x, z]) => ({ x, z, la: true, t: 0 })) };
+    this.S = { objets: mods.flatMap((m) => RECETTES[m]).map((t, k) => { const L = lieux[k % lieux.length]; let x = L.x, z = L.z; for (let e = 0; e < 60; e++) { const a = h() * 6.28, r = L.r + 1.4 + h() * 2.6 + e * 0.05; x = L.x + Math.cos(a) * r; z = L.z + Math.sin(a) * r; if (degage(p, x, z, 0.6)) break; } return { i: this.n++, t, x: +x.toFixed(2), z: +z.toFixed(2), q: null }; }), etabli: [], faits: [], besoin: mods, bocaux: [], bulles: departs(p, 16, 0x77, 12, RAYON - 6).map(([x, z]) => ({ x, z, la: true, t: 0 })) };
     this.trav = { e: 0, m: 0 }; this.envoi = {}; this.voix = []; this.proch = { voleur: entre(30, 50), oreilles: entre(35, 55), bernard: entre(14, 22), coup: 0 };
-    if (opts.controleur) { const l = p.reperes.slice(1).sort((a, b) => Math.min(...joueurs.map((j) => dist(j, b))) - Math.min(...joueurs.map((j) => dist(j, a))))[0], [x, z] = this.libre(l.x, l.z, l.r + 2); this.c = { x, z, cap: 0, e: 0, t: 0, dort: 20, but: null }; }
+    if (opts.controleur) { const l = p.reperes.slice(1).sort((a, b) => Math.min(...joueurs.map((j) => dist(j, b))) - Math.min(...joueurs.map((j) => dist(j, a))))[0], [x, z] = this.libre(l.x, l.z, l.r + 2); this.c = { x, z, cap: 0, e: 0, t: 0, dort: 60, but: null }; }
     if (opts.traitre && hum.length >= 3) { this.traitre = hum[Math.floor(Math.random() * hum.length)]; prive(this.traitre.id, { t: 'role' }); }
     this.publier();
   }
@@ -36,16 +36,16 @@ export class Regles {
   libre(x, z, r) { for (let e = 0; e < 80; e++) { const a = Math.random() * 6.28, d = r + e * 0.08, X = x + Math.cos(a) * d, Z = z + Math.sin(a) * d; if (degage(this.p, X, Z, 0.8)) return [X, Z]; } return [x, z + r]; }
   publier() { const { objets, etabli, faits, besoin, bocaux, bulles } = this.S; this.diffuser({ t: 'objets', S: { objets, etabli, faits, besoin, bocaux: bocaux.map(({ son, ...b }) => b), bulles: bulles.map((b) => b.la ? [+b.x.toFixed(1), +b.z.toFixed(1)] : null) } }); }
   bruit(x, z, r, j) { // le Contrôleur va voir, avec une erreur d'autant plus grande que c'était loin
-    const c = this.c; if (!c || c.dort > 0 || (j && (j.silence || 0) > this.s)) return; if (j) { j.bruyant = this.s; if (r >= 15) Object.assign(j, { bx: x, bz: z, bt: this.s }); } const d = Math.hypot(x - c.x, z - c.z); if (d > r) return;
-    if (c.e === 1 && d > Math.hypot(c.but.x - c.x, c.but.z - c.z) * 1.4 + 2) return; const er = d * 0.1, a = Math.random() * 6.28; c.but = { x: x + Math.cos(a) * er, z: z + Math.sin(a) * er }; c.e = 1; c.t = this.s + 14;
+    const c = this.c; if (!c || c.dort > 0 || (j && (j.silence || 0) > this.s)) return; if (j) { j.bruyant = this.s; if (r >= 8) Object.assign(j, { bx: x, bz: z, bt: this.s }); } const d = Math.hypot(x - c.x, z - c.z); if (d > r) return;
+    if (c.e === 1 && d > Math.hypot(c.but.x - c.x, c.but.z - c.z) * 1.4 + 2) return; const er = d * 0.1, a = Math.random() * 6.28; c.but = { x: x + Math.cos(a) * er, z: z + Math.sin(a) * er }; c.e = 1; c.t = this.s + 18;
   }
-  cri(j, n) { if (!j.mort) this.bruit(j.x, j.z, 34 + 5 * (n - 1), j); }
+  cri(j, n) { if (!j.mort) this.bruit(j.x, j.z, 24, j); }
   agir(j, debut) {
     if (!debut) { j.tient = null; return; } const S = this.S, A = action(this.p, S, j, this.opts.mode); if (!A) return; const o = A.o;
     if (A.a === 'prendre') { o.q = j.id; j.porte = o.t; this.diffuser({ t: 'geste', id: j.id, g: 'prendre', o: o.t }); }
     if (A.a === 'lacher') this.poser(j);
     if (A.a === 'etabli') { S.objets = S.objets.filter((x) => x !== o); S.etabli.push(o.t); j.porte = null; j.rapport = (j.rapport || 0) + 1; this.diffuser({ t: 'geste', id: j.id, g: 'etabli', o: o.t }); if (paire(S.etabli)) j.tient = 'e'; }
-    if (A.a === 'inserer') { S.objets = S.objets.filter((x) => x !== o); S.faits.push(o.t); j.porte = null; j.rapport = (j.rapport || 0) + 1; this.diffuser({ t: 'geste', id: j.id, g: 'inserer', o: o.t }); this.bruit(0, 0, 22, j); }
+    if (A.a === 'inserer') { S.objets = S.objets.filter((x) => x !== o); S.faits.push(o.t); j.porte = null; j.rapport = (j.rapport || 0) + 1; this.diffuser({ t: 'geste', id: j.id, g: 'inserer', o: o.t }); }
     if (A.a === 'assembler' || A.a === 'ranimer') j.tient = 'e'; if (A.a === 'demarrer') j.tient = 'm';
     this.publier();
   }
@@ -53,21 +53,21 @@ export class Regles {
   parti(j) { this.poser(j); this.S.objets = this.S.objets.filter((o) => !(o.t === 'billet' && o.de === j.id)); this.publier(); }
   tuer(j) { this.poser(j); j.mort = true; j.tient = null; j.morts = (j.morts || 0) + 1; this.S.objets.push({ i: this.n++, t: 'billet', x: +j.x.toFixed(2), z: +j.z.toFixed(2), q: null, de: j.id, nom: j.nom }); this.diffuser({ t: 'mort', id: j.id }); this.publier(); }
   bocal(j, son) { if (j.mort || !(j.bocaux ??= 1)) return; j.bocaux--; this.S.bocaux.push({ i: this.n++, x: +j.x.toFixed(2), z: +j.z.toFixed(2), q: j.id, a: j.i, son, depuis: this.s }); this.publier(); }
-  ouvrir(b) { this.S.bocaux = this.S.bocaux.filter((x) => x !== b); this.diffuser({ t: 'ouvre', x: b.x, z: b.z, son: b.son, a: b.a, q: b.q }); this.bruit(b.x, b.z, 34); this.publier(); }
+  ouvrir(b) { this.S.bocaux = this.S.bocaux.filter((x) => x !== b); this.diffuser({ t: 'ouvre', x: b.x, z: b.z, son: b.son, a: b.a, q: b.q }); this.bruit(b.x, b.z, 40); this.publier(); }
   ouvrirLeMien(j) { const b = this.S.bocaux.find((x) => x.q === j.id); if (b) this.ouvrir(b); }
   faux(j) { if (j !== this.traitre || j.mort || this.s < (j.faux || 0)) return; j.faux = this.s + 6; const l = this.vivants().filter((x) => x !== j), v = l[Math.floor(Math.random() * l.length)]; if (v) { this.diffuser({ t: 'cri', id: v.id, de: [+j.x.toFixed(1), +j.z.toFixed(1)] }); this.bruit(j.x, j.z, 34); } }
   tic(dt) {
     this.s += dt; const s = this.s, S = this.S, hum = this.humains(), viv = this.vivants(), cibles = viv.filter((j) => j !== this.traitre);
-    for (const j of viv) { if (j.bouge === 2) this.bruit(j.x, j.z, 16, j); else if (j.bouge === 1) this.bruit(j.x, j.z, 5.5, j); if (j.parle) this.bruit(j.x, j.z, 15, j); }
+    for (const j of viv) { if (j.bouge === 2) this.bruit(j.x, j.z, 10, j); else if (j.bouge === 1) this.bruit(j.x, j.z, 3, j); if (j.parle) this.bruit(j.x, j.z, 8, j); }
     // établi
     const ouv = viv.filter((j) => j.tient === 'e' && dist(j, this.p.etabli) < ZONE_E), bil = ouv.map((j) => S.objets.find((o) => o.q === j.id && o.t === 'billet')).find(Boolean), mod = paire(S.etabli);
     if (ouv.length && (bil || mod)) {
-      this.trav.e += dt / (bil ? 4 : 5) * (1 + 0.6 * (ouv.length - 1) + 0.3 * this.joueurs.filter((j) => j.bot && j.suit && dist(j, this.p.etabli) < 7).length); if (s > this.proch.coup) { this.proch.coup = s + 0.62; this.diffuser({ t: 'coup' }); for (const j of ouv) this.bruit(this.p.etabli.x, this.p.etabli.z, 30, j); }
-      if (this.trav.e >= 1) { this.trav.e = 0; if (bil) { const m = this.joueurs.find((x) => x.id === bil.de), q = this.joueurs.find((x) => x.id === bil.q); S.objets = S.objets.filter((o) => o !== bil); q.porte = null; if (m) { m.mort = false; m.grace = s + 4; this.diffuser({ t: 'ranime', id: m.id, par: q.id }); } } else { S.etabli = S.etabli.filter((t) => !RECETTES[mod].includes(t)); S.objets.push({ i: this.n++, t: mod, x: ouv[0].x, z: ouv[0].z, q: ouv[0].id }); ouv[0].porte = mod; this.diffuser({ t: 'geste', id: ouv[0].id, g: 'assemble', o: mod }); } ouv.forEach((j) => { j.tient = null; }); this.publier(); }
+      this.trav.e += dt / (bil ? 4 : 5) * (1 + 0.6 * (ouv.length - 1) + 0.3 * this.joueurs.filter((j) => j.bot && j.suit && dist(j, this.p.etabli) < 7).length); if (s > this.proch.coup) { this.proch.coup = s + 0.62; this.diffuser({ t: 'coup' }); for (const j of ouv) this.bruit(this.p.etabli.x, this.p.etabli.z, 18, j); }
+      if (this.trav.e >= 1) { this.trav.e = 0; if (bil) { const m = this.joueurs.find((x) => x.id === bil.de), q = this.joueurs.find((x) => x.id === bil.q); S.objets = S.objets.filter((o) => o !== bil); q.porte = null; if (m) { m.mort = false; m.troue = false; m.grace = s + 8; this.diffuser({ t: 'ranime', id: m.id, par: q.id }); } } else { S.etabli = S.etabli.filter((t) => !RECETTES[mod].includes(t)); S.objets.push({ i: this.n++, t: mod, x: ouv[0].x, z: ouv[0].z, q: ouv[0].id }); ouv[0].porte = mod; this.diffuser({ t: 'geste', id: ouv[0].id, g: 'assemble', o: mod }); } ouv.forEach((j) => { j.tient = null; }); this.publier(); }
     } else this.trav.e = Math.max(0, this.trav.e - dt * 0.25);
     // machine : tout le monde doit tenir en même temps (moins un s'il y a un traître)
     const prets = viv.filter((j) => j.tient === 'm' && dist(j, this.p.centre) < ZONE_M), bots = this.joueurs.filter((j) => j.bot && j.suit && dist(j, this.p.centre) < ZONE_M + 3), faut = Math.max(1, viv.length - (this.traitre ? 1 : 0)), tous = prets.length >= faut && prets.length + bots.length >= Math.min(2, viv.length + this.joueurs.filter((j) => j.bot).length);
-    if (prets.length && tous) { this.trav.m += dt / 6; if (s > this.proch.coup) { this.proch.coup = s + 0.8; this.diffuser({ t: 'coup', m: 1 }); this.bruit(0, 0, 60); } if (this.trav.m >= 1) return this.finir({}); } else this.trav.m = Math.max(0, this.trav.m - dt * 0.3);
+    if (prets.length && tous) { this.trav.m += dt / 6; if (s > this.proch.coup) { this.proch.coup = s + 0.8; this.diffuser({ t: 'coup', m: 1 }); this.bruit(0, 0, 30); } if (this.trav.m >= 1) return this.finir({}); } else this.trav.m = Math.max(0, this.trav.m - dt * 0.3);
     const t = [Math.round(this.trav.e * 40) / 40, Math.round(this.trav.m * 40) / 40, prets.length + bots.length, Math.max(faut, Math.min(2, viv.length + this.joueurs.filter((j) => j.bot).length))], cle = t.join(); if (cle !== this.envoi.t) { this.envoi.t = cle; this.diffuser({ t: 'travail', v: t }); }
     // bulles et bocaux
     S.bulles.forEach((b, i) => { if (!b.la) { if (s > b.t) { const [x, z] = departs(this.p, 1, Math.floor(Math.random() * 1e9), 8, RAYON - 6)[0]; Object.assign(b, { x, z, la: true }); this.publier(); } return; } const j = viv.find((x) => dist(x, b) < 1.3); if (!j) return; b.la = false; b.t = s + 40; const e = ['oreilles', 'bocal', 'silence', 'eclaircie'][Math.floor(Math.random() * 4)]; if (e === 'bocal') j.bocaux = (j.bocaux ?? 1) + 1; if (e === 'silence') j.silence = s + 15; const l = this.joueurs.filter((x) => x !== j && !x.mort && !x.parti && !x.bernard), a = l[Math.floor(Math.random() * l.length)]; this.diffuser({ t: 'bulle', id: j.id, e, a: a?.id, b: j.bocaux ?? 1 }); this.publier(); });
@@ -80,16 +80,16 @@ export class Regles {
   }
   rode(dt, cibles) {
     const c = this.c, s = this.s; if (c.dort > 0) { c.dort -= dt; return; }
-    if (c.e === 0 && (!c.but || Math.hypot(c.but.x - c.x, c.but.z - c.z) < 1.5 || s > c.t)) { const v = cibles[Math.floor(Math.random() * cibles.length)], l = this.p.reperes[Math.floor(Math.random() * this.p.reperes.length)], o = v && Math.random() < 0.5 ? { x: v.x + entre(-20, 20), z: v.z + entre(-20, 20) } : l; c.but = { x: o.x, z: o.z }; const d = Math.hypot(c.but.x, c.but.z); if (d > RAYON - 4) { c.but.x *= (RAYON - 4) / d; c.but.z *= (RAYON - 4) / d; } c.t = s + 25; }
+    if (c.e === 0 && (!c.but || Math.hypot(c.but.x - c.x, c.but.z - c.z) < 1.5 || s > c.t)) { const v = cibles[Math.floor(Math.random() * cibles.length)], l = this.p.reperes[Math.floor(Math.random() * this.p.reperes.length)], o = v && Math.random() < 0.25 ? { x: v.x + entre(-26, 26), z: v.z + entre(-26, 26) } : l; c.but = { x: o.x, z: o.z }; const d = Math.hypot(c.but.x, c.but.z); if (d > RAYON - 4) { c.but.x *= (RAYON - 4) / d; c.but.z *= (RAYON - 4) / d; } c.t = s + 40; }
     if (c.e === 1 && (Math.hypot(c.but.x - c.x, c.but.z - c.z) < 0.7 || s > c.t)) { c.e = 2; c.t = s + 4; }
     if (c.e === 2) { if (s > c.t) { c.e = 0; c.but = null; } else c.cap += Math.sin(s * 1.7) * dt * 1.6; }
     if (c.e < 2 && c.but) {
-      const v = c.e === 1 ? 3.9 : 1.5, dx = c.but.x - c.x, dz = c.but.z - c.z, d = Math.hypot(dx, dz) || 1; let vx = dx / d, vz = dz / d;
+      const v = c.e === 1 ? 2.7 : 1.2, dx = c.but.x - c.x, dz = c.but.z - c.z, d = Math.hypot(dx, dz) || 1; let vx = dx / d, vz = dz / d;
       for (const o of this.p.obstacles) { const a = c.x - o.x, b = c.z - o.z, q = Math.hypot(a, b) || 1, r = o.r + 0.6; if (q < r + 0.5 && vx * a + vz * b < 0) { const cote = c.contourne === o ? c.sens : (c.sens = -b * vx + a * vz >= 0 ? 1 : -1); c.contourne = o; vx = -b / q * cote + a / q * 0.15; vz = a / q * cote + b / q * 0.15; if (Math.hypot(c.but.x - o.x, c.but.z - o.z) < r + 0.3) { c.but.x = c.x; c.but.z = c.z; } } }
       c.x += vx * v * dt; c.z += vz * v * dt; for (const o of this.p.obstacles) { const a = c.x - o.x, b = c.z - o.z, q = Math.hypot(a, b) || 1, r = o.r + 0.5; if (q < r) { c.x = o.x + a / q * r; c.z = o.z + b / q * r; } }
       const w = Math.atan2(-vx, -vz); let e = (w - c.cap) % 6.2832; if (e > Math.PI) e -= 6.2832; if (e < -Math.PI) e += 6.2832; c.cap += e * Math.min(1, dt * 5);
     }
     // il ne voit rien : à côté de lui, est en danger celui qui fait du bruit, ou qui est resté là où il a appelé
-    const v = cibles.find((j) => dist(j, c) < 1.5 && (j.grace || 0) < s && (j.silence || 0) < s && (s - (j.bruyant ?? -9) < 0.6 || c.e === 1 && s - (j.bt ?? -99) < 14 && Math.hypot(j.x - j.bx, j.z - j.bz) < 1.5 || j.bouge === 3 && dist(j, c) < 0.9)); if (v) { this.tuer(v); c.e = 2; c.t = s + 5; }
+    const v = cibles.find((j) => dist(j, c) < 1.25 && (j.grace || 0) < s && (j.silence || 0) < s && (s - (j.bruyant ?? -9) < 0.6 || c.e === 1 && s - (j.bt ?? -99) < 14 && Math.hypot(j.x - j.bx, j.z - j.bz) < 1.5 || j.bouge === 3 && dist(j, c) < 0.9)); if (v) { c.e = 2; c.but = null; c.t = s + 4; if (v.troue) this.tuer(v); else { v.troue = true; v.grace = s + 12; c.dort = 9; this.diffuser({ t: 'troue', id: v.id }); } } // premier coup de pince : un avertissement
   }
 }

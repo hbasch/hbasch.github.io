@@ -1,4 +1,4 @@
-export const RAYON = 66;
+export const RAYON = 115;
 export function hasard(graine) { let a = graine >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const MACHINE = { nom: 'La machine', le: 'de la machine', r: 3.5, y: 2 }, ETABLI = { nom: 'Établi', le: "de l'établi", r: 1.5, y: 1 };
 // `son` : seuls quelques repères font du bruit, et seulement de près (portée en mètres).
@@ -9,13 +9,13 @@ export const MONDES = {
     etang: { nom: 'Étang', le: "de l'étang", r: 5.5, mou: true, y: 0.3, son: { gain: 0.4, portee: 18, toutes: [11, 20] } }, clocher: { nom: 'Clocher', le: 'du clocher', r: 2.5, haut: true, y: 9, son: { gain: 0.7, portee: 75, toutes: [35, 55] } },
     groupe: { nom: 'Groupe électrogène', le: 'du groupe électrogène', r: 1.5, y: 0.8 }, chien: { nom: 'Niche', le: 'de la niche du chien', r: 1.5, y: 0.6 }, radio: { nom: 'Caravane', le: 'de la caravane', r: 2.7, haut: true, y: 1.5 },
     carillon: { nom: 'Arbre rose', le: "de l'arbre rose", r: 0.9, y: 3 }, fontaine: { nom: 'Fontaine', le: 'de la fontaine', r: 2.6, y: 1, son: { gain: 0.3, portee: 14, boucle: true } } },
-    decors: [['tente', 17, 2.75, true], ['stand', 16, 1.9, true], ['arbre', 52, 0.5, false], ['caisses', 16, 0.95, false], ['ballot', 14, 1, false], ['banc', 14, 0.8, false], ['fleurs', 46, 0.01, false]], lampe: 'lampe', bord: 'cloture', allee: 'une allée', herbe: "l'herbe" },
+    decors: [['tente', 26, 2.75, true], ['stand', 24, 1.9, true], ['caisses', 28, 0.95, false], ['ballot', 26, 1, false], ['banc', 26, 0.8, false], ['arbre', 290, 0.5, false], ['fleurs', 120, 0.01, false]], lampe: 'lampe', bord: 'cloture', allee: 'une allée', herbe: "l'herbe" },
   abysse: { nom: 'La fête engloutie', reperes: {
     machine: MACHINE,
     epave: { nom: 'Épave', le: "de l'épave", r: 3.6, haut: true, y: 2 }, baleine: { nom: 'Baleine', le: 'du squelette de baleine', r: 2.2, y: 2, son: { gain: 0.55, portee: 70, toutes: [40, 65] } }, cloche_plongee: { nom: 'Cloche à plongeur', le: 'de la cloche à plongeur', r: 2.3, haut: true, y: 2 },
     poulpe: { nom: 'Pieuvre', le: 'de la pieuvre', r: 3.5, haut: true, y: 2 }, cabine: { nom: 'Cabine', le: 'de la cabine téléphonique', r: 0.9, y: 1.5, son: { gain: 0.45, portee: 30, toutes: [18, 32] } }, source: { nom: 'Cheminées', le: 'des cheminées chaudes', r: 2.4, y: 2, son: { gain: 0.35, portee: 18, boucle: true } },
     coquille: { nom: 'Coquillage', le: 'du grand coquillage', r: 3.1, y: 1 }, phare: { nom: 'Phare', le: 'du phare englouti', r: 2.5, haut: true, y: 8 }, tramway: { nom: 'Tramway', le: 'du tramway', r: 2.4, haut: true, y: 2 } },
-    decors: [['corail', 46, 0.8, false], ['algues', 44, 0.5, false], ['rocher', 26, 1.4, true], ['amphores', 16, 1.1, false], ['ancre', 9, 0.7, false], ['etoiles', 46, 0.01, false]], lampe: 'meduse', bord: 'falaise', allee: 'un chemin de sable', herbe: 'les algues' },
+    decors: [['rocher', 60, 1.4, true], ['amphores', 32, 1.1, false], ['ancre', 18, 0.7, false], ['corail', 130, 0.8, false], ['algues', 210, 0.5, false], ['etoiles', 110, 0.01, false]], lampe: 'meduse', bord: 'falaise', allee: 'un chemin de sable', herbe: 'les algues' },
 };
 // Le plan dépend seulement de la graine et du monde : tous les joueurs ont le même lieu.
 export function plan(graine, monde = 'foire') {
@@ -23,16 +23,16 @@ export function plan(graine, monde = 'foire') {
   for (let i = cles.length - 1; i > 0; i--) { const j = Math.floor(h() * (i + 1)); [cles[i], cles[j]] = [cles[j], cles[i]]; }
   const tour = h() * 6.28, centre = { cle: 'machine', x: 0, z: 0, rot: h() * 6.28, ...MACHINE }, reperes = [centre], allees = [];
   // quatre repères proches, cinq au loin, reliés par des allées
-  cles.forEach((cle, i) => { const pres = i < 4, a = tour + (pres ? i / 4 : (i - 4) / 5 + 0.1) * Math.PI * 2 + (h() - 0.5) * 0.3, r = pres ? 24 + h() * 7 : 49 + h() * 7, x = Math.cos(a) * r, z = Math.sin(a) * r, o = { cle, x, z, rot: Math.atan2(-x, -z) + (h() - 0.5) * 0.5, ...M.reperes[cle] }; const de = pres ? centre : reperes.slice(1, 5).sort((b, c) => Math.hypot(b.x - x, b.z - z) - Math.hypot(c.x - x, c.z - z))[0]; allees.push([de, o]); reperes.push(o); });
-  const ae = tour + 0.125 * Math.PI * 2, etabli = { cle: 'etabli', x: Math.cos(ae) * 15, z: Math.sin(ae) * 15, rot: 0, ...ETABLI }; etabli.rot = Math.atan2(-etabli.x, -etabli.z); centre.rot = Math.atan2(etabli.x, etabli.z); reperes.push(etabli); allees.push([centre, etabli]);
-  const decors = [], tout = [...reperes], etang = reperes.find((o) => o.cle === 'etang') || { x: 0, z: 999, r: 1 }, p = { graine, monde, reperes, decors, allees, centre, etabli, etang };
+  cles.forEach((cle, i) => { const pres = i < 4, a = tour + (pres ? i / 4 : (i - 4) / 5 + 0.1) * Math.PI * 2 + (h() - 0.5) * 0.3, r = pres ? 40 + h() * 9 : 82 + h() * 11, x = Math.cos(a) * r, z = Math.sin(a) * r, o = { cle, x, z, rot: Math.atan2(-x, -z) + (h() - 0.5) * 0.5, ...M.reperes[cle] }; const de = pres ? centre : reperes.slice(1, 5).sort((b, c) => Math.hypot(b.x - x, b.z - z) - Math.hypot(c.x - x, c.z - z))[0]; allees.push([de, o]); reperes.push(o); });
+  const ae = tour + 0.125 * Math.PI * 2, etabli = { cle: 'etabli', x: Math.cos(ae) * 23, z: Math.sin(ae) * 23, rot: 0, ...ETABLI }; etabli.rot = Math.atan2(-etabli.x, -etabli.z); centre.rot = Math.atan2(etabli.x, etabli.z) + 0.75; reperes.push(etabli); allees.push([centre, etabli]);
+  const f = [Math.sin(centre.rot), Math.cos(centre.rot)], decors = [], tout = [...reperes, { x: f[0] * 9, z: f[1] * 9, r: 6, mou: true }, { x: f[0] * 18, z: f[1] * 18, r: 5, mou: true }], /* devant la machine, la place du banquet reste libre */ etang = reperes.find((o) => o.cle === 'etang') || { x: 0, z: 999, r: 1 }, p = { graine, monde, reperes, decors, allees, centre, etabli, etang };
   const libre = (x, z, r, m = 1.6) => Math.hypot(x, z) < RAYON - r - 1 && tout.every((o) => Math.hypot(o.x - x, o.z - z) > o.r + r + m), poser = (type, x, z, r, haut, rot) => { const o = { type, x, z, r, haut, rot, teinte: h() }; decors.push(o); tout.push(o); };
-  for (const [a, b] of allees) { const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz); for (const [k, s] of l < 18 ? [[0.55, 1]] : [[0.4, 1], [0.7, -1]]) { const x = a.x + dx * k - dz / l * 2.2 * s, z = a.z + dz * k + dx / l * 2.2 * s; if (libre(x, z, 0.3, 0.6)) poser(M.lampe, x, z, M.lampe === 'lampe' ? 0.25 : 0.01, false, h() * 6.28); } }
-  for (const [type, n, r, haut] of M.decors) for (let k = 0, e = 0; k < n && e < 900; e++) { const a = h() * 6.28, d = Math.sqrt(h()) * RAYON, x = Math.cos(a) * d, z = Math.sin(a) * d; if ((r < 0.1 || !surAllee(p, x, z, 1.4 + r)) && libre(x, z, Math.max(r, 0.4))) { poser(type, x, z, r, haut, ['tente', 'stand', 'banc'].includes(type) ? Math.atan2(-x, -z) + (h() - 0.5) : h() * 6.28); k++; } }
+  for (const [a, b] of allees) { const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz); for (const [k, s] of Array.from({ length: Math.max(1, Math.round(l / 15)) }, (_, i, n = Math.max(1, Math.round(l / 15))) => [(i + 0.7) / (n + 0.4), i % 2 ? -1 : 1])) { const x = a.x + dx * k - dz / l * 2.2 * s, z = a.z + dz * k + dx / l * 2.2 * s; if (libre(x, z, 0.3, 0.6)) poser(M.lampe, x, z, M.lampe === 'lampe' ? 0.25 : 0.01, false, h() * 6.28); } }
+  for (const [type, n, r, haut] of M.decors) for (let k = 0, e = 0; k < n && e < 5000; e++) { const a = h() * 6.28, d = (['arbre', 'algues'].includes(type) ? Math.sqrt(0.06 + 0.94 * h() ** 0.75) : Math.sqrt(h())) * RAYON, x = Math.cos(a) * d, z = Math.sin(a) * d; if ((r < 0.1 || !surAllee(p, x, z, 1.4 + r)) && libre(x, z, Math.max(r, 0.4))) { poser(type, x, z, r, haut, ['tente', 'stand', 'banc'].includes(type) ? Math.atan2(-x, -z) + (h() - 0.5) : h() * 6.28); k++; } }
   p.obstacles = tout.filter((o) => !o.mou && o.r > 0.05); return p;
 }
 export const degage = (p, x, z, m = 1) => p.obstacles.every((o) => Math.hypot(o.x - x, o.z - z) > o.r + m) && Math.hypot(p.etang.x - x, p.etang.z - z) > p.etang.r + 1.5 && Math.hypot(x, z) < RAYON - 2;
-export function departs(p, n, g = 0x9e37, min = 18, max = RAYON - 7) { // n points libres, le plus loin possible les uns des autres
+export function departs(p, n, g = 0x9e37, min = RAYON * 0.6, max = RAYON - 9) { // n points libres, le plus loin possible les uns des autres
   const h = hasard(p.graine ^ g), pts = [];
   for (let i = 0; i < n; i++) { let m = null, dm = -1; for (let e = 0; e < 260; e++) { const a = h() * 6.28, d = min + h() * (max - min), x = Math.cos(a) * d, z = Math.sin(a) * d; if (!degage(p, x, z)) continue; const q = pts.length ? Math.min(...pts.map((o) => Math.hypot(o[0] - x, o[1] - z))) : d; if (q > dm) { dm = q; m = [x, z]; } if (!pts.length) break; } pts.push(m || [i * 3 + 6, 6]); }
   return pts;

@@ -47,7 +47,7 @@ class Cartes { // toutes les cartes d'un lieu en un seul affichage : très lége
   changer(i, nom, e = 1, rot = -99) { const f = FICHES[nom]; this.R.setXYZW(i, ...f.r); this.D.setXYZ(i, f.w * e, f.h * e, rot); this.R.needsUpdate = this.D.needsUpdate = true; }
 }
 export function construire(p, { cloture = true } = {}) {
-  const monde = new THREE.Group(), K = new Cartes(900), anims = [], lum = [], hl = [], ab = p.monde === 'abysse', w = { monde }; palette(p.monde || 'foire'); U.uCarte.value?.dispose(); U.uCarte.value = carteSol(p);
+  const monde = new THREE.Group(), K = new Cartes(1500), anims = [], lum = [], hl = [], ab = p.monde === 'abysse', w = { monde }; palette(p.monde || 'foire'); U.uCarte.value?.dispose(); U.uCarte.value = carteSol(p);
   const ciel = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 20), M_CIELP); ciel.frustumCulled = false; ciel.renderOrder = -1;
   monde.add(ciel, new THREE.Mesh(new THREE.PlaneGeometry(TAILLE + 60, TAILLE + 60).rotateX(-Math.PI / 2), M_SOLP), K.mesh, nuee(TOUFFE, M_HERBEP, 800, 18), nuee(ab ? new THREE.IcosahedronGeometry(0.07, 1) : new THREE.PlaneGeometry(0.14, 0.09), M_FEUILLE, 36)); if (!ab) monde.add(guirlandes(p, true));
   for (const o of [...p.reperes, ...p.decors]) {
@@ -88,6 +88,8 @@ export function controleur(monde) {
   u.animer = (dt, t, etat, cam) => { u.pas += dt * (etat ? 4 : 1.6); u.frappe = Math.max(0, u.frappe - dt); const w = F.ou(), a = F.angle(cam), cote = Math.abs(a) > 0.8 && Math.abs(a) < 2.35, vue = cote ? 'cote' : Math.abs(a) <= 0.8 ? 'dos' : 'face', p = u.frappe > 0 ? 1 : Math.floor(u.pas) % 2; K.changer(0, `${k}_${vue}_${etat || u.frappe > 0 ? 1 : 0}`); K.placer(0, w.x, p * 0.08, w.z, cote ? a > 0 : false); }; return g;
 }
 export function objet(t) { const F = new Figure([t]), f = Math.random() * 9, l = lueur(); F.g.add(l); F.g.userData.animer = (s, pose) => { l.visible = !pose; const w = F.ou(); F.K.placer(0, w.x, w.y + (pose ? 0 : 0.1 + Math.floor(s * 4 + f) % 2 * 0.06), w.z); }; return F.g; }
+export function banquet() { const F = new Figure(['banquet']); F.g.userData.animer = () => { const w = F.ou(); F.K.placer(0, w.x, w.y, w.z); }; return F.g; }
+export function chaise(nom, coul) { const F = new Figure(['chaise']), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: etiquette(nom, coul) })); s.scale.set(1.75, 0.4375, 1); s.position.y = 2.5; s.renderOrder = 8; F.g.add(s); F.g.userData.animer = () => { const w = F.ou(); F.K.placer(0, w.x, w.y, w.z); }; return F.g; }
 export function bulle() { const F = new Figure(['bulle']), f = Math.random() * 9; F.g.userData.animer = (s) => { const w = F.ou(); F.K.placer(0, w.x, 0.35 + Math.sin(Math.floor(s * 7) / 7 * 1.6 + f) * 0.15, w.z); }; return F.g; }
 // Sa propre main : l'instrument, ou l'objet porté
 export function main(coul, i) { const g = new THREE.Group(); let c; g.userData.tenir = (t) => { if (t === c) return; c = t; g.children.forEach((m) => m.geometry.dispose()); g.clear(); const f = FICHES[t], q = new THREE.PlaneGeometry(f.w, f.h), uv = q.attributes.uv; for (let k = 0; k < 4; k++) uv.setXY(k, f.r[0] + uv.getX(k) * f.r[2], f.r[1] + (1 - uv.getY(k)) * f.r[3]); g.add(new THREE.Mesh(q, M_PLAT)); }; g.userData.tenir('inst' + i); g.scale.setScalar(0.3); return g; }

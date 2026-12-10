@@ -9,7 +9,7 @@ export const INSTRUMENTS = [
   { cle: 'sifflet', nom: 'Sifflet', verbe: 'siffle' },
 ];
 
-let ctx, maitre, ambiance, reverb, reverbEnvoi, volAmb = 0.5;
+let musique, volMus = 0.6, ctx, maitre, ambiance, reverb, reverbEnvoi, volAmb = 0.5;
 const tampons = {};
 export const sources = new Set();
 
@@ -105,7 +105,20 @@ const RECETTES = {
   cabine: [3.4, (o) => { const f = o.filtre('bandpass', 1500, 0.8); for (const t of [0, 1.8]) for (let i = 0; i < 22; i++) { o.frappe('sine', i % 2 ? 1170 : 1460, t + i * 0.05, 0.2, 0.35, f); } }],
   source: [5, (o) => { o.bruit(0, 5, 0.12, 'lowpass', 260, 1, undefined, false); for (let i = 0; i < 46; i++) { const t = Math.random() * 4.7, g = 160 + Math.random() * 420; o.osc('sine', g, t, 0.09 + Math.random() * 0.12, 0.2, { f1: g * 2.1 }); } }],
   sable: [0.22, (o) => o.bruit(0, 0.2, 0.5, 'lowpass', 1100, 0.6)],
+  // L'orchestre : une valse en la mineur de 16 mesures, une partie par instrument (14,4 s, en boucle)
+  ...Object.fromEntries([0, 1, 2, 3, 4, 5, 'T'].map((k) => ['orch' + k, [16 * 0.9, (o) => partition(o, k)]])),
 };
+function partition(o, qui) {
+  const T = 0.3, A = [57, 60, 64], D = [62, 65, 69], G = [55, 59, 62], C = [60, 64, 67], F = [53, 57, 60], E = [56, 59, 64], acc = [A, A, D, D, G, G, C, C, F, F, D, D, E, E, A, E];
+  const chant = [[76, 2], [77, 1], [76, 2], [72, 1], [74, 2], [77, 1], [81, 3], [79, 2], [77, 1], [74, 2], [71, 1], [76, 2], [79, 1], [84, 3], [81, 2], [79, 1], [77, 2], [81, 1], [77, 2], [74, 1], [69, 3], [71, 2], [74, 1], [80, 2], [76, 1], [81, 1], [76, 1], [72, 1], [71, 3]];
+  if (qui === 0) { const f = o.filtre('bandpass', 620, 0.8), g = o.filtre('bandpass', 1250, 2.5); acc.forEach((a, m) => { const n = (m % 2 ? a[2] - 12 : a[0]) - 12; for (const d of [f, g]) o.osc('sawtooth', note(n) * 1.02, m * 3 * T, T * 0.8, d === f ? 0.8 : 0.35, { f1: note(n), att: 0.012, rel: 0.12, dest: d }); }); } // canard : la basse
+  if (qui === 1) acc.forEach((a, m) => [0, 1, 2, 1, 2, 1].forEach((k, i) => { const t = (m * 3 + i * 0.5) * T, n = note(a[k] + 12); o.frappe('sine', n, t, 0.55, 0.5); o.frappe('sine', n * 2.76, t, 0.22, 0.14); o.frappe('triangle', n * 2, t, 0.3, 0.12); })); // cloche : les arpèges
+  if (qui === 2) { const f = o.filtre('lowpass', 1500, 0.8); acc.forEach((a, m) => [1, 2].forEach((b) => a.forEach((n) => o.osc('sawtooth', note(n), (m * 3 + b) * T, T * 0.5, 0.2, { att: 0.015, rel: 0.06, dest: f })))); } // klaxon : les accords
+  if (qui === 3) for (let m = 0; m < 16; m += 2) { const a = acc[m], b = acc[m + 1]; [a[0] + 12, a[2]].forEach((n, i) => { const n2 = i ? b[2] : b[0] + 12; for (const [q, l] of n === n2 ? [[n, 6]] : [[n, 3]]) o.osc('triangle', note(q), m * 3 * T, l * T, 0.4, { att: 0.16, rel: 0.25, vib: 3, vibF: 5 }); if (n !== n2) o.osc('triangle', note(n2), (m + 1) * 3 * T, 3 * T, 0.4, { att: 0.16, rel: 0.25, vib: 3, vibF: 5 }); }); } // hibou : les notes tenues
+  if (qui === 4) { let t = 0; for (const [n, l] of chant) { if (t + l <= 48) { o.osc('sine', note(n), t * T, l * T * 0.94, 0.7, { att: 0.035, rel: 0.1, vib: 5, vibF: 5.5 }); o.osc('triangle', note(n) * 2, t * T, l * T * 0.94, 0.1, { att: 0.035, rel: 0.1 }); o.bruit(t * T, 0.06, 0.06, 'bandpass', note(n) * 2, 2); } t += l; } } // ocarina : la mélodie
+  if (qui === 5) acc.forEach((a, m) => { if (m % 2) [[2, 0], [1, 0.5], [2, 1], [0, 1.5], [2, 2]].forEach(([k, b]) => { const t = (m * 3 + b) * T; o.osc('sine', note(a[k] + 24), t, T * 0.42, 0.5, { att: 0.02, rel: 0.06, vib: 14, vibF: 22 }); o.bruit(t, 0.05, 0.05, 'bandpass', 4200, 2); }); else if (m % 4 === 0) o.osc('sine', note(a[2] + 24), m * 3 * T, T * 1.6, 0.35, { att: 0.05, rel: 0.2, vib: 20, vibF: 20 }); }); // sifflet : les réponses
+  if (qui === 'T') for (let m = 0; m < 16; m++) { o.frappe('sine', 66, m * 3 * T, 0.26, 1); o.bruit(m * 3 * T, 0.04, 0.35, 'lowpass', 900); for (const b of [1, 2]) { o.bruit((m * 3 + b) * T, 0.09, 0.28, 'highpass', 5200); o.frappe('triangle', 210, (m * 3 + b) * T, 0.06, 0.14); } if (m % 8 === 7) for (let i = 0; i < 6; i++) o.bruit((m * 3 + i * 0.5) * T, 0.07, 0.2 + i * 0.05, 'bandpass', 1900, 0.8); }
+}
 
 export async function initAudio() {
   if (ctx) { await ctx.resume(); return ctx; }
@@ -114,6 +127,7 @@ export async function initAudio() {
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
   maitre = ctx.createGain(); maitre.gain.value = 0.9; maitre.connect(comp).connect(ctx.destination);
   ambiance = ctx.createGain(); ambiance.gain.value = volAmb; ambiance.connect(maitre);
+  musique = ctx.createGain(); musique.gain.value = volMus; musique.connect(comp);
   reverb = ctx.createConvolver();
   const ir = ctx.createBuffer(2, ctx.sampleRate * 1.6, ctx.sampleRate);
   for (let k = 0; k < 2; k++) { const x = ir.getChannelData(k); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / x.length) ** 4; }
@@ -140,7 +154,7 @@ export class Source {
     this.placer(x, z, y); sources.add(this);
   }
   placer(x, z, y = this.y) {
-    this.x = x; this.y = y; this.z = z; const p = this.pan, t = ctx.currentTime;
+    this.x = x; this.y = y; this.z = z; const t = ctx.currentTime; for (const p of [this.pan, this.suiveur]) if (p)
     if (p.positionX) { p.positionX.setTargetAtTime(x, t, 0.03); p.positionY.setTargetAtTime(y, t, 0.03); p.positionZ.setTargetAtTime(z, t, 0.03); } else p.setPosition(x, y, z);
   }
   jouer(nom, { vitesse = 1, v = 1, boucle = false, quand = 0 } = {}) {
@@ -183,7 +197,8 @@ export function etouffer(x, z, cap, obstacles) {
 
 // Les ambiances s'effacent quand quelqu'un appelle : l'oreille n'a qu'une chose à suivre.
 export function volumeAmbiance(v) { volAmb = v; if (ctx) ambiance.gain.setTargetAtTime(v, ctx.currentTime, 0.1); }
-export function effacer(duree = 2.2) { const t = ctx.currentTime, g = ambiance.gain; g.cancelScheduledValues(t); g.setTargetAtTime(volAmb * 0.12, t, 0.08); g.setTargetAtTime(volAmb, t + duree, 0.6); }
+export function effacer(duree = 2.2) { const t = ctx.currentTime, g = ambiance.gain; g.cancelScheduledValues(t); g.setTargetAtTime(volAmb * 0.12, t, 0.08); g.setTargetAtTime(volAmb, t + duree, 0.6); const u = musique.gain; u.cancelScheduledValues(t); u.setTargetAtTime(volMus * 0.22, t, 0.08); u.setTargetAtTime(volMus, t + duree, 0.5); }
+export function volumeMusique(v) { volMus = v; if (ctx) musique.gain.setTargetAtTime(v, ctx.currentTime, 0.1); }
 export function niveau(noeud) { const a = ctx.createAnalyser(), b = new Float32Array(256); a.fftSize = 256; noeud.connect(a); return () => { a.getFloatTimeDomainData(b); let m = 0; for (const v of b) m = Math.max(m, Math.abs(v)); return m; }; }
 
 // L'eau renvoie davantage le son que le brouillard
@@ -194,3 +209,10 @@ export function coder(x, sr) { const p = sr / F, n = Math.floor(x.length / p), o
 export function decoder(t) { const b = atob(t), n = b.length; if (!n || n > F * 6) return null; const a = ctx.createBuffer(1, n, F), x = a.getChannelData(0); for (let i = 0; i < n; i++) { const v = b.charCodeAt(i) / 127.5 - 1; x[i] = Math.sign(v) * ((1 + MU) ** Math.abs(v) - 1) / MU; } return a; }
 // Écoute continue de son propre micro : `prendre(s)` rend les dernières secondes
 export function carnet(noeud) { const sr = ctx.sampleRate, n = sr * 4, r = new Float32Array(n); let k = 0; const p = ctx.createScriptProcessor(2048, 1, 1), z = ctx.createGain(); z.gain.value = 0; noeud.connect(p); p.connect(z).connect(maitre); p.onaudioprocess = (e) => { const x = e.inputBuffer.getChannelData(0); for (let i = 0; i < x.length; i++) r[(k + i) % n] = x[i]; k += x.length; }; return { prendre(s) { const l = Math.min(Math.floor(s * sr), k, n), o = new Float32Array(l); for (let i = 0; i < l; i++) o[i] = r[(k - l + i + n * 8) % n]; return coder(o, sr); }, couper() { p.disconnect(); } }; }
+
+// Les parties tournent toutes en même temps, en silence ; se rapprocher les fait entendre, parfaitement calées.
+export function orchestre() {
+  const t0 = ctx.currentTime + 0.15, l = [], lancer = (nom, sortie) => { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = tampons[nom]; s.loop = true; g.gain.value = 0; s.connect(g).connect(sortie); s.start(t0); let v = -1; const x = { g, regler(k, f = 1) { if (k === v) return; v = k; g.gain.setTargetAtTime(k * f, ctx.currentTime, k ? 0.5 : 0.25); }, couper() { try { s.stop(); } catch { /* déjà arrêté */ } g.disconnect(); } }; l.push(x); return x; };
+  const VOL = [0.62, 0.17, 0.34, 0.18, 0.19, 0.11], tb = lancer('orchT', musique);
+  return { partie(i, src) { let sortie = musique, p = null; if (src) { p = ctx.createPanner(); p.panningModel = 'HRTF'; p.distanceModel = 'inverse'; p.refDistance = 5; p.rolloffFactor = 1.1; p.connect(musique); sortie = p; src.suiveur = p; src.placer(src.x, src.z); } const x = lancer('orch' + i, sortie); return { regler: (k) => x.regler(k, VOL[i]) }; }, tambour(k) { tb.regler(k, 0.36); }, couper() { l.forEach((x) => x.couper()); } };
+}
