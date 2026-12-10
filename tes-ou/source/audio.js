@@ -90,6 +90,8 @@ const RECETTES = {
   marteau: [0.5, (o) => { o.frappe('square', 1240, 0, 0.3, 0.16); o.frappe('sine', 2790, 0, 0.35, 0.3); o.frappe('triangle', 170, 0, 0.14, 0.9); o.bruit(0, 0.02, 0.9, 'highpass', 2200); }],
   installe: [1.2, (o) => { o.frappe('triangle', 110, 0, 0.5, 1); o.bruit(0, 0.1, 0.6, 'lowpass', 1800); [60, 67, 72].forEach((n, i) => o.osc('square', note(n), 0.18 + i * 0.12, 0.5, 0.16, { att: 0.03, rel: 0.2, dest: o.filtre('lowpass', 2200) })); }],
   manivelle: [0.8, (o) => { for (let i = 0; i < 5; i++) o.bruit(i * 0.13, 0.04, 0.6, 'bandpass', 1500 + i * 120, 5); o.osc('sawtooth', 55, 0, 0.75, 0.5, { f1: 82, att: 0.1, rel: 0.2, dest: o.filtre('lowpass', 420) }); }],
+  zip: [0.3, (o) => { const f = o.filtre('bandpass', 1500, 1.2); o.osc('sawtooth', 210, 0, 0.28, 0.4, { f1: 225, att: 0.06, rel: 0.1, dest: f }); doux(o, 0, 0.28, 0.5, 2100, 1.4, f); }],
+  barreau: [0.2, (o) => { o.frappe('triangle', 300, 0, 0.12, 0.6); o.frappe('sine', 620, 0, 0.08, 0.25); }],
   // Étrangetés
   bulle: [0.7, (o) => { o.osc('sine', 260, 0, 0.16, 0.8, { f1: 1500 }); for (let i = 0; i < 5; i++) o.osc('sine', 700 + i * 190, 0.15 + i * 0.07, 0.08, 0.35, { f1: 1300 + i * 260 }); }],
   bocalPose: [0.5, (o) => { o.frappe('sine', 1320, 0, 0.35, 0.5); o.frappe('sine', 3310, 0, 0.2, 0.25); o.osc('sine', 520, 0.12, 0.1, 0.5, { f1: 210 }); }],
