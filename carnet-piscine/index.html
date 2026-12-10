@@ -781,7 +781,7 @@ $('#p-vierge').addEventListener('click', () => {
   printJob(`<h1>Carnet sanitaire de piscine · ${esc(moisLabel(ym))}</h1>
     <div class="meta">Établissement : ${esc(S.example ? '' : S.etab) || '……………………………………'} · Bassin : ${esc(b.nom) || '……………………'} · Type : ${b.type || '……'} · Responsable : ${esc(S.example ? '' : S.prp) || '……………………'}</div>
     <table><thead>${headCols(b)}</thead><tbody>${rows}</tbody></table>
-    <p class="foot">Limites de qualité (arrêté du 26 mai 2021), eau douce : pH 6,9 à 7,7 · chlore libre actif 0,4 à 1,4 mg/L, ou chlore disponible 2 à 5 mg/L si l'eau est stabilisée · chlore combiné 0,6 mg/L au plus · acide isocyanurique 75 mg/L au plus. Notez aussi le lavage des filtres, les vidanges, le stock de produits et chaque action corrective. Modèle gratuit : hbasch.github.io/carnet-piscine</p>`, true);
+    <p class="foot">Limites de qualité (arrêté du 26 mai 2021), eau douce : pH 6,9 à 7,7 · chlore libre actif 0,4 à 1,4 mg/L, ou chlore disponible 2 à 5 mg/L si l'eau est stabilisée · chlore combiné 0,6 mg/L au plus · acide isocyanurique 75 mg/L au plus. Notez aussi le lavage des filtres, les vidanges, le stock de produits et chaque action corrective. Modèle gratuit : hadrienbasch.com/carnet-piscine</p>`, true);
 });
 $('#p-affiche').addEventListener('click', () => {
   const b = bassin();
