@@ -234,14 +234,25 @@ const CAISSE={x:CAMP.x-3.2, z:CAMP.z-3.4};
   const c=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.45,0.55),bois); c.position.y=0.22; g.add(c);
   const c2=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.38,0.5),bois); c2.position.set(0.1,0.64,0.02); c2.rotation.y=0.2; g.add(c2);
   poser(g,CAISSE.x,CAISSE.z,0); }
-const LF=Math.min(40,DZ.r*0.8);
-const FEUX=[{x:DZ.x-LF*0.6, z:DZ.z-LF*0.6}, {x:DZ.x-LF*0.6, z:DZ.z+LF*0.45}, {x:DZ.x+LF*0.4, z:DZ.z+LF*0.45}].map((p,i)=>{
+// Balisage de 1944 (Musee de la Resistance en ligne, doc. 69) : des lampes electriques, trois rouges et une blanche
+// disposees en L ; la blanche indique le sens du vent. Au debut de la guerre, c'etaient des feux aux coins du terrain.
+const LF=Math.min(36,DZ.r*0.75);
+const NB_FEUX=4;
+const TEX_HALO=(()=>{ const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'); const g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.18,'rgba(255,255,255,0.7)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+const FEUX=[{x:DZ.x-LF*0.6, z:DZ.z-LF*0.6, c:0xff3a2a}, {x:DZ.x-LF*0.6, z:DZ.z, c:0xff3a2a}, {x:DZ.x-LF*0.6, z:DZ.z+LF*0.6, c:0xff3a2a}, {x:DZ.x+LF*0.15, z:DZ.z+LF*0.6, c:0xfff2dc}].map((p,i)=>{
   const y=H(p.x,p.z);
-  const tas=new THREE.Mesh(new THREE.ConeGeometry(1.1,1.0,6),matBois); tas.position.set(p.x,y+0.4,p.z); tas.castShadow=true; scene.add(tas);
-  const fx=feu(scene,new THREE.Vector3(p.x,y+0.3,p.z),1.6,false);
-  return {...p,y,fx,i};
+  const piquet=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.04,1.1,5),matBois); piquet.position.set(p.x,y+0.55,p.z); piquet.castShadow=true; scene.add(piquet);
+  const boite=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.2,0.18),new THREE.MeshStandardMaterial({color:0x2c2f2a,roughness:0.7,metalness:0.3})); boite.position.set(p.x,y+1.18,p.z); scene.add(boite);
+  const verre=new THREE.Mesh(new THREE.SphereGeometry(0.075,8,6),new THREE.MeshBasicMaterial({color:p.c})); verre.position.set(p.x,y+1.2,p.z-0.1); verre.visible=false; scene.add(verre);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_HALO,color:p.c,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false})); halo.scale.setScalar(2.4); halo.position.copy(verre.position); halo.visible=false; scene.add(halo);
+  const li=new THREE.PointLight(p.c,0,22,2); li.position.set(p.x,y+1.4,p.z); scene.add(li);
+  return {...p,y,i,blanc:i===3,fx:{maj(dt,t,on){ verre.visible=on; halo.visible=on; halo.scale.setScalar(2.2+Math.sin(t*3+i)*0.08); li.intensity=on?(i===3?9:6):0; }}};
 });
-const ROUTE=(CHEMINS.length?CHEMINS.slice().sort((a,b)=>b.length-a.length)[0]:[[DZ.x-100,DZ.z-200],[DZ.x-100,DZ.z+200]]).map(([x,z])=>[Math.max(-BORD,Math.min(BORD,x)),Math.max(-BORD,Math.min(BORD,z))]);
+// la patrouille suit le vrai chemin forestier, sur sa partie comprise dans la zone jouable
+const ROUTE=(()=>{ const dedans=([x,z])=>Math.abs(x-JEU.x)<JEU.demi-8 && Math.abs(z-JEU.z)<JEU.demi-8;
+  let best=[]; for(const ch of CHEMINS){ let cur=[]; for(const p of ch){ if(dedans(p)) cur.push(p); else { if(cur.length>best.length) best=cur; cur=[]; } } if(cur.length>best.length) best=cur; }
+  return best.length>=2? best : [[JEU.x-JEU.demi+20,JEU.z-60],[JEU.x-JEU.demi+20,JEU.z+60]]; })();
 function posRoute(t){ const s=t*(ROUTE.length-1), i=Math.min(ROUTE.length-2,Math.floor(s)), f=s-i;
   return {x:ROUTE[i][0]+(ROUTE[i+1][0]-ROUTE[i][0])*f, z:ROUTE[i][1]+(ROUTE[i+1][1]-ROUTE[i][1])*f}; }
 
@@ -252,16 +263,39 @@ const BLANC={};
 function bruitBlanc(dur){ const a=audio(); const k=dur.toFixed(2); if(BLANC[k]) return BLANC[k]; const b=a.createBuffer(1,Math.ceil(a.sampleRate*dur),a.sampleRate); const d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; BLANC[k]=b; return b; }
 function son(type, x, z, vol=1){
   const a=audio(); if(!a) return;
-  const dist=x===undefined?0:Math.hypot(x-J.x,z-J.z); const att=Math.max(0,1-dist/220)*vol; if(att<=0.01) return;
+  const dist=x===undefined?0:Math.hypot(x-J.x,z-J.z); const att=Math.max(0,1-dist/(type==='boum'||type==='boites'?900:220))*vol; if(att<=0.01) return;
   const g=a.createGain(); g.connect(a.destination); const t=a.currentTime;
   const src=a.createBufferSource(); const f=a.createBiquadFilter(); src.connect(f); f.connect(g);
   if(type==='toc'){ src.buffer=bruitBlanc(0.12); f.type='bandpass'; f.frequency.value=650+Math.random()*200; f.Q.value=3; g.gain.setValueAtTime(0.9*att,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.12); }
   else if(type==='chute'){ src.buffer=bruitBlanc(2.2); f.type='lowpass'; f.frequency.setValueAtTime(2200,t); f.frequency.exponentialRampToValueAtTime(120,t+2.0); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.8*att,t+0.9); g.gain.exponentialRampToValueAtTime(0.001,t+2.2); }
   else if(type==='tir'){ src.buffer=bruitBlanc(0.35); f.type='lowpass'; f.frequency.value=1800; g.gain.setValueAtTime(1.0*att,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.35); }
   else if(type==='pose'){ src.buffer=bruitBlanc(0.25); f.type='lowpass'; f.frequency.value=380; g.gain.setValueAtTime(0.9*att,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.25); }
+  else if(type==='boum'){ src.buffer=bruitBlanc(3.0); f.type='lowpass'; f.frequency.setValueAtTime(1400,t); f.frequency.exponentialRampToValueAtTime(60,t+2.8);
+    g.gain.setValueAtTime(Math.min(1,1.6*att+0.25),t); g.gain.exponentialRampToValueAtTime(0.001,t+3.0); }
+  else if(type==='boites'){ for(let k=0;k<7;k++){ const o=a.createOscillator(); o.type='triangle'; o.frequency.value=1700+Math.random()*1300; const e=a.createGain(); o.connect(e); e.connect(a.destination);
+      const t0=t+k*0.07+Math.random()*0.05; e.gain.setValueAtTime(0.0001,t0); e.gain.exponentialRampToValueAtTime(0.06*Math.max(att,0.35),t0+0.005); e.gain.exponentialRampToValueAtTime(0.0001,t0+0.18); o.start(t0); o.stop(t0+0.2); } return; }
   else if(type==='clic'){ src.buffer=bruitBlanc(0.04); f.type='highpass'; f.frequency.value=2500; g.gain.setValueAtTime(0.5*att,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.04); }
   else if(type==='radio'){ src.buffer=bruitBlanc(1.40); f.type='bandpass'; f.frequency.value=1600; f.Q.value=0.8; g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.18*att,t+0.2); g.gain.linearRampToValueAtTime(0.0001,t+1.4); }
   src.start(t);
+}
+// Sons de la nature : jamais une nappe (on joue par-dessus une conversation), des appels espaces, venus d'un cote.
+function appel(type){
+  const a=audio(); if(!a) return; const t=a.currentTime;
+  const pan=a.createStereoPanner? a.createStereoPanner():null; const g=a.createGain(); if(pan){ pan.pan.value=Math.random()*1.6-0.8; g.connect(pan); pan.connect(a.destination); } else g.connect(a.destination);
+  const note=(f0,f1,deb,dur,vol,forme='sine')=>{ const o=a.createOscillator(); o.type=forme; const e=a.createGain(); o.connect(e); e.connect(g);
+    o.frequency.setValueAtTime(f0,t+deb); o.frequency.exponentialRampToValueAtTime(f1,t+deb+dur);
+    e.gain.setValueAtTime(0.0001,t+deb); e.gain.exponentialRampToValueAtTime(vol,t+deb+Math.min(0.04,dur*0.3)); e.gain.exponentialRampToValueAtTime(0.0001,t+deb+dur); o.start(t+deb); o.stop(t+deb+dur+0.05); };
+  if(type==='chouette'){ note(420,390,0,0.38,0.05); note(400,370,0.9,0.22,0.04); note(410,380,1.25,0.55,0.05); }        // hulotte
+  else if(type==='oiseau'){ const n=3+Math.floor(Math.random()*5), b=2600+Math.random()*1800; for(let i=0;i<n;i++) note(b*(1+Math.random()*0.3),b*(0.8+Math.random()*0.5),i*0.11,0.08,0.025); }   // mesange, pinson
+  else if(type==='coucou'){ note(700,690,0,0.28,0.035); note(560,550,0.38,0.42,0.035); }
+  else if(type==='chien'){ for(let i=0;i<3;i++) note(320,180,i*0.42,0.16,0.012,'sawtooth'); }         // tres loin, dans la vallee
+}
+let prochainAppel=6;
+function majNature(dt,jour){
+  prochainAppel-=dt; if(prochainAppel>0) return;
+  const r=Math.random();
+  if(jour){ appel(r<0.75?'oiseau':'coucou'); prochainAppel=5+Math.random()*12; }
+  else { appel(r<0.7?'chouette':'chien'); prochainAppel=14+Math.random()*22; }
 }
 let drone=null;
 function moteur(on, x, z){
@@ -276,8 +310,8 @@ function moteur(on, x, z){
 //  ETAT DU MONDE (donnees seules). L'hote le fait evoluer, les autres le recoivent.
 // =====================================================================
 const G={
-  phase:'radio', nuit:1, feux:[0,0,0], avion:null, tAvion:0, alerte:0, livres:0,
-  bouches:26, vivres:3, stock:{rondins:2, toiles:0, cordes:0, munitions:20},
+  phase:'radio', nuit:1, feux:[0,0,0,0], code:0, avion:null, tAvion:0, alerte:0, livres:0,
+  bouches:26, vivres:3, stock:{rondins:2, toiles:0, cordes:1, munitions:20, explosif:1}, boums:[],
   tJour:0, mt:-1, vuDuCiel:0, deuxAbris:false, radioT:0, tPhase:0, fin:null,
   msg:{id:0,code:'',a:[]}, pv:{}
 };
@@ -286,22 +320,44 @@ const ENN=[];           // ennemis
 const BOTS=[];          // camarades simules
 const BATI=[];          // {id,type,x,y,z,yaw,appui,pend,t}
 const RONDINS=[];       // {id,x,z,p,dir}
-const ABATTUS=[];       // ids d'arbres abattus, dans l'ordre
+const ABATTUS=[];
+// Pieges. Les conteneurs apportaient du plastic et des crayons-allumeurs ; les maquis barraient les routes d'arbres abattus.
+//  charge : un pain de plastic et un fil-piege en travers du chemin ; le premier qui accroche le fil saute (1 explosif).
+//  fil    : un fil a boites de conserve ; quand ca tinte, on sait que la patrouille passe et ou (1 corde).
+//  abattis : un arbre abattu en travers du chemin ; la patrouille bute dessus et rebrousse chemin.
+const PIEGES=[];     // {id,type:'charge'|'fil',x,z,yaw,arme,t}
+const ABATIS=[];     // {x,z,vu}       // ids d'arbres abattus, dans l'ordre
 let prochainId=1;
 
 // ============ messages : des codes, jamais du HTML recu ============
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 // A REMPLACER par des messages personnels d'archive (regle 9). Textes provisoires dans le ton.
-const MESSAGES=['Le facteur passera deux fois.','Les violettes sont en fleur.','La montagne a des yeux. Je répète : la montagne a des yeux.','Grand-mère a oublié son parapluie.','Le curé n\'aime pas la soupe.'];
-const NOTRE_MESSAGE=2;
+// Messages personnels reels (regle 9). Sources :
+//  - « Le petit chat est mort » et « Gloire et honneur à ce cochon de popotier » : diffuses le 13 juin 1944, annoncent
+//    les parachutages du 14 juin sur les terrains Sous-Main (Meaudre) et Rayon (La Chapelle) - Musee de la Resistance en ligne, doc. 69.
+//  - « Nous irons visiter Marrakech » : 13 novembre 1943, premier parachutage sur le plateau, a Darbounouze (meme source).
+//  - « Il était sur le quai des Brumes » : terrain Gabin, Vassieux, mars et juillet 1944 (meme source).
+//  - « Adolf boira un Pernod », « Cendrillon aime les citrouilles » : terrains de la Drome (carte du patrimoine de la Drome).
+//  - « Lisette va bien » : le premier message personnel, 1941.
+const MESSAGES=['Lisette va bien.','Cendrillon aime les citrouilles.','Gloire et honneur à ce cochon de popotier.','Adolf boira un Pernod.','Le petit chat est mort.','Il était sur le quai des Brumes.'];
+const NOTRE_MESSAGE=4;
 const NOMS_BOTS=['Crainquebille','Le Gone'];
 function qui(p){ if(typeof p==='string' && /^b\d$/.test(p)) return NOMS_BOTS[+p.slice(1)]||'Un camarade'; if(p===NET.moi) return 'Tu'; const j=JOUEURS.get(p); return j?esc(j.nom):'Un camarade'; }
 const MSG={
   radio:a=>a[0]===NOTRE_MESSAGE?`« ${MESSAGES[a[0]]} »<br><span class="k">C'est le nôtre. Parachutage cette nuit.</span>`:`<span class="d">Ici Londres. Les Français parlent aux Français. Voici quelques messages personnels.</span><br>« ${MESSAGES[a[0]]||''} »`,
-  monter:()=>'Le terrain est en bas, au pré. <span class="d">Trois feux, en L. On monte.</span>',
-  feu:a=>`Feu ${+a[0]||1} sur 3. <span class="d">La flamme se voit de loin. Les deux autres, vite.</span>`,
-  feux3:()=>'Les trois feux brûlent. <span class="d">L\'avion vient.</span>',
-  conts:()=>'Quatre conteneurs. <span class="d">Les feux ont parlé à toute la vallée. Rentrez.</span>',
+  monter:()=>'Le terrain est en bas, au pré. <span class="d">Trois lampes rouges et la blanche, en L. La blanche donne le vent.</span>',
+  abatis:()=>'L\'arbre est tombé en travers du chemin. <span class="k">Un abattis.</span> <span class="d">La patrouille ne passera plus par là.</span>',
+  barrage:()=>'Le barrage de rondins coupe le chemin. <span class="d">La patrouille devra faire demi-tour, et elle saura que vous êtes là.</span>',
+  bute:()=>'La patrouille bute sur l\'abattis. <span class="d">Elle fait demi-tour, en cherchant qui l\'a mis là.</span>',
+  charge_pose:()=>'Le plastic est enterré, le fil tendu à hauteur de cheville. <span class="d">Retenez où il est.</span>',
+  fil_pose:()=>'Le fil à boîtes est tendu. <span class="d">Si ça tinte, quelqu\'un est passé.</span>',
+  fil:()=>'<span class="k">Les boîtes tintent.</span> <span class="d">Quelqu\'un passe le fil, du côté du chemin.</span>',
+  boum:a=>`<span class="k">L'explosion roule sur tout le plateau.</span> <span class="d">${+a[0]?(+a[0])+' homme'+(+a[0]>1?'s':'')+' à terre. ':''}Les autres vont venir voir.</span>`,
+  avion:()=>'Un moteur, au loin, plein sud. <span class="k">La lampe, près de la blanche</span> <span class="d">: envoie la lettre de reconnaissance (F), ou il larguera au hasard.</span>',
+  code:()=>'L\'équipage a vu la lettre. <span class="d">Il s\'aligne sur le L.</span>',
+  feu:a=>`Lampe ${+a[0]||1} sur 4. <span class="d">Ça se voit d'en haut. Et d'ailleurs.</span>`,
+  feux3:()=>'Le L est allumé. <span class="d">On attend le moteur.</span>',
+  conts:()=>'Quatre conteneurs. <span class="d">Les lampes ont parlé à tout le plateau. Rentrez.</span>',
   livre:a=>`${a[0]===NET.moi?'Conteneur rentré':qui(a[0])+' a rentré un conteneur'}. <span class="d">${+a[1]||0} sur ${+a[2]||0}. Une toile, des cordes, des vivres.</span>`,
   aube:()=>'Le jour se lève sur le camp. <span class="d">Ce qui est tombé du ciel doit devenir un toit avant ce soir.</span>',
   arrivants:a=>`Huit nouveaux sont montés cette nuit. <span class="k">${+a[0]||0} bouches</span>. <span class="d">La cabane en loge ${R.placesCabane}. Les autres dorment dehors tant qu'on n'a pas bâti.</span>`,
@@ -325,6 +381,7 @@ const PIECES=[
   { nom:'Poutre', cout:{rondins:1}, lourd:true, geo(){ const g=cyl(3.4,0.13); g.rotateZ(Math.PI/2); g.translate(1.7,0,0); return g; }, mat:()=>matRondin, accroches:[[0,0,0],[3.4,0,0],[1.7,0,0]] },
   { nom:'Toile', cout:{toiles:1}, lourd:false, appui:true, geo(){ const g=new THREE.PlaneGeometry(3.6,3.4,2,2); g.rotateX(-Math.PI/2+0.45); g.translate(0,-0.75,1.55); return g; }, mat:()=>matToileJour, accroches:[] },
   { nom:'Mur de rondins', cout:{rondins:3}, lourd:true, geo(){ const gs=[]; for(let i=0;i<5;i++){ const c=cyl(3.4,0.17); c.rotateZ(Math.PI/2); c.translate(1.7,0.18+i*0.34,0); gs.push(c);} const g=mergeGeos(gs); g.computeVertexNormals(); return g; }, mat:()=>matRondin, accroches:[[0,0,0],[3.4,0,0],[0,1.7,0],[3.4,1.7,0]] },
+  { nom:'Barrage', cout:{rondins:4}, lourd:true, geo(){ const gs=[]; for(let i=0;i<4;i++){ const c=cyl(4.2,0.2); c.rotateZ(Math.PI/2); c.rotateY((i%2?0.18:-0.12)); c.translate(0,0.2+i*0.3,(i%2)*0.25); gs.push(c);} for(const s of [-1.6,1.6]){ const p=cyl(1.6,0.12); p.rotateZ(0.5); p.translate(s,0.7,-0.3); gs.push(p); } const g=mergeGeos(gs); g.computeVertexNormals(); return g; }, mat:()=>matRondin, accroches:[] },
   { nom:'Banc', cout:{rondins:1}, lourd:false, geo(){ const c=cyl(2.0,0.2); c.rotateZ(Math.PI/2); c.translate(1.0,0.4,0); const a=cyl(0.4,0.1); a.translate(0.2,0.2,0); const b=cyl(0.4,0.1); b.translate(1.8,0.2,0); const g=mergeGeos([c,a,b]); g.computeVertexNormals(); return g; }, mat:()=>matRondin, accroches:[] },
 ];
 PIECES.forEach(p=>p.g=p.geo());
@@ -394,14 +451,14 @@ function salleLocale(code){
 const r1=v=>Math.round(v*10)/10;
 const num=(v,d=0)=>Number.isFinite(+v)?+v:d;
 function emettreEtat(){
-  const d={ ph:G.phase, n:G.nuit, fx:G.feux, ta:r1(G.tAvion), al:Math.round(G.alerte), li:G.livres, bo:G.bouches, vi:r1(G.vivres),
-    st:[G.stock.rondins,G.stock.toiles,G.stock.cordes,G.stock.munitions], tj:Math.round(G.tJour), mt:r1(G.mt), vc:G.vuDuCiel, da:G.deuxAbris?1:0, rt:r1(G.radioT), tp:r1(G.tPhase), fin:G.fin,
+  const d={ ph:G.phase, n:G.nuit, fx:G.feux, cd:G.code, ta:r1(G.tAvion), al:Math.round(G.alerte), li:G.livres, bo:G.bouches, vi:r1(G.vivres),
+    st:[G.stock.rondins,G.stock.toiles,G.stock.cordes,G.stock.munitions,G.stock.explosif], tj:Math.round(G.tJour), mt:r1(G.mt), vc:G.vuDuCiel, da:G.deuxAbris?1:0, rt:r1(G.radioT), tp:r1(G.tPhase), fin:G.fin,
     m:[G.msg.id,G.msg.code,G.msg.a,G.msg.dur], pv:G.pv,
     av:G.avion?[r1(G.avion.x),r1(G.avion.z),G.avion.largue]:0,
     c:CONT.map(c=>[r1(c.x),r1(c.y),r1(c.z),c.e,c.p||0]),
     e:ENN.map(e=>[r1(e.x),r1(e.z),Math.round(e.ry*100)/100,e.etat[0],e.mort?1:0,e.tirs|0]),
     b:BOTS.map(b=>[r1(b.x),r1(b.z),Math.round(b.ry*100)/100,b.ch?(b.ch.k+b.ch.i):0,b.marche?1:0]),
-    r:RONDINS.slice(0,40).map(r=>[r.id,r1(r.x),r1(r.z),r.p||0,Math.round((r.dir||0)*100)/100]), nb:BATI.length, na:ABATTUS.length };
+    r:RONDINS.slice(0,40).map(r=>[r.id,r1(r.x),r1(r.z),r.p||0,Math.round((r.dir||0)*100)/100]), pg:PIEGES.slice(0,30).map(p=>[p.id,p.type==='charge'?1:0,r1(p.x),r1(p.z),Math.round(p.yaw*100)/100,p.arme?1:0]), bo:G.boums.slice(-4), ab:ABATIS.slice(0,20).map(a=>[r1(a.x),r1(a.z)]), nb:BATI.length, na:ABATTUS.length };
   envoyer('etat',d);
 }
 function emettreBati(depuis=0){ for(let i=depuis;i<BATI.length;i+=30) envoyer('bati',{l:BATI.slice(i,i+30).map(b=>[b.id,b.type,r1(b.x),Math.round(b.y*100)/100,r1(b.z),Math.round(b.yaw*100)/100,b.appui||0,b.pend?1:0])}); }
@@ -410,9 +467,9 @@ function recevoirEtat(d){
   if(!d||typeof d!=='object') return;
   const PH=['radio','balisage','attente','ramassage','aube','jour','bilan'];
   if(PH.includes(d.ph)) G.phase=d.ph;
-  G.nuit=num(d.n,1); if(Array.isArray(d.fx)) G.feux=[0,1,2].map(i=>d.fx[i]?1:0); G.tAvion=num(d.ta);
+  G.nuit=num(d.n,1); if(Array.isArray(d.fx)) G.feux=[0,1,2,3].map(i=>d.fx[i]?1:0); G.code=d.cd?1:0; G.tAvion=num(d.ta);
   G.alerte=num(d.al); G.livres=num(d.li); G.bouches=num(d.bo,26); G.vivres=num(d.vi);
-  if(Array.isArray(d.st)) G.stock={rondins:num(d.st[0]),toiles:num(d.st[1]),cordes:num(d.st[2]),munitions:num(d.st[3])};
+  if(Array.isArray(d.st)) G.stock={rondins:num(d.st[0]),toiles:num(d.st[1]),cordes:num(d.st[2]),munitions:num(d.st[3]),explosif:num(d.st[4])};
   G.tJour=num(d.tj); G.mt=num(d.mt,-1); G.vuDuCiel=num(d.vc); G.deuxAbris=!!d.da; G.radioT=num(d.rt); G.tPhase=num(d.tp); G.fin=d.fin==='mort'?'mort':null;
   if(Array.isArray(d.m) && MSG[d.m[1]]) G.msg={id:num(d.m[0]),code:d.m[1],a:Array.isArray(d.m[2])?d.m[2].slice(0,4).map(v=>typeof v==='number'?v:String(v).slice(0,40)):[],dur:num(d.m[3],4.5)};
   if(d.pv && typeof d.pv==='object'){ const pv={}; for(const k of Object.keys(d.pv).slice(0,16)) pv[String(k).slice(0,40)]=num(d.pv[k],100); G.pv=pv; }
@@ -421,6 +478,9 @@ function recevoirEtat(d){
   if(Array.isArray(d.c)){ CONT.length=0; for(const c of d.c.slice(0,8)) CONT.push({x:num(c[0]),y:num(c[1]),z:num(c[2]),e:['air','sol','porte','livre'].includes(c[3])?c[3]:'sol',p:porteur(c[4])}); }
   if(Array.isArray(d.e)){ ENN.length=0; for(const e of d.e.slice(0,24)) ENN.push({x:num(e[0]),z:num(e[1]),ry:num(e[2]),etat:{p:'patrouille',c:'cherche'}[e[3]]||'combat',mort:!!e[4],tirs:num(e[5])}); }
   if(Array.isArray(d.b)){ BOTS.length=0; d.b.slice(0,4).forEach((b,i)=>BOTS.push({nom:NOMS_BOTS[i]||'',x:num(b[0]),z:num(b[1]),ry:num(b[2]),ch:b[3]?{k:String(b[3])[0],i:num(String(b[3]).slice(1))}:null,marche:!!b[4]})); }
+  if(Array.isArray(d.pg)){ PIEGES.length=0; for(const p of d.pg.slice(0,30)) PIEGES.push({id:num(p[0]),type:p[1]?'charge':'fil',x:num(p[2]),z:num(p[3]),yaw:num(p[4]),arme:!!p[5]}); }
+  if(Array.isArray(d.bo)) G.boums=d.bo.slice(-4).filter(Array.isArray).map(b=>[num(b[0]),num(b[1]),num(b[2]),num(b[3])]);
+  if(Array.isArray(d.ab)){ ABATIS.length=0; for(const a of d.ab.slice(0,20)) ABATIS.push({x:num(a[0]),z:num(a[1])}); }
   if(Array.isArray(d.r)){ RONDINS.length=0; for(const r of d.r.slice(0,40)) RONDINS.push({id:num(r[0]),x:num(r[1]),z:num(r[2]),p:porteur(r[3]),dir:num(r[4])}); }
 }
 function recevoirBati(d){ if(!d||!Array.isArray(d.l)) return;
@@ -447,7 +507,7 @@ function appliquerAction(a,p){
   const t=a.t;
   if(t==='radio' && G.phase==='radio' && G.radioT<=0 && pres(RADIO,4)){ G.radioT=0.001; }
   else if(t==='feu' && G.phase==='balisage'){ const i=num(a.i,-1); const f=FEUX[i]; if(f && !G.feux[i] && pres(f,4.5)){ G.feux[i]=1; const n=G.feux.reduce((s,v)=>s+v,0); bruitH(f.x,f.z,10);
-      if(n<3) annonce('feu',[n]); else { G.phase='attente'; G.tAvion=26; annonce('feux3',[],6); } } }
+      if(n<NB_FEUX) annonce('feu',[n]); else { G.phase='attente'; G.tAvion=26; G.code=0; annonce('feux3',[],6); } } }
   else if(t==='prendre_c'){ const c=CONT[num(a.i,-1)]; if(c && c.e==='sol' && !porte(p) && pres(c,4.2)){ c.e='porte'; c.p=p; } }
   else if(t==='poser_c'){ const c=CONT.find(c=>c.e==='porte'&&c.p===p); if(c){ if(Math.hypot(pos.x-CAMP.x,pos.z-CAMP.z)<CAMP.r*0.75) livrer(c,p); else { c.e='sol'; c.p=null; c.x=pos.x; c.z=pos.z; c.y=H(pos.x,pos.z)+0.5; } } }
   else if(t==='prendre_r'){ const r=RONDINS.find(r=>r.id===num(a.id)); if(r && !r.p && !porte(p) && pres(r,3.4)) r.p=p; }
@@ -460,6 +520,11 @@ function appliquerAction(a,p){
     BATI.push(b); emettreBati(BATI.length-1);
     if(P.lourd) annonce('lourd',[type],3.5); else { bruitH(x,z,2); verifierAbris(); } }
   else if(t==='tir') tirH(pos,num(a.yaw));
+  else if(t==='piege'){ const ty=a.type==='charge'?'charge':'fil', k=ty==='charge'?'explosif':'cordes';
+    if((G.stock[k]||0)<1 || PIEGES.length>=30) return;
+    const x=num(a.x),z=num(a.z); if(Math.hypot(x-pos.x,z-pos.z)>4) return;
+    G.stock[k]--; PIEGES.push({id:prochainId++,type:ty,x,z,yaw:num(a.yaw),arme:true,t:0}); bruitH(x,z,1); annonce(ty==='charge'?'charge_pose':'fil_pose',[],4); }
+  else if(t==='desarmer'){ const p=PIEGES.find(p=>p.id===num(a.id)); if(p && pres(p,3)){ PIEGES.splice(PIEGES.indexOf(p),1); G.stock[p.type==='charge'?'explosif':'cordes']++; } }
   else if(t==='mun' && pres(CAISSE,4)) G.stock.munitions=Math.max(0,G.stock.munitions-Math.max(0,Math.min(30,num(a.n))));
   else if(t==='fin_jour' && G.phase==='jour' && pres(FOYER,4)) bilan();
   else if(t==='suite' && G.phase==='bilan' && G.fin!=='mort') nuitSuivante();
@@ -476,7 +541,7 @@ function bruitH(x,z,force){
 }
 function livrer(c,p){
   c.e='livre'; c.p=null; G.livres++;
-  G.stock.toiles++; G.stock.cordes++; G.vivres+=0.5; G.stock.munitions+=24;
+  G.stock.toiles++; G.stock.cordes++; G.vivres+=0.5; G.stock.munitions+=24; G.stock.explosif++;
   annonce('livre',[p,G.livres,CONT.length],3);
   if(G.livres>=Math.min(3,CONT.length) && G.phase==='ramassage') aube();
 }
@@ -484,13 +549,16 @@ function abattreH(a,pos){
   ABATTUS.push(a.id); emettreAbattus();
   const dir=Math.atan2(a.x-pos.x, a.z-pos.z);
   for(let r=0;r<R.rondinsParArbre;r++){ const d=2+r*2.6; RONDINS.push({id:prochainId++,x:a.x+Math.sin(dir)*d,z:a.z+Math.cos(dir)*d,p:null,dir}); }
-  bruitH(a.x,a.z,R.bruitAbattre); annonce('arbre',[],4);
+  bruitH(a.x,a.z,R.bruitAbattre);
+  // si le tronc couvre le chemin des patrouilles, c'est un abattis
+  let surChemin=false; for(let d=0; d<=16; d+=2){ const x=a.x+Math.sin(dir)*d, z=a.z+Math.cos(dir)*d; if(distPoly(x,z,ROUTE)<2.5){ surChemin=true; ABATIS.push({x,z}); break; } }
+  annonce(surChemin?'abatis':'arbre',[],5);
 }
 function verifierAbris(){ if(abris()>=2 && !G.deuxAbris){ G.deuxAbris=true; annonce('abris2',[],5); } }
 function aube(){ G.phase='aube'; G.tPhase=0; annonce('aube',[],6); }
 function bilan(){ G.phase='bilan'; G.tPhase=0; }
 function nuitSuivante(){
-  G.nuit++; G.phase='radio'; G.feux=[0,0,0]; G.livres=0; G.avion=null; G.fin=null; G.radioT=0; G.tPhase=0;
+  G.nuit++; G.phase='radio'; G.feux=[0,0,0,0]; G.livres=0; G.avion=null; G.fin=null; G.radioT=0; G.tPhase=0;
   G.vivres=Math.max(0,G.vivres-1); G.alerte=Math.max(0,G.alerte*0.7); G.pv={};
   const n=3+Math.floor(G.alerte/25)+Math.max(0,joueursActifs().length-1);
   for(let i=0;i<n;i++) nouvelEnnemi(0.08+i*(0.85/n), i%2?1:-1);
@@ -514,17 +582,19 @@ function simuler(dt){
   if(G.phase==='radio' && G.radioT>0){ const avant=Math.floor((G.radioT-1)/2.6); G.radioT+=dt; const i=Math.floor((G.radioT-1)/2.6);
     if(i!==avant && i>=0 && i<MESSAGES.length) annonce('radio',[i], i===NOTRE_MESSAGE?6:2.6);
     if(i>=MESSAGES.length){ G.radioT=0; G.phase='balisage'; annonce('monter',[],5); } }
-  if(G.phase==='attente'){ G.tAvion-=dt; G.alerte=Math.min(100,G.alerte+dt*2.6); if(G.tAvion<=0 && !G.avion) G.avion={x:DZ.x-420,z:DZ.z-108,t:0,largue:0}; }
+  if(G.phase==='attente'){ G.tAvion-=dt; G.alerte=Math.min(100,G.alerte+dt*2.6); if(G.tAvion<=0 && !G.avion){ G.avion={x:DZ.x-420,z:DZ.z-108,t:0,largue:0}; annonce('avion',[],5); } }
+  if(G.avion && !G.code && G.avion.x<DZ.x-30){ const blanc=FEUX[3];
+    if(joueursActifs().some(j=>j.lampe && Math.hypot(j.x-blanc.x,j.z-blanc.z)<8)){ G.code=1; annonce('code',[],4); } }
   if(G.avion){ const a=G.avion; a.t+=dt; a.x+=62*dt; a.z+=16*dt;
-    if(a.x>DZ.x-30 && a.largue<4 && a.t>a.largue*0.55+3.2){ CONT.push({x:a.x+(Math.random()-0.5)*14,y:120,z:a.z+(Math.random()-0.5)*20,e:'air',p:null}); a.largue++;
-      if(a.largue===4){ G.phase='ramassage'; annonce('conts',[],6); G.feux=[0,0,0]; nouvelEnnemi(0.45,1); nouvelEnnemi(0.6,-1); } }
+    if(a.x>DZ.x-30 && a.largue<4 && a.t>a.largue*0.55+3.2){ { const e=G.code?1:3.2; CONT.push({x:a.x+(Math.random()-0.5)*14*e,y:120,z:a.z+(Math.random()-0.5)*20*e,e:'air',p:null}); } a.largue++;
+      if(a.largue===4){ G.phase='ramassage'; annonce('conts',[],6); G.feux=[0,0,0,0]; nouvelEnnemi(0.45,1); nouvelEnnemi(0.6,-1); } }
     if(a.x>DZ.x+700) G.avion=null; }
   for(const c of CONT){
     if(c.e==='air'){ const s=H(c.x,c.z)+0.5; c.y=Math.max(s, c.y-11*dt); if(c.y<=s) c.e='sol'; }
     if(c.e==='porte'){ const q=posPorteur(c.p); if(q){ c.x=q.x; c.z=q.z; c.y=H(q.x,q.z)+1.1; } else { c.e='sol'; c.p=null; c.y=H(c.x,c.z)+0.5; } } }
   for(const r of RONDINS){ if(r.p){ const q=posPorteur(r.p); if(q){ r.x=q.x; r.z=q.z; } else r.p=null; } }
   if(G.phase==='aube' && G.tPhase>2.9){
-    G.phase='jour'; G.tPhase=0; ENN.length=0; CONT.length=0; G.feux=[0,0,0];
+    G.phase='jour'; G.tPhase=0; ENN.length=0; CONT.length=0; G.feux=[0,0,0,0];
     G.bouches+=R.arrivants; G.tJour=0; G.mt=-1; G.vuDuCiel=0; G.deuxAbris=abris()>=2; G.pv={};
     BOTS.forEach((b,i)=>{ b.x=CAMP.x+3+i*2; b.z=CAMP.z+6; b.ch=null; });
     annonce('arrivants',[G.bouches],7);
@@ -536,7 +606,8 @@ function simuler(dt){
     if(G.tJour>=R.dureeJour) bilan();
     for(const b of BATI){ if(!b.pend) continue;   // pieces lourdes : deux paires de bras a cote
       const n=joueursActifs().filter(j=>Math.hypot(j.x-b.x,j.z-b.z)<5).length + BOTS.filter(q=>Math.hypot(q.x-b.x,q.z-b.z)<3.2).length;
-      if(n>=2){ b.t=(b.t||0)+dt; if(b.t>1.6){ b.pend=false; emettreBati(BATI.indexOf(b)); bruitH(b.x,b.z,R.bruitPoseLourde); annonce('tenu',[b.type],2.5); verifierAbris(); } } }
+      if(n>=2){ b.t=(b.t||0)+dt; if(b.t>1.6){ b.pend=false; emettreBati(BATI.indexOf(b)); bruitH(b.x,b.z,R.bruitPoseLourde);
+        if(PIECES[b.type].nom==='Barrage' && distPoly(b.x,b.z,ROUTE)<4){ ABATIS.push({x:b.x,z:b.z}); annonce('barrage',[],5); } else annonce('tenu',[b.type],2.5); verifierAbris(); } } }
   } else G.mouchardFait=false;
   if(['radio','balisage','attente','ramassage'].includes(G.phase)) simEnnemis(dt);
   simBots(dt);
@@ -544,18 +615,38 @@ function simuler(dt){
 }
 function vuPar(e,j){
   const dx=j.x-e.x, dz=j.z-e.z, d=Math.hypot(dx,dz)||0.01;
-  let portee=26+(j.lampe?30:0)+G.feux.reduce((s,v)=>s+v,0)*6; if(j.acc) portee*=0.55; if(d>portee) return false;
+  let portee=26+(j.lampe?30:0)+G.feux.reduce((s,v)=>s+v,0)*4; if(j.acc) portee*=0.55; if(d>portee) return false;
   if(Math.sin(e.ry)*dx/d+Math.cos(e.ry)*dz/d < 0.45) return false;
   for(let t=0.2;t<1;t+=0.12){ if(bloque(e.x+dx*t, e.z+dz*t)) return false; }
   return true;
 }
+function explosion(x,z){
+  const id=prochainId++; G.boums.push([id,r1(x),r1(z),r1(H(x,z))]); if(G.boums.length>4) G.boums.shift();
+  let morts=0;
+  for(const e of ENN){ if(e.mort) continue; const d=Math.hypot(e.x-x,e.z-z); if(d<7){ e.mort=true; morts++; } else if(d<40){ e.etat='cherche'; e.cx=x; e.cz=z; } }
+  for(const j of joueursActifs()){ const d=Math.hypot(j.x-x,j.z-z); if(d<9) G.pv[j.peer]=(G.pv[j.peer]??100)-Math.round(90*(1-d/9)); }
+  bruitH(x,z,40); G.alerte=Math.min(100,G.alerte+12);
+  annonce('boum',[morts],5);
+}
+function simPieges(dt){
+  for(let i=PIEGES.length-1;i>=0;i--){ const p=PIEGES[i];
+    if(!p.arme){ p.t-=dt; if(p.t<=0) p.arme=true; continue; }
+    const pres=ENN.find(e=>!e.mort && Math.hypot(e.x-p.x,e.z-p.z)<(p.type==='charge'?2.0:2.6));
+    if(!pres) continue;
+    if(p.type==='charge'){ PIEGES.splice(i,1); explosion(p.x,p.z); }
+    else { p.arme=false; p.t=25; G.boums.push([prochainId++,r1(p.x),r1(p.z),-999]); if(G.boums.length>4) G.boums.shift(); annonce('fil',[Math.round(p.x),Math.round(p.z)],5); }
+  }
+}
 function simEnnemis(dt){
+  simPieges(dt);
   const js=joueursActifs().filter(j=>(G.pv[j.peer]??100)>0);
   for(const e of ENN){ if(e.mort) continue;
     const cible=js.find(j=>vuPar(e,j));
     if(cible){ e.etat='combat'; e.cx=cible.x; e.cz=cible.z; e.cible=cible.peer; e.alerte=Math.min(1,e.alerte+dt*1.6); } else e.alerte=Math.max(0,e.alerte-dt*0.3);
     let tx,tz,v;
-    if(e.etat==='patrouille'){ e.t+=e.sens*e.vit*dt; if(e.t>0.97||e.t<0.03) e.sens*=-1; const q=posRoute(e.t); tx=q.x; tz=q.z; v=2.2; }
+    if(e.etat==='patrouille'){ e.t+=e.sens*e.vit*dt; if(e.t>0.97||e.t<0.03) e.sens*=-1; const q=posRoute(e.t); tx=q.x; tz=q.z; v=2.2;
+      const ab=ABATIS.find(a=>Math.hypot(a.x-e.x,a.z-e.z)<3.5);
+      if(ab){ e.sens*=-1; e.t+=e.sens*0.01; e.alerte=Math.min(1,e.alerte+0.3); if(!ab.vu){ ab.vu=1; annonce('bute',[],5); bruitH(ab.x,ab.z,6); } } }
     else if(e.etat==='cherche'){ tx=e.cx; tz=e.cz; v=3.4; if(Math.hypot(e.x-tx,e.z-tz)<3) e.etat='patrouille'; }
     else { tx=e.cx; tz=e.cz; v=3.9; e.tir-=dt;
       if(e.alerte>0.75 && e.tir<=0){ e.tir=1.5+Math.random(); e.tirs++; const j=js.find(j=>j.peer===e.cible);
@@ -608,14 +699,19 @@ const K={};
 addEventListener('keydown',e=>{ if(!lock) return; K[e.code]=true;
   if(e.code==='KeyE') agir();
   if(e.code==='KeyF') J.lampe=!J.lampe;
+  if((e.code==='KeyG'||e.code==='KeyH') && !J.construire && !maCharge() && monPV()>0){
+    const ty=e.code==='KeyG'?'charge':'fil', k=ty==='charge'?'explosif':'cordes';
+    if((G.stock[k]||0)<1) afficher(ty==='charge'?'Plus de plastic. <span class="d">Il arrive dans les conteneurs.</span>':'Plus de corde.',2.5);
+    else { const d=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion); d.y=0; d.normalize();
+      action({t:'piege',type:ty,x:r1(J.x+d.x*1.6),z:r1(J.z+d.z*1.6),yaw:Math.round(J.yaw*100)/100}); son('pose',undefined,undefined,0.3); } }
   if(e.code==='KeyB'||e.code==='Tab'){ e.preventDefault(); basculerConstruction(); }
-  if(J.construire){ if(/^Digit[1-5]$/.test(e.code)) J.piece=+e.code.slice(5)-1; if(e.code==='KeyR') J.rot+=Math.PI/4; }
+  if(J.construire){ if(/^Digit[1-6]$/.test(e.code)) J.piece=+e.code.slice(5)-1; if(e.code==='KeyR') J.rot+=Math.PI/4; }
   else if(e.code==='KeyR') recharger();
 });
 addEventListener('keyup',e=>K[e.code]=false);
 addEventListener('mousedown',e=>{ if(!lock) return; if(e.button===0){ if(J.construire) poserPiece(); else tirer(); } if(e.button===2 && J.construire) basculerConstruction(); });
 addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('wheel',e=>{ if(J.construire) J.piece=(J.piece+(e.deltaY>0?1:4))%5; });
+addEventListener('wheel',e=>{ if(J.construire) J.piece=(J.piece+(e.deltaY>0?1:PIECES.length-1))%PIECES.length; });
 function pres(o,r){ return Math.hypot(J.x-o.x,J.z-o.z)<r; }
 function agir(){
   if(monPV()<=0||J.construire) return;
@@ -629,6 +725,7 @@ function agir(){
   if(ch){ action({t:ch.k==='c'?'poser_c':'poser_r'}); return; }
   for(let i=0;i<CONT.length;i++){ const c=CONT[i]; if(c.e==='sol' && pres(c,3.2)){ action({t:'prendre_c',i}); afficher('Soixante kilos. <span class="d">Tu ne peux pas tirer en portant ça.</span>',3); return; } }
   for(const r of RONDINS) if(!r.p && pres(r,2.4)){ action({t:'prendre_r',id:r.id}); return; }
+  { const p=PIEGES.find(p=>pres(p,2)); if(p){ action({t:'desarmer',id:p.id}); afficher(p.type==='charge'?'Tu désarmes la charge. <span class="d">Le plastic retourne au stock.</span>':'Tu détends le fil.',2.5); return; } }
   const a=arbreVise();
   if(a && !J.travail){ J.travail={arbre:a,t:0,tic:0}; afficher('Tu cognes. <span class="d">Chaque coup s\'entend. Bouger arrête.</span>',2.5); }
 }
@@ -674,7 +771,7 @@ const fantome=new THREE.Mesh(PIECES[0].g, new THREE.MeshBasicMaterial({color:0x9
 fantome.visible=false; scene.add(fantome);
 const FANT={ok:false,pos:new THREE.Vector3(),yaw:0,appui:null,raison:''};
 function basculerConstruction(){ if(maCharge()||monPV()<=0) return; J.construire=!J.construire; fantome.visible=J.construire;
-  if(J.construire) afficher('Construire. <span class="d">1 à 5 ou molette : la pièce. R : tourner. Clic : poser. B : sortir.</span>',4); }
+  if(J.construire) afficher('Construire. <span class="d">1 à 6 ou molette : la pièce. R : tourner. Clic : poser. B : sortir.</span>',4); }
 function accrochesMonde(){ const out=[]; for(const b of BATI){ if(b.pend) continue; const p=PIECES[b.type]; for(const a of p.accroches){ const v=new THREE.Vector3(...a).applyAxisAngle(new THREE.Vector3(0,1,0),b.yaw).add(new THREE.Vector3(b.x,b.y,b.z)); out.push({v,b}); } } return out; }
 function majFantome(){
   if(!J.construire) return;
@@ -764,7 +861,7 @@ function placerPerso(m,x,z,ry,dt,etat){
   if(etat==='porte_rondin'||etat==='porte_caisse'||etat==='accroupi'){} else if(etat==='auto') etat=v>5?'course':(v>0.4?'marche':'repos');
   animer(m,etat,dt,v);
 }
-const V={ cont:[], enn:[], bots:[], joueurs:new Map(), bati:new Map(), rondins:new Map(), abattus:0, avion:null, mouchard:null, tas:[], feux:[0,0,0], msg:0, phase:'', tirs:[], pv:100 };
+const V={ cont:[], enn:[], bots:[], joueurs:new Map(), bati:new Map(), rondins:new Map(), abattus:0, avion:null, mouchard:null, tas:[], feux:[0,0,0,0], pieges:new Map(), abatis:[], boums:new Set(), msg:0, phase:'', tirs:[], pv:100 };
 function mCont(){ const g=new THREE.Group(); const b=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,1.9,8),new THREE.MeshStandardMaterial({color:0x5a5443,roughness:1,flatShading:true})); b.rotation.z=Math.PI/2; b.castShadow=true; g.add(b);
   const p=new THREE.Mesh(new THREE.SphereGeometry(2.6,9,6,0,6.28,0,1.2),new THREE.MeshStandardMaterial({color:0xd8cfb4,roughness:1,side:THREE.DoubleSide})); p.position.y=2.6; g.add(p); g.userData.p=p; scene.add(g); return g; }
 function mAvion(gris){ const g=new THREE.Group(); const m=new THREE.MeshStandardMaterial({color:gris?0x6a6e66:0x14181f,roughness:1,flatShading:true});
@@ -783,7 +880,7 @@ function rendre(dt,t){
   const f=document.getElementById('fondu');
   if(G.phase==='aube'){ const k=G.tPhase; f.style.opacity=k<1.6?Math.min(1,k/1.2):Math.max(0,1-(k-1.6)/1.2); if(k>1.5) ambiance('jour'); } else f.style.opacity=0;
   if(G.msg.id!==V.msg && MSG[G.msg.code]){ V.msg=G.msg.id; afficher(MSG[G.msg.code](G.msg.a||[]), G.msg.dur||4.5); if(G.msg.code==='radio') son('radio'); }
-  FEUX.forEach((fe,i)=>{ const on=!!G.feux[i]; if(on && !V.feux[i]) son('pose',fe.x,fe.z,0.5); V.feux[i]=on; fe.fx.maj(dt,t+i,on,false); });
+  FEUX.forEach((fe,i)=>{ const on=!!G.feux[i]; if(on && !V.feux[i]) son('clic',fe.x,fe.z,0.8); V.feux[i]=on; fe.fx.maj(dt,t,on); });
   const jour=ambianceCourante==='jour';
   FEU_CAMP.maj(dt,t,true,jour);
   // conteneurs
@@ -839,6 +936,19 @@ function rendre(dt,t){
   while(V.tas.length<nt){ const i=V.tas.length; const c=new THREE.Mesh(cyl(3.0,0.17),matRondin); c.rotation.z=Math.PI/2;
     c.position.set(TAS.x+(i%4-1.5)*0.38, H(TAS.x,TAS.z)+0.18+Math.floor(i/4)*0.32, TAS.z); c.castShadow=true; scene.add(c); V.tas.push(c); }
   while(V.tas.length>nt) scene.remove(V.tas.pop());
+  // pieges
+  const vusP=new Set();
+  for(const p of PIEGES){ vusP.add(p.id); let m=V.pieges.get(p.id); if(!m){ m=mPiege(p.type); V.pieges.set(p.id,m); }
+    m.position.set(p.x,H(p.x,p.z),p.z); m.rotation.y=p.yaw; }
+  for(const [id,m] of V.pieges) if(!vusP.has(id)){ scene.remove(m); V.pieges.delete(id); }
+  // abattis : un tronc couche en travers, meme si l'arbre a ete abattu ailleurs
+  while(V.abatis.length<ABATIS.length){ const a=ABATIS[V.abatis.length]; const g=new THREE.Group(); if(BATI.some(b=>Math.hypot(b.x-a.x,b.z-a.z)<2.5)){ V.abatis.push(g); continue; }
+    for(let k=0;k<3;k++){ const c=new THREE.Mesh(cyl(4.5-k,0.2-k*0.03),matRondin); c.rotation.set(0,Math.random()*0.6+k*0.9,Math.PI/2); c.position.y=0.22+k*0.25; c.castShadow=true; g.add(c); }
+    const br=new THREE.Mesh(new THREE.ConeGeometry(1.3,2.6,6),new THREE.MeshStandardMaterial({color:0x2f4430,roughness:1,flatShading:true})); br.rotation.z=Math.PI/2; br.position.set(1.8,0.6,0.4); g.add(br);
+    g.position.set(a.x,H(a.x,a.z),a.z); scene.add(g); V.abatis.push(g); }
+  // explosions et fils qui tintent
+  for(const b of G.boums){ if(V.boums.has(b[0])) continue; V.boums.add(b[0]);
+    if(b[3]===-999) son('boites',b[1],b[2]); else effetExplosion(b[1],b[3],b[2]); }
   // avions
   if(G.avion){ if(!V.avion) V.avion=mAvion(false); V.avion.position.set(G.avion.x,86,G.avion.z); V.avion.rotation.y=Math.atan2(62,16)-Math.PI/2; moteur(true,G.avion.x,G.avion.z); }
   else if(V.avion){ scene.remove(V.avion); V.avion=null; moteur(false); }
@@ -846,6 +956,41 @@ function rendre(dt,t){
     V.mouchard.position.set(x,H(CAMP.x,CAMP.z)+190,z); V.mouchard.rotation.y=-a; moteur(true,x,z); }
   else if(V.mouchard){ scene.remove(V.mouchard); V.mouchard=null; if(!G.avion) moteur(false); }
   const pv=monPV(); if(pv<V.pv) flash('#c4442e',.5,220); V.pv=pv;
+}
+function mPiege(type){
+  const g=new THREE.Group();
+  if(type==='charge'){
+    const tas=new THREE.Mesh(new THREE.SphereGeometry(0.32,6,4,0,6.28,0,1.3),new THREE.MeshStandardMaterial({color:0x3e3426,roughness:1,flatShading:true})); tas.scale.y=0.35; g.add(tas);
+    const fil=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.006,3.2,3),new THREE.MeshBasicMaterial({color:0x7a7a70})); fil.rotation.z=Math.PI/2; fil.position.y=0.12; g.add(fil);
+    for(const s of [-1,1]){ const p=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.3,4),matRondin); p.position.set(s*1.6,0.12,0); g.add(p); }
+  } else {
+    const fil=new THREE.Mesh(new THREE.CylinderGeometry(0.005,0.005,4,3),new THREE.MeshBasicMaterial({color:0x8a8a80})); fil.rotation.z=Math.PI/2; fil.position.y=0.35; g.add(fil);
+    for(const s of [-1,1]){ const p=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.03,0.6,4),matRondin); p.position.set(s*2,0.3,0); g.add(p); }
+    const bm=new THREE.MeshStandardMaterial({color:0x9a958a,roughness:0.4,metalness:0.6});
+    for(let k=0;k<4;k++){ const b=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.11,7),bm); b.position.set(-1.2+k*0.8,0.27,0); g.add(b); }
+  }
+  g.traverse(o=>{ o.castShadow=true; }); scene.add(g); return g;
+}
+const TEX_FEU=(()=>{ const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'); const g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,240,200,1)'); g.addColorStop(0.3,'rgba(255,150,50,0.9)'); g.addColorStop(1,'rgba(120,40,10,0)'); x.fillStyle=g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+const BOUMS=[];
+function effetExplosion(x,y,z){
+  const boule=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_FEU,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,fog:false})); boule.position.set(x,y+1,z); scene.add(boule);
+  const fumee=new THREE.Sprite(new THREE.SpriteMaterial({color:0x3a3530,transparent:true,depthWrite:false,opacity:0,fog:false})); fumee.position.set(x,y+2,z); scene.add(fumee);
+  const lum=new THREE.PointLight(0xffa050,400,80,2); lum.position.set(x,y+2,z); scene.add(lum);
+  for(let k=0;k<4;k++) impact(new THREE.Vector3(x+(Math.random()-0.5)*2,y+0.3,z+(Math.random()-0.5)*2),0x4a3a28);
+  BOUMS.push({boule,fumee,lum,t:0});
+  son('boum',x,z,1.2);
+  const d=Math.hypot(x-J.x,z-J.z); if(d<80) SECOUSSE.v=Math.max(SECOUSSE.v,(1-d/80)*0.35);
+}
+const SECOUSSE={v:0};
+function majBoums(dt){
+  for(let i=BOUMS.length-1;i>=0;i--){ const b=BOUMS[i]; b.t+=dt;
+    b.boule.scale.setScalar(2+b.t*28); b.boule.material.opacity=Math.max(0,1-b.t/0.5);
+    b.fumee.material.opacity=Math.min(0.55,b.t*2)*Math.max(0,1-b.t/7); b.fumee.scale.setScalar(4+b.t*3); b.fumee.position.y+=dt*1.5;
+    b.lum.intensity=Math.max(0,400*(1-b.t/0.35));
+    if(b.t>7){ scene.remove(b.boule,b.fumee,b.lum); BOUMS.splice(i,1); } }
+  if(SECOUSSE.v>0){ cam.position.x+=(Math.random()-0.5)*SECOUSSE.v; cam.position.y+=(Math.random()-0.5)*SECOUSSE.v; SECOUSSE.v=Math.max(0,SECOUSSE.v-dt*0.6); }
 }
 function retirerAvatar(p){ const m=V.joueurs.get(p); if(m){ scene.remove(m); V.joueurs.delete(p); } }
 
@@ -885,17 +1030,17 @@ function majHud(dt){
     `<div>Bouches <span class="${G.bouches>pl?'k':''}">${G.bouches}</span> <span class="d">/ ${pl} à l'abri</span></div>`+
     `<div>Vivres <span class="${G.vivres<2?'k':''}">${G.vivres.toFixed(1)} jours</span></div>`+
     `<div>Alerte <span class="${al>55?'k':'d'}">${al}%</span></div>`+
-    `<div class="d">Rondins ${G.stock.rondins} &middot; toiles ${G.stock.toiles} &middot; cordes ${G.stock.cordes} &middot; cartouches ${G.stock.munitions}</div>`+
+    `<div class="d">Rondins ${G.stock.rondins} &middot; toiles ${G.stock.toiles} &middot; cordes ${G.stock.cordes} &middot; cartouches ${G.stock.munitions} &middot; plastic ${G.stock.explosif}</div>`+
     `<div class="d">${NET.mode==='reseau'?`${nj} joueur${nj>1?'s':''}${estHote()?' &middot; tu héberges':''}`:'seul'}${BOTS.length?` &middot; ${BOTS.length} camarade${BOTS.length>1?'s':''}`:''}</div>`;
   const ch=maCharge();
   tr.innerHTML=J.construire? PIECES.map((p,i)=>`<div class="${i===J.piece?'k':'d'}">${i+1}. ${p.nom} <span class="d">${Object.entries(p.cout).map(([k,v])=>v+' '+k.replace(/s$/,'')+(v>1?'s':'')).join(', ')}${p.lourd?' &middot; à deux':''}</span></div>`).join('') :
     `<div>Fusil &middot; <span class="${J.balles?'':'k'}">${J.recharge>0?'recharge…':J.balles+' / '+CHARGEUR}</span> <span class="d">&middot; ${J.reserve} en réserve</span></div><div class="d">${ch?(ch.k==='r'?'un rondin sur l\'épaule':'conteneur sur le dos'):(J.accroupi?'accroupi':'')}</div><div class="d">${J.lampe?'lampe allumée':''}</div>`;
   let o='';
   if(G.phase==='radio') o='Écouter la radio de 21 h 15, devant la cabane';
-  else if(G.phase==='balisage') o=`Allumer les trois feux de balisage &middot; <span class="k">${G.feux.reduce((s,v)=>s+v,0)}/3</span>`;
+  else if(G.phase==='balisage') o=`Allumer le balisage : trois lampes rouges et la blanche &middot; <span class="k">${G.feux.reduce((s,v)=>s+v,0)}/4</span>`;
   else if(G.phase==='attente') o=`Tenir le terrain jusqu'au passage &middot; <span class="k">${Math.max(0,Math.ceil(G.tAvion))}s</span>`;
   else if(G.phase==='ramassage') o=`Rentrer les conteneurs au camp &middot; <span class="k">${G.livres}/3</span>`;
-  else if(G.phase==='jour') o=`Bâtir des abris sous les arbres &middot; <span class="k">${abris()}</span> abri${abris()>1?'s':''} &middot; <span class="d">B pour construire</span>`;
+  else if(G.phase==='jour') o=`Bâtir des abris sous les arbres &middot; <span class="k">${abris()}</span> abri${abris()>1?'s':''} &middot; <span class="d">B construire &middot; G charge &middot; H fil à boîtes</span>`;
   obj.innerHTML=o; obj.style.opacity=o?1:0;
   bar.style.width=Math.max(0,monPV())+'%';
   let a2='';
@@ -906,9 +1051,10 @@ function majHud(dt){
     if(G.phase==='radio' && pres(RADIO,3)) a2='<span class="k">E</span> allumer le poste';
     if(G.phase==='jour' && pres(FOYER,3)) a2='<span class="k">E</span> finir la journée';
     if(pres(CAISSE,2.6)) a2='<span class="k">E</span> prendre des cartouches <span class="d">('+G.stock.munitions+' dans la caisse)</span>';
-    for(const f of FEUX) if(G.phase==='balisage' && !G.feux[f.i] && pres(f,3.2)) a2='<span class="k">E</span> allumer le feu';
+    for(const f of FEUX) if(G.phase==='balisage' && !G.feux[f.i] && pres(f,3.2)) a2=`<span class="k">E</span> allumer la lampe ${f.blanc?'blanche (le vent)':'rouge'}`;
     for(const c of CONT) if(c.e==='sol'&&pres(c,3.2)) a2='<span class="k">E</span> charger le conteneur';
     for(const r of RONDINS) if(!r.p&&pres(r,2.4)) a2='<span class="k">E</span> prendre le rondin';
+    for(const p of PIEGES) if(pres(p,2)) a2=`<span class="k">E</span> désarmer ${p.type==='charge'?'la charge':'le fil'}`;
     if(!a2 && G.phase==='jour' && arbreVise()) a2='<span class="k">E</span> abattre <span class="d">(ça s\'entend)</span>';
   } else if(ch.k==='r') a2=pres(TAS,4)?'<span class="k">E</span> jeter au tas':'<span class="k">E</span> poser';
   else a2=pres(CAMP,CAMP.r*0.75)?'<span class="k">E</span> déposer au camp':'<span class="k">E</span> poser';
@@ -951,7 +1097,8 @@ function boucle(){
   const cible=G.phase==='aube'?0.9:(jour?Math.max(0,0.7-G.tJour/60):0.75); BRUME.uOpacite.value+=(cible-BRUME.uOpacite.value)*Math.min(1,dt*0.5);
   CIEL.soleil.value.copy(ad).normalize(); CIEL.lune.value.copy(ad).normalize();
   POST.bloom.strength=jour?0.25:0.7;
-  majVue(dt,t);
+  majVue(dt,t); majBoums(dt);
+  if(pret) majNature(dt,jour);
   majHud(dt);
   POST.comp.render(dt);
 }
@@ -968,4 +1115,4 @@ window.MAQUIS={G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,r
   force:(ph)=>{ if(ph==='jour'){ G.phase='aube'; G.tPhase=2.95; } },
   V, animer, placerPerso,
   dessiner:()=>{ majJoueur(0.016); majFantome(); rendre(0.016,0); majVue(0.016,0); majHud(0.016); POST.comp.render(0.016); },
-  FANT, action, CAMP, TAS, FOYER, RADIO, DZ, FEUX, arbresPres, arbres, poserPiece, basculer:basculerConstruction, majFantome, places, abris, exposees, estHote };
+  ROUTE, FANT, PIEGES, ABATIS, ENN, explosion, effetExplosion, simPieges, action, CAMP, TAS, FOYER, RADIO, DZ, FEUX, arbresPres, arbres, poserPiece, basculer:basculerConstruction, majFantome, places, abris, exposees, estHote };
