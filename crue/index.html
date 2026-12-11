@@ -46,7 +46,7 @@ button.mini{min-height:30px;font-size:12.5px;padding:0 8px;margin-top:8px}
 #veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(40,34,24,.28)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
 #load{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;pointer-events:none}
 #fin{left:50%;top:50%;transform:translate(-50%,-50%);display:none;text-align:center;padding:30px 40px;width:min(820px,calc(100vw - 32px));box-sizing:border-box;font-size:18px}
-#map{right:12px;bottom:12px;padding:0;width:132px;height:220px}
+#map{right:12px;bottom:12px;padding:0;width:132px;height:220px;pointer-events:none;display:none}
 #fin h2{font:400 52px/1.05 'IM Fell French Canon',Georgia,serif;margin:0 0 8px}
 #fin p{margin:0 0 14px}
 #carnet{text-align:left;margin:0 0 18px;font-size:16.5px;line-height:1.55}#finTxt{font-size:20px;line-height:1.6}#fin button{font-size:17px;min-height:50px;padding:0 26px}#carnet summary{cursor:pointer;font-weight:500;margin-bottom:6px}#carnet p{margin:0 0 8px}#fin{max-height:calc(100vh - 32px);overflow:auto}
@@ -215,7 +215,7 @@ const OUTLINE=new THREE.MeshBasicMaterial({color:'#1d1a17',side:THREE.BackSide})
 OUTLINE.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=normal*.014;');};
 const noRay=()=>{};
 
-const DATA={porte:['Porte',22,.13],bidon:['Bidon',9,.25],frigo:['Frigo',55,.68],palette:['Palette',25,.13],pneu:['Pneu',9,.1],
+const DATA={porte:['Porte',22,.13],bidon:['Bidon',9,.09],frigo:['Frigo',55,.68],palette:['Palette',25,.13],pneu:['Pneu',9,.1],
   rondin:['Rondin',150,.25],jerrican:['Jerrican',2,.03],planche:['Planche',9,.017],tole:['Tôle',14,.005],bouee:['Bouée',4,.02]};
 const T={};
 function makeTemplates(gltf){
@@ -276,13 +276,15 @@ function rock(z,u,r){const x=cxAt(z)+u,g=new THREE.DodecahedronGeometry(r,1),p=g
   for(let i=0;i<p.count;i++){const k=.82+.3*Math.sin(p.getX(i)*7+p.getZ(i)*5);p.setXYZ(i,p.getX(i)*k,p.getY(i)*.7*k,p.getZ(i)*k);}g.computeVertexNormals();
   const ry=riverY(z)-.05,m=new THREE.Mesh(g,rockMat);m.position.set(x,ry,z);m.castShadow=m.receiveShadow=true;scene.add(m);m.add(new THREE.Mesh(g,OUTLINE));
   world.createCollider(RAPIER.ColliderDesc.ball(r*.9).setTranslation(x,ry,z));obs.push({x,z});foam(x,z,r);}
-function fallenTree(z,s){const w=wAt(z),len=w+2.2,cx=cxAt(z),x0=cx+s*(w+2.2),mx=x0-s*len/2;
+/* embâcle : arbre en biais, pointe vers l'aval, qui dévie le radeau au lieu de le piéger */
+function fallenTree(z,s){const w=wAt(z),len=w*1.05+2.2,cx=cxAt(z),x0=cx+s*(w+2.2),th=s*.5,dx=-s*Math.cos(th),dz=s*Math.sin(th),mx=x0+dx*len/2,mz=z+dz*len/2,y=riverY(z)-.15;
   const g=new THREE.CylinderGeometry(.24,.3,len,10);g.rotateZ(Math.PI/2);
-  const m=new THREE.Mesh(g,barkMat);m.position.set(mx,riverY(z)+.1,z);m.castShadow=m.receiveShadow=true;m.add(new THREE.Mesh(g,OUTLINE));scene.add(m);
-  qT.setFromEuler(new THREE.Euler(0,0,Math.PI/2));
-  world.createCollider(RAPIER.ColliderDesc.capsule(len/2,.27).setTranslation(mx,riverY(z)+.1,z).setRotation({x:qT.x,y:qT.y,z:qT.z,w:qT.w}));
-  for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.03,.05,rr(.8,1.5),5),barkMat);
-    b.position.set(x0-s*rr(.5,len-.5),riverY(z)+.4,z+rr(-.3,.3));b.rotation.set(rr(-.6,.6),0,rr(-.9,.9));scene.add(b);}obs.push({x:mx,z});}
+  const m=new THREE.Mesh(g,barkMat);m.position.set(mx,y,mz);m.rotation.y=th;m.castShadow=m.receiveShadow=true;m.add(new THREE.Mesh(g,OUTLINE));scene.add(m);
+  qT.setFromEuler(new THREE.Euler(0,th,Math.PI/2));
+  world.createCollider(RAPIER.ColliderDesc.capsule(len/2,.27).setTranslation(mx,y,mz).setRotation({x:qT.x,y:qT.y,z:qT.z,w:qT.w}));
+  for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.03,.05,rr(.8,1.5),5),barkMat),t=rr(.1,.9)*len;
+    b.position.set(x0+dx*t,riverY(z)+.4,z+dz*t+rr(-.3,.3));b.rotation.set(rr(-.6,.6),0,rr(-.9,.9));scene.add(b);}
+  for(let t=.15;t<1;t+=.3)obs.push({x:x0+dx*len*t,z:z+dz*len*t,tree:true});}
 function buildAmbience(){
   const N=90,leaf=new THREE.InstancedMesh(new THREE.PlaneGeometry(.11,.06).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({color:'#5c513c'}),N);
   leaf.raycast=noRay;leaf.userData.p=[];for(let i=0;i<N;i++){const z=Z0+rr(-12,45);leaf.userData.p.push({u:rr(-4,4),z,r:rr(0,6)});}scene.add(leaf);flecks=leaf;
@@ -583,13 +585,16 @@ const NOTES=[[Z0+4,'Avant les grandes pluies, la rivière tient dans son lit min
   [FORKS[1][0]+6,'Les barrages de castors laissent passer l’eau en la retenant. La vague de crue arrive plus tard et plus basse en aval.'],
   [420,'Même pluie, autre rivière : rendue à sa plaine, la crue est plus lente et recharge les nappes au lieu de filer vers la mer.']];
 let zEnd=0,noteI=0,noteT=0;function noteShow(t){$('noteTxt').textContent=t;$('note').style.display='block';noteT=9;}let scrape=0,scrapeT=0,partsLost=0,forkSaid=-1,wakeT=0,sinkT=0,floodT=0,hitCd=0,tiltT=0,prevV=new THREE.Vector3(),stepAcc=0;const fwd=new THREE.Vector3(),tgt=new THREE.Vector3(),rightV=new THREE.Vector3();
-function seatSpots(){const parts=raftParts(),cand=[];if(!raft.lbox)return cand;const comL=raft.g.worldToLocal(v3.copy(raft.body.worldCom()));
+function seatSpots(){const parts=raftParts(),out=[];if(!raft.lbox)return out;
   const bx=parts.map(p=>{p.updateMatrix();return{k:p.userData.key,b:T[p.userData.key].box.clone().applyMatrix4(p.matrix)};});
-  for(const a of bx){if(!['palette','porte','planche','tole','frigo'].includes(a.k))continue;const b=a.b,y=b.max.y;
-    for(let x=b.min.x+.2;x<=b.max.x-.2+1e-3;x+=.2)for(let z=b.min.z+.2;z<=b.max.z-.2+1e-3;z+=.2){
-      if(bx.some(o=>o!==a&&o.b.max.y>y+.05&&x>o.b.min.x-.15&&x<o.b.max.x+.15&&z>o.b.min.z-.15&&z<o.b.max.z+.15))continue;
-      cand.push({s:new THREE.Vector3(x,y,z),d:Math.hypot(x-comL.x,z-comL.z)-y*.01});}}
-  cand.sort((a,b)=>a.d-b.d);const out=[];for(const c of cand)if(out.every(o=>Math.hypot(o.x-c.s.x,o.z-c.s.z)>.8))out.push(c.s);return out;}
+  bx.sort((a,b)=>(b.b.max.y-a.b.max.y)||(a.b.min.x-b.b.min.x)||(a.b.min.z-b.b.min.z));
+  for(const a of bx){if(!['palette','porte','tole','frigo'].includes(a.k))continue;const b=a.b,y=b.max.y,dx=b.max.x-b.min.x,dz=b.max.z-b.min.z;
+    if(Math.min(dx,dz)<.5||b.max.y-b.min.y>Math.min(dx,dz))continue;
+    const L=Math.max(dx,dz),n=L>=1.5?2:1,cx=(b.min.x+b.max.x)/2,cz=(b.min.z+b.max.z)/2;
+    for(let k=0;k<n;k++){const o=n===1?0:(k?.25:-.25)*L,x=dx>=dz?cx+o:cx,z=dx>=dz?cz:cz+o;
+      if(bx.some(q=>q!==a&&q.b.max.y>y+.05&&x>q.b.min.x-.15&&x<q.b.max.x+.15&&z>q.b.min.z-.15&&z<q.b.max.z+.15))continue;
+      if(out.some(q=>Math.hypot(q.x-x,q.z-z)<.55))continue;out.push(new THREE.Vector3(x,y,z));}}
+  return out;}
 const seatGeo=new THREE.CylinderGeometry(.17,.19,.07,14),seatMat=new THREE.MeshStandardMaterial({color:'#c9772f',roughness:.8});let seats=[];
 function updateSeats(){for(const m of seats)raft.g.remove(m);seats=[];if(!raft.lbox)return;
   for(const sp of seatSpots()){const m=new THREE.Mesh(seatGeo,seatMat);m.position.copy(sp);m.position.y+=.035;m.raycast=noRay;m.userData.seat=true;
@@ -615,7 +620,7 @@ function updatePax(dt){const rp=raft.g.position;
   for(const p of pax){const m=p.m;
     if(p.state==='bank'){m.position.y=hAt(m.position.x,m.position.z)-.03;
       if(phase==='flood'){const dz=m.position.z-rp.z;
-        if(!p.called&&dz>-2&&dz<22){p.called=true;const side=(m.position.x-cxAt(m.position.z))<0?'droite':'gauche';toast(p.isle?p.name+' est coincé sur l’île':p.name+' appelle à l’aide sur la rive '+side,2.6);audio.call();}
+        if(!p.called&&dz>-2&&dz<22){p.called=true;const side=(m.position.x-cxAt(m.position.z))<0?'droite':'gauche';toast(p.isle?p.name+(p.name.startsWith('Une ')?' est coincée':' est coincé')+' sur l’île':p.name+' appelle à l’aide sur la rive '+side,2.6);audio.call();}
         const d=Math.hypot(m.position.x-rp.x,m.position.z-rp.z);
         if(d<(raft.rad||1)+2.2&&!board(p)&&time-p.refused>4){p.refused=time;toast('Pas de coussin libre pour '+p.name.toLowerCase().replace(/^une? /,'')+' : colle une palette ou une porte à plat',2.4);}}}
     else if(p.state==='jump'){const k=clamp((time-p.t0)/.6,0,1);v.copy(p.spot);raft.g.localToWorld(v);m.position.lerpVectors(p.from,v,k);m.position.y+=Math.sin(k*Math.PI)*.9;
@@ -624,7 +629,7 @@ function updatePax(dt){const rp=raft.g.position;
     else if(p.state==='water'){m.position.z+=current*.8*dt;{const ch=chanAt(m.position.x,m.position.z,p.sd);m.position.x+=(ch.c+clamp(p.u-(ch.c-cxAt(m.position.z)),-ch.w+.4,ch.w-.4)-m.position.x)*dt*.5;}
       m.position.y=wl(m.position.z)+wave(m.position.x,m.position.z,time)-p.wd;if(R()<dt*3)fx.ring(m.position.x,m.position.z,.35);
       if(time-(p.fellT||0)>2.5&&Math.hypot(m.position.x-rp.x,m.position.z-rp.z)<(raft.rad||1)+1)board(p);
-      if(m.position.z<rp.z-25){p.state='lost';m.visible=false;toast(p.name+' a été emporté par le courant',2.4);}}
+      if(m.position.z<rp.z-25){p.state='lost';m.visible=false;toast(p.name+(p.name.startsWith('Une ')?' a été emportée':' a été emporté')+' par le courant',2.4);}}
     if(m.visible){poseC(p,time,dt);m.position.y+=p.jy;
       const tx=p.state==='raft'?camera.position:rp,want=Math.atan2(-(tx.x-m.position.x),-(tx.z-m.position.z));let dd=want-p.yaw;dd=Math.atan2(Math.sin(dd),Math.cos(dd));p.yaw+=dd*Math.min(1,dt*4);m.rotation.y=p.yaw;}}}
 
@@ -706,7 +711,9 @@ function step(dt){
           const sp=Math.hypot(lv.x,lv.z),av=e.body.angvel(),I=M*Math.max(.6,(e.rad||1)**2*.5);
           if(sp>.4){const q=e.body.rotation();qT.set(q.x,q.y,q.z,q.w);v.set(0,0,1).applyQuaternion(qT);let da=Math.atan2(lv.x,lv.z)-Math.atan2(v.x,v.z);
             da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>Math.PI/2)da-=Math.sign(da)*Math.PI;e.body.addTorque({x:0,y:(da*2.2-av.y*1.6)*I,z:0},true);}
-          if(stuckT>2.2){const ch=chanAt(e.g.position.x,e.g.position.z);e.body.applyImpulse({x:(Math.sign(ch.c-e.g.position.x)*1.4+fwd.x*1.2)*M,y:.6*M,z:fwd.z*1.2*M},true);stuckT=0;}
+          if(stuckT>1.6){const P=e.g.position,ch=chanAt(P.x,P.z);let sx=Math.sign(ch.c-P.x)||1;const o=obs.length?obs.reduce((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)<Math.hypot(b.x-P.x,b.z-P.z)?a:b):null;
+            if(o&&Math.hypot(o.x-P.x,o.z-P.z)<4)sx=Math.sign(P.x-o.x)||sx;if(Math.abs(P.x+sx*1.5-ch.c)>ch.w-.6)sx=-sx;
+            e.body.applyImpulse({x:sx*2.2*M,y:.4*M,z:-fwd.z*.8*M},true);stuckT=0;unstuckN++;}
           if(scrape>0){const lv=e.body.linvel();e.body.addForce({x:-lv.x*scrape*.75*M,y:0,z:-lv.z*scrape*.75*M},true);}}}}
     world.step();}
   for(const e of ents){const t=e.body.translation(),q=e.body.rotation();e.g.position.set(t.x,t.y,t.z);e.g.quaternion.set(q.x,q.y,q.z,q.w);}
@@ -718,7 +725,7 @@ function step(dt){
   const lv=raft.body.linvel();v.set(lv.x,lv.y,lv.z);hitCd-=dt;stuckT=phase==='flood'&&floodT>8&&Math.hypot(lv.x,lv.z)<.3?stuckT+dt:0;
   if(phase==='flood'&&floodT>10&&prevV.distanceTo(v)>1.1&&hitCd<0&&obs.some(o=>Math.hypot(o.x-raft.g.position.x,o.z-raft.g.position.z)<(raft.rad||1)+2)){hitCd=1.2;const parts=raftParts();
     {const o=obs.reduce((a,b)=>Math.hypot(a.x-raft.g.position.x,a.z-raft.g.position.z)<Math.hypot(b.x-raft.g.position.x,b.z-raft.g.position.z)?a:b);let nr=null,nd=1e9;
-      for(const p of parts){p.getWorldPosition(v2);const d=Math.hypot(v2.x-o.x,v2.z-o.z);if(d<nd){nd=d;nr=p;}}if(nr)damage(nr,.3,'Choc');}
+      for(const p of parts){p.getWorldPosition(v2);const d=Math.hypot(v2.x-o.x,v2.z-o.z);if(d<nd){nd=d;nr=p;}}if(nr&&prevV.distanceTo(v)>1.8&&time-(o.hitT||-99)>8){o.hitT=time;damage(nr,.3,'Choc');}}
     if(false){const com=raft.body.worldCom();let far=null,fd=-1;for(const p of parts){if(p.userData.base)continue;p.getWorldPosition(v2);const d=v2.distanceTo(com);if(d>fd){fd=d;far=p;}}
       far.getWorldPosition(v2);far.getWorldQuaternion(qT);raft.g.remove(far);for(const c of[...far.children])if(c.userData.glue)far.remove(c);rebuild(raft);
       const g=new THREE.Group();g.position.copy(v2);g.quaternion.copy(qT);far.position.set(0,0,0);far.quaternion.identity();g.add(far);scene.add(g);makeBody(g,.55);checkPax();fx.splash(v2,16,1);audio.thud();shake=.08;partsLost++;
@@ -743,7 +750,7 @@ function step(dt){
       for(const p of pax)if(p.state==='raft'&&time-(p.t0||0)>6){v.copy(p.spot);raft.g.localToWorld(v);const d=v.distanceTo(com);if(d>fd){fd=d;far=p;}}
       far.state='water';far.fellT=time;far.u=far.m.position.x-cxAt(far.m.position.z);far.sd=chanAt(far.m.position.x,far.m.position.z).s;rebuild(raft);fx.splash(far.m.position,18,1);toast(far.name+' tombe à l’eau : vite, repêche !',2.4);}}else tiltT=0;
   if(phase==='flood'){const loose=ents.length-1;if(loose<8&&zR>Z0+4){const z=Math.min(LEN-8,zR+rr(26,50)),ch=chanAt(0,z,R()<.5?-1:1);let x=ch.c+rr(-ch.w+1.2,ch.w-1.2);if(gorge(z)<.1&&!RAPIDS.some(([a])=>z>a-12&&z<a+8))
-      if(!obs.some(o=>Math.abs(o.z-z)<3&&Math.abs(o.x-x)<1.6)){const L=R()<.55?FLOATS:LOOSE;spawnLoose(L[Math.floor(R()*L.length)],x,z);}}}
+      if(!obs.some(o=>Math.abs(o.z-z)<3&&Math.abs(o.x-x)<1.6)){const L=R()<(wet(z)>.5?.85:beton(z)>.5?.3:.55)?FLOATS:LOOSE;spawnLoose(L[Math.floor(R()*L.length)],x,z);}}}
   updatePax(dt);
   for(let i=glueT.length-1;i>=0;i--){const g=glueT[i];g.t+=dt;g.m.scale.setScalar(Math.max(.01,1-g.t/.8));if(g.t>=.8){g.m.parent&&g.m.parent.remove(g.m);glueT.splice(i,1);}}
   for(let i=pop.length-1;i>=0;i--){const p=pop[i];p.t+=dt;const k=1+Math.sin(Math.min(1,p.t/.3)*Math.PI)*.04;p.o.scale.setScalar(k);if(p.t>=.3){p.o.scale.setScalar(1);pop.splice(i,1);}}
@@ -782,7 +789,7 @@ function step(dt){
   if(msgT>0){msgT-=dt;if(msgT<=0)msg.style.display='none';}
   if(held){tip.style.display='block';tip.textContent=held.mode==='glue'?(held.valid?(held.under?'Clic : coller dessous':'Clic : coller ici · Maj : dessous'):'Ça chevauche une pièce · vise une autre face'):'Vise le radeau · clic : lâcher dans l’eau';}
   if(phase==='build')tuto();
-  mapT-=dt;if(mapT<0){mapT=1/15;drawMap();}
+  if(phase==='flood'){if(mapC.style.display!=='block')mapC.style.display='block';mapT-=dt;if(mapT<0){mapT=1/15;drawMap();}}
   hud();}
 const mapC=$('map'),mapX=mapC.getContext('2d');let mapT=0;
 function drawMap(){const W=mapC.width,H=mapC.height,zR=raft.g.position.z,c0=cxAt(zR),sx=W/56,sz=H/150,X=x=>W/2-(x-c0)*sx,Zy=z=>H-18-(z-zR)*sz;
@@ -854,13 +861,13 @@ const audio=(()=>{let ctx=null,river,rainG,master;const noise=(sec,brown)=>{cons
     castor(){if(!sample('castor',.7)){burst(.09,'bandpass',900,.5,1.5);burst(.4,'lowpass',700,.15);}},
     call(){if(!sample('appel'+(1+Math.floor(Math.random()*2)),.6))tone(600,.22,.06,'triangle',1.25),setTimeout(()=>tone(720,.28,.05,'triangle',1.2),200);}};})();
 addEventListener('pointerdown',()=>{audio.start();cycleSnd();},{once:true});addEventListener('keydown',()=>{audio.start();cycleSnd();},{once:true});
-let shake=0,awashT=0,repairs=0,stuckT=0;const glueT=[],rapidHit={};
+let shake=0,awashT=0,repairs=0,stuckT=0,unstuckN=0;const glueT=[],rapidHit={};
 const SOAK={palette:[.0022,.55],porte:[.0022,.55],planche:[.0018,.55],rondin:[.001,.6],frigo:[.004,.3],pneu:[.0006,.7],bidon:[.0035,.2]};
 function damage(p,k,why){const u=p.userData;if(u.base)k*=.4;u.fl=Math.max(.1,u.fl-k);toast(why+' : '+u.name.toLowerCase()+' ne flotte plus qu’à '+Math.round(u.fl*100)+' %',2.2);}
-function wear(dt){for(const p of raftParts()){const w=SOAK[p.userData.key];if(w&&p.userData.fl>w[1]){const o=p.userData.fl;p.userData.fl=Math.max(w[1],o-w[0]*dt);if(o>=.5&&p.userData.fl<.5)toast((p.userData.key==='bidon'?'Un bidon rouillé fuit':p.userData.name+' gorgé d’eau')+' : il ne porte plus que la moitié. Remplace-le en route',2.6);}}
+function wear(dt){{const z=raft.g.position.z;dt*=clamp(.15+beton(z)*1.3+gorge(z)*1.1+rapidK(z)*2,0,2.5);}for(const p of raftParts()){const w=SOAK[p.userData.key];if(w&&p.userData.fl>w[1]){const o=p.userData.fl;p.userData.fl=Math.max(w[1],o-w[0]*dt);if(o>=.5&&p.userData.fl<.5)toast((p.userData.key==='bidon'?'Un bidon rouillé fuit':p.userData.name+' gorgé d’eau')+' : il ne porte plus que la moitié. Remplace-le en route',2.6);}}
   const z=raft.g.position.z;RAPIDS.forEach(([a],i)=>{if(!rapidHit[i]&&z>a+2&&z<a+8){rapidHit[i]=1;const ps=raftParts();damage(ps[Math.floor(R()*ps.length)],.22,'Les rapides cognent');}});}
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);makeRTP();});
-window.__c={endNow(){zEnd=1},get cur(){return current},get t(){return time},cxAt,chO,chW,wl,get partsLost(){return partsLost},get scrape(){return scrape},controls,get ents(){return ents},get raft(){return raft},camera,get held(){return held},pax};
+window.__c={rebuild:()=>rebuild(raft),addPart(k,x,y,z,rx=0,ry=0,rz=0){const p=part(k);p.position.set(x,y,z);p.rotation.set(rx,ry,rz);raft.g.add(p);rebuild(raft);return p;},T,get seats(){return seats.length},obs,get unstuck(){return unstuckN},get repairs(){return repairs},endNow(){zEnd=1},get cur(){return current},get t(){return time},cxAt,chO,chW,wl,get partsLost(){return partsLost},get scrape(){return scrape},controls,get ents(){return ents},get raft(){return raft},camera,get held(){return held},pax};
 
 Promise.all([RAPIER.init(),new Promise((ok,ko)=>new GLTFLoader().load('debris.json',ok,undefined,ko)),new Promise((ok,ko)=>new GLTFLoader().load('persos.json',ok,undefined,ko))]).then(([,gltf,chars])=>{
   world=new RAPIER.World({x:0,y:-9.81,z:0});world.timestep=1/60;
