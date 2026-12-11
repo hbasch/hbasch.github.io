@@ -672,7 +672,7 @@ function simBots(dt){
     }
     if(tx===undefined){ tx=J.x+(i?2.6:-2.4); tz=J.z-1.8; }
     const dx=tx-b.x, dz=tz-b.z, d=Math.hypot(dx,dz)||1; const v=b.ch?2.6:(d>12?5.6:3.4);
-    if(d>1.2){ const nx=b.x+dx/d*v*dt, nz=b.z+dz/d*v*dt; if(!bloque(nx,nz)){ b.x=nx; b.z=nz; } else { b.x+=dz/d*v*dt; b.z-=dx/d*v*dt; } b.ry=Math.atan2(dx,dz); b.marche=true; } else b.marche=false;
+    if(d>1.2){ let nx=b.x+dx/d*v*dt, nz=b.z+dz/d*v*dt; const df=Math.hypot(nx-FOYER.x,nz-FOYER.z); if(df<1.6){ nx=FOYER.x+(nx-FOYER.x)/df*1.6; nz=FOYER.z+(nz-FOYER.z)/df*1.6; } if(!bloque(nx,nz)){ b.x=nx; b.z=nz; } else { b.x+=dz/d*v*dt; b.z-=dx/d*v*dt; } b.ry=Math.atan2(dx,dz); b.marche=true; } else b.marche=false;
   });
 }
 
@@ -699,6 +699,7 @@ const K={};
 addEventListener('keydown',e=>{ if(!lock) return; K[e.code]=true;
   if(e.code==='KeyE') agir();
   if(e.code==='KeyF') J.lampe=!J.lampe;
+  if(e.code==='KeyM') basculerCarte();
   if((e.code==='KeyG'||e.code==='KeyH') && !J.construire && !maCharge() && monPV()>0){
     const ty=e.code==='KeyG'?'charge':'fil', k=ty==='charge'?'explosif':'cordes';
     if((G.stock[k]||0)<1) afficher(ty==='charge'?'Plus de plastic. <span class="d">Il arrive dans les conteneurs.</span>':'Plus de corde.',2.5);
@@ -1023,7 +1024,64 @@ function majVue(dt,t){
 // ============ HUD, bilan ============
 const tl=document.getElementById('tl'), tr=document.getElementById('tr'), obj=document.getElementById('obj'), act=document.getElementById('act'), bar=document.querySelector('#bar i');
 function heure(){ if(G.phase==='jour'||G.phase==='aube'){ const h=6+14*(G.tJour/R.dureeJour); return `${Math.floor(h)} h ${String(Math.floor((h%1)*60)).padStart(2,'0')}`; } return G.phase==='radio'?'21 h 15':'nuit'; }
+// ============ carte d'etat-major (M) et boussole ============
+// La carte est dessinee une fois a partir du vrai relief : courbes tous les 5 m, foret en vert, chemin en pointilles.
+const CARTE={ouverte:false, fond:null, T:620};
+function fondCarte(){
+  const T=CARTE.T, c=document.createElement('canvas'); c.width=c.height=T; const g=c.getContext('2d'); const im=g.createImageData(T,T);
+  const x0=JEU.x-JEU.demi, z0=JEU.z-JEU.demi, k=2*JEU.demi/T;
+  for(let j=0;j<T;j++) for(let i=0;i<T;i++){
+    const x=x0+i*k, z=z0+2*JEU.demi-j*k, h=H(x,z)+TER.alt_min;
+    const gx=(H(x+2,z)-H(x-2,z))/4, gz=(H(x,z+2)-H(x,z-2))/4, grad=Math.hypot(gx,gz);
+    const ombre=Math.max(0.55,Math.min(1.08,0.92-(gx*0.7-gz*0.7)*0.9));
+    const f=(foret(x,z)+foret(x+3,z+3)+foret(x-3,z+3)+foret(x+3,z-3)+foret(x-3,z-3))/5, fv=Math.max(0,Math.min(1,(f-0.25)/0.3));
+    let r=238-40*fv, gg=228-16*fv, b=200-30*fv;
+    // courbes de niveau : un trait d'epaisseur constante a l'ecran, quelle que soit la pente
+    const larg=grad*k*0.9+0.02;
+    const d5=Math.abs(((h+2.5)%5)-2.5), d25=Math.abs(((h+12.5)%25)-12.5);
+    let trait=1; if(d25<larg*1.6) trait=0.42; else if(d5<larg) trait=0.7;
+    const o=(j*T+i)*4; im.data[o]=r*ombre*trait+(1-trait)*55; im.data[o+1]=gg*ombre*trait+(1-trait)*30; im.data[o+2]=b*ombre*trait; im.data[o+3]=255;
+  }
+  g.putImageData(im,0,0);
+  const px=(x,z)=>[(x-x0)/k,(z0+2*JEU.demi-z)/k];
+  g.setLineDash([6,4]); g.strokeStyle='#7a3b22'; g.lineWidth=2.2;
+  for(const ch of CHEMINS){ g.beginPath(); ch.forEach((p,n)=>{ const [a,b2]=px(p[0],p[1]); n?g.lineTo(a,b2):g.moveTo(a,b2); }); g.stroke(); }
+  g.setLineDash([2,3]); g.lineWidth=1.2; for(const ch of SENTIERS){ g.beginPath(); ch.forEach((p,n)=>{ const [a,b2]=px(p[0],p[1]); n?g.lineTo(a,b2):g.moveTo(a,b2); }); g.stroke(); }
+  g.setLineDash([]); g.fillStyle='#3a2f24'; g.font='italic 15px Georgia,serif';
+  const [ax,az]=px(DZ.x,DZ.z); g.fillText('Prairie de Darbounouse',ax-70,az-46);
+  const [cx,cz]=px(CAMP.x,CAMP.z); g.fillText('Camp',cx+12,cz+4);
+  g.font='11px Georgia,serif'; g.fillText('Équidistance 5 m · d\'après le LiDAR HD de l\'IGN',12,T-12);
+  g.strokeStyle='#3a2f24'; g.lineWidth=1; g.strokeRect(4,4,T-8,T-8);
+  // nord
+  g.beginPath(); g.moveTo(T-34,46); g.lineTo(T-26,24); g.lineTo(T-18,46); g.closePath(); g.fill(); g.font='bold 13px Georgia,serif'; g.fillText('N',T-31,20);
+  return c;
+}
+function basculerCarte(){ CARTE.ouverte=!CARTE.ouverte; const e=document.getElementById('carte'); e.style.display=CARTE.ouverte?'flex':'none'; if(CARTE.ouverte && !CARTE.fond){ CARTE.fond=fondCarte(); } }
+function dessinerCarte(){
+  if(!CARTE.ouverte) return;
+  const cv=document.getElementById('carteCv'); const g=cv.getContext('2d'); const T=CARTE.T; g.drawImage(CARTE.fond,0,0);
+  const x0=JEU.x-JEU.demi, z0=JEU.z-JEU.demi, k=2*JEU.demi/T; const px=(x,z)=>[(x-x0)/k,(z0+2*JEU.demi-z)/k];
+  for(const f of FEUX){ const [a,b]=px(f.x,f.z); g.fillStyle=f.blanc?'#fff':'#c0281c'; g.strokeStyle='#222'; g.beginPath(); g.arc(a,b,3.5,0,7); g.fill(); g.stroke(); }
+  g.fillStyle='#5a4632'; { const [a,b]=px(CAISSE.x,CAISSE.z); g.fillRect(a-3,b-3,6,6); }
+  for(const p of PIEGES){ const [a,b]=px(p.x,p.z); g.strokeStyle=p.type==='charge'?'#a0201a':'#555'; g.lineWidth=2; g.beginPath(); g.moveTo(a-5,b-5); g.lineTo(a+5,b+5); g.moveTo(a+5,b-5); g.lineTo(a-5,b+5); g.stroke(); }
+  for(const ab of ABATIS){ const [a,b]=px(ab.x,ab.z); g.fillStyle='#3d2a18'; g.fillRect(a-7,b-2,14,4); }
+  for(const bt of BATI){ if(PIECES[bt.type].nom!=='Toile') continue; const [a,b]=px(bt.x,bt.z); g.fillStyle='#8a7d5a'; g.beginPath(); g.moveTo(a,b-5); g.lineTo(a+5,b+4); g.lineTo(a-5,b+4); g.fill(); }
+  const fleche=(x,z,yaw,coul)=>{ const [a,b]=px(x,z); g.save(); g.translate(a,b); g.rotate(yaw+Math.PI); g.fillStyle=coul; g.strokeStyle='#111'; g.beginPath(); g.moveTo(0,-9); g.lineTo(6,7); g.lineTo(0,3); g.lineTo(-6,7); g.closePath(); g.fill(); g.stroke(); g.restore(); };
+  for(const b of BOTS) fleche(b.x,b.z,b.ry+Math.PI,'#6b6a4a');
+  for(const [p,j] of JOUEURS) if(j.pret) fleche(j.x,j.z,j.yaw,'#3a5a8a');
+  fleche(J.x,J.z,J.yaw,'#c8902a');
+}
+function majBoussole(){
+  const e=document.getElementById('boussole'); if(!e) return;
+  const cap=(((J.yaw+Math.PI)*180/Math.PI)%360+360)%360;     // 0 = nord (+z), sens horaire vers l'est (+x)
+  const reperes=[['N',0],['NE',45],['E',90],['SE',135],['S',180],['SO',225],['O',270],['NO',315]];
+  const cible=(x,z)=>((Math.atan2(x-J.x,z-J.z)*180/Math.PI)+360)%360;
+  const pts=[...reperes.map(([t,a])=>[t,a,'c']),['camp',cible(CAMP.x,CAMP.z),'m'],['pré',cible(DZ.x,DZ.z),'m']];
+  let h=''; for(const [t,a,c] of pts){ let d=((a-cap+540)%360)-180; if(Math.abs(d)>60) continue; h+=`<span class="${c}" style="left:${50+d/60*50}%">${t}</span>`; }
+  e.innerHTML=h;
+}
 function majHud(dt){
+  majBoussole(); dessinerCarte();
   const e=document.getElementById('msg'); if(msgT>0){ msgT-=dt; if(msgT<=0) e.style.opacity=0; }
   const al=Math.round(G.alerte), pl=places(), nj=joueursActifs().length;
   tl.innerHTML=`<div>Camp &middot; jour ${G.nuit} &middot; <span class="d">${heure()}</span></div>`+
@@ -1115,4 +1173,4 @@ window.MAQUIS={G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,r
   force:(ph)=>{ if(ph==='jour'){ G.phase='aube'; G.tPhase=2.95; } },
   V, animer, placerPerso,
   dessiner:()=>{ majJoueur(0.016); majFantome(); rendre(0.016,0); majVue(0.016,0); majHud(0.016); POST.comp.render(0.016); },
-  ROUTE, FANT, PIEGES, ABATIS, ENN, explosion, effetExplosion, simPieges, action, CAMP, TAS, FOYER, RADIO, DZ, FEUX, arbresPres, arbres, poserPiece, basculer:basculerConstruction, majFantome, places, abris, exposees, estHote };
+  basculerCarte, ROUTE, FANT, PIEGES, ABATIS, ENN, explosion, effetExplosion, simPieges, action, CAMP, TAS, FOYER, RADIO, DZ, FEUX, arbresPres, arbres, poserPiece, basculer:basculerConstruction, majFantome, places, abris, exposees, estHote };
