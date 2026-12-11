@@ -12,7 +12,7 @@ import * as THREE from 'three';
 // =====================================================================
 
 import { TB64, TINFO, ARB64 } from './terrain_b64.js';
-import { TEMPS, chargerArbres, HAUT_REF, herbe, fleurs, pieds, brume, feu, ciel, postprod } from './decor.js';
+import { TEMPS, NEIGE, chargerArbres, HAUT_REF, herbe, fleurs, pieds, brume, neige, feu, ciel, postprod } from './decor.js';
 import { chargerPersos, creerPerso, animer } from './persos.js';
 import ARBRES_GLB from './modeles/arbres_glb.js';
 import PERSOS_GLB from './modeles/persos_glb.js';
@@ -40,10 +40,10 @@ const ALEA = mulberry32(1944);
 const C = { sol:0x2f3a2a, roche:0x4a4a44, sapin:[0x1d2c28,0x23382f,0x2b4238], feu:0xff8b3d,
   bois:0x2a2118, rondin:0x5a4632, toile:0xcfc6ad, toileNuit:0x6b6450 };
 const AMB = {
-  nuit:{ astre:0x9fc4ff, astreI:2.3, hemiC:0x4a5a8a, hemiS:0x262c26, hemiI:1.6, cielBas:0x3b4a6b, cielHaut:0x0d1430, etoiles:1,
+  nuit:{ astre:0xb4ccff, astreI:2.0, hemiC:0x5a6c9a, hemiS:0x4a5670, hemiI:1.5, cielBas:0x46557a, cielHaut:0x0f1734, etoiles:1,
          ramp:[0x27333f,0x3d4a5c,0x6e6a78,0x9a8a92], soleilFog:0x6f7fa8, dens:0.0017, expo:1.55 },
-  jour:{ astre:0xffc58a, astreI:4.6, hemiC:0x8fb0d4, hemiS:0x5a5238, hemiI:1.3, cielBas:0xf3c48e, cielHaut:0x4a78b0, etoiles:0,
-         ramp:[0x5d6f68,0x7f978f,0xb9b49c,0xf0c58e], soleilFog:0xffcf8a, dens:0.0019, expo:1.15 },
+  jour:{ astre:0xffdcb8, astreI:3.4, hemiC:0xb4c6dc, hemiS:0x8a909a, hemiI:1.25, cielBas:0xe6dccf, cielHaut:0x7f97b4, etoiles:0,
+         ramp:[0x8a96a0,0xa9b3bb,0xc9cdd0,0xe4ddd4], soleilFog:0xf3dcc2, dens:0.0026, expo:1.0 },
 };
 
 const scene = new THREE.Scene();
@@ -108,7 +108,7 @@ function ambiance(nom){
   ambianceCourante=nom; const a=AMB[nom];
   astre.color.set(a.astre); astre.intensity=a.astreI; hemi.color.set(a.hemiC); hemi.groundColor.set(a.hemiS); hemi.intensity=a.hemiI;
   CIEL.a.value.set(a.cielBas); CIEL.b.value.set(a.cielHaut); CIEL.et.value=a.etoiles; CIEL.nuit.value=nom==='nuit'?1:0;
-  if(typeof BRUME!=='undefined') BRUME.uCouleur.value.set(nom==='nuit'?0x8a97b3:0xd9cdbd);
+  if(typeof BRUME!=='undefined') BRUME.uCouleur.value.set(nom==='nuit'?0x9aa8c4:0xe4e6ea);
   for(let i=0;i<4;i++) FOG['uRamp'+i].value.set(a.ramp[i]);
   FOG.uSunFog.value.set(a.soleilFog); FOG.uFogDensite.value=a.dens; renderer.toneMappingExposure=a.expo;
   matToile.color.set(nom==='jour'?C.toile:C.toileNuit);
@@ -149,11 +149,12 @@ const CHEMINS=(TER.chemins||[]), SENTIERS=(TER.sentiers||[]);
     const x=p.getX(i), z=p.getZ(i), y=H(x,z); p.setY(i,y);
     // prairie doree, sous-bois sombre d'aiguilles, roche sur les pentes fortes
     const f=foret(x,z); const bruit=(Math.sin(x*0.31+z*0.17)*Math.sin(x*0.07-z*0.23))*0.5+0.5;
-    const c=new THREE.Color(0x6c7443).lerp(new THREE.Color(0x7d7a4a),bruit*0.5).lerp(new THREE.Color(0x2c3122),f);
+    // novembre 1943 : la neige couvre le pre, le sous-bois n'en garde que des plaques
+    const c=new THREE.Color(0xe6ecf2).lerp(new THREE.Color(0xd6dde6),bruit*0.6).lerp(new THREE.Color(0x8a8f86).lerp(new THREE.Color(0xdfe5ec),bruit>0.45?0.75:0.15),f);
     const hx=(H(x+1,z)-H(x-1,z))/2, hz=(H(x,z+1)-H(x,z-1))/2; const pente=Math.hypot(hx,hz);
-    if(pente>0.55) c.lerp(new THREE.Color(0x6e6b62),Math.min(1,(pente-0.55)*2.5));
+    if(pente>0.7) c.lerp(new THREE.Color(0x77736a),Math.min(1,(pente-0.7)*2.5));
     let dc=1e9; for(const p of CHEMINS) dc=Math.min(dc,distPoly(x,z,p)); let ds=1e9; for(const p of SENTIERS) ds=Math.min(ds,distPoly(x,z,p));
-    if(dc<2.2) c.lerp(new THREE.Color(0x5a4c3a),0.7*(1-dc/2.2)); else if(ds<1.2) c.lerp(new THREE.Color(0x4a4232),0.5*(1-ds/1.2));
+    if(dc<2.2) c.lerp(new THREE.Color(0xb8b6b0),0.55*(1-dc/2.2)); else if(ds<1.2) c.lerp(new THREE.Color(0xaeb0ae),0.5*(1-ds/1.2));
     col.push(c.r,c.g,c.b);
   }
   g.setAttribute('color', new THREE.Float32BufferAttribute(col,3)); g.computeVertexNormals();
@@ -222,7 +223,8 @@ const matRondin=brancherFog(new THREE.MeshStandardMaterial({color:C.rondin,rough
 const matToileJour=brancherFog(new THREE.MeshStandardMaterial({color:C.toile,roughness:1,flatShading:true,side:THREE.DoubleSide}));
 function poser(o,x,z,dy=0){ o.position.set(x,H(x,z)+dy,z); o.traverse(c=>{c.castShadow=true; c.receiveShadow=true;}); scene.add(o); return o; }
 { const c=poser(new THREE.Mesh(new THREE.BoxGeometry(7,3.2,5),matBois),CAMP.x,CAMP.z,1.6);
-  const r=new THREE.Mesh(new THREE.ConeGeometry(5.6,2.2,4),matBois); r.rotation.y=Math.PI/4; r.position.set(0,2.6,0); c.add(r); }
+  const r=new THREE.Mesh(new THREE.ConeGeometry(5.6,2.2,4),matBois); r.rotation.y=Math.PI/4; r.position.set(0,2.6,0); c.add(r);
+  const n=new THREE.Mesh(new THREE.ConeGeometry(5.75,1.9,4),brancherFog(new THREE.MeshStandardMaterial({color:0xe9eef5,roughness:1,flatShading:true}))); n.rotation.y=Math.PI/4; n.position.set(0,2.95,0); n.receiveShadow=true; c.add(n); }
 const RADIO={x:CAMP.x+4.2, z:CAMP.z-1.2};
 poser(new THREE.Mesh(new THREE.BoxGeometry(0.7,0.5,0.45),new THREE.MeshStandardMaterial({color:0x3b3227,roughness:0.8})),RADIO.x,RADIO.z,0.55);
 const FOYER={x:CAMP.x+4, z:CAMP.z+4};
@@ -310,7 +312,7 @@ function moteur(on, x, z){
 //  ETAT DU MONDE (donnees seules). L'hote le fait evoluer, les autres le recoivent.
 // =====================================================================
 const G={
-  phase:'radio', nuit:1, feux:[0,0,0,0], code:0, avion:null, tAvion:0, alerte:0, livres:0,
+  phase:'radio', nuit:1, feux:[0,0,0,0], code:0, notre:3, tGarde:0, avion:null, tAvion:0, alerte:0, livres:0,
   bouches:26, vivres:3, stock:{rondins:2, toiles:0, cordes:1, munitions:20, explosif:1}, boums:[],
   tJour:0, mt:-1, vuDuCiel:0, deuxAbris:false, radioT:0, tPhase:0, fin:null,
   msg:{id:0,code:'',a:[]}, pv:{}
@@ -339,12 +341,25 @@ function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 //  - « Il était sur le quai des Brumes » : terrain Gabin, Vassieux, mars et juillet 1944 (meme source).
 //  - « Adolf boira un Pernod », « Cendrillon aime les citrouilles » : terrains de la Drome (carte du patrimoine de la Drome).
 //  - « Lisette va bien » : le premier message personnel, 1941.
-const MESSAGES=['Lisette va bien.','Cendrillon aime les citrouilles.','Gloire et honneur à ce cochon de popotier.','Adolf boira un Pernod.','Le petit chat est mort.','Il était sur le quai des Brumes.'];
-const NOTRE_MESSAGE=4;
+// Fond de chaque emission : des messages reels de terrains de la Drome, non dates dans la source.
+const FOND=['Adolf boira un Pernod.','Cendrillon aime les citrouilles.','Rudolph est bien arrivé.','Cette barcarolle me berce.','La sève monte.','Gilbert boit une coupe de Clairette.'];
+// Nuit 1 : le message reel du premier parachutage sur le plateau, a Darbounouze, le 13 novembre 1943.
+const MARRAKECH='Nous irons visiter Marrakech.';
+// Nuits suivantes : les parachutages etaient rares. Le plus souvent, rien pour nous.
+// Quand il y en a un, le message pris dans la liste ci-dessous est reel mais son attribution a notre terrain est une fiction du jeu.
+const AUTRES=['Il était sur le quai des Brumes.','Ça ne fait rien c\'est la guerre.'];
+let MESSAGES=[...FOND.slice(0,3),MARRAKECH,FOND[3]];
+function preparerRadio(nuit){
+  const f=FOND.slice().sort(()=>Math.random()-0.5).slice(0,4);
+  if(nuit===1){ MESSAGES=[f[0],f[1],f[2],MARRAKECH,f[3]]; G.notre=3; return; }
+  if(Math.random()<0.4){ MESSAGES=[f[0],f[1],AUTRES[nuit%2],f[2],f[3]]; G.notre=2; } else { MESSAGES=f; G.notre=-1; }
+}
 const NOMS_BOTS=['Crainquebille','Le Gone'];
 function qui(p){ if(typeof p==='string' && /^b\d$/.test(p)) return NOMS_BOTS[+p.slice(1)]||'Un camarade'; if(p===NET.moi) return 'Tu'; const j=JOUEURS.get(p); return j?esc(j.nom):'Un camarade'; }
 const MSG={
-  radio:a=>a[0]===NOTRE_MESSAGE?`« ${MESSAGES[a[0]]} »<br><span class="k">C'est le nôtre. Parachutage cette nuit.</span>`:`<span class="d">Ici Londres. Les Français parlent aux Français. Voici quelques messages personnels.</span><br>« ${MESSAGES[a[0]]||''} »`,
+  radio:a=>{ const m=esc(String(a[1]||'')); return +a[0]===G.notre?`« ${m} »<br><span class="k">C'est le nôtre. Parachutage cette nuit.</span>`:`<span class="d">Ici Londres. Les Français parlent aux Français. Voici quelques messages personnels.</span><br>« ${m} »`; },
+  pasnous:()=>'Rien pour nous ce soir. <span class="d">Nuit de garde : la patrouille monte, il faut tenir jusqu\'à l\'aube.</span>',
+  garde_fin:()=>'Le ciel pâlit sur la neige. <span class="d">La patrouille redescend.</span>',
   monter:()=>'Le terrain est en bas, au pré. <span class="d">Trois lampes rouges et la blanche, en L. La blanche donne le vent.</span>',
   abatis:()=>'L\'arbre est tombé en travers du chemin. <span class="k">Un abattis.</span> <span class="d">La patrouille ne passera plus par là.</span>',
   barrage:()=>'Le barrage de rondins coupe le chemin. <span class="d">La patrouille devra faire demi-tour, et elle saura que vous êtes là.</span>',
@@ -360,7 +375,7 @@ const MSG={
   conts:()=>'Quatre conteneurs. <span class="d">Les lampes ont parlé à tout le plateau. Rentrez.</span>',
   livre:a=>`${a[0]===NET.moi?'Conteneur rentré':qui(a[0])+' a rentré un conteneur'}. <span class="d">${+a[1]||0} sur ${+a[2]||0}. Une toile, des cordes, des vivres.</span>`,
   aube:()=>'Le jour se lève sur le camp. <span class="d">Ce qui est tombé du ciel doit devenir un toit avant ce soir.</span>',
-  arrivants:a=>`Huit nouveaux sont montés cette nuit. <span class="k">${+a[0]||0} bouches</span>. <span class="d">La cabane en loge ${R.placesCabane}. Les autres dorment dehors tant qu'on n'a pas bâti.</span>`,
+  arrivants:a=>`Huit nouveaux sont montés cette nuit, des réfractaires au STO. <span class="k">${+a[0]||0} bouches</span>. <span class="d">La cabane en loge ${R.placesCabane}. Les autres dorment dehors tant qu'on n'a pas bâti.</span>`,
   arbre:()=>`L'arbre est à terre. <span class="d">${R.rondinsParArbre} rondins à porter au tas. On l'a entendu tomber jusqu'en bas.</span>`,
   mouchard:()=>'Un moteur, haut et lent. <span class="k">Le mouchard.</span> <span class="d">Tout ce qui n\'est pas sous les arbres, il le voit.</span>',
   vu:a=>{ const n=+a[0]||0; return n?`Il a tourné deux fois. <span class="k">${n} chose${n>1?'s':''} visible${n>1?'s':''} d'en haut.</span> <span class="d">Ce soir, ils sauront où regarder.</span>`:'Il est reparti. <span class="d">Rien ne dépassait des arbres.</span>'; },
@@ -451,7 +466,7 @@ function salleLocale(code){
 const r1=v=>Math.round(v*10)/10;
 const num=(v,d=0)=>Number.isFinite(+v)?+v:d;
 function emettreEtat(){
-  const d={ ph:G.phase, n:G.nuit, fx:G.feux, cd:G.code, ta:r1(G.tAvion), al:Math.round(G.alerte), li:G.livres, bo:G.bouches, vi:r1(G.vivres),
+  const d={ ph:G.phase, n:G.nuit, no:G.notre, tg:Math.round(G.tGarde), fx:G.feux, cd:G.code, ta:r1(G.tAvion), al:Math.round(G.alerte), li:G.livres, bo:G.bouches, vi:r1(G.vivres),
     st:[G.stock.rondins,G.stock.toiles,G.stock.cordes,G.stock.munitions,G.stock.explosif], tj:Math.round(G.tJour), mt:r1(G.mt), vc:G.vuDuCiel, da:G.deuxAbris?1:0, rt:r1(G.radioT), tp:r1(G.tPhase), fin:G.fin,
     m:[G.msg.id,G.msg.code,G.msg.a,G.msg.dur], pv:G.pv,
     av:G.avion?[r1(G.avion.x),r1(G.avion.z),G.avion.largue]:0,
@@ -465,9 +480,9 @@ function emettreBati(depuis=0){ for(let i=depuis;i<BATI.length;i+=30) envoyer('b
 function emettreAbattus(){ for(let i=0;i<ABATTUS.length;i+=600) envoyer('abat',{o:i,l:ABATTUS.slice(i,i+600)}); }
 function recevoirEtat(d){
   if(!d||typeof d!=='object') return;
-  const PH=['radio','balisage','attente','ramassage','aube','jour','bilan'];
+  const PH=['radio','balisage','attente','ramassage','garde','aube','jour','bilan'];
   if(PH.includes(d.ph)) G.phase=d.ph;
-  G.nuit=num(d.n,1); if(Array.isArray(d.fx)) G.feux=[0,1,2,3].map(i=>d.fx[i]?1:0); G.code=d.cd?1:0; G.tAvion=num(d.ta);
+  G.nuit=num(d.n,1); G.notre=num(d.no,-1); G.tGarde=num(d.tg); if(Array.isArray(d.fx)) G.feux=[0,1,2,3].map(i=>d.fx[i]?1:0); G.code=d.cd?1:0; G.tAvion=num(d.ta);
   G.alerte=num(d.al); G.livres=num(d.li); G.bouches=num(d.bo,26); G.vivres=num(d.vi);
   if(Array.isArray(d.st)) G.stock={rondins:num(d.st[0]),toiles:num(d.st[1]),cordes:num(d.st[2]),munitions:num(d.st[3]),explosif:num(d.st[4])};
   G.tJour=num(d.tj); G.mt=num(d.mt,-1); G.vuDuCiel=num(d.vc); G.deuxAbris=!!d.da; G.radioT=num(d.rt); G.tPhase=num(d.tp); G.fin=d.fin==='mort'?'mort':null;
@@ -559,9 +574,11 @@ function aube(){ G.phase='aube'; G.tPhase=0; annonce('aube',[],6); }
 function bilan(){ G.phase='bilan'; G.tPhase=0; }
 function nuitSuivante(){
   G.nuit++; G.phase='radio'; G.feux=[0,0,0,0]; G.livres=0; G.avion=null; G.fin=null; G.radioT=0; G.tPhase=0;
-  G.vivres=Math.max(0,G.vivres-1); G.alerte=Math.max(0,G.alerte*0.7); G.pv={};
+  const dehors=Math.max(0,G.bouches-places()); G.malades=(G.malades||0)+Math.floor(dehors/6);
+  G.vivres=Math.max(0,G.vivres-1-dehors*0.01); G.alerte=Math.max(0,G.alerte*0.7); G.pv={};
   const n=3+Math.floor(G.alerte/25)+Math.max(0,joueursActifs().length-1);
   for(let i=0;i<n;i++) nouvelEnnemi(0.08+i*(0.85/n), i%2?1:-1);
+  preparerRadio(G.nuit);
   annonce('nuit',[G.nuit],4);
 }
 function nouvelEnnemi(t,sens){ const p=posRoute(t); ENN.push({x:p.x,z:p.z,ry:0,t,sens,vit:0.018,etat:'patrouille',alerte:0,pv:2,tir:0,mort:false,tirs:0,cx:0,cz:0}); }
@@ -580,8 +597,11 @@ function simuler(dt){
   while(BOTS.length<nb){ const i=BOTS.length; BOTS.push({nom:NOMS_BOTS[i],x:J.x-2+i*4,z:J.z-2,ry:0,ch:null}); }
   while(BOTS.length>nb){ const i=BOTS.length-1, id='b'+i; BOTS.pop(); for(const c of CONT) if(c.p===id){ c.e='sol'; c.p=null; } for(const r of RONDINS) if(r.p===id) r.p=null; }
   if(G.phase==='radio' && G.radioT>0){ const avant=Math.floor((G.radioT-1)/2.6); G.radioT+=dt; const i=Math.floor((G.radioT-1)/2.6);
-    if(i!==avant && i>=0 && i<MESSAGES.length) annonce('radio',[i], i===NOTRE_MESSAGE?6:2.6);
-    if(i>=MESSAGES.length){ G.radioT=0; G.phase='balisage'; annonce('monter',[],5); } }
+    if(i!==avant && i>=0 && i<MESSAGES.length) annonce('radio',[i,MESSAGES[i]], i===G.notre?6:2.6);
+    if(i>=MESSAGES.length){ G.radioT=0;
+      if(G.notre>=0){ G.phase='balisage'; annonce('monter',[],5); }
+      else { G.phase='garde'; G.tGarde=150; annonce('pasnous',[],6); for(let k=0;k<2;k++) nouvelEnnemi(0.2+k*0.5,k?1:-1); } } }
+  if(G.phase==='garde'){ G.tGarde-=dt; if(G.tGarde<=0){ annonce('garde_fin',[],5); aube(); } }
   if(G.phase==='attente'){ G.tAvion-=dt; G.alerte=Math.min(100,G.alerte+dt*2.6); if(G.tAvion<=0 && !G.avion){ G.avion={x:DZ.x-420,z:DZ.z-108,t:0,largue:0}; annonce('avion',[],5); } }
   if(G.avion && !G.code && G.avion.x<DZ.x-30){ const blanc=FEUX[3];
     if(joueursActifs().some(j=>j.lampe && Math.hypot(j.x-blanc.x,j.z-blanc.z)<8)){ G.code=1; annonce('code',[],4); } }
@@ -609,7 +629,7 @@ function simuler(dt){
       if(n>=2){ b.t=(b.t||0)+dt; if(b.t>1.6){ b.pend=false; emettreBati(BATI.indexOf(b)); bruitH(b.x,b.z,R.bruitPoseLourde);
         if(PIECES[b.type].nom==='Barrage' && distPoly(b.x,b.z,ROUTE)<4){ ABATIS.push({x:b.x,z:b.z}); annonce('barrage',[],5); } else annonce('tenu',[b.type],2.5); verifierAbris(); } } }
   } else G.mouchardFait=false;
-  if(['radio','balisage','attente','ramassage'].includes(G.phase)) simEnnemis(dt);
+  if(['radio','balisage','attente','ramassage','garde'].includes(G.phase)) simEnnemis(dt);
   simBots(dt);
   if(G.phase!=='bilan' && G.phase!=='aube'){ const vivants=joueursActifs().filter(j=>(G.pv[j.peer]??100)>0); if(vivants.length===0){ G.fin='mort'; bilan(); } }
 }
@@ -997,8 +1017,10 @@ function retirerAvatar(p){ const m=V.joueurs.get(p); if(m){ scene.remove(m); V.j
 
 // ============ ambiance : herbe, brume, post-traitement ============
 const ZONE={x0:JEU.x-JEU.demi-40,x1:JEU.x+JEU.demi+40,z0:JEU.z-JEU.demi-40,z1:JEU.z+JEU.demi+40};
-herbe(scene,H,(x,z)=>{ const f=foret(x,z); let dc=1e9; for(const p of CHEMINS) dc=Math.min(dc,distPoly(x,z,p)); return Math.max(0,(1-f*1.6))*(dc<1.6?0.15:1); },ZONE,80000,FOG);
-fleurs(scene,H,(x,z)=>Math.max(0,1-foret(x,z)*2.2)*0.5,ZONE,14000,FOG);
+const HERBE=herbe(scene,H,(x,z)=>{ const f=foret(x,z); let dc=1e9; for(const p of CHEMINS) dc=Math.min(dc,distPoly(x,z,p)); return Math.max(0,(1-f*1.6))*(dc<1.6?0.15:1); },ZONE,80000,FOG);
+const FLEURS=fleurs(scene,H,(x,z)=>Math.max(0,1-foret(x,z)*2.2)*0.5,ZONE,14000,FOG);
+HERBE.visible=false; FLEURS.visible=false;
+const FLOCONS=neige(scene);
 pieds(scene,H,arbres.map(a=>[a.x,a.z,a.r*3.2]));
 const BRUME=brume(scene,H,ZONE);
 const POST=postprod(renderer,scene,cam);
@@ -1023,6 +1045,8 @@ function majVue(dt,t){
 
 // ============ HUD, bilan ============
 const tl=document.getElementById('tl'), tr=document.getElementById('tr'), obj=document.getElementById('obj'), act=document.getElementById('act'), bar=document.querySelector('#bar i');
+const MOIS=['novembre','décembre','janvier'];
+function dateJeu(){ let j=13+G.nuit-1, m=0; while(j>(m===0?30:31)){ j-=(m===0?30:31); m++; } return `${j} ${MOIS[m]} ${m>=2?1944:1943}`; }
 function heure(){ if(G.phase==='jour'||G.phase==='aube'){ const h=6+14*(G.tJour/R.dureeJour); return `${Math.floor(h)} h ${String(Math.floor((h%1)*60)).padStart(2,'0')}`; } return G.phase==='radio'?'21 h 15':'nuit'; }
 // ============ carte d'etat-major (M) et boussole ============
 // La carte est dessinee une fois a partir du vrai relief : courbes tous les 5 m, foret en vert, chemin en pointilles.
@@ -1084,7 +1108,7 @@ function majHud(dt){
   majBoussole(); dessinerCarte();
   const e=document.getElementById('msg'); if(msgT>0){ msgT-=dt; if(msgT<=0) e.style.opacity=0; }
   const al=Math.round(G.alerte), pl=places(), nj=joueursActifs().length;
-  tl.innerHTML=`<div>Camp &middot; jour ${G.nuit} &middot; <span class="d">${heure()}</span></div>`+
+  tl.innerHTML=`<div>${dateJeu()} &middot; <span class="d">${heure()}</span></div>`+(G.malades?`<div>Malades <span class="k">${G.malades}</span> <span class="d">(le froid)</span></div>`:'')+
     `<div>Bouches <span class="${G.bouches>pl?'k':''}">${G.bouches}</span> <span class="d">/ ${pl} à l'abri</span></div>`+
     `<div>Vivres <span class="${G.vivres<2?'k':''}">${G.vivres.toFixed(1)} jours</span></div>`+
     `<div>Alerte <span class="${al>55?'k':'d'}">${al}%</span></div>`+
@@ -1096,6 +1120,7 @@ function majHud(dt){
   let o='';
   if(G.phase==='radio') o='Écouter la radio de 21 h 15, devant la cabane';
   else if(G.phase==='balisage') o=`Allumer le balisage : trois lampes rouges et la blanche &middot; <span class="k">${G.feux.reduce((s,v)=>s+v,0)}/4</span>`;
+  else if(G.phase==='garde') o=`Nuit de garde : tenir jusqu'à l'aube &middot; <span class="k">${Math.max(0,Math.ceil(G.tGarde))}s</span>`;
   else if(G.phase==='attente') o=`Tenir le terrain jusqu'au passage &middot; <span class="k">${Math.max(0,Math.ceil(G.tAvion))}s</span>`;
   else if(G.phase==='ramassage') o=`Rentrer les conteneurs au camp &middot; <span class="k">${G.livres}/3</span>`;
   else if(G.phase==='jour') o=`Bâtir des abris sous les arbres &middot; <span class="k">${abris()}</span> abri${abris()>1?'s':''} &middot; <span class="d">B construire &middot; G charge &middot; H fil à boîtes</span>`;
@@ -1151,7 +1176,7 @@ function boucle(){
   const ad=jour? new THREE.Vector3(-320,175,-210) : new THREE.Vector3(-300,420,260);
   astre.position.set(J.x+ad.x, ad.y, J.z+ad.z); astre.target.position.set(J.x,0,J.z); astre.target.updateMatrixWorld();
   FOG.uSunDir.value.copy(ad).normalize(); FOG.uCamPos.value.copy(cam.position);
-  TEMPS.value=t; BRUME.uCam.value.copy(cam.position);
+  TEMPS.value=t; BRUME.uCam.value.copy(cam.position); FLOCONS.maj(dt,cam.position,jour);
   const cible=G.phase==='aube'?0.9:(jour?Math.max(0,0.7-G.tJour/60):0.75); BRUME.uOpacite.value+=(cible-BRUME.uOpacite.value)*Math.min(1,dt*0.5);
   CIEL.soleil.value.copy(ad).normalize(); CIEL.lune.value.copy(ad).normalize();
   POST.bloom.strength=jour?0.25:0.7;

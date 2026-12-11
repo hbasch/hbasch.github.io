@@ -8,10 +8,11 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 export const TEMPS={value:0};
+export const NEIGE={value:1};   // 1 = hiver : neige posee sur le dessus des branches
 export function base64VersTampon(b64){ const s=atob(b64); const u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u.buffer; }
 
 // ---- vent : les materiaux plient avec la hauteur, chaque instance a sa phase ----
-export function materiauVent(m, amp, FOG){
+export function materiauVent(m, amp, FOG, neigeux=false){
   m.fog=true;
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,FOG); sh.uniforms.uTemps=TEMPS;
@@ -24,9 +25,17 @@ export function materiauVent(m, amp, FOG){
       float hh = max(position.y, 0.0);
       float w = sin(uTemps*1.15 + ip.x*0.11 + ip.z*0.07) + 0.45*sin(uTemps*2.7 + ip.z*0.21 + ip.x*0.05);
       transformed.x += w*hh*hh*${amp.toFixed(6)};
-      transformed.z += cos(uTemps*0.95 + ip.x*0.09)*hh*hh*${(amp*0.6).toFixed(6)};`);
+      transformed.z += cos(uTemps*0.95 + ip.x*0.09)*hh*hh*${(amp*0.6).toFixed(6)};
+      #ifdef USE_INSTANCING
+        vNeige = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * objectNormal).y;
+      #else
+        vNeige = normalize(mat3(modelMatrix) * objectNormal).y;
+      #endif`).replace('void main() {','varying float vNeige;\nvoid main() {');
+    if(neigeux){ sh.uniforms.uNeige=NEIGE;
+      sh.fragmentShader='uniform float uNeige;\nvarying float vNeige;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.90,0.93,0.98), smoothstep(0.35,0.75,vNeige)*uNeige*0.85);`); }
   };
-  m.customProgramCacheKey=()=>'vent'+amp;
+  m.customProgramCacheKey=()=>'vent'+amp+(neigeux?'n':'');
   return m;
 }
 
@@ -39,7 +48,7 @@ export async function chargerArbres(b64,FOG){
   for(const n of g.scene.children){
     const prims=[];
     n.traverse(o=>{ if(o.isMesh){ const nm=o.material.name;
-      if(!mats[nm]) mats[nm]=materiauVent(new THREE.MeshStandardMaterial({color:TEINTES[nm]??0x3f5b3c,roughness:1,flatShading:true}), nm.startsWith('Ecorce')?0.00005:0.00028, FOG);
+      if(!mats[nm]) mats[nm]=materiauVent(new THREE.MeshStandardMaterial({color:TEINTES[nm]??0x3f5b3c,roughness:1,flatShading:true}), nm.startsWith('Ecorce')?0.00005:0.00028, FOG, !nm.startsWith('Ecorce'));
       prims.push({geo:o.geometry,mat:mats[nm]}); } });
     v[n.name]=prims;
   }
@@ -100,6 +109,28 @@ export function pieds(scene,H,liste){
   const im=new THREE.InstancedMesh(g,m,liste.length); const d=new THREE.Object3D();
   liste.forEach(([x0,z0,r],i)=>{ d.position.set(x0,H(x0,z0)+0.06,z0); d.scale.set(r,1,r); d.updateMatrix(); im.setMatrixAt(i,d.matrix); });
   im.instanceMatrix.needsUpdate=true; im.renderOrder=1; scene.add(im); return im;
+}
+
+// ---- neige qui tombe : des flocons autour de la camera, qui derivent ----
+export function neige(scene){
+  const N=5000, P=new Float32Array(N*3), V=new Float32Array(N); const R=40;
+  for(let i=0;i<N;i++){ P[i*3]=(Math.random()-0.5)*R*2; P[i*3+1]=Math.random()*30; P[i*3+2]=(Math.random()-0.5)*R*2; V[i]=0.6+Math.random()*0.8; }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P,3));
+  const c=document.createElement('canvas'); c.width=c.height=32; const x=c.getContext('2d'); const gr=x.createRadialGradient(16,16,0,16,16,16); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=gr; x.fillRect(0,0,32,32);
+  const m=new THREE.PointsMaterial({size:0.09,map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,opacity:0.9,fog:false});
+  const pts=new THREE.Points(g,m); pts.frustumCulled=false; scene.add(pts);
+  let ox=0, oz=0;
+  return { pts, maj(dt,camPos,jour){
+    m.color.set(jour?0xffffff:0xc8d4f0);
+    // flocons en coordonnees du monde, recycles autour de la camera : on marche a travers la neige
+    for(let i=0;i<N;i++){ let x=P[i*3], y=P[i*3+1]-V[i]*dt*1.1, z=P[i*3+2];
+      x+=Math.sin(TEMPS.value*0.7+i)*dt*0.35+dt*0.25; z+=Math.cos(TEMPS.value*0.5+i*1.3)*dt*0.3;
+      if(x-camPos.x>R) x-=2*R; else if(x-camPos.x<-R) x+=2*R;
+      if(z-camPos.z>R) z-=2*R; else if(z-camPos.z<-R) z+=2*R;
+      if(y<camPos.y-12) y+=30; else if(y>camPos.y+18) y-=30;
+      P[i*3]=x; P[i*3+1]=y; P[i*3+2]=z; }
+    g.attributes.position.needsUpdate=true;
+  } };
 }
 
 // ---- brume au sol : deux nappes qui suivent le relief, bruit qui derive ----
