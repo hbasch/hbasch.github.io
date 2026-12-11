@@ -1,0 +1,971 @@
+import * as THREE from 'three';
+
+// =====================================================================
+//  MAQUIS - proto du lot 1, jouable seul ou a plusieurs
+//  Mecanique A : la radio, trois feux, l'avion, les conteneurs.
+//  Mecanique B : le camp, bati de jour avec ce qu'on a rapporte, a deux, et ca fait du bruit.
+//  Boucle : radio -> nuit (parachutage) -> aube -> jour (chantier, mouchard) -> bilan -> nuit suivante.
+//
+//  Reseau : un joueur est l'hote (le plus petit identifiant de la salle). Lui seul fait evoluer le monde
+//  et le diffuse ; les autres envoient leurs actions. Seul, on est son propre hote et des camarades
+//  simules completent le groupe a trois. Rien de ce qui arrive du reseau n'est du HTML.
+// =====================================================================
+
+import { TB64, TINFO, ARB64 } from './terrain_b64.js';
+import { TEMPS, chargerArbres, HAUT_REF, herbe, fleurs, pieds, brume, feu, ciel, postprod } from './decor.js';
+import { chargerPersos, creerPerso, animer } from './persos.js';
+import ARBRES_GLB from './modeles/arbres_glb.js';
+import PERSOS_GLB from './modeles/persos_glb.js';
+const TER = TINFO;
+const _bin = atob(TB64);
+const _u8 = new Uint8Array(_bin.length);
+for (let i=0;i<_bin.length;i++) _u8[i] = _bin.charCodeAt(i);
+const TBUF = new Uint16Array(_u8.buffer);
+const TN = TER.n, TSPAN = TER.taille_m, TRANGE = TER.alt_max - TER.alt_min;
+
+// ---- reglages ----
+const R = {
+  dureeJour: 420, mouchardA: 0.45, couvert: 4.8,
+  placesCabane: 10, placesAbri: 4, arrivants: 8,
+  rondinsParArbre: 3, dureeAbattage: 4.0, portee: 9,
+  bruitAbattre: 24, bruitPoseLourde: 7,
+  groupe: 3,              // taille du groupe : les camarades simules completent jusqu'a ce nombre
+};
+
+// ---- hasard reproductible : tous les joueurs ont la meme foret ----
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const ALEA = mulberry32(1944);
+
+// ============ palette, ambiances ============
+const C = { sol:0x2f3a2a, roche:0x4a4a44, sapin:[0x1d2c28,0x23382f,0x2b4238], feu:0xff8b3d,
+  bois:0x2a2118, rondin:0x5a4632, toile:0xcfc6ad, toileNuit:0x6b6450 };
+const AMB = {
+  nuit:{ astre:0x9fc4ff, astreI:2.3, hemiC:0x4a5a8a, hemiS:0x262c26, hemiI:1.6, cielBas:0x3b4a6b, cielHaut:0x0d1430, etoiles:1,
+         ramp:[0x27333f,0x3d4a5c,0x6e6a78,0x9a8a92], soleilFog:0x6f7fa8, dens:0.0017, expo:1.55 },
+  jour:{ astre:0xffc58a, astreI:4.6, hemiC:0x8fb0d4, hemiS:0x5a5238, hemiI:1.3, cielBas:0xf3c48e, cielHaut:0x4a78b0, etoiles:0,
+         ramp:[0x5d6f68,0x7f978f,0xb9b49c,0xf0c58e], soleilFog:0xffcf8a, dens:0.0019, expo:1.15 },
+};
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x1b2947, 0.00001);
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.55;
+document.body.appendChild(renderer.domElement);
+const cam = new THREE.PerspectiveCamera(72, innerWidth/innerHeight, 0.1, 4000);
+addEventListener('resize', ()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+
+// ============ brouillard stratifie ============
+THREE.ShaderChunk.fog_pars_fragment = `
+#ifdef USE_FOG
+  uniform vec3 fogColor; varying vec3 vFogWorldPos; varying float vFogDepth;
+  uniform vec3 uRamp0; uniform vec3 uRamp1; uniform vec3 uRamp2; uniform vec3 uRamp3;
+  uniform float uD1; uniform float uD2; uniform float uD3;
+  uniform vec3 uSunDir; uniform vec3 uSunFog; uniform float uSunPow;
+  uniform float uFogDensite; uniform float uFogSol; uniform float uFogHauteur; uniform vec3 uCamPos;
+#endif`;
+THREE.ShaderChunk.fog_fragment = `
+#ifdef USE_FOG
+  float d = vFogDepth;
+  vec3 teinte = mix(uRamp0, uRamp1, smoothstep(0.0, uD1, d));
+  teinte = mix(teinte, uRamp2, smoothstep(uD1, uD2, d));
+  teinte = mix(teinte, uRamp3, smoothstep(uD2, uD3, d));
+  vec3 vue = normalize(vFogWorldPos - uCamPos);
+  float versSoleil = max(dot(vue, normalize(uSunDir)), 0.0);
+  teinte = mix(teinte, uSunFog, pow(versSoleil, uSunPow) * 0.65);
+  float hauteur = exp(-max(vFogWorldPos.y - uFogSol, 0.0) / uFogHauteur);
+  float f = 1.0 - exp(-uFogDensite * d * mix(0.35, 1.0, hauteur));
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, teinte, clamp(f, 0.0, 1.0));
+#endif`;
+THREE.ShaderChunk.fog_pars_vertex = `
+#ifdef USE_FOG
+  varying vec3 vFogWorldPos; varying float vFogDepth;
+#endif`;
+THREE.ShaderChunk.fog_vertex = `
+#ifdef USE_FOG
+  vFogDepth = -mvPosition.z; vFogWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+#endif`;
+const FOG = {
+  uRamp0:{value:new THREE.Color()}, uRamp1:{value:new THREE.Color()}, uRamp2:{value:new THREE.Color()}, uRamp3:{value:new THREE.Color()},
+  uD1:{value:70}, uD2:{value:240}, uD3:{value:700},
+  uSunDir:{value:new THREE.Vector3(-0.6,0.25,0.75).normalize()}, uSunFog:{value:new THREE.Color()}, uSunPow:{value:5.0},
+  uFogDensite:{value:0.0017}, uFogSol:{value:0}, uFogHauteur:{value:120}, uCamPos:{value:new THREE.Vector3()}
+};
+function brancherFog(m){ m.fog=true; m.onBeforeCompile=(sh)=>{ Object.assign(sh.uniforms, FOG); }; m.customProgramCacheKey=()=>'fogramp'; return m; }
+
+// ============ ciel, astre ============
+const SKY=ciel(scene); const CIEL=SKY.U;
+const astre = new THREE.DirectionalLight(0xffffff, 2);
+astre.castShadow=true; astre.shadow.mapSize.set(4096,4096); astre.shadow.bias=-0.0004; astre.shadow.normalBias=0.04;
+{ const s=astre.shadow.camera; s.left=-80;s.right=80;s.top=80;s.bottom=-80;s.near=1;s.far=1400; s.updateProjectionMatrix(); }
+scene.add(astre);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x000000, 1); scene.add(hemi);
+let ambianceCourante='';
+function ambiance(nom){
+  if(ambianceCourante===nom) return;
+  ambianceCourante=nom; const a=AMB[nom];
+  astre.color.set(a.astre); astre.intensity=a.astreI; hemi.color.set(a.hemiC); hemi.groundColor.set(a.hemiS); hemi.intensity=a.hemiI;
+  CIEL.a.value.set(a.cielBas); CIEL.b.value.set(a.cielHaut); CIEL.et.value=a.etoiles; CIEL.nuit.value=nom==='nuit'?1:0;
+  if(typeof BRUME!=='undefined') BRUME.uCouleur.value.set(nom==='nuit'?0x8a97b3:0xd9cdbd);
+  for(let i=0;i<4;i++) FOG['uRamp'+i].value.set(a.ramp[i]);
+  FOG.uSunFog.value.set(a.soleilFog); FOG.uFogDensite.value=a.dens; renderer.toneMappingExposure=a.expo;
+  matToile.color.set(nom==='jour'?C.toile:C.toileNuit);
+}
+
+// ============ arbres reels : lus avant le terrain (ils decident de la couleur du sol) ============
+const ARBRES_DATA=(()=>{ const raw=atob(ARB64); const u8=new Uint8Array(raw.length); for(let i=0;i<raw.length;i++) u8[i]=raw.charCodeAt(i); const A=new Int16Array(u8.buffer); const out=[]; for(let i=0;i<A.length;i+=3) out.push([A[i]/10,A[i+1]/10,A[i+2]/10]); return out; })();
+const DENS=new Map(); for(const [x,z] of ARBRES_DATA){ const k=Math.floor(x/6)+','+Math.floor(z/6); DENS.set(k,(DENS.get(k)||0)+1); }
+function foret(x,z){ let n=0; const cx=Math.floor(x/6), cz=Math.floor(z/6); for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++) n+=(DENS.get((cx+i)+','+(cz+j))||0)*(i||j?0.6:1); return Math.min(1,n/3.2); }
+// ============ terrain ============
+// carte compacte : 500 m a la lisiere ouest de la prairie de Darbounouse (LiDAR HD + BD TOPO, rien d'invente)
+const SZ=TSPAN, SEG=TN-1, BORD=TSPAN/2-3;
+// zone jouable resserree autour du camp et du pre : moins de vide a remplir, plus de detail la ou l'on joue
+const DZ  ={x:TER.pre[0],  z:TER.pre[1],  r:Math.min(60,TER.pre_r||40)};
+const CAMP={x:TER.camp[0], z:TER.camp[1], r:12};
+const JEU={x:Math.max(-BORD+180,Math.min(BORD-180,(CAMP.x+DZ.x)/2)), z:Math.max(-BORD+180,Math.min(BORD-180,(CAMP.z+DZ.z)/2)), demi:180};
+function plat(x,z,c){ const d=Math.hypot(x-c.x,z-c.z); return Math.max(0, 1-Math.pow(d/c.r,2.6)); }
+function Hbrut(x,z){
+  let u=(x+TSPAN/2)/TSPAN*(TN-1), v=(z+TSPAN/2)/TSPAN*(TN-1);
+  u=Math.max(0,Math.min(TN-1.001,u)); v=Math.max(0,Math.min(TN-1.001,v));
+  const i=u|0, j=v|0, fu=u-i, fv=v-j, g=(a,b)=>TBUF[b*TN+a];
+  const a0=g(i,j)*(1-fu)+g(i+1,j)*fu, a1=g(i,j+1)*(1-fu)+g(i+1,j+1)*fu;
+  return (a0*(1-fv)+a1*fv)/65535*TRANGE;
+}
+function H(x,z){
+  let h=Hbrut(x,z);
+  const ext=Math.max(Math.abs(x),Math.abs(z))-TSPAN/2; if(ext>0) h+=ext*0.08;
+  const pc=plat(x,z,CAMP); if(pc>0) h=h*(1-pc*0.9)+Hbrut(CAMP.x,CAMP.z)*pc*0.9;
+  return h;
+}
+// le chemin forestier (patrouilles) et le sentier du camp, tires de la BD TOPO
+function distPoly(x,z,poly){ let best=1e9; for(let i=0;i<poly.length-1;i++){ const [ax,az]=poly[i],[bx,bz]=poly[i+1]; const vx=bx-ax,vz=bz-az; const l2=vx*vx+vz*vz||1; let t=((x-ax)*vx+(z-az)*vz)/l2; t=Math.max(0,Math.min(1,t)); best=Math.min(best,Math.hypot(x-ax-vx*t,z-az-vz*t)); } return best; }
+const CHEMINS=(TER.chemins||[]), SENTIERS=(TER.sentiers||[]);
+{
+  const g=new THREE.PlaneGeometry(SZ+700,SZ+700,480,480); g.rotateX(-Math.PI/2);   // 2,5 m par maille
+  const p=g.attributes.position; const col=[];
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i), z=p.getZ(i), y=H(x,z); p.setY(i,y);
+    // prairie doree, sous-bois sombre d'aiguilles, roche sur les pentes fortes
+    const f=foret(x,z); const bruit=(Math.sin(x*0.31+z*0.17)*Math.sin(x*0.07-z*0.23))*0.5+0.5;
+    const c=new THREE.Color(0x6c7443).lerp(new THREE.Color(0x7d7a4a),bruit*0.5).lerp(new THREE.Color(0x2c3122),f);
+    const hx=(H(x+1,z)-H(x-1,z))/2, hz=(H(x,z+1)-H(x,z-1))/2; const pente=Math.hypot(hx,hz);
+    if(pente>0.55) c.lerp(new THREE.Color(0x6e6b62),Math.min(1,(pente-0.55)*2.5));
+    let dc=1e9; for(const p of CHEMINS) dc=Math.min(dc,distPoly(x,z,p)); let ds=1e9; for(const p of SENTIERS) ds=Math.min(ds,distPoly(x,z,p));
+    if(dc<2.2) c.lerp(new THREE.Color(0x5a4c3a),0.7*(1-dc/2.2)); else if(ds<1.2) c.lerp(new THREE.Color(0x4a4232),0.5*(1-ds/1.2));
+    col.push(c.r,c.g,c.b);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col,3)); g.computeVertexNormals();
+  const mt=new THREE.MeshStandardMaterial({vertexColors:true, roughness:1, metalness:0});
+  mt.fog=true; mt.onBeforeCompile=(sh)=>{ Object.assign(sh.uniforms, FOG);
+    sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      #ifdef USE_FOG
+        vec2 sp=vFogWorldPos.xz;
+        float n1=fract(sin(dot(floor(sp*0.5),vec2(12.9898,78.233)))*43758.5453);
+        float n2=sin(sp.x*0.21+sin(sp.y*0.13)*2.0)*sin(sp.y*0.17+sin(sp.x*0.11)*2.0);
+        float n3=fract(sin(dot(floor(sp*2.3),vec2(39.3,11.7)))*24634.6345);
+        diffuseColor.rgb*=0.86+0.16*n2+0.10*n1+0.06*n3;
+      #endif`); };
+  mt.customProgramCacheKey=()=>'sol';
+  const o=new THREE.Mesh(g,mt);
+  o.receiveShadow=true; scene.add(o);
+}
+
+// ============ sapins (instances, abattables, identiques chez tous) ============
+function mergeGeos(list){
+  let np=0,ni=0; for(const g of list){ np+=g.attributes.position.count; ni+=g.index?g.index.count:0; }
+  const pos=new Float32Array(np*3), nor=new Float32Array(np*3), idx=new Uint32Array(ni); let po=0,io=0,vo=0;
+  for(const g of list){ pos.set(g.attributes.position.array,po*3); nor.set(g.attributes.normal.array,po*3);
+    const ix=g.index.array; for(let i=0;i<ix.length;i++) idx[io+i]=ix[i]+vo; po+=g.attributes.position.count; io+=ix.length; vo=po; }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.BufferAttribute(nor,3)); g.setIndex(new THREE.BufferAttribute(idx,1)); return g;
+}
+function sapinGeo(){
+  const gs=[]; for(const [h,r,y] of [[7,2.6,2.2],[5,2.0,5.4],[3.4,1.35,8.2]]){ const c=new THREE.ConeGeometry(r,h,7,1); c.translate(0,y,0); gs.push(c); }
+  const tr=new THREE.CylinderGeometry(0.26,0.34,3.2,5); tr.translate(0,1.4,0); gs.push(tr);
+  const g=mergeGeos(gs); g.computeVertexNormals(); return g;
+}
+const GEO_SAPIN=sapinGeo();
+const MATS_SAPIN=C.sapin.map(c=>brancherFog(new THREE.MeshStandardMaterial({color:c, roughness:1, flatShading:true})));
+const arbres=[];
+const VARIANTES=await chargerArbres(ARBRES_GLB,FOG);
+const INST={};   // variante -> {meshes:[InstancedMesh par materiau], n}
+{
+  const choix=[], mats={};
+  const planter=(x,z,haut,jouable)=>{
+    const ep=ALEA()<0.6;
+    const v=ep?(haut<11?'Epicea_D':haut>31?'Epicea_C':(ALEA()<0.5?'Epicea_A':'Epicea_B')):(haut<12?'Sapin_D':haut>32?'Sapin_C':(ALEA()<0.5?'Sapin_A':'Sapin_B'));
+    const s=Math.max(0.35,Math.min(1.6,haut/HAUT_REF[v])); const y=H(x,z);
+    const m=new THREE.Matrix4().compose(new THREE.Vector3(x,y-0.3,z), new THREE.Quaternion().setFromEuler(new THREE.Euler((ALEA()-0.5)*0.05,ALEA()*6.28,(ALEA()-0.5)*0.05)), new THREE.Vector3(s*(0.9+ALEA()*0.2),s,s*(0.9+ALEA()*0.2)));
+    (mats[v]=mats[v]||[]).push(m);
+    if(jouable) arbres.push({id:arbres.length,x,z,y,r:Math.min(0.5+0.035*haut,1.5),v,idx:mats[v].length-1,debout:true,mat:m});
+  };
+  for(const [x,z,h] of ARBRES_DATA) planter(x,z,h,true);
+  for(let i=0;i<1800;i++){ const ang=ALEA()*6.28, r=TSPAN/2+4+ALEA()*220; const x=Math.cos(ang)*r, z=Math.sin(ang)*r;
+    if(Math.max(Math.abs(x),Math.abs(z))<TSPAN/2+3) continue; planter(x,z,14+ALEA()*14,false); }
+  for(const v in mats){ INST[v]={meshes:VARIANTES[v].map(p=>{ const im=new THREE.InstancedMesh(p.geo,p.mat,mats[v].length); im.castShadow=true; im.receiveShadow=true;
+      mats[v].forEach((m,i)=>im.setMatrixAt(i,m)); im.instanceMatrix.needsUpdate=true; scene.add(im); return im; })}; }
+}
+const CELL=8, GRILLE=new Map();
+for(const a of arbres){ const k=Math.floor(a.x/CELL)+','+Math.floor(a.z/CELL); if(!GRILLE.has(k)) GRILLE.set(k,[]); GRILLE.get(k).push(a); }
+function arbresPres(x,z,r){
+  const out=[]; const n=Math.ceil(r/CELL), cx=Math.floor(x/CELL), cz=Math.floor(z/CELL);
+  for(let i=-n;i<=n;i++) for(let j=-n;j<=n;j++){ const l=GRILLE.get((cx+i)+','+(cz+j)); if(l) for(const a of l) if(a.debout && (a.x-x)**2+(a.z-z)**2<r*r) out.push(a); }
+  return out;
+}
+function bloque(x,z){ for(const a of arbresPres(x,z,3.5)){ if((x-a.x)**2+(z-a.z)**2 < a.r*a.r) return true; } return false; }
+
+// ============ decor fixe ============
+const matBois=brancherFog(new THREE.MeshStandardMaterial({color:C.bois,roughness:1,flatShading:true}));
+const matToile=brancherFog(new THREE.MeshStandardMaterial({color:C.toileNuit,roughness:1,flatShading:true}));
+const matRondin=brancherFog(new THREE.MeshStandardMaterial({color:C.rondin,roughness:1,flatShading:true}));
+const matToileJour=brancherFog(new THREE.MeshStandardMaterial({color:C.toile,roughness:1,flatShading:true,side:THREE.DoubleSide}));
+function poser(o,x,z,dy=0){ o.position.set(x,H(x,z)+dy,z); o.traverse(c=>{c.castShadow=true; c.receiveShadow=true;}); scene.add(o); return o; }
+{ const c=poser(new THREE.Mesh(new THREE.BoxGeometry(7,3.2,5),matBois),CAMP.x,CAMP.z,1.6);
+  const r=new THREE.Mesh(new THREE.ConeGeometry(5.6,2.2,4),matBois); r.rotation.y=Math.PI/4; r.position.set(0,2.6,0); c.add(r); }
+const RADIO={x:CAMP.x+4.2, z:CAMP.z-1.2};
+poser(new THREE.Mesh(new THREE.BoxGeometry(0.7,0.5,0.45),new THREE.MeshStandardMaterial({color:0x3b3227,roughness:0.8})),RADIO.x,RADIO.z,0.55);
+const FOYER={x:CAMP.x+4, z:CAMP.z+4};
+const FEU_CAMP=feu(scene,new THREE.Vector3(FOYER.x,H(FOYER.x,FOYER.z)+0.1,FOYER.z),0.9,true);
+{ const pierres=new THREE.MeshStandardMaterial({color:0x6a665e,roughness:1,flatShading:true}); for(let i=0;i<9;i++){ const a=i/9*6.28; poser(new THREE.Mesh(new THREE.DodecahedronGeometry(0.22,0),pierres),FOYER.x+Math.cos(a)*0.75,FOYER.z+Math.sin(a)*0.75,0.08); } }
+const TAS={x:CAMP.x-6, z:CAMP.z+5};
+const CAISSE={x:CAMP.x-3.2, z:CAMP.z-3.4};
+{ const g=new THREE.Group(); const bois=new THREE.MeshStandardMaterial({color:0x5b4a33,roughness:1,flatShading:true});
+  const c=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.45,0.55),bois); c.position.y=0.22; g.add(c);
+  const c2=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.38,0.5),bois); c2.position.set(0.1,0.64,0.02); c2.rotation.y=0.2; g.add(c2);
+  poser(g,CAISSE.x,CAISSE.z,0); }
+const LF=Math.min(40,DZ.r*0.8);
+const FEUX=[{x:DZ.x-LF*0.6, z:DZ.z-LF*0.6}, {x:DZ.x-LF*0.6, z:DZ.z+LF*0.45}, {x:DZ.x+LF*0.4, z:DZ.z+LF*0.45}].map((p,i)=>{
+  const y=H(p.x,p.z);
+  const tas=new THREE.Mesh(new THREE.ConeGeometry(1.1,1.0,6),matBois); tas.position.set(p.x,y+0.4,p.z); tas.castShadow=true; scene.add(tas);
+  const fx=feu(scene,new THREE.Vector3(p.x,y+0.3,p.z),1.6,false);
+  return {...p,y,fx,i};
+});
+const ROUTE=(CHEMINS.length?CHEMINS.slice().sort((a,b)=>b.length-a.length)[0]:[[DZ.x-100,DZ.z-200],[DZ.x-100,DZ.z+200]]).map(([x,z])=>[Math.max(-BORD,Math.min(BORD,x)),Math.max(-BORD,Math.min(BORD,z))]);
+function posRoute(t){ const s=t*(ROUTE.length-1), i=Math.min(ROUTE.length-2,Math.floor(s)), f=s-i;
+  return {x:ROUTE[i][0]+(ROUTE[i+1][0]-ROUTE[i][0])*f, z:ROUTE[i][1]+(ROUTE[i+1][1]-ROUTE[i][1])*f}; }
+
+// ============ sons : peu, separes, jamais de nappe ============
+let AC=null;
+function audio(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return AC; }
+const BLANC={};
+function bruitBlanc(dur){ const a=audio(); const k=dur.toFixed(2); if(BLANC[k]) return BLANC[k]; const b=a.createBuffer(1,Math.ceil(a.sampleRate*dur),a.sampleRate); const d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; BLANC[k]=b; return b; }
+function son(type, x, z, vol=1){
+  const a=audio(); if(!a) return;
+  const dist=x===undefined?0:Math.hypot(x-J.x,z-J.z); const att=Math.max(0,1-dist/220)*vol; if(att<=0.01) return;
+  const g=a.createGain(); g.connect(a.destination); const t=a.currentTime;
+  const src=a.createBufferSource(); const f=a.createBiquadFilter(); src.connect(f); f.connect(g);
+  if(type==='toc'){ src.buffer=bruitBlanc(0.12); f.type='bandpass'; f.frequency.value=650+Math.random()*200; f.Q.value=3; g.gain.setValueAtTime(0.9*att,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.12); }
+  else if(type==='chute'){ src.buffer=bruitBlanc(2.2); f.type='lowpass'; f.frequency.setValueAtTime(2200,t); f.frequency.exponentialRampToValueAtTime(120,t+2.0); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.8*att,t+0.9); g.gain.exponentialRampToValueAtTime(0.001,t+2.2); }
+  else if(type==='tir'){ src.buffer=bruitBlanc(0.35); f.type='lowpass'; f.frequency.value=1800; g.gain.setValueAtTime(1.0*att,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.35); }
+  else if(type==='pose'){ src.buffer=bruitBlanc(0.25); f.type='lowpass'; f.frequency.value=380; g.gain.setValueAtTime(0.9*att,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.25); }
+  else if(type==='clic'){ src.buffer=bruitBlanc(0.04); f.type='highpass'; f.frequency.value=2500; g.gain.setValueAtTime(0.5*att,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.04); }
+  else if(type==='radio'){ src.buffer=bruitBlanc(1.40); f.type='bandpass'; f.frequency.value=1600; f.Q.value=0.8; g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.18*att,t+0.2); g.gain.linearRampToValueAtTime(0.0001,t+1.4); }
+  src.start(t);
+}
+let drone=null;
+function moteur(on, x, z){
+  const a=audio(); if(!a) return;
+  if(on && !drone){ const o=a.createOscillator(); o.type='sawtooth'; o.frequency.value=58; const f=a.createBiquadFilter(); f.type='lowpass'; f.frequency.value=260;
+    const g=a.createGain(); g.gain.value=0; o.connect(f); f.connect(g); g.connect(a.destination); o.start(); drone={o,g}; }
+  if(!on && drone){ drone.g.gain.value=0; drone.o.stop(); drone=null; }
+  if(drone){ const d=Math.hypot(x-J.x,z-J.z); drone.g.gain.value=Math.max(0,1-d/700)*0.16; }
+}
+
+// =====================================================================
+//  ETAT DU MONDE (donnees seules). L'hote le fait evoluer, les autres le recoivent.
+// =====================================================================
+const G={
+  phase:'radio', nuit:1, feux:[0,0,0], avion:null, tAvion:0, alerte:0, livres:0,
+  bouches:26, vivres:3, stock:{rondins:2, toiles:0, cordes:0, munitions:20},
+  tJour:0, mt:-1, vuDuCiel:0, deuxAbris:false, radioT:0, tPhase:0, fin:null,
+  msg:{id:0,code:'',a:[]}, pv:{}
+};
+const CONT=[];          // {x,y,z,e:'air'|'sol'|'porte'|'livre', p:porteur}
+const ENN=[];           // ennemis
+const BOTS=[];          // camarades simules
+const BATI=[];          // {id,type,x,y,z,yaw,appui,pend,t}
+const RONDINS=[];       // {id,x,z,p,dir}
+const ABATTUS=[];       // ids d'arbres abattus, dans l'ordre
+let prochainId=1;
+
+// ============ messages : des codes, jamais du HTML recu ============
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// A REMPLACER par des messages personnels d'archive (regle 9). Textes provisoires dans le ton.
+const MESSAGES=['Le facteur passera deux fois.','Les violettes sont en fleur.','La montagne a des yeux. Je répète : la montagne a des yeux.','Grand-mère a oublié son parapluie.','Le curé n\'aime pas la soupe.'];
+const NOTRE_MESSAGE=2;
+const NOMS_BOTS=['Crainquebille','Le Gone'];
+function qui(p){ if(typeof p==='string' && /^b\d$/.test(p)) return NOMS_BOTS[+p.slice(1)]||'Un camarade'; if(p===NET.moi) return 'Tu'; const j=JOUEURS.get(p); return j?esc(j.nom):'Un camarade'; }
+const MSG={
+  radio:a=>a[0]===NOTRE_MESSAGE?`« ${MESSAGES[a[0]]} »<br><span class="k">C'est le nôtre. Parachutage cette nuit.</span>`:`<span class="d">Ici Londres. Les Français parlent aux Français. Voici quelques messages personnels.</span><br>« ${MESSAGES[a[0]]||''} »`,
+  monter:()=>'Le terrain est en bas, au pré. <span class="d">Trois feux, en L. On monte.</span>',
+  feu:a=>`Feu ${+a[0]||1} sur 3. <span class="d">La flamme se voit de loin. Les deux autres, vite.</span>`,
+  feux3:()=>'Les trois feux brûlent. <span class="d">L\'avion vient.</span>',
+  conts:()=>'Quatre conteneurs. <span class="d">Les feux ont parlé à toute la vallée. Rentrez.</span>',
+  livre:a=>`${a[0]===NET.moi?'Conteneur rentré':qui(a[0])+' a rentré un conteneur'}. <span class="d">${+a[1]||0} sur ${+a[2]||0}. Une toile, des cordes, des vivres.</span>`,
+  aube:()=>'Le jour se lève sur le camp. <span class="d">Ce qui est tombé du ciel doit devenir un toit avant ce soir.</span>',
+  arrivants:a=>`Huit nouveaux sont montés cette nuit. <span class="k">${+a[0]||0} bouches</span>. <span class="d">La cabane en loge ${R.placesCabane}. Les autres dorment dehors tant qu'on n'a pas bâti.</span>`,
+  arbre:()=>`L'arbre est à terre. <span class="d">${R.rondinsParArbre} rondins à porter au tas. On l'a entendu tomber jusqu'en bas.</span>`,
+  mouchard:()=>'Un moteur, haut et lent. <span class="k">Le mouchard.</span> <span class="d">Tout ce qui n\'est pas sous les arbres, il le voit.</span>',
+  vu:a=>{ const n=+a[0]||0; return n?`Il a tourné deux fois. <span class="k">${n} chose${n>1?'s':''} visible${n>1?'s':''} d'en haut.</span> <span class="d">Ce soir, ils sauront où regarder.</span>`:'Il est reparti. <span class="d">Rien ne dépassait des arbres.</span>'; },
+  lourd:a=>`${(PIECES[+a[0]]||PIECES[0]).nom} : <span class="k">il faut être deux</span>. <span class="d">Quelqu'un doit venir tenir l'autre bout.</span>`,
+  tenu:a=>`${(PIECES[+a[0]]||PIECES[0]).nom} en place. <span class="d">À deux, ça tient.</span>`,
+  abris2:()=>'Deux abris debout. <span class="d">On peut finir la journée au foyer (E), ou continuer.</span>',
+  nuit:a=>`Nuit ${+a[0]||1}. <span class="d">La radio, à 21 h 15.</span>`,
+  arrive:a=>`${qui(a[0])} rejoint le camp.`,
+};
+let msgT=0;
+function annonce(code,a=[],dur=4.5){ G.msg={id:G.msg.id+1,code,a,dur}; }
+function afficher(html,dur=4.5){ const e=document.getElementById('msg'); e.innerHTML=html; e.style.opacity=1; msgT=dur; }
+
+// ============ construction : vocabulaire de cinq pieces ============
+function cyl(l,r=0.14){ return new THREE.CylinderGeometry(r,r*1.1,l,7); }
+const PIECES=[
+  { nom:'Poteau', cout:{rondins:1}, lourd:false, geo(){ const g=cyl(2.5); g.translate(0,1.25,0); return g; }, mat:()=>matRondin, accroches:[[0,0,0],[0,2.5,0]] },
+  { nom:'Poutre', cout:{rondins:1}, lourd:true, geo(){ const g=cyl(3.4,0.13); g.rotateZ(Math.PI/2); g.translate(1.7,0,0); return g; }, mat:()=>matRondin, accroches:[[0,0,0],[3.4,0,0],[1.7,0,0]] },
+  { nom:'Toile', cout:{toiles:1}, lourd:false, appui:true, geo(){ const g=new THREE.PlaneGeometry(3.6,3.4,2,2); g.rotateX(-Math.PI/2+0.45); g.translate(0,-0.75,1.55); return g; }, mat:()=>matToileJour, accroches:[] },
+  { nom:'Mur de rondins', cout:{rondins:3}, lourd:true, geo(){ const gs=[]; for(let i=0;i<5;i++){ const c=cyl(3.4,0.17); c.rotateZ(Math.PI/2); c.translate(1.7,0.18+i*0.34,0); gs.push(c);} const g=mergeGeos(gs); g.computeVertexNormals(); return g; }, mat:()=>matRondin, accroches:[[0,0,0],[3.4,0,0],[0,1.7,0],[3.4,1.7,0]] },
+  { nom:'Banc', cout:{rondins:1}, lourd:false, geo(){ const c=cyl(2.0,0.2); c.rotateZ(Math.PI/2); c.translate(1.0,0.4,0); const a=cyl(0.4,0.1); a.translate(0.2,0.2,0); const b=cyl(0.4,0.1); b.translate(1.8,0.2,0); const g=mergeGeos([c,a,b]); g.computeVertexNormals(); return g; }, mat:()=>matRondin, accroches:[] },
+];
+PIECES.forEach(p=>p.g=p.geo());
+function abordable(c){ for(const k in c) if((G.stock[k]||0)<c[k]) return false; return true; }
+function abris(){ return BATI.filter(b=>!b.pend && PIECES[b.type].nom==='Toile' && b.appui).length; }
+function places(){ return R.placesCabane + abris()*R.placesAbri; }
+function exposees(){ let n=0; for(const b of BATI){ const nom=PIECES[b.type].nom; if(nom!=='Toile'&&nom!=='Mur de rondins') continue; if(arbresPres(b.x,b.z,R.couvert).length===0) n++; } return n; }
+
+// =====================================================================
+//  RESEAU
+// =====================================================================
+const NET={ moi:'moi', hote:'moi', salle:null, mode:'solo', etatT:0, renvoiT:0, presT:0 };
+const JOUEURS=new Map();   // peer -> {x,z,yaw,acc,lampe,ch,nom,w,pret}
+function estHote(){ return NET.hote===NET.moi; }
+function joueursActifs(){ const l=[{peer:NET.moi,x:J.x,z:J.z,acc:J.accroupi,lampe:J.lampe,w:!!J.travail}]; for(const [p,j] of JOUEURS) if(j.pret) l.push({peer:p,...j}); return l; }
+function elireHote(){
+  const ids=[NET.moi]; for(const [p,j] of JOUEURS) if(j.pret) ids.push(p);
+  ids.sort(); const avant=NET.hote; NET.hote=ids[0];
+  if(avant!==NET.hote && estHote()) reprendreCommeHote();
+}
+function envoyer(topic,data){ if(NET.salle) NET.salle.emit(topic,data).catch(()=>{}); }
+function action(a){ a.px=r1(J.x); a.pz=r1(J.z); if(estHote()) appliquerAction(a,NET.moi); else envoyer('action',a); }
+
+async function brancherReseau(code){
+  const par=new URLSearchParams(location.search);
+  if(par.get('test')==='bc'){ NET.salle=salleLocale(code); }
+  else {
+    try{
+      if(!window.claude || typeof window.claude.use!=='function') return;
+      const room=await window.claude.use('room'); if(!room) return;
+      NET.salle=await room.join(('maquis-'+code).toLowerCase().replace(/[^a-z0-9_.-]/g,'').slice(0,47));
+    }catch(e){ console.warn('salle indisponible',e); return; }
+  }
+  NET.mode='reseau';
+  const s=NET.salle;
+  s.onPeers(ch=>{
+    for(const p of ch.peers){
+      if(p.sameTab){ if(NET.moi!==p.peer){ const ancien=NET.moi; NET.moi=p.peer; if(NET.hote===ancien) NET.hote=p.peer; for(const k in G.pv) if(k===ancien){ G.pv[p.peer]=G.pv[k]; delete G.pv[k]; } } continue; }
+      if(p.kind!=='viewer') continue;
+      const pr=p.presence||{}; const neuf=!JOUEURS.has(p.peer); const j=JOUEURS.get(p.peer)||{};
+      Object.assign(j,{x:num(pr.x),z:num(pr.z),yaw:num(pr.yaw),acc:!!pr.acc,lampe:!!pr.lampe,ch:pr.ch==='c'||pr.ch==='r'?pr.ch:null,w:!!pr.w,nom:String(pr.nom||'Maquisard').slice(0,24),pret:!!pr.pret});
+      if(neuf){ JOUEURS.set(p.peer,j); if(estHote() && j.pret) annonce('arrive',[p.peer]); }
+    }
+    for(const p of ch.left){ JOUEURS.delete(p.peer); retirerAvatar(p.peer); }
+    elireHote();
+  });
+  s.on('etat', m=>{ if(m.sameTab||m.peer!==NET.hote) return; recevoirEtat(m.data); });
+  s.on('bati', m=>{ if(m.sameTab||m.peer!==NET.hote) return; recevoirBati(m.data); });
+  s.on('abat', m=>{ if(m.sameTab||m.peer!==NET.hote) return; recevoirAbattus(m.data); });
+  s.on('action', m=>{ if(m.sameTab||!estHote()) return; appliquerAction(m.data||{}, m.peer); });
+}
+// salle de test entre onglets du meme navigateur (?test=bc), meme interface que la salle de l'artefact
+function salleLocale(code){
+  const bc=new BroadcastChannel('maquis-'+code); const moi='t'+Math.random().toString(36).slice(2,10);
+  const pairs=new Map(); let pres={}; const ecoute={}; const cbPairs=[];
+  const notifier=()=>{ const left=[];
+    for(const [p,v] of pairs) if(performance.now()-v.t>4000){ pairs.delete(p); left.push({peer:p}); }
+    const lst=[{peer:moi,sameTab:true,kind:'viewer',presence:pres},...[...pairs.entries()].map(([p,v])=>({peer:p,sameTab:false,kind:'viewer',presence:v.pr}))];
+    cbPairs.forEach(f=>f({peers:lst,joined:[],left,updated:[]})); };
+  bc.onmessage=e=>{ const d=e.data; if(d.k==='pres'){ pairs.set(d.peer,{pr:d.pr,t:performance.now()}); } else if(d.k==='emit'){ (ecoute[d.topic]||[]).forEach(f=>f({peer:d.peer,sameTab:false,data:d.data})); } };
+  setInterval(()=>{ bc.postMessage({k:'pres',peer:moi,pr:pres}); notifier(); },150);
+  return { emit:(topic,data)=>{ bc.postMessage({k:'emit',peer:moi,topic,data}); return Promise.resolve(); },
+    on:(topic,f)=>{ (ecoute[topic]=ecoute[topic]||[]).push(f); return ()=>{}; },
+    presence:(patch)=>{ pres={...pres,...patch}; return Promise.resolve(); },
+    onPeers:(f)=>{ cbPairs.push(f); setTimeout(notifier,0); return ()=>{}; } };
+}
+const r1=v=>Math.round(v*10)/10;
+const num=(v,d=0)=>Number.isFinite(+v)?+v:d;
+function emettreEtat(){
+  const d={ ph:G.phase, n:G.nuit, fx:G.feux, ta:r1(G.tAvion), al:Math.round(G.alerte), li:G.livres, bo:G.bouches, vi:r1(G.vivres),
+    st:[G.stock.rondins,G.stock.toiles,G.stock.cordes,G.stock.munitions], tj:Math.round(G.tJour), mt:r1(G.mt), vc:G.vuDuCiel, da:G.deuxAbris?1:0, rt:r1(G.radioT), tp:r1(G.tPhase), fin:G.fin,
+    m:[G.msg.id,G.msg.code,G.msg.a,G.msg.dur], pv:G.pv,
+    av:G.avion?[r1(G.avion.x),r1(G.avion.z),G.avion.largue]:0,
+    c:CONT.map(c=>[r1(c.x),r1(c.y),r1(c.z),c.e,c.p||0]),
+    e:ENN.map(e=>[r1(e.x),r1(e.z),Math.round(e.ry*100)/100,e.etat[0],e.mort?1:0,e.tirs|0]),
+    b:BOTS.map(b=>[r1(b.x),r1(b.z),Math.round(b.ry*100)/100,b.ch?(b.ch.k+b.ch.i):0,b.marche?1:0]),
+    r:RONDINS.slice(0,40).map(r=>[r.id,r1(r.x),r1(r.z),r.p||0,Math.round((r.dir||0)*100)/100]), nb:BATI.length, na:ABATTUS.length };
+  envoyer('etat',d);
+}
+function emettreBati(depuis=0){ for(let i=depuis;i<BATI.length;i+=30) envoyer('bati',{l:BATI.slice(i,i+30).map(b=>[b.id,b.type,r1(b.x),Math.round(b.y*100)/100,r1(b.z),Math.round(b.yaw*100)/100,b.appui||0,b.pend?1:0])}); }
+function emettreAbattus(){ for(let i=0;i<ABATTUS.length;i+=600) envoyer('abat',{o:i,l:ABATTUS.slice(i,i+600)}); }
+function recevoirEtat(d){
+  if(!d||typeof d!=='object') return;
+  const PH=['radio','balisage','attente','ramassage','aube','jour','bilan'];
+  if(PH.includes(d.ph)) G.phase=d.ph;
+  G.nuit=num(d.n,1); if(Array.isArray(d.fx)) G.feux=[0,1,2].map(i=>d.fx[i]?1:0); G.tAvion=num(d.ta);
+  G.alerte=num(d.al); G.livres=num(d.li); G.bouches=num(d.bo,26); G.vivres=num(d.vi);
+  if(Array.isArray(d.st)) G.stock={rondins:num(d.st[0]),toiles:num(d.st[1]),cordes:num(d.st[2]),munitions:num(d.st[3])};
+  G.tJour=num(d.tj); G.mt=num(d.mt,-1); G.vuDuCiel=num(d.vc); G.deuxAbris=!!d.da; G.radioT=num(d.rt); G.tPhase=num(d.tp); G.fin=d.fin==='mort'?'mort':null;
+  if(Array.isArray(d.m) && MSG[d.m[1]]) G.msg={id:num(d.m[0]),code:d.m[1],a:Array.isArray(d.m[2])?d.m[2].slice(0,4).map(v=>typeof v==='number'?v:String(v).slice(0,40)):[],dur:num(d.m[3],4.5)};
+  if(d.pv && typeof d.pv==='object'){ const pv={}; for(const k of Object.keys(d.pv).slice(0,16)) pv[String(k).slice(0,40)]=num(d.pv[k],100); G.pv=pv; }
+  G.avion=Array.isArray(d.av)?{x:num(d.av[0]),z:num(d.av[1]),largue:num(d.av[2])}:null;
+  const porteur=v=>v?String(v).slice(0,40):null;
+  if(Array.isArray(d.c)){ CONT.length=0; for(const c of d.c.slice(0,8)) CONT.push({x:num(c[0]),y:num(c[1]),z:num(c[2]),e:['air','sol','porte','livre'].includes(c[3])?c[3]:'sol',p:porteur(c[4])}); }
+  if(Array.isArray(d.e)){ ENN.length=0; for(const e of d.e.slice(0,24)) ENN.push({x:num(e[0]),z:num(e[1]),ry:num(e[2]),etat:{p:'patrouille',c:'cherche'}[e[3]]||'combat',mort:!!e[4],tirs:num(e[5])}); }
+  if(Array.isArray(d.b)){ BOTS.length=0; d.b.slice(0,4).forEach((b,i)=>BOTS.push({nom:NOMS_BOTS[i]||'',x:num(b[0]),z:num(b[1]),ry:num(b[2]),ch:b[3]?{k:String(b[3])[0],i:num(String(b[3]).slice(1))}:null,marche:!!b[4]})); }
+  if(Array.isArray(d.r)){ RONDINS.length=0; for(const r of d.r.slice(0,40)) RONDINS.push({id:num(r[0]),x:num(r[1]),z:num(r[2]),p:porteur(r[3]),dir:num(r[4])}); }
+}
+function recevoirBati(d){ if(!d||!Array.isArray(d.l)) return;
+  for(const v of d.l.slice(0,30)){ if(!Array.isArray(v)) continue; const id=num(v[0]); const type=Math.max(0,Math.min(PIECES.length-1,num(v[1])|0));
+    let b=BATI.find(x=>x.id===id); if(!b){ b={id,type}; BATI.push(b); }
+    Object.assign(b,{type,x:num(v[2]),y:num(v[3]),z:num(v[4]),yaw:num(v[5]),appui:num(v[6])||null,pend:!!v[7]}); } }
+function recevoirAbattus(d){ if(!d||!Array.isArray(d.l)) return; const o=num(d.o);
+  d.l.slice(0,600).forEach((id,i)=>{ id=num(id,-1); if(id<0||id>=arbres.length) return; if(ABATTUS[o+i]===undefined) ABATTUS[o+i]=id; }); }
+
+// =====================================================================
+//  ACTIONS (executees par l'hote, pour lui-meme comme pour les autres)
+// =====================================================================
+function posJoueur(p){ if(p===NET.moi) return {x:J.x,z:J.z}; const j=JOUEURS.get(p); return j?{x:j.x,z:j.z}:null; }
+function posPorteur(p){ if(typeof p==='string' && /^b\d$/.test(p)) return BOTS[+p.slice(1)]||null; return posJoueur(p); }
+function porte(p){ return CONT.some(c=>c.e==='porte'&&c.p===p) || RONDINS.some(r=>r.p===p); }
+function appliquerAction(a,p){
+  if(!a||typeof a!=='object') return;
+  let pos=posJoueur(p); if(!pos) return;
+  // la presence arrive par a-coups : on prend la position jointe a l'action si elle reste plausible
+  const px=num(a.px,NaN), pz=num(a.pz,NaN);
+  if(Number.isFinite(px) && Number.isFinite(pz) && Math.hypot(px-pos.x,pz-pos.z)<12) pos={x:px,z:pz};
+  if((G.pv[p]??100)<=0) return;
+  const pres=(o,r)=>Math.hypot(pos.x-o.x,pos.z-o.z)<r;
+  const t=a.t;
+  if(t==='radio' && G.phase==='radio' && G.radioT<=0 && pres(RADIO,4)){ G.radioT=0.001; }
+  else if(t==='feu' && G.phase==='balisage'){ const i=num(a.i,-1); const f=FEUX[i]; if(f && !G.feux[i] && pres(f,4.5)){ G.feux[i]=1; const n=G.feux.reduce((s,v)=>s+v,0); bruitH(f.x,f.z,10);
+      if(n<3) annonce('feu',[n]); else { G.phase='attente'; G.tAvion=26; annonce('feux3',[],6); } } }
+  else if(t==='prendre_c'){ const c=CONT[num(a.i,-1)]; if(c && c.e==='sol' && !porte(p) && pres(c,4.2)){ c.e='porte'; c.p=p; } }
+  else if(t==='poser_c'){ const c=CONT.find(c=>c.e==='porte'&&c.p===p); if(c){ if(Math.hypot(pos.x-CAMP.x,pos.z-CAMP.z)<CAMP.r*0.75) livrer(c,p); else { c.e='sol'; c.p=null; c.x=pos.x; c.z=pos.z; c.y=H(pos.x,pos.z)+0.5; } } }
+  else if(t==='prendre_r'){ const r=RONDINS.find(r=>r.id===num(a.id)); if(r && !r.p && !porte(p) && pres(r,3.4)) r.p=p; }
+  else if(t==='poser_r'){ const r=RONDINS.find(r=>r.p===p); if(r){ if(pres(TAS,5)){ RONDINS.splice(RONDINS.indexOf(r),1); G.stock.rondins++; } else { r.p=null; r.x=pos.x; r.z=pos.z; } } }
+  else if(t==='abattre'){ const ar=arbres[num(a.i,-1)]; if(ar && ar.debout && !ABATTUS.includes(ar.id) && pres(ar,6)) abattreH(ar,pos); }
+  else if(t==='poser'){ const type=num(a.type,-1); const P=PIECES[type]; if(!P||!abordable(P.cout)) return;
+    const x=num(a.x),y=num(a.y),z=num(a.z); if(Math.hypot(x-pos.x,z-pos.z)>R.portee+1.5) return;
+    for(const k in P.cout) G.stock[k]-=P.cout[k];
+    const b={id:prochainId++,type,x,y,z,yaw:num(a.yaw),appui:num(a.appui)||null,pend:P.lourd,t:0};
+    BATI.push(b); emettreBati(BATI.length-1);
+    if(P.lourd) annonce('lourd',[type],3.5); else { bruitH(x,z,2); verifierAbris(); } }
+  else if(t==='tir') tirH(pos,num(a.yaw));
+  else if(t==='mun' && pres(CAISSE,4)) G.stock.munitions=Math.max(0,G.stock.munitions-Math.max(0,Math.min(30,num(a.n))));
+  else if(t==='fin_jour' && G.phase==='jour' && pres(FOYER,4)) bilan();
+  else if(t==='suite' && G.phase==='bilan' && G.fin!=='mort') nuitSuivante();
+}
+function tirH(o,yaw){
+  const d={x:-Math.sin(yaw),z:-Math.cos(yaw)}; let best=null,bd=1e9;
+  for(const e of ENN){ if(e.mort) continue; const vx=e.x-o.x, vz=e.z-o.z, dist=Math.hypot(vx,vz); if(dist>70||dist<0.01) continue; if((vx*d.x+vz*d.z)/dist>0.985 && dist<bd){ bd=dist; best=e; } }
+  if(best){ best.pv--; if(best.pv<=0) best.mort=true; }
+  bruitH(o.x,o.z,22);
+}
+function bruitH(x,z,force){
+  G.alerte=Math.min(100,G.alerte+force*0.5);
+  for(const e of ENN){ if(e.mort)continue; if(Math.hypot(e.x-x,e.z-z)<force*9){ e.etat='cherche'; e.cx=x; e.cz=z; } }
+}
+function livrer(c,p){
+  c.e='livre'; c.p=null; G.livres++;
+  G.stock.toiles++; G.stock.cordes++; G.vivres+=0.5; G.stock.munitions+=24;
+  annonce('livre',[p,G.livres,CONT.length],3);
+  if(G.livres>=Math.min(3,CONT.length) && G.phase==='ramassage') aube();
+}
+function abattreH(a,pos){
+  ABATTUS.push(a.id); emettreAbattus();
+  const dir=Math.atan2(a.x-pos.x, a.z-pos.z);
+  for(let r=0;r<R.rondinsParArbre;r++){ const d=2+r*2.6; RONDINS.push({id:prochainId++,x:a.x+Math.sin(dir)*d,z:a.z+Math.cos(dir)*d,p:null,dir}); }
+  bruitH(a.x,a.z,R.bruitAbattre); annonce('arbre',[],4);
+}
+function verifierAbris(){ if(abris()>=2 && !G.deuxAbris){ G.deuxAbris=true; annonce('abris2',[],5); } }
+function aube(){ G.phase='aube'; G.tPhase=0; annonce('aube',[],6); }
+function bilan(){ G.phase='bilan'; G.tPhase=0; }
+function nuitSuivante(){
+  G.nuit++; G.phase='radio'; G.feux=[0,0,0]; G.livres=0; G.avion=null; G.fin=null; G.radioT=0; G.tPhase=0;
+  G.vivres=Math.max(0,G.vivres-1); G.alerte=Math.max(0,G.alerte*0.7); G.pv={};
+  const n=3+Math.floor(G.alerte/25)+Math.max(0,joueursActifs().length-1);
+  for(let i=0;i<n;i++) nouvelEnnemi(0.08+i*(0.85/n), i%2?1:-1);
+  annonce('nuit',[G.nuit],4);
+}
+function nouvelEnnemi(t,sens){ const p=posRoute(t); ENN.push({x:p.x,z:p.z,ry:0,t,sens,vit:0.018,etat:'patrouille',alerte:0,pv:2,tir:0,mort:false,tirs:0,cx:0,cz:0}); }
+function reprendreCommeHote(){
+  for(const e of ENN){ if(e.t===undefined){ Object.assign(e,{t:0.5,sens:1,vit:0.018,alerte:0,pv:e.mort?0:2,tir:0,cx:e.x,cz:e.z}); } }
+  prochainId=Math.max(prochainId, ...BATI.map(b=>b.id+1), ...RONDINS.map(r=>r.id+1), 1);
+}
+for(let i=0;i<3;i++) nouvelEnnemi(0.12+i*0.3, i%2?1:-1);
+
+// =====================================================================
+//  SIMULATION (hote seulement)
+// =====================================================================
+function simuler(dt){
+  G.tPhase+=dt;
+  const nb=Math.max(0, R.groupe - joueursActifs().length);   // camarades simules : completent le groupe
+  while(BOTS.length<nb){ const i=BOTS.length; BOTS.push({nom:NOMS_BOTS[i],x:J.x-2+i*4,z:J.z-2,ry:0,ch:null}); }
+  while(BOTS.length>nb){ const i=BOTS.length-1, id='b'+i; BOTS.pop(); for(const c of CONT) if(c.p===id){ c.e='sol'; c.p=null; } for(const r of RONDINS) if(r.p===id) r.p=null; }
+  if(G.phase==='radio' && G.radioT>0){ const avant=Math.floor((G.radioT-1)/2.6); G.radioT+=dt; const i=Math.floor((G.radioT-1)/2.6);
+    if(i!==avant && i>=0 && i<MESSAGES.length) annonce('radio',[i], i===NOTRE_MESSAGE?6:2.6);
+    if(i>=MESSAGES.length){ G.radioT=0; G.phase='balisage'; annonce('monter',[],5); } }
+  if(G.phase==='attente'){ G.tAvion-=dt; G.alerte=Math.min(100,G.alerte+dt*2.6); if(G.tAvion<=0 && !G.avion) G.avion={x:DZ.x-420,z:DZ.z-108,t:0,largue:0}; }
+  if(G.avion){ const a=G.avion; a.t+=dt; a.x+=62*dt; a.z+=16*dt;
+    if(a.x>DZ.x-30 && a.largue<4 && a.t>a.largue*0.55+3.2){ CONT.push({x:a.x+(Math.random()-0.5)*14,y:120,z:a.z+(Math.random()-0.5)*20,e:'air',p:null}); a.largue++;
+      if(a.largue===4){ G.phase='ramassage'; annonce('conts',[],6); G.feux=[0,0,0]; nouvelEnnemi(0.45,1); nouvelEnnemi(0.6,-1); } }
+    if(a.x>DZ.x+700) G.avion=null; }
+  for(const c of CONT){
+    if(c.e==='air'){ const s=H(c.x,c.z)+0.5; c.y=Math.max(s, c.y-11*dt); if(c.y<=s) c.e='sol'; }
+    if(c.e==='porte'){ const q=posPorteur(c.p); if(q){ c.x=q.x; c.z=q.z; c.y=H(q.x,q.z)+1.1; } else { c.e='sol'; c.p=null; c.y=H(c.x,c.z)+0.5; } } }
+  for(const r of RONDINS){ if(r.p){ const q=posPorteur(r.p); if(q){ r.x=q.x; r.z=q.z; } else r.p=null; } }
+  if(G.phase==='aube' && G.tPhase>2.9){
+    G.phase='jour'; G.tPhase=0; ENN.length=0; CONT.length=0; G.feux=[0,0,0];
+    G.bouches+=R.arrivants; G.tJour=0; G.mt=-1; G.vuDuCiel=0; G.deuxAbris=abris()>=2; G.pv={};
+    BOTS.forEach((b,i)=>{ b.x=CAMP.x+3+i*2; b.z=CAMP.z+6; b.ch=null; });
+    annonce('arrivants',[G.bouches],7);
+  }
+  if(G.phase==='jour'){
+    G.tJour+=dt;
+    if(G.mt<0 && !G.mouchardFait && G.tJour>R.dureeJour*R.mouchardA){ G.mt=0; annonce('mouchard',[],5); }
+    if(G.mt>=0){ G.mt+=dt; if(G.mt>28){ G.mt=-1; G.mouchardFait=true; const n=exposees(); G.vuDuCiel=n; G.alerte=Math.min(100,G.alerte+n*18); annonce('vu',[n],6); } }
+    if(G.tJour>=R.dureeJour) bilan();
+    for(const b of BATI){ if(!b.pend) continue;   // pieces lourdes : deux paires de bras a cote
+      const n=joueursActifs().filter(j=>Math.hypot(j.x-b.x,j.z-b.z)<5).length + BOTS.filter(q=>Math.hypot(q.x-b.x,q.z-b.z)<3.2).length;
+      if(n>=2){ b.t=(b.t||0)+dt; if(b.t>1.6){ b.pend=false; emettreBati(BATI.indexOf(b)); bruitH(b.x,b.z,R.bruitPoseLourde); annonce('tenu',[b.type],2.5); verifierAbris(); } } }
+  } else G.mouchardFait=false;
+  if(['radio','balisage','attente','ramassage'].includes(G.phase)) simEnnemis(dt);
+  simBots(dt);
+  if(G.phase!=='bilan' && G.phase!=='aube'){ const vivants=joueursActifs().filter(j=>(G.pv[j.peer]??100)>0); if(vivants.length===0){ G.fin='mort'; bilan(); } }
+}
+function vuPar(e,j){
+  const dx=j.x-e.x, dz=j.z-e.z, d=Math.hypot(dx,dz)||0.01;
+  let portee=26+(j.lampe?30:0)+G.feux.reduce((s,v)=>s+v,0)*6; if(j.acc) portee*=0.55; if(d>portee) return false;
+  if(Math.sin(e.ry)*dx/d+Math.cos(e.ry)*dz/d < 0.45) return false;
+  for(let t=0.2;t<1;t+=0.12){ if(bloque(e.x+dx*t, e.z+dz*t)) return false; }
+  return true;
+}
+function simEnnemis(dt){
+  const js=joueursActifs().filter(j=>(G.pv[j.peer]??100)>0);
+  for(const e of ENN){ if(e.mort) continue;
+    const cible=js.find(j=>vuPar(e,j));
+    if(cible){ e.etat='combat'; e.cx=cible.x; e.cz=cible.z; e.cible=cible.peer; e.alerte=Math.min(1,e.alerte+dt*1.6); } else e.alerte=Math.max(0,e.alerte-dt*0.3);
+    let tx,tz,v;
+    if(e.etat==='patrouille'){ e.t+=e.sens*e.vit*dt; if(e.t>0.97||e.t<0.03) e.sens*=-1; const q=posRoute(e.t); tx=q.x; tz=q.z; v=2.2; }
+    else if(e.etat==='cherche'){ tx=e.cx; tz=e.cz; v=3.4; if(Math.hypot(e.x-tx,e.z-tz)<3) e.etat='patrouille'; }
+    else { tx=e.cx; tz=e.cz; v=3.9; e.tir-=dt;
+      if(e.alerte>0.75 && e.tir<=0){ e.tir=1.5+Math.random(); e.tirs++; const j=js.find(j=>j.peer===e.cible);
+        if(j && Math.hypot(e.x-j.x,e.z-j.z)<34 && Math.random()<0.55) G.pv[j.peer]=(G.pv[j.peer]??100)-26; }
+      if(!cible && js.every(j=>Math.hypot(e.x-j.x,e.z-j.z)>40)) e.etat='cherche'; }
+    const dx=tx-e.x, dz=tz-e.z, d=Math.hypot(dx,dz)||1;
+    if(d>2){ const nx=e.x+dx/d*v*dt, nz=e.z+dz/d*v*dt; if(!bloque(nx,nz)){ e.x=nx; e.z=nz; } else { e.x+=dz/d*v*dt; e.z-=dx/d*v*dt; } e.ry=Math.atan2(dx,dz); }
+  }
+}
+function simBots(dt){
+  BOTS.forEach((b,i)=>{
+    const id='b'+i; let tx,tz;
+    if(G.phase==='ramassage' && !b.ch){ const k=CONT.findIndex(c=>c.e==='sol'); if(k>=0){ const c=CONT[k]; tx=c.x; tz=c.z; if(Math.hypot(b.x-tx,b.z-tz)<2.4){ c.e='porte'; c.p=id; b.ch={k:'c',i:k}; } } }
+    if(b.ch && b.ch.k==='c'){ const c=CONT[b.ch.i]; if(!c||c.e!=='porte'||c.p!==id) b.ch=null; else { tx=CAMP.x; tz=CAMP.z; if(Math.hypot(b.x-CAMP.x,b.z-CAMP.z)<CAMP.r*0.75){ b.ch=null; livrer(c,id); } } }
+    if(G.phase==='jour'){
+      const ch=BATI.find(x=>x.pend && (!x.aide||x.aide===id));
+      if(ch && !b.ch){ ch.aide=id; tx=ch.x+0.8; tz=ch.z+0.8; }
+      else if(!b.ch){
+        const w=i===0 ? joueursActifs().find(j=>j.w) : null;
+        if(w){ const a=(w.peer===NET.moi&&J.travail)?J.travail.arbre:null; tx=(a?a.x:w.x)+1.6; tz=(a?a.z:w.z)+1.2; }
+        else { const r=RONDINS.find(r=>!r.p); if(r){ tx=r.x; tz=r.z; if(Math.hypot(b.x-tx,b.z-tz)<2.0){ r.p=id; b.ch={k:'r',i:r.id}; } } } }
+      if(b.ch && b.ch.k==='r'){ const r=RONDINS.find(r=>r.id===b.ch.i); if(!r||r.p!==id) b.ch=null; else { tx=TAS.x; tz=TAS.z; if(Math.hypot(b.x-TAS.x,b.z-TAS.z)<3){ RONDINS.splice(RONDINS.indexOf(r),1); b.ch=null; G.stock.rondins++; } } }
+    }
+    if(tx===undefined){ tx=J.x+(i?2.6:-2.4); tz=J.z-1.8; }
+    const dx=tx-b.x, dz=tz-b.z, d=Math.hypot(dx,dz)||1; const v=b.ch?2.6:(d>12?5.6:3.4);
+    if(d>1.2){ const nx=b.x+dx/d*v*dt, nz=b.z+dz/d*v*dt; if(!bloque(nx,nz)){ b.x=nx; b.z=nz; } else { b.x+=dz/d*v*dt; b.z-=dx/d*v*dt; } b.ry=Math.atan2(dx,dz); b.marche=true; } else b.marche=false;
+  });
+}
+
+// =====================================================================
+//  JOUEUR LOCAL
+// =====================================================================
+const J={x:CAMP.x+6,z:CAMP.z+6,y:0,yaw:Math.PI*0.25,pitch:-0.05,vit:0,accroupi:false,lampe:false,travail:null,construire:false,piece:0,rot:0,nom:'Maquisard',balles:5,reserve:10,recharge:0,recul:0};
+const CHARGEUR=5, PORTE_MAX=30;
+const lampe=new THREE.SpotLight(0xfff0d0, 0, 46, 0.42, 0.55, 1.4); scene.add(lampe); scene.add(lampe.target);
+const dom=renderer.domElement;
+let lock=false, pret=false;
+function maCharge(){ const c=CONT.findIndex(c=>c.e==='porte'&&c.p===NET.moi); if(c>=0) return {k:'c',i:c}; const r=RONDINS.find(r=>r.p===NET.moi); return r?{k:'r',i:r.id}:null; }
+function monPV(){ return G.pv[NET.moi]??100; }
+document.getElementById('go').onclick=(ev)=>{
+  ev.stopPropagation(); audio();
+  if(!pret){ pret=true; J.nom=(document.getElementById('nom').value||'Maquisard').slice(0,24);
+    brancherReseau((document.getElementById('code').value||'camp').slice(0,24)); }
+  dom.requestPointerLock();
+};
+document.addEventListener('pointerlockchange',()=>{ lock=document.pointerLockElement===dom; majEcrans(); });
+function majEcrans(){ document.getElementById('start').style.display=(lock||G.phase==='bilan')?'none':'flex'; document.getElementById('go').textContent=pret?'Reprendre':'Entrer dans le camp'; }
+addEventListener('mousemove',e=>{ if(!lock)return; J.yaw-=e.movementX*0.0022; J.pitch=Math.max(-1.3,Math.min(1.3,J.pitch-e.movementY*0.0022)); });
+const K={};
+addEventListener('keydown',e=>{ if(!lock) return; K[e.code]=true;
+  if(e.code==='KeyE') agir();
+  if(e.code==='KeyF') J.lampe=!J.lampe;
+  if(e.code==='KeyB'||e.code==='Tab'){ e.preventDefault(); basculerConstruction(); }
+  if(J.construire){ if(/^Digit[1-5]$/.test(e.code)) J.piece=+e.code.slice(5)-1; if(e.code==='KeyR') J.rot+=Math.PI/4; }
+  else if(e.code==='KeyR') recharger();
+});
+addEventListener('keyup',e=>K[e.code]=false);
+addEventListener('mousedown',e=>{ if(!lock) return; if(e.button===0){ if(J.construire) poserPiece(); else tirer(); } if(e.button===2 && J.construire) basculerConstruction(); });
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('wheel',e=>{ if(J.construire) J.piece=(J.piece+(e.deltaY>0?1:4))%5; });
+function pres(o,r){ return Math.hypot(J.x-o.x,J.z-o.z)<r; }
+function agir(){
+  if(monPV()<=0||J.construire) return;
+  const ch=maCharge();
+  if(G.phase==='radio' && pres(RADIO,3)){ action({t:'radio'}); return; }
+  if(G.phase==='jour' && pres(FOYER,3) && !ch){ action({t:'fin_jour'}); return; }
+  if(pres(CAISSE,2.6) && !ch){ const manque=PORTE_MAX-(J.balles+J.reserve), n=Math.min(manque,G.stock.munitions);
+    if(n>0){ J.reserve+=n; action({t:'mun',n}); son('pose',CAISSE.x,CAISSE.z,0.5); afficher(`Tu prends ${n} cartouches. <span class="d">Il en reste ${G.stock.munitions-n} dans la caisse.</span>`,3); }
+    else afficher(manque<=0?'Tu en as assez sur toi.':'<span class="k">La caisse est vide.</span> <span class="d">Il faudra un autre parachutage.</span>',3); return; }
+  for(const f of FEUX) if(G.phase==='balisage' && !G.feux[f.i] && pres(f,3.2)){ action({t:'feu',i:f.i}); return; }
+  if(ch){ action({t:ch.k==='c'?'poser_c':'poser_r'}); return; }
+  for(let i=0;i<CONT.length;i++){ const c=CONT[i]; if(c.e==='sol' && pres(c,3.2)){ action({t:'prendre_c',i}); afficher('Soixante kilos. <span class="d">Tu ne peux pas tirer en portant ça.</span>',3); return; } }
+  for(const r of RONDINS) if(!r.p && pres(r,2.4)){ action({t:'prendre_r',id:r.id}); return; }
+  const a=arbreVise();
+  if(a && !J.travail){ J.travail={arbre:a,t:0,tic:0}; afficher('Tu cognes. <span class="d">Chaque coup s\'entend. Bouger arrête.</span>',2.5); }
+}
+function arbreVise(){
+  const d=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion); d.y=0; d.normalize(); let best=null, bd=1e9;
+  for(const a of arbresPres(J.x,J.z,4.5)){ const v=new THREE.Vector3(a.x-J.x,0,a.z-J.z); const l=v.length(); v.normalize(); if(v.dot(d)>0.6 && l<bd){ bd=l; best=a; } }
+  return best;
+}
+function tirer(){
+  if(monPV()<=0||maCharge()||J.travail||J.recharge>0) return;
+  if(J.balles<=0){ son('clic'); afficher(J.reserve>0?'Chargeur vide. <span class="k">R</span> pour recharger.':'<span class="k">Plus une cartouche.</span> <span class="d">La caisse est au camp.</span>',2); return; }
+  J.balles--; J.recul=1; son('tir'); flash('#ffd9a0',.16,60);
+  ECLAIR.intensity=60; setTimeout(()=>ECLAIR.intensity=0,55);
+  // impact : le premier point ou la balle touche le sol, ou l'ennemi vise
+  const o=cam.position.clone(), d=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion);
+  let touche=null; for(const e of ENN){ if(e.mort) continue; const v=new THREE.Vector3(e.x-o.x,0,e.z-o.z); const l=v.length(); if(l<70 && v.normalize().dot(new THREE.Vector3(-Math.sin(J.yaw),0,-Math.cos(J.yaw)))>0.985){ touche=e; break; } }
+  if(touche){ impact(new THREE.Vector3(touche.x,H(touche.x,touche.z)+1.3,touche.z),0x8a2a1a); document.getElementById('cross').classList.add('touche'); setTimeout(()=>document.getElementById('cross').classList.remove('touche'),180); }
+  else { for(let t=1;t<120;t+=0.5){ const q=o.clone().addScaledVector(d,t); if(q.y<=H(q.x,q.z)){ impact(q,0x8a7a5a); break; } const a=arbresPres(q.x,q.z,1.6)[0]; if(a && q.y<a.y+8){ impact(q,0x5a4632); break; } } }
+  action({t:'tir',yaw:Math.round(J.yaw*1000)/1000});
+}
+function recharger(){
+  if(J.recharge>0||J.balles>=CHARGEUR||J.reserve<=0||maCharge()) return;
+  J.recharge=1.6; son('clic'); setTimeout(()=>son('pose',undefined,undefined,0.4),900);
+}
+const ECLAIR=new THREE.PointLight(0xffc880,0,18,2); ECLAIR.position.set(0.25,-0.15,-1.0);
+const IMPACTS=[];
+function impact(p,couleur){
+  const pts=new THREE.BufferGeometry(); const n=14, a=new Float32Array(n*3), v=[];
+  for(let i=0;i<n;i++){ a.set([p.x,p.y,p.z],i*3); v.push(new THREE.Vector3((Math.random()-0.5)*2.4,Math.random()*2.8,(Math.random()-0.5)*2.4)); }
+  pts.setAttribute('position',new THREE.BufferAttribute(a,3));
+  const m=new THREE.Points(pts,new THREE.PointsMaterial({color:couleur,size:0.12,transparent:true,fog:false,depthWrite:false})); scene.add(m);
+  IMPACTS.push({m,v,t:0,p:p.clone()});
+}
+function majImpacts(dt){
+  for(let i=IMPACTS.length-1;i>=0;i--){ const im=IMPACTS[i]; im.t+=dt; const a=im.m.geometry.attributes.position;
+    for(let k=0;k<im.v.length;k++){ a.setXYZ(k,im.p.x+im.v[k].x*im.t,im.p.y+im.v[k].y*im.t-4.9*im.t*im.t,im.p.z+im.v[k].z*im.t); }
+    a.needsUpdate=true; im.m.material.opacity=Math.max(0,1-im.t/0.7); if(im.t>0.7){ scene.remove(im.m); im.m.geometry.dispose(); IMPACTS.splice(i,1); } }
+}
+function flash(c,o,ms){ const f=document.getElementById('flash'); f.style.background=c; f.style.opacity=o; setTimeout(()=>f.style.opacity=0,ms); }
+
+// ---- construction locale : fantome et aimantation ----
+const fantome=new THREE.Mesh(PIECES[0].g, new THREE.MeshBasicMaterial({color:0x9fd08a,transparent:true,opacity:0.45,depthWrite:false}));
+fantome.visible=false; scene.add(fantome);
+const FANT={ok:false,pos:new THREE.Vector3(),yaw:0,appui:null,raison:''};
+function basculerConstruction(){ if(maCharge()||monPV()<=0) return; J.construire=!J.construire; fantome.visible=J.construire;
+  if(J.construire) afficher('Construire. <span class="d">1 à 5 ou molette : la pièce. R : tourner. Clic : poser. B : sortir.</span>',4); }
+function accrochesMonde(){ const out=[]; for(const b of BATI){ if(b.pend) continue; const p=PIECES[b.type]; for(const a of p.accroches){ const v=new THREE.Vector3(...a).applyAxisAngle(new THREE.Vector3(0,1,0),b.yaw).add(new THREE.Vector3(b.x,b.y,b.z)); out.push({v,b}); } } return out; }
+function majFantome(){
+  if(!J.construire) return;
+  const p=PIECES[J.piece]; if(fantome.geometry!==p.g) fantome.geometry=p.g;
+  const o=cam.position.clone(); const d=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion);
+  let hit=null; for(let t=0.6;t<R.portee;t+=0.08){ const q=o.clone().addScaledVector(d,t); if(q.y<=H(q.x,q.z)){ hit=q; hit.y=H(q.x,q.z); break; } }
+  if(!hit){ hit=o.clone().addScaledVector(d,R.portee*0.8); hit.y=H(hit.x,hit.z); }
+  let snap=null, best=0.7; const acc=accrochesMonde();
+  for(const a of acc){ const w=a.v.clone().sub(o); const along=w.dot(d); if(along<0.5||along>R.portee+2) continue; const perp=w.clone().addScaledVector(d,-along).length(); if(perp<best){ best=perp; snap=a; } }
+  const pos=snap?snap.v.clone():new THREE.Vector3(Math.round(hit.x*2)/2, hit.y, Math.round(hit.z*2)/2);
+  let yaw=J.rot+Math.round(J.yaw/(Math.PI/4))*(Math.PI/4);
+  if(snap && p.nom==='Poutre'){ for(const a of acc){ if(a===snap) continue; const v=a.v.clone().sub(pos); const l=Math.hypot(v.x,v.z); if(Math.abs(l-3.4)<0.9 && Math.abs(v.y)<0.6){ yaw=Math.atan2(-v.z,v.x); break; } } }
+  FANT.pos.copy(pos); FANT.yaw=yaw; FANT.appui=snap; fantome.position.copy(pos); fantome.rotation.set(0,yaw,0);
+  let ok=true, raison='';
+  if(!abordable(p.cout)){ ok=false; raison='pas assez de '+Object.keys(p.cout).join(', '); }
+  else if(p.appui && !snap){ ok=false; raison='une toile doit s\'appuyer sur un poteau ou une poutre'; }
+  else if(p.appui && snap.v.y-H(snap.v.x,snap.v.z)<1.2){ ok=false; raison='trop bas : accroche la toile en haut d\'un poteau'; }
+  else if(Math.hypot(pos.x-J.x,pos.z-J.z)>R.portee){ ok=false; raison='trop loin'; }
+  FANT.ok=ok; FANT.raison=raison; fantome.material.color.set(ok?0x9fd08a:0xd0705a);
+}
+function poserPiece(){
+  if(!FANT.ok){ afficher(FANT.raison,2); return; }
+  action({t:'poser',type:J.piece,x:r1(FANT.pos.x),y:Math.round(FANT.pos.y*100)/100,z:r1(FANT.pos.z),yaw:Math.round(FANT.yaw*100)/100,appui:FANT.appui?FANT.appui.b.id:0});
+}
+
+function majJoueur(dt){
+  const mort=monPV()<=0;
+  if(J.travail && !mort){
+    const w=J.travail;
+    const aide=BOTS.some(b=>Math.hypot(b.x-w.arbre.x,b.z-w.arbre.z)<3.4) || [...JOUEURS.values()].some(j=>j.pret&&Math.hypot(j.x-w.arbre.x,j.z-w.arbre.z)<3.4);
+    w.t+=dt*(aide?2:1); w.tic-=dt;
+    if(w.tic<=0){ w.tic=0.62; son('toc',w.arbre.x,w.arbre.z); }
+    if(K['KeyW']||K['KeyZ']||K['KeyS']||K['KeyQ']||K['KeyA']||K['KeyD']||!w.arbre.debout) J.travail=null;
+    else if(w.t>=R.dureeAbattage){ action({t:'abattre',i:w.arbre.id}); J.travail=null; }
+  }
+  const ch=maCharge();
+  const sp=mort?0:(J.accroupi?2.0:(K['ShiftLeft']?7.2:4.1))*(ch?(ch.k==='r'?0.6:0.45):1);
+  J.accroupi=!!K['KeyC']||!!K['ControlLeft'];
+  let fx=0,fz=0;
+  if(!J.travail){ if(K['KeyW']||K['KeyZ']) fz-=1; if(K['KeyS']) fz+=1; if(K['KeyQ']||K['KeyA']||K['ArrowLeft']) fx-=1; if(K['KeyD']||K['ArrowRight']) fx+=1; }
+  const l=Math.hypot(fx,fz)||1; fx/=l; fz/=l;
+  const nx=J.x+(fx*Math.cos(J.yaw)+fz*Math.sin(J.yaw))*sp*dt, nz=J.z+(-fx*Math.sin(J.yaw)+fz*Math.cos(J.yaw))*sp*dt;
+  if(!bloque(nx,J.z)) J.x=nx; if(!bloque(J.x,nz)) J.z=nz;
+  { const ax=J.x, az=J.z; J.x=Math.max(JEU.x-JEU.demi,Math.min(JEU.x+JEU.demi,J.x)); J.z=Math.max(JEU.z-JEU.demi,Math.min(JEU.z+JEU.demi,J.z));
+    if((ax!==J.x||az!==J.z) && msgT<=0) afficher('<span class="d">Trop loin du camp. On ne s\'éloigne pas seul.</span>',2); }
+  J.y=H(J.x,J.z); J.vit=Math.hypot(fx,fz)*sp;
+  const h=mort?0.5:(J.accroupi?1.05:1.72);
+  const choc=J.travail?Math.max(0,Math.sin(J.travail.t*10))*0.04:0;
+  cam.position.set(J.x,J.y+h-choc,J.z); cam.rotation.set(0,0,0); cam.rotateY(J.yaw); cam.rotateX(J.pitch);
+  lampe.position.copy(cam.position);
+  const dir=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion);
+  lampe.target.position.copy(cam.position.clone().add(dir.multiplyScalar(30))); lampe.intensity=J.lampe?55:0;
+  if(J.vit>0.5 && !J.accroupi && estHote()) bruitH(J.x,J.z, K['ShiftLeft']?0.9:0.3);
+}
+function majPresence(dt){
+  NET.presT-=dt;
+  if(NET.salle && NET.presT<=0){ NET.presT=0.05; const c=maCharge();
+    NET.salle.presence({x:r1(J.x),z:r1(J.z),yaw:Math.round(J.yaw*100)/100,acc:J.accroupi,lampe:J.lampe,ch:c?c.k:null,w:!!J.travail,nom:J.nom,pret:true}).catch(()=>{}); }
+}
+
+// =====================================================================
+//  RENDU : tout se redessine a partir de l'etat (meme code chez l'hote et chez les autres)
+// =====================================================================
+await chargerPersos(PERSOS_GLB);
+function nouveauPerso(type,num){ const p=creerPerso(type,num,brancherFog); scene.add(p); return p; }
+const matFeldgrau=brancherFog(new THREE.MeshStandardMaterial({color:0x3f4536,roughness:1,flatShading:true}));
+const matPeau=new THREE.MeshStandardMaterial({color:0x8d7560,roughness:1,flatShading:true});
+const matCivil=new THREE.MeshStandardMaterial({color:0x4a4334,roughness:1,flatShading:true});
+const COULEURS_J=[0x7a5a3a,0x3a5a7a,0x6a3a3a,0x4a6a3a,0x6a5a2a,0x5a3a6a];
+function bonhomme(mat,echarpe){
+  const g=new THREE.Group();
+  const t=new THREE.Mesh(new THREE.BoxGeometry(0.62,1.0,0.36),mat); t.position.y=1.28; g.add(t);
+  const h=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.34,0.34),matPeau); h.position.y=1.95; g.add(h);
+  const ja=new THREE.Mesh(new THREE.BoxGeometry(0.52,0.82,0.32),mat); ja.position.y=0.42; g.add(ja);
+  if(echarpe!==undefined){ const e=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.14,0.4),new THREE.MeshStandardMaterial({color:echarpe,roughness:1})); e.position.y=1.74; g.add(e); }
+  for(const s of [-1,1]){ const b=new THREE.Mesh(new THREE.BoxGeometry(0.17,0.8,0.2),mat); b.position.set(s*0.4,1.25,0); g.add(b); b.name='bras'+(s>0?'D':'G'); }
+  g.traverse(o=>{o.castShadow=true;}); scene.add(g); return g;
+}
+function balancer(m,phase,amp=0.5){ const sw=Math.sin(phase)*amp; const bg=m.getObjectByName('brasG'), bd=m.getObjectByName('brasD'); if(bg){bg.rotation.x=sw; bd.rotation.x=-sw;} }
+function placerPerso(m,x,z,ry,dt,etat){
+  const ox=m.position.x, oz=m.position.z;
+  const k=Math.min(1,dt*12); const saut=Math.hypot(x-ox,z-oz)>15;
+  m.position.set(saut?x:ox+(x-ox)*k,0,saut?z:oz+(z-oz)*k); m.position.y=H(m.position.x,m.position.z);
+  let d=ry-m.rotation.y; d=Math.atan2(Math.sin(d),Math.cos(d)); m.rotation.y+=d*Math.min(1,dt*10);
+  const v=Math.hypot(m.position.x-ox,m.position.z-oz)/Math.max(dt,1e-3);
+  if(!etat) etat=v>5?'course':(v>0.4?'marche':'repos');
+  if(etat==='porte_rondin'||etat==='porte_caisse'||etat==='accroupi'){} else if(etat==='auto') etat=v>5?'course':(v>0.4?'marche':'repos');
+  animer(m,etat,dt,v);
+}
+const V={ cont:[], enn:[], bots:[], joueurs:new Map(), bati:new Map(), rondins:new Map(), abattus:0, avion:null, mouchard:null, tas:[], feux:[0,0,0], msg:0, phase:'', tirs:[], pv:100 };
+function mCont(){ const g=new THREE.Group(); const b=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,1.9,8),new THREE.MeshStandardMaterial({color:0x5a5443,roughness:1,flatShading:true})); b.rotation.z=Math.PI/2; b.castShadow=true; g.add(b);
+  const p=new THREE.Mesh(new THREE.SphereGeometry(2.6,9,6,0,6.28,0,1.2),new THREE.MeshStandardMaterial({color:0xd8cfb4,roughness:1,side:THREE.DoubleSide})); p.position.y=2.6; g.add(p); g.userData.p=p; scene.add(g); return g; }
+function mAvion(gris){ const g=new THREE.Group(); const m=new THREE.MeshStandardMaterial({color:gris?0x6a6e66:0x14181f,roughness:1,flatShading:true});
+  const f=new THREE.Mesh(new THREE.BoxGeometry(gris?1.2:2.4,gris?1.1:2.2,gris?8:15),m); g.add(f); const w=new THREE.Mesh(new THREE.BoxGeometry(gris?14:26,gris?0.25:0.5,gris?1.8:3.2),m); w.position.y=0.6; g.add(w); scene.add(g); return g; }
+const TOMBENT=[];
+const matPend=new THREE.MeshBasicMaterial({color:0xe8b25c,transparent:true,opacity:0.5,depthWrite:false});
+function rendre(dt,t){
+  if(V.phase!==G.phase){
+    const avant=V.phase; V.phase=G.phase;
+    if(G.phase==='jour') ambiance('jour');
+    if(G.phase==='radio'){ ambiance('nuit'); if(avant){ J.x=CAMP.x+6; J.z=CAMP.z+6; } }
+    if(G.phase==='jour' && avant==='aube'){ J.x=CAMP.x+6+Math.random()*3; J.z=CAMP.z+8; J.lampe=false; }
+    if(G.phase==='bilan') montrerBilan(); else document.getElementById('bilan').style.display='none';
+    majEcrans();
+  }
+  const f=document.getElementById('fondu');
+  if(G.phase==='aube'){ const k=G.tPhase; f.style.opacity=k<1.6?Math.min(1,k/1.2):Math.max(0,1-(k-1.6)/1.2); if(k>1.5) ambiance('jour'); } else f.style.opacity=0;
+  if(G.msg.id!==V.msg && MSG[G.msg.code]){ V.msg=G.msg.id; afficher(MSG[G.msg.code](G.msg.a||[]), G.msg.dur||4.5); if(G.msg.code==='radio') son('radio'); }
+  FEUX.forEach((fe,i)=>{ const on=!!G.feux[i]; if(on && !V.feux[i]) son('pose',fe.x,fe.z,0.5); V.feux[i]=on; fe.fx.maj(dt,t+i,on,false); });
+  const jour=ambianceCourante==='jour';
+  FEU_CAMP.maj(dt,t,true,jour);
+  // conteneurs
+  while(V.cont.length<CONT.length) V.cont.push(mCont());
+  V.cont.forEach((m,i)=>{ const c=CONT[i]; m.visible=!!c && c.e!=='livre'; if(!m.visible) return;
+    if(c.p===NET.moi){ const d=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion); m.position.set(J.x+d.x*1.2,J.y+1.1,J.z+d.z*1.2); }
+    else m.position.set(c.x,c.y,c.z);
+    m.userData.p.visible=c.e!=='porte'; if(c.e==='air'){ m.rotation.y+=dt*0.4; m.userData.p.rotation.x=0; m.userData.p.position.set(0,2.6,0); }
+    if(c.e==='sol'){ m.userData.p.rotation.x=1.4; m.userData.p.position.set(1.6,-0.2,0.8); } });
+  // ennemis
+  while(V.enn.length<ENN.length){ const m=nouveauPerso('soldat',V.enn.length); const to=new THREE.SpotLight(0xffe2a8,0,34,0.34,0.6,1.5); scene.add(to); scene.add(to.target); m.userData.to=to; V.enn.push(m); V.tirs.push(0); }
+  V.enn.forEach((m,i)=>{ const e=ENN[i]; m.visible=!!e; m.userData.to.intensity=0; if(!e) return;
+    placerPerso(m,e.x,e.z,e.ry,dt,e.mort?'mort':(e.etat==='combat'&&e.tirs>0?'viser':(e.etat==='cherche'?'course':'auto')));
+    const to=m.userData.to; to.intensity=e.mort?0:(e.etat==='patrouille'?38:48); to.position.set(m.position.x,m.position.y+1.7,m.position.z); to.target.position.set(m.position.x+Math.sin(e.ry)*24,m.position.y+0.2,m.position.z+Math.cos(e.ry)*24);
+    if(e.tirs<V.tirs[i]) V.tirs[i]=e.tirs;
+    if(e.tirs>V.tirs[i]){ V.tirs[i]=e.tirs; son('tir',e.x,e.z,0.8); const l=new THREE.PointLight(0xffd9a0,60,22,2); l.position.set(e.x,m.position.y+1.6,e.z); scene.add(l); setTimeout(()=>scene.remove(l),70); } });
+  // camarades simules
+  while(V.bots.length<BOTS.length) V.bots.push(nouveauPerso('maquis',V.bots.length+1));
+  V.bots.forEach((m,i)=>{ const b=BOTS[i]; m.visible=!!b; if(!b) return;
+    const aide=J.travail && Math.hypot(b.x-J.travail.arbre.x,b.z-J.travail.arbre.z)<3.6 && !b.marche;
+    placerPerso(m,b.x,b.z,aide?Math.atan2(J.travail.arbre.x-b.x,J.travail.arbre.z-b.z):b.ry,dt,b.ch?(b.ch.k==='r'?'porte_rondin':'porte_caisse'):(aide?'abattre':'auto')); });
+  // les autres joueurs
+  for(const [p,j] of JOUEURS){ if(!j.pret) continue;
+    if(!V.joueurs.has(p)) V.joueurs.set(p,nouveauPerso('maquis',V.joueurs.size+3));
+    const m=V.joueurs.get(p); placerPerso(m,j.x,j.z,j.yaw+Math.PI,dt,(G.pv[p]??100)<=0?'mort':j.w?'abattre':j.ch==='r'?'porte_rondin':j.ch==='c'?'porte_caisse':j.acc?'accroupi':'auto'); }
+  // pieces baties
+  for(const b of BATI){
+    let m=V.bati.get(b.id);
+    if(!m){ m=new THREE.Mesh(PIECES[b.type].g, matPend); m.castShadow=true; m.receiveShadow=true; scene.add(m); V.bati.set(b.id,m); m.userData.pend=undefined; }
+    m.position.set(b.x,b.y,b.z); m.rotation.y=b.yaw;
+    if(m.userData.pend!==b.pend){ son('pose',b.x,b.z,b.pend?0.6:1.2); m.userData.pend=b.pend; m.material=b.pend?matPend:PIECES[b.type].mat(); }
+  }
+  // arbres abattus
+  while(V.abattus<ABATTUS.length){ const id=ABATTUS[V.abattus++]; const a=arbres[id]; if(!a||!a.debout) continue; a.debout=false;
+    const Z=new THREE.Matrix4().makeScale(0,0,0); for(const im of INST[a.v].meshes){ im.setMatrixAt(a.idx,Z); im.instanceMatrix.needsUpdate=true; }
+    const m=new THREE.Group(); for(const p of VARIANTES[a.v]){ const me=new THREE.Mesh(p.geo,p.mat); me.castShadow=true; m.add(me); } m.matrixAutoUpdate=false; scene.add(m);
+    const r=RONDINS.find(r=>Math.hypot(r.x-a.x,r.z-a.z)<4); const dir=r?r.dir:Math.random()*6.28;
+    TOMBENT.push({m,a,t:0,dir}); son('chute',a.x,a.z,1); if(J.travail&&J.travail.arbre===a) J.travail=null; }
+  for(let i=TOMBENT.length-1;i>=0;i--){ const c=TOMBENT[i]; c.t+=dt; const kk=Math.min(1,Math.pow(c.t/2.0,2.2));
+    const piv=new THREE.Matrix4().makeTranslation(c.a.x,c.a.y-0.4,c.a.z), inv=new THREE.Matrix4().makeTranslation(-c.a.x,-(c.a.y-0.4),-c.a.z);
+    const rot=new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(Math.cos(c.dir),0,-Math.sin(c.dir)), kk*1.52);
+    c.m.matrix.copy(piv).multiply(rot).multiply(inv).multiply(c.a.mat); if(c.t>2.6){ scene.remove(c.m); TOMBENT.splice(i,1); } }
+  // rondins au sol ou portes (ils apparaissent quand l'arbre a fini de tomber)
+  const vus=new Set();
+  for(const r of RONDINS){ vus.add(r.id); let m=V.rondins.get(r.id);
+    if(!m){ if(TOMBENT.some(c=>Math.hypot(c.a.x-r.x,c.a.z-r.z)<9)) continue; m=new THREE.Mesh(cyl(3.0,0.17),matRondin); m.castShadow=true; scene.add(m); V.rondins.set(r.id,m); }
+    if(r.p===NET.moi){ const d=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion); m.position.set(J.x+d.x*0.4,J.y+1.55,J.z+d.z*0.4); m.rotation.set(0,J.yaw+Math.PI/2,Math.PI/2); }
+    else if(r.p){ m.position.set(r.x,H(r.x,r.z)+1.55,r.z); m.rotation.set(0,0,Math.PI/2); }
+    else { m.position.set(r.x,H(r.x,r.z)+0.18,r.z); m.rotation.set(0,r.dir||0,Math.PI/2); } }
+  for(const [id,m] of V.rondins) if(!vus.has(id)){ scene.remove(m); V.rondins.delete(id); }
+  // le tas
+  const nt=Math.min(14,Math.max(0,G.stock.rondins));
+  while(V.tas.length<nt){ const i=V.tas.length; const c=new THREE.Mesh(cyl(3.0,0.17),matRondin); c.rotation.z=Math.PI/2;
+    c.position.set(TAS.x+(i%4-1.5)*0.38, H(TAS.x,TAS.z)+0.18+Math.floor(i/4)*0.32, TAS.z); c.castShadow=true; scene.add(c); V.tas.push(c); }
+  while(V.tas.length>nt) scene.remove(V.tas.pop());
+  // avions
+  if(G.avion){ if(!V.avion) V.avion=mAvion(false); V.avion.position.set(G.avion.x,86,G.avion.z); V.avion.rotation.y=Math.atan2(62,16)-Math.PI/2; moteur(true,G.avion.x,G.avion.z); }
+  else if(V.avion){ scene.remove(V.avion); V.avion=null; moteur(false); }
+  if(G.mt>=0){ if(!V.mouchard) V.mouchard=mAvion(true); const a=G.mt*0.22, x=CAMP.x+Math.cos(a)*160, z=CAMP.z+Math.sin(a)*160;
+    V.mouchard.position.set(x,H(CAMP.x,CAMP.z)+190,z); V.mouchard.rotation.y=-a; moteur(true,x,z); }
+  else if(V.mouchard){ scene.remove(V.mouchard); V.mouchard=null; if(!G.avion) moteur(false); }
+  const pv=monPV(); if(pv<V.pv) flash('#c4442e',.5,220); V.pv=pv;
+}
+function retirerAvatar(p){ const m=V.joueurs.get(p); if(m){ scene.remove(m); V.joueurs.delete(p); } }
+
+// ============ ambiance : herbe, brume, post-traitement ============
+const ZONE={x0:JEU.x-JEU.demi-40,x1:JEU.x+JEU.demi+40,z0:JEU.z-JEU.demi-40,z1:JEU.z+JEU.demi+40};
+herbe(scene,H,(x,z)=>{ const f=foret(x,z); let dc=1e9; for(const p of CHEMINS) dc=Math.min(dc,distPoly(x,z,p)); return Math.max(0,(1-f*1.6))*(dc<1.6?0.15:1); },ZONE,80000,FOG);
+fleurs(scene,H,(x,z)=>Math.max(0,1-foret(x,z)*2.2)*0.5,ZONE,14000,FOG);
+pieds(scene,H,arbres.map(a=>[a.x,a.z,a.r*3.2]));
+const BRUME=brume(scene,H,ZONE);
+const POST=postprod(renderer,scene,cam);
+// a la premiere personne : le fusil la nuit, la hache quand on abat
+scene.add(cam);
+const VUE=new THREE.Group(); cam.add(VUE); cam.add(ECLAIR);
+const vueFusil=creerPerso('maquis',0,brancherFog).userData.os.fusil.clone(true); vueFusil.visible=true; vueFusil.position.set(0.2,-0.27,-0.3); vueFusil.rotation.set(0.04,Math.PI+0.06,0.05); vueFusil.scale.setScalar(0.75); VUE.add(vueFusil);
+const vueHache=creerPerso('maquis',0,brancherFog).userData.os.hache.clone(true); vueHache.position.set(0.3,-0.3,-0.45); vueHache.rotation.set(0.2,0,0.3); VUE.add(vueHache);
+VUE.traverse(o=>{ if(o.isMesh){ o.castShadow=false; o.material=o.material.clone(); o.material.fog=false; } });
+function majVue(dt,t){
+  const ch=maCharge(), mort=monPV()<=0;
+  vueHache.visible=!mort && !ch && !J.construire && (!!J.travail || (G.phase==='jour' && !!arbreVise()));
+  vueFusil.visible=!mort && !ch && !J.construire && !vueHache.visible && G.phase!=='jour';
+  const pas=J.vit>0.5?Math.sin(t*(K['ShiftLeft']?12:8))*0.012:0;
+  VUE.position.set(0,pas,0);
+  if(J.travail){ const a=(J.travail.t*1.6)%1; vueHache.rotation.x=0.2-(a<0.55?a/0.55:1-(a-0.55)/0.45)*1.4; } else vueHache.rotation.x=0.2;
+  if(J.recharge>0){ J.recharge-=dt; if(J.recharge<=0){ const n=Math.min(CHARGEUR-J.balles,J.reserve); J.balles+=n; J.reserve-=n; } }
+  J.recul=Math.max(0,J.recul-dt*7);
+  vueFusil.position.set(0.2,-0.27-(J.recharge>0?0.12:0),-0.3+J.recul*0.06); vueFusil.rotation.x=0.04+J.recul*0.12+(J.recharge>0?0.5:0);
+  majImpacts(dt);
+}
+
+// ============ HUD, bilan ============
+const tl=document.getElementById('tl'), tr=document.getElementById('tr'), obj=document.getElementById('obj'), act=document.getElementById('act'), bar=document.querySelector('#bar i');
+function heure(){ if(G.phase==='jour'||G.phase==='aube'){ const h=6+14*(G.tJour/R.dureeJour); return `${Math.floor(h)} h ${String(Math.floor((h%1)*60)).padStart(2,'0')}`; } return G.phase==='radio'?'21 h 15':'nuit'; }
+function majHud(dt){
+  const e=document.getElementById('msg'); if(msgT>0){ msgT-=dt; if(msgT<=0) e.style.opacity=0; }
+  const al=Math.round(G.alerte), pl=places(), nj=joueursActifs().length;
+  tl.innerHTML=`<div>Camp &middot; jour ${G.nuit} &middot; <span class="d">${heure()}</span></div>`+
+    `<div>Bouches <span class="${G.bouches>pl?'k':''}">${G.bouches}</span> <span class="d">/ ${pl} à l'abri</span></div>`+
+    `<div>Vivres <span class="${G.vivres<2?'k':''}">${G.vivres.toFixed(1)} jours</span></div>`+
+    `<div>Alerte <span class="${al>55?'k':'d'}">${al}%</span></div>`+
+    `<div class="d">Rondins ${G.stock.rondins} &middot; toiles ${G.stock.toiles} &middot; cordes ${G.stock.cordes} &middot; cartouches ${G.stock.munitions}</div>`+
+    `<div class="d">${NET.mode==='reseau'?`${nj} joueur${nj>1?'s':''}${estHote()?' &middot; tu héberges':''}`:'seul'}${BOTS.length?` &middot; ${BOTS.length} camarade${BOTS.length>1?'s':''}`:''}</div>`;
+  const ch=maCharge();
+  tr.innerHTML=J.construire? PIECES.map((p,i)=>`<div class="${i===J.piece?'k':'d'}">${i+1}. ${p.nom} <span class="d">${Object.entries(p.cout).map(([k,v])=>v+' '+k.replace(/s$/,'')+(v>1?'s':'')).join(', ')}${p.lourd?' &middot; à deux':''}</span></div>`).join('') :
+    `<div>Fusil &middot; <span class="${J.balles?'':'k'}">${J.recharge>0?'recharge…':J.balles+' / '+CHARGEUR}</span> <span class="d">&middot; ${J.reserve} en réserve</span></div><div class="d">${ch?(ch.k==='r'?'un rondin sur l\'épaule':'conteneur sur le dos'):(J.accroupi?'accroupi':'')}</div><div class="d">${J.lampe?'lampe allumée':''}</div>`;
+  let o='';
+  if(G.phase==='radio') o='Écouter la radio de 21 h 15, devant la cabane';
+  else if(G.phase==='balisage') o=`Allumer les trois feux de balisage &middot; <span class="k">${G.feux.reduce((s,v)=>s+v,0)}/3</span>`;
+  else if(G.phase==='attente') o=`Tenir le terrain jusqu'au passage &middot; <span class="k">${Math.max(0,Math.ceil(G.tAvion))}s</span>`;
+  else if(G.phase==='ramassage') o=`Rentrer les conteneurs au camp &middot; <span class="k">${G.livres}/3</span>`;
+  else if(G.phase==='jour') o=`Bâtir des abris sous les arbres &middot; <span class="k">${abris()}</span> abri${abris()>1?'s':''} &middot; <span class="d">B pour construire</span>`;
+  obj.innerHTML=o; obj.style.opacity=o?1:0;
+  bar.style.width=Math.max(0,monPV())+'%';
+  let a2='';
+  if(monPV()<=0) a2='<span class="d">Blessé. Les autres doivent finir sans toi.</span>';
+  else if(J.construire) a2=FANT.ok?`<span class="k">clic</span> poser ${PIECES[J.piece].nom.toLowerCase()}`:`<span class="d">${FANT.raison}</span>`;
+  else if(J.travail) a2=`Abattre &middot; <span class="k">${Math.round(J.travail.t/R.dureeAbattage*100)}%</span>`;
+  else if(!ch){
+    if(G.phase==='radio' && pres(RADIO,3)) a2='<span class="k">E</span> allumer le poste';
+    if(G.phase==='jour' && pres(FOYER,3)) a2='<span class="k">E</span> finir la journée';
+    if(pres(CAISSE,2.6)) a2='<span class="k">E</span> prendre des cartouches <span class="d">('+G.stock.munitions+' dans la caisse)</span>';
+    for(const f of FEUX) if(G.phase==='balisage' && !G.feux[f.i] && pres(f,3.2)) a2='<span class="k">E</span> allumer le feu';
+    for(const c of CONT) if(c.e==='sol'&&pres(c,3.2)) a2='<span class="k">E</span> charger le conteneur';
+    for(const r of RONDINS) if(!r.p&&pres(r,2.4)) a2='<span class="k">E</span> prendre le rondin';
+    if(!a2 && G.phase==='jour' && arbreVise()) a2='<span class="k">E</span> abattre <span class="d">(ça s\'entend)</span>';
+  } else if(ch.k==='r') a2=pres(TAS,4)?'<span class="k">E</span> jeter au tas':'<span class="k">E</span> poser';
+  else a2=pres(CAMP,CAMP.r*0.75)?'<span class="k">E</span> déposer au camp':'<span class="k">E</span> poser';
+  act.innerHTML=a2; act.style.opacity=a2?1:0;
+}
+function montrerBilan(){
+  if(document.pointerLockElement) document.exitPointerLock(); moteur(false);
+  const ab=abris(), pl=places(), dehors=Math.max(0,G.bouches-pl), patrouilles=3+Math.floor(G.alerte*0.7/25);
+  const e=document.getElementById('bilan'); e.style.display='flex';
+  e.querySelector('.in').innerHTML = G.fin==='mort' ?
+    `<h1>Personne n'est rentré du pré</h1><h2>Nuit ${G.nuit}</h2><p>Le camp attendra d'autres porteurs.</p><div class="go" id="rejouer">Recommencer</div>` :
+    `<h1>Fin de la journée ${G.nuit}</h1><h2>Vercors &mdash; juin 1944</h2>
+     <p><span class="k">${ab}</span> abri${ab>1?'s':''} bâti${ab>1?'s':''}. <span class="k">${pl}</span> places pour <span class="k">${G.bouches}</span> bouches${dehors?` : <span class="k">${dehors}</span> dorment dehors`:''}.</p>
+     <p>Vivres : ${G.vivres.toFixed(1)} jours. Rondins au tas : ${G.stock.rondins}. Toiles : ${G.stock.toiles}.</p>
+     <p>${G.vuDuCiel?`Le mouchard a vu ${G.vuDuCiel} chose${G.vuDuCiel>1?'s':''}. `:''}Alerte ${Math.round(G.alerte)} %. <span class="d">Cette nuit, au moins ${patrouilles} hommes en patrouille sur la route.</span></p>
+     <div class="go" id="rejouer">Nuit suivante</div>`;
+  document.getElementById('rejouer').onclick=()=>{ if(G.fin==='mort') location.reload(); else { action({t:'suite'}); dom.requestPointerLock(); } };
+}
+
+// ============ boucle ============
+const clock=new THREE.Clock();
+let t=0;
+function boucle(){
+  requestAnimationFrame(boucle);
+  const dt=Math.min(0.05, clock.getDelta()); t+=dt;
+  if(lock && G.phase!=='bilan'){ majJoueur(dt); majFantome(); }
+  if(pret) majPresence(dt);
+  if(estHote() && pret){
+    simuler(dt);
+    NET.etatT-=dt; NET.renvoiT-=dt;
+    if(NET.salle && NET.etatT<=0){ NET.etatT=0.2; emettreEtat(); }
+    if(NET.salle && NET.renvoiT<=0){ NET.renvoiT=4; emettreBati(); emettreAbattus(); }
+  }
+  rendre(dt,t);
+  const jour=ambianceCourante==='jour';
+  const ad=jour? new THREE.Vector3(-320,175,-210) : new THREE.Vector3(-300,420,260);
+  astre.position.set(J.x+ad.x, ad.y, J.z+ad.z); astre.target.position.set(J.x,0,J.z); astre.target.updateMatrixWorld();
+  FOG.uSunDir.value.copy(ad).normalize(); FOG.uCamPos.value.copy(cam.position);
+  TEMPS.value=t; BRUME.uCam.value.copy(cam.position);
+  const cible=G.phase==='aube'?0.9:(jour?Math.max(0,0.7-G.tJour/60):0.75); BRUME.uOpacite.value+=(cible-BRUME.uOpacite.value)*Math.min(1,dt*0.5);
+  CIEL.soleil.value.copy(ad).normalize(); CIEL.lune.value.copy(ad).normalize();
+  POST.bloom.strength=jour?0.25:0.7;
+  majVue(dt,t);
+  majHud(dt);
+  POST.comp.render(dt);
+}
+ambiance('nuit');
+J.y=H(J.x,J.z); cam.position.set(J.x,J.y+1.72,J.z); cam.rotation.set(0,0,0); cam.rotateY(J.yaw); cam.rotateX(J.pitch);
+afficher('21 h 15. <span class="d">Le poste est devant la cabane. On écoute les messages personnels.</span>',6);
+boucle();
+
+// ---- acces de test (Playwright) : pas utilise par le jeu ----
+window.MAQUIS={G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,renderer,scene,
+  aller:(x,z,yaw=0,pitch=-0.05)=>{J.x=x;J.z=z;J.yaw=yaw;J.pitch=pitch; NET.presT=0; majPresence(0);},
+  verrou:()=>{ lock=true; pret=true; document.getElementById('start').style.display='none'; },
+  entrer:(nom,code)=>{ pret=true; lock=true; J.nom=nom; document.getElementById('start').style.display='none'; return brancherReseau(code); },
+  force:(ph)=>{ if(ph==='jour'){ G.phase='aube'; G.tPhase=2.95; } },
+  V, animer, placerPerso,
+  dessiner:()=>{ majJoueur(0.016); majFantome(); rendre(0.016,0); majVue(0.016,0); majHud(0.016); POST.comp.render(0.016); },
+  FANT, action, CAMP, TAS, FOYER, RADIO, DZ, FEUX, arbresPres, arbres, poserPiece, basculer:basculerConstruction, majFantome, places, abris, exposees, estHote };
