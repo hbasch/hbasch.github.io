@@ -333,3 +333,6 @@ a:hover { color: var(--accent); }
 .jouable span { font-size: 10px; color: #7fe07f; }
 .jouable-ligne { margin: 14px 0 0; font-size: 15px; color: var(--doux); }
 .jouable-ligne span { color: #2f9e44; font-size: 12px; margin-right: 4px; }
+.laureat { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: .01em; }
+.laureat::before { content: "★"; font-size: 12px; }
+.projet-titre + .laureat { margin-top: 18px; }
