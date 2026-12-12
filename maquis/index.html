@@ -9,14 +9,14 @@
  .pan{position:absolute;padding:6px 10px;font-size:13px;line-height:1.5;text-shadow:0 0 8px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.9)}
  #tl{top:0;left:0;padding:12px 40px 16px 14px;font-size:12px;line-height:1.45;background:radial-gradient(ellipse at 0 0,rgba(9,12,16,.7),rgba(9,12,16,0) 72%)}
  #tr{top:0;right:0;padding:12px 14px 16px 40px;text-align:right;font-size:12px;background:radial-gradient(ellipse at 100% 0,rgba(9,12,16,.7),rgba(9,12,16,0) 72%)}
- #obj{bottom:44px;left:50%;transform:translateX(-50%);text-align:center;font-size:13px;letter-spacing:.2px;white-space:nowrap;background:rgba(9,12,16,.42);border-radius:3px}
- #msg{bottom:150px;left:50%;transform:translateX(-50%);text-align:center;font-size:14px;width:min(540px,82vw);box-sizing:border-box;opacity:0;transition:opacity .6s;padding:11px 18px;background:rgba(9,12,16,.58);border-radius:3px;backdrop-filter:blur(4px)}
+ #obj{bottom:122px;left:50%;transform:translateX(-50%);text-align:center;font-size:13px;letter-spacing:.2px;white-space:nowrap;background:rgba(9,12,16,.42);border-radius:3px}
+ #msg{bottom:176px;left:50%;transform:translateX(-50%);text-align:center;font-size:14px;width:min(540px,82vw);box-sizing:border-box;opacity:0;transition:opacity .6s;padding:11px 18px;background:rgba(9,12,16,.58);border-radius:3px;backdrop-filter:blur(4px)}
  #act{top:calc(50% + 26px);left:50%;transform:translateX(-50%);font-size:13px;opacity:0;transition:opacity .15s;white-space:nowrap;background:rgba(9,12,16,.42);border-radius:3px}
  .k{color:#e8b25c;font-weight:600}
  .d{color:#8d9aa6}
  #cross{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px;background:#e8dcc8;opacity:.55;border-radius:50%;transition:all .08s}
  #cross.touche{width:9px;height:9px;margin:-4.5px;background:#e8584a;opacity:.9}
- #bar{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:220px;height:2px;background:rgba(255,255,255,.12)}
+ #bar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:220px;height:2px;background:rgba(255,255,255,.12)}
  #bar i{display:block;height:100%;width:0;background:#e8b25c}
  #start{position:fixed;inset:0;z-index:9;background:#0b0f14;display:flex;align-items:center;justify-content:center}
  #start .in{max-width:560px;padding:0 28px}
@@ -34,6 +34,35 @@
  #carte{position:fixed;inset:0;z-index:7;display:none;align-items:center;justify-content:center;background:rgba(8,10,12,.55);pointer-events:none}
  #carte .papier{padding:14px;background:#efe6cf;box-shadow:0 10px 40px rgba(0,0,0,.6);transform:rotate(-1.2deg)}
  #carte canvas{display:block;width:min(78vh,620px);height:min(78vh,620px)}
+ #plein{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;text-align:center;background:rgba(6,8,10,.88);color:#e8dcc8;font-size:18px;line-height:1.7;padding:30px}
+ #bench{position:fixed;left:14px;top:120px;z-index:9;display:none;padding:8px 12px;background:rgba(9,12,16,.82);border:1px solid rgba(232,178,92,.35);border-radius:4px;font:11px/1.6 ui-monospace,Consolas,monospace;color:#c9d2da;pointer-events:none}
+ #touches{position:fixed;right:14px;bottom:14px;z-index:8;display:none;flex-direction:column;align-items:flex-end;text-align:right;gap:6px;pointer-events:none;font:11px/1.4 ui-monospace,Consolas,monospace;color:#c9d2da}
+ #touches .tete{color:#e8b25c;letter-spacing:1px;text-transform:uppercase;font-size:10px}
+ #touches .rang{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:320px}
+ #touches kbd{min-width:22px;padding:2px 7px;text-align:center;border:1px solid rgba(232,220,200,.28);border-bottom-width:2px;border-radius:3px;background:rgba(9,12,16,.7);color:#8d9aa6;font:inherit}
+ #touches kbd.on{color:#0b0f14;background:#e8b25c;border-color:#e8b25c}
+ #touches .der{color:#8d9aa6;min-height:15px}
+ #touches .perf{color:#6f7d88}
+ #barre{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;gap:7px;align-items:flex-end}
+ #barre .case{position:relative;width:58px;height:58px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#a9b2ba;background:rgba(9,12,16,.55);border:1px solid rgba(232,220,200,.2);border-radius:4px;backdrop-filter:blur(3px);transition:transform .12s,border-color .12s,color .12s}
+ #barre .case.sel{color:#e8b25c;border-color:#e8b25c;transform:translateY(-6px);background:rgba(20,16,10,.7)}
+ #barre .case.vide{opacity:.4}
+ #barre .n{position:absolute;top:3px;left:6px;font-size:10px;color:#8d9aa6}
+ #barre .case.sel .n{color:#e8b25c}
+ #barre .l{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.4px;white-space:nowrap;color:#e8dcc8;text-shadow:0 1px 3px #000;opacity:0}
+ #barre .case.sel .l{opacity:1}
+ #barre .b{position:absolute;bottom:3px;right:5px;font-size:10px;color:#e8dcc8}
+ #barre .b.k{color:#e8584a}
+ #barre .cout{position:absolute;top:3px;right:5px;font-size:9px;color:#8d9aa6}
+ #carnet{position:fixed;inset:0;z-index:7;display:none;align-items:center;justify-content:center;background:rgba(8,10,12,.62);pointer-events:none}
+ #carnet .feuille{display:flex;gap:34px;padding:26px 34px;max-width:min(960px,92vw);background:rgba(18,16,12,.96);border:1px solid rgba(232,178,92,.28);border-radius:4px;box-shadow:0 14px 50px rgba(0,0,0,.6);font-size:12.5px;line-height:1.7}
+ #carnet h3{margin:0 0 8px;font-size:11px;font-weight:500;letter-spacing:2.2px;text-transform:uppercase;color:#e8b25c}
+ #carnet .col{min-width:190px}
+ #carnet .lig{display:flex;gap:8px;align-items:baseline}
+ #carnet .lig .t{display:inline-block;min-width:20px;text-align:center;border:1px solid rgba(232,220,200,.28);border-radius:3px;font-size:10px;color:#8d9aa6;padding:0 4px}
+ #carnet .fait{color:#7d8a78;text-decoration:line-through}
+ #carnet .manque{color:#c0584a}
+ #carnet .pied{margin-top:10px;font-size:11px;color:#8d9aa6}
  #fondu{position:fixed;inset:0;background:#0b0f14;opacity:0;pointer-events:none;z-index:6}
  #bilan{position:fixed;inset:0;z-index:10;background:rgba(11,15,20,.92);display:none;align-items:center;justify-content:center}
  #bilan .in{max-width:560px;padding:0 28px}
@@ -45,16 +74,17 @@
  <p>La nuit, on allume le balisage (trois lampes rouges et une blanche, en L), on envoie la lettre à la lampe quand l'avion passe, et on rentre ce qui tombe du ciel. Le jour, on abat, on porte et on bâtit avec. Tout ce qui sert au camp le fait aussi repérer : les lampes, les coups de hache, une toile au milieu du pré.</p>
  <p class="d">Seul, deux camarades t'accompagnent. À plusieurs, entrez le même nom de camp : chaque joueur prend la place d'un camarade.</p>
  <div class="champs"><label>Ton nom <input id="nom" maxlength="24" placeholder="Maquisard"></label><label>Nom du camp <input id="code" maxlength="24" value="darbounouse"></label></div>
- <p class="d">ZQSD ou WASD &middot; souris &middot; Maj courir &middot; C s'accroupir &middot; E ou clic agir &middot; X prendre ou ranger le fusil &middot; clic tirer &middot; R recharger &middot; F lampe &middot; M carte<br>B construire &middot; 1 à 6 la pièce &middot; G charge de plastic &middot; H fil à boîtes &middot; R tourner &middot; clic poser</p>
+ <p class="d">ZQSD ou WASD &middot; souris &middot; Maj courir &middot; Espace sauter &middot; C s'accroupir &middot; E ou clic agir &middot; clic droit viser<br>1 à 5 ou molette : mains, fusil, hache, torche, carte &middot; 6 ou B construire (1 à 6 la pièce, R tourner) &middot; X fusil &middot; R recharger &middot; F lampe &middot; G charge &middot; H fil à boîtes &middot; Tab carnet &middot; F3 touches</p>
+ <div class="champs"><label>Sensibilité de la souris <input id="sens" type="range" min="0.4" max="2.5" step="0.05" value="1" style="width:170px"></label></div>
  <button class="go" id="go">Entrer dans le camp</button>
 <p class="d" style="font-size:12px">Le 13 novembre 1943, la BBC diffusa « Nous irons visiter Marrakech » : quatre avions venus d'Alger larguèrent soixante conteneurs sur le terrain de Darbounouze. Les messages de la radio sont authentiques.</p>
 </div></div>
 <div id="hud">
  <div class="pan" id="tl"></div><div class="pan" id="tr"></div>
- <div class="pan" id="obj"></div><div class="pan" id="msg"></div><div class="pan" id="act"></div>
+ <div id="barre"></div><div class="pan" id="obj"></div><div class="pan" id="msg"></div><div class="pan" id="act"></div>
  <div id="boussole"></div><div id="cross"></div><div id="bar"><i></i></div><div id="vig"></div><div id="flash"></div>
 </div>
-<div id="fondu"></div><div id="carte"><div class="papier"><canvas id="carteCv" width="620" height="620"></canvas></div></div><div id="bilan"><div class="in"></div></div>
+<div id="plein"><div>Salle pleine<br><span style="font-size:13px;opacity:.7">8 joueurs au maximum. Tu regardes la partie ; tu pourras jouer quand quelqu'un part.</span></div></div><div id="bench"></div><div id="touches"><div class="tete">debug touches &middot; F3 pour masquer</div><div class="rang" id="tcEnfonce"></div><div class="der" id="tcDer"></div><div class="perf" id="tcPerf"></div></div><div id="carnet"><div class="feuille" id="carnetIn"></div></div><div id="fondu"></div><div id="bilan"><div class="in"></div></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
 <script type="module" src="./jeu.js"></script>
 </body></html>

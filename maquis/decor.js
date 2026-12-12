@@ -204,6 +204,31 @@ export function feu(scene,pos,taille=1,fumeeJour=false){
     } };
 }
 
+// ---- flamme de torche : une goutte de feu qui vacille au bout du baton, quelques etincelles, une lumiere ----
+const TEX_GOUTTE=(()=>{ const c=document.createElement('canvas'); c.width=64; c.height=128; const x=c.getContext('2d'); x.filter='blur(3.5px)';
+  const g=x.createLinearGradient(0,6,0,122); g.addColorStop(0,'rgba(255,255,255,0.0)'); g.addColorStop(0.35,'rgba(255,255,255,0.7)'); g.addColorStop(1,'rgba(255,255,255,1)');
+  x.fillStyle=g; x.beginPath(); x.moveTo(32,5); x.bezierCurveTo(40,34,58,62,52,92); x.bezierCurveTo(48,114,38,122,32,122); x.bezierCurveTo(26,122,16,114,12,92); x.bezierCurveTo(6,62,24,34,32,5); x.fill();
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
+export function flammeTorche(parent,taille=1){
+  const g=new THREE.Group(); parent.add(g);
+  const H0=0.30*taille, W0=0.15*taille;
+  const couches=[[0xff4a0a,1.0,1.0,0.0],[0xff9a2a,0.72,0.78,0.012],[0xfff1b0,0.44,0.52,0.02]].map(([col,w,h,dy])=>{
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_GOUTTE,color:col,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false}));
+    sp.center.set(0.5,0.1); g.add(sp); return {sp,w,h,dy}; });
+  const NB=10, bp=new Float32Array(NB*3), bv=[]; for(let i=0;i<NB;i++) bv.push({t:Math.random(),x:0,z:0});
+  const bg=new THREE.BufferGeometry(); bg.setAttribute('position',new THREE.BufferAttribute(bp,3));
+  const etin=new THREE.Points(bg,new THREE.PointsMaterial({fog:false,map:TEX_POINT,color:0xffb060,size:0.012*taille+0.004,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false})); etin.frustumCulled=false; g.add(etin);
+  const lum=new THREE.PointLight(0xff9040,0,24,1.8); lum.position.y=0.12*taille; g.add(lum);
+  return { g, lum, maj(dt,t,on){
+    g.visible=on; if(!on) return;
+    couches.forEach(({sp,w,h,dy},i)=>{ const f=1+Math.sin(t*17+i*2.1)*0.07+Math.sin(t*31+i)*0.04, hh=1+Math.sin(t*13.7+i*1.7)*0.13+Math.sin(t*27.3+i)*0.06;
+      sp.scale.set(W0*w*f,H0*h*hh,1); sp.position.set(Math.sin(t*9+i*1.3)*0.012*taille,dy*taille,0); });
+    for(let i=0;i<NB;i++){ const b=bv[i]; b.t+=dt*0.9; if(b.t>1){ b.t=0; b.x=(Math.random()-0.5)*0.05; b.z=(Math.random()-0.5)*0.05; }
+      bp[i*3]=(b.x+Math.sin(t*4+i)*0.02*b.t)*taille; bp[i*3+1]=(0.12+b.t*0.32)*taille; bp[i*3+2]=b.z*taille; }
+    bg.attributes.position.needsUpdate=true;
+  } };
+}
+
 // ---- empreintes dans la neige : instances multipliees sur le sol, que la neige qui tombe recouvre peu a peu ----
 export function empreintes(scene,H,vie=240,surChemin=()=>false){
   const N=2200, c=document.createElement('canvas'); c.width=32; c.height=64; const x=c.getContext('2d');
