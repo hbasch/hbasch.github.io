@@ -379,6 +379,7 @@ function son(type, x, z, vol=1){
       const t0=t+k*0.07+Math.random()*0.05; e.gain.setValueAtTime(0.0001,t0); e.gain.exponentialRampToValueAtTime(0.06*Math.max(att,0.35),t0+0.005); e.gain.exponentialRampToValueAtTime(0.0001,t0+0.18); o.start(t0); o.stop(t0+0.2); } return; }
   else if(type==='sifflet'){ const o=a.createOscillator(), o2=a.createOscillator(), e=a.createGain(); o.type='sine'; o2.type='sine'; o.frequency.setValueAtTime(2350,t); o.frequency.linearRampToValueAtTime(2750,t+0.18); o.frequency.linearRampToValueAtTime(2250,t+0.55); o2.frequency.value=40; const m=a.createGain(); m.gain.value=90; o2.connect(m); m.connect(o.frequency); o.connect(e); e.connect(a.destination);
     e.gain.setValueAtTime(0.0001,t); e.gain.exponentialRampToValueAtTime(0.32*att,t+0.03); e.gain.exponentialRampToValueAtTime(0.0001,t+0.6); o.start(t); o2.start(t); o.stop(t+0.62); o2.stop(t+0.62); return; }
+  else if(type==='pas'){ src.buffer=bruitBlanc(0.12); f.type='bandpass'; f.frequency.value=1300+Math.random()*700; f.Q.value=0.8; g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.3*att,t+0.015); g.gain.exponentialRampToValueAtTime(0.001,t+0.12); }
   else if(type==='clic'){ src.buffer=bruitBlanc(0.04); f.type='highpass'; f.frequency.value=2500; g.gain.setValueAtTime(0.5*att,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.04); }
   src.start(t);
 }
@@ -924,21 +925,26 @@ let lock=false, pret=false;
 function maCharge(){ const c=CONT.findIndex(c=>c.e==='porte'&&(c.p===NET.moi||c.p2===NET.moi)); if(c>=0) return {k:'c',i:c}; const r=RONDINS.find(r=>r.p===NET.moi); return r?{k:'r',i:r.id}:null; }
 function monPV(){ return G.pv[NET.moi]??100; }
 let BRIEF=false;
+{ const c=document.getElementById('code'); let v=null; const m=location.search.match(/[?&]camp=([^&]+)/);
+  if(m){ try{ v=decodeURIComponent(m[1]).slice(0,24); }catch(e){} const ai=document.getElementById('campAide'); if(ai) ai.textContent='Camp donné par le lien : les amis qui entrent ce nom jouent avec toi.'; }
+  else { try{ v=localStorage.getItem('maquis_camp'); }catch(e){} }
+  if(!v){ const a='abcdefghjkmnpqrstuvwxyz23456789'; v='camp-'; for(let i=0;i<4;i++) v+=a[Math.floor(Math.random()*a.length)]; }
+  if(c) c.value=v; }
 document.getElementById('go').onclick=(ev)=>{
   ev.stopPropagation(); audio();
   if(!pret){ pret=true; J.nom=(document.getElementById('nom').value||'Maquisard').slice(0,24);
-    brancherReseau((document.getElementById('code').value||'camp').slice(0,24));
+    { const cd=(document.getElementById('code').value||'camp').slice(0,24); try{ localStorage.setItem('maquis_camp',cd); }catch(e){} brancherReseau(cd); }
     if(/[?&]bench/.test(location.search)) setTimeout(lancerBench,1500);
     if(G.phase==='radio' && G.nuit===1 && !/[?&](bench|nobrief)/.test(location.search)){ BRIEF=true; majEcrans(); return; } }   // premiere entree : on explique la nuit avant de jouer
   dom.requestPointerLock();
 };
-document.getElementById('brGo').onclick=(ev)=>{ ev.stopPropagation(); audio(); BRIEF=false; dom.requestPointerLock(); majEcrans(); };
-document.addEventListener('pointerlockchange',()=>{ lock=document.pointerLockElement===dom; majEcrans(); });
+document.getElementById('brGo').onclick=(ev)=>{ ev.stopPropagation(); audio(); BRIEF=false; if(!/[?&]nointro/.test(location.search)) debutIntro(); dom.requestPointerLock(); majEcrans(); };
+document.addEventListener('pointerlockchange',()=>{ lock=document.pointerLockElement===dom; if(!lock&&CINE.intro) finIntro(); majEcrans(); });
 function majEcrans(){ document.getElementById('start').style.display=(lock||G.phase==='bilan'||BRIEF)?'none':'flex'; document.getElementById('briefing').style.display=(BRIEF&&!lock&&G.phase!=='bilan')?'flex':'none'; document.getElementById('go').textContent=pret?'Reprendre':'Entrer dans le camp'; }
 addEventListener('mousemove',e=>{ if(!lock)return; const k=0.0022*SENS*(J.vise?0.55:1), mx=Math.max(-250,Math.min(250,e.movementX)), my=Math.max(-250,Math.min(250,e.movementY)); J.yaw-=mx*k; J.pitch=Math.max(-1.3,Math.min(1.3,J.pitch-my*k)); });
 const K={};
 // ---- debug : les touches enfoncees, affichees en bas a gauche (F3 pour masquer ou montrer) ----
-const DBG={on:true, der:'', t:0};
+const DBG={on:/[?&]debug/.test(location.search), der:'', t:0};       // panneau des touches : F3 pour l'afficher
 const NOM_TOUCHE={Space:'Espace',ShiftLeft:'Maj',ShiftRight:'Maj',ControlLeft:'Ctrl',ControlRight:'Ctrl',AltLeft:'Alt',Tab:'Tab',Escape:'Échap',Enter:'Entrée',Backquote:'²',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Backspace:'Retour'};
 const nomTouche=c=>NOM_TOUCHE[c]||c.replace(/^Key/,'').replace(/^Digit/,'').replace(/^Numpad/,'Pav ');
 function majTouches(){
@@ -949,12 +955,18 @@ function majTouches(){
   const d=document.getElementById('tcDer'); const txt=DBG.der?`dernière : ${DBG.der}`:''; if(d.dataset.h!==txt){ d.dataset.h=txt; d.textContent=txt; }
   const pf=document.getElementById('tcPerf'); const t2=`${Math.round(PERF.fps)} fps · rés ${RES.r.toFixed(2)} · ${PERF.calls} appels · ${(PERF.tris/1e6).toFixed(2)} M tri`; if(pf.dataset.h!==t2){ pf.dataset.h=t2; pf.textContent=t2; }
 }
-addEventListener('keydown',e=>{ if(e.code==='F3'){ e.preventDefault(); DBG.on=!DBG.on; return; }
+let KB='azerty';
+const touchesMarche=()=>KB==='azerty'?'<kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd>':'<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>';
+function majKB(k){ if(k===KB) return; KB=k; const el=document.getElementById('kbMove'); if(el) el.innerHTML=touchesMarche(); }
+try{ navigator.keyboard&&navigator.keyboard.getLayoutMap&&navigator.keyboard.getLayoutMap().then(m=>majKB(m.get('KeyW')==='z'?'azerty':'qwerty')).catch(()=>{}); }catch(e){}
+addEventListener('keydown',e=>{ if(e.code==='KeyW'&&(e.key==='z'||e.key==='Z')) majKB('azerty'); else if(e.code==='KeyW'&&(e.key==='w'||e.key==='W')) majKB('qwerty');
+  if(CINE.intro && !/^F\d+$/.test(e.code)){ if(e.code==='Space'||e.code==='Enter'||e.code==='KeyE') finIntro(); e.stopImmediatePropagation(); e.preventDefault(); return; }
+  if(e.code==='F3'){ e.preventDefault(); DBG.on=!DBG.on; return; }
   if(e.code==='F4'){ e.preventDefault(); if(pret) lancerBench(); return; }
   if(e.code==='F7'){ e.preventDefault(); if(!e.repeat) basculerVoix(); return; }
   if(e.code==='F6'){ e.preventDefault(); if(!e.repeat) changerGfx((GFX.n+1)%3); return; }
   if(e.repeat) return; if(e.code==='Tab') e.preventDefault(); DBG.der=`${nomTouche(e.code)} (${e.code})`; if(!lock) K[e.code]=true; },true);
-addEventListener('mousedown',e=>{ DBG.souris=[...(DBG.souris||[]).filter(m=>m!==['clic G','clic M','clic D'][e.button]),['clic G','clic M','clic D'][e.button]||'clic']; DBG.der=['clic gauche','clic molette','clic droit'][e.button]||'clic'; },true);
+addEventListener('mousedown',e=>{ if(CINE.intro){ finIntro(); e.stopImmediatePropagation(); return; } DBG.souris=[...(DBG.souris||[]).filter(m=>m!==['clic G','clic M','clic D'][e.button]),['clic G','clic M','clic D'][e.button]||'clic']; DBG.der=['clic gauche','clic molette','clic droit'][e.button]||'clic'; },true);
 addEventListener('mouseup',e=>{ DBG.souris=(DBG.souris||[]).filter(m=>m!==['clic G','clic M','clic D'][e.button]); },true);
 addEventListener('blur',()=>{ for(const k in K) K[k]=false; DBG.souris=[]; });
 // ---- objets en main ----
@@ -1196,6 +1208,7 @@ function majJoueur(dt){
   lampe.position.copy(cam.position);
   const dir=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion);
   lampe.target.position.copy(cam.position.clone().add(dir.multiplyScalar(30))); lampe.intensity=J.lampe?55:0;
+  if(J.vit>0.5 && !J.air){ J.pas=(J.pas||0)+J.vit*dt; if(J.pas>(sprint?2.3:1.75)){ J.pas=0; son('pas',undefined,undefined,J.accroupi?0.35:(sprint?1:0.7)); } }       // des pas qui craquent dans la neige
   if(J.vit>0.5 && !J.accroupi && estHote()) bruitH(J.x,J.z,(sprint?0.9:0.3)*Math.min(dt,0.1)*3);       // le pas fait monter l'alerte par seconde, pas par image
 }
 function majPresence(dt){
@@ -1593,8 +1606,8 @@ function majHud(dt){
   else if(G.phase==='jour'){ const tc=tacheCourante(); okey+=':'+(tc?tc.id:'rien'); o=tc?`${tc.txt}${tc.cible?` &middot; <span class="k">${Math.min(tc.val,tc.cible)}/${tc.cible}</span>`:''} <span class="d">&middot; Tab : le programme</span>`:`Rien de pressant. <span class="d">Bâtis, pose des pièges. Tab : le programme</span>`; }
   ecrire(obj,''); obj.style.opacity=0; majObjectif(o);
   // le narrateur redit l'objectif quand il change (une fois la voix libre), pas a chaque seconde du decompte
-  if(okey!==V.okey && G.phase!=='bilan' && G.phase!=='aube'){ V.okey=okey; VOIX.attente='Objectif. '+o; }
-  if(VOIX.attente && VOIX.n===0 && VOIX.on){ const t=VOIX.attente; VOIX.attente=null; if(G.phase!=='bilan') parler(t); }
+  if(okey!==V.okey && lock && G.phase!=='bilan' && G.phase!=='aube' && !CINE.intro){ V.okey=okey; VOIX.attente='Objectif. '+o; }
+  if(VOIX.attente && VOIX.n===0 && VOIX.on && lock && !CINE.intro){ const t=VOIX.attente; VOIX.attente=null; if(G.phase!=='bilan') parler(t); }
   bar.style.width=Math.max(0,monPV())+'%';
   let a2='';
   if(monPV()<=0) a2='<span class="d">Blessé. Les autres doivent finir sans toi.</span>';
@@ -1723,12 +1736,57 @@ function majBench(dtReel){
   el.innerHTML=`<b>BANC DE MESURE</b> ${BENCH.ETAPES[BENCH.etape]} : ${Math.round(s*100)} % &middot; ${PERF.fps.toFixed(0)} i/s`;
   if(s>=1) finEtapeBench();
 }
+// ============ ouverture : l'ecran-titre tourne autour du camp, puis un plan d'ouverture (voix + texte) avant la premiere nuit ============
+const CINE={t:0,intro:null};
+function camTitre(dt){ CINE.t+=dt; const gy=H(CAMP.x,CAMP.z), a=0.6+CINE.t*0.04, r=15+Math.sin(CINE.t*0.07)*2.5;
+  const x=CAMP.x+Math.cos(a)*r, z=CAMP.z+Math.sin(a)*r, y=Math.max(H(x,z)+2.6,gy+3.6)+Math.sin(CINE.t*0.23)*0.35;
+  cam.position.set(x,y,z); cam.lookAt(CAMP.x,gy+2.4,CAMP.z); lampe.position.copy(cam.position); lampe.intensity=0; }
+const INTRO_T=17.5, INTRO_BEATS=[
+  {t:1.2, k:'Plateau du Vercors', txt:'13 novembre 1943.'},
+  {t:5.2, k:'Au camp', txt:'La première neige est tombée. Les réfractaires montent chaque semaine, et il n\'y a ni toit ni vivres pour tous.'},
+  {t:11.2, k:'Ce soir', txt:'Londres doit annoncer le premier parachutage.'}];
+function debutIntro(){
+  document.body.classList.add('en-intro'); const I=CINE.intro={t:0,beat:-1,pos:new THREE.Vector3(),cible:new THREE.Vector3()};
+  const ov=document.getElementById('intro'); ov.style.display='block'; document.getElementById('introNoir').style.transition='none'; document.getElementById('introNoir').style.opacity=1;
+  document.getElementById('introL').classList.remove('on'); ov.classList.remove('on');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ document.getElementById('introNoir').style.transition='opacity 2.6s ease'; ov.classList.add('on'); document.getElementById('introNoir').style.opacity=0; }));
+  // point de depart : haut, a l'oppose du joueur par rapport au foyer ; arrivee : exactement la vue du joueur
+  const dx=CAMP.x-J.x, dz=CAMP.z-J.z, l=Math.hypot(dx,dz)||1; I.de=new THREE.Vector3(CAMP.x+dx/l*21, H(CAMP.x+dx/l*21,CAMP.z+dz/l*21)+9.5, CAMP.z+dz/l*21);
+  I.vers=new THREE.Vector3(J.x,J.y+1.72,J.z); I.v0=new THREE.Vector3(CAMP.x,H(CAMP.x,CAMP.z)+3.2,CAMP.z);
+  I.dir=new THREE.Vector3(0,0,-1).applyEuler(new THREE.Euler(J.pitch,J.yaw,0,'YXZ')); I.v1=I.vers.clone().addScaledVector(I.dir,10);
+}
+function majIntro(dt){ const I=CINE.intro; I.t+=dt;
+  for(let i=INTRO_BEATS.length-1;i>=0;i--) if(I.t>=INTRO_BEATS[i].t){ if(I.beat!==i){ I.beat=i; const b=INTRO_BEATS[i], L=document.getElementById('introL');
+      L.classList.remove('on'); setTimeout(()=>{ if(!CINE.intro) return; L.querySelector('.il-k').textContent=b.k; L.querySelector('.il-t').textContent=b.txt; L.classList.add('on'); },i?450:0); parler(b.txt,{radio:true}); } break; }
+  if(I.t>INTRO_T-1.4){ document.getElementById('introL').classList.remove('on'); document.getElementById('intro').classList.remove('on'); }
+  const k=Math.min(1,Math.max(0,(I.t-0.6)/(INTRO_T-1.4-0.6))), e=k*k*(3-2*k);
+  cam.position.lerpVectors(I.de,I.vers,e); I.cible.lerpVectors(I.v0,I.v1,Math.min(1,e*1.15)); cam.lookAt(I.cible); lampe.position.copy(cam.position); lampe.intensity=0;
+  if(I.t>=INTRO_T) finIntro(); }
+function finIntro(){ if(!CINE.intro) return; CINE.intro=null; document.body.classList.remove('en-intro'); { const m=document.getElementById('msg'); if(m && m.innerHTML){ m.style.opacity=1; msgT=Math.max(msgT,5); } } const ov=document.getElementById('intro'); ov.classList.remove('on'); document.getElementById('introL').classList.remove('on'); document.getElementById('introNoir').style.opacity=0;
+  if(VOIX.ok) speechSynthesis.cancel(), VOIX.n=0; setTimeout(()=>{ if(!CINE.intro) ov.style.display='none'; },900); }
+// ============ le jeu explique en jouant : une consigne a la fois, qui disparait des qu'elle est faite ============
+const COACH={etape:-1,x0:0,z0:0,t:0,fait:false,html:''};
+try{ COACH.fait=localStorage.getItem('maquis_coach')==='1' || /[?&](nobrief|nointro|bench)/.test(location.search); }catch(e){}
+function majCoach(dt){ const el=document.getElementById('coach'); if(!el) return;
+  if(COACH.fait||!lock||CINE.intro||G.phase!=='radio'||G.nuit!==1||G.livres>0){ if(COACH.etape>=0 && G.phase!=='radio' && !COACH.fait){ COACH.fait=true; try{ localStorage.setItem('maquis_coach','1'); }catch(e){} } el.classList.remove('on'); return; }
+  if(COACH.etape<0){ COACH.etape=0; COACH.x0=J.x; COACH.z0=J.z; COACH.t=0; }
+  COACH.t+=dt; let h='';
+  if(COACH.etape===0){ h=`${touchesMarche()} marcher <span class="cd">&middot; la souris pour regarder</span>`; if(Math.hypot(J.x-COACH.x0,J.z-COACH.z0)>3.5||COACH.t>45){ COACH.etape=1; COACH.t=0; } }
+  else if(COACH.etape===1){ h='Rejoins le poste de radio, devant la cabane <span class="cd">&middot; la flèche dorée en haut te le montre</span>'; if(pres(RADIO,3.5)||COACH.t>90){ COACH.etape=2; COACH.t=0; } }
+  else if(COACH.etape===2){ h='<kbd>E</kbd> allumer le poste <span class="cd">&middot; <kbd>Tab</kbd> carnet &middot; <kbd>Maj</kbd> courir &middot; <kbd>F7</kbd> couper la voix</span>'; if(G.radioT>0||COACH.t>25){ COACH.fait=true; try{ localStorage.setItem('maquis_coach','1'); }catch(e){} } }
+  if(h!==COACH.html){ COACH.html=h; el.innerHTML=h; } el.classList.toggle('on',!!h); }
+// le briefing ne parle plus de patrouilles tant qu'il n'y en a pas
+if(!R.patrouilles){ const al=document.querySelector('.br-alerte'); if(al) al.innerHTML='<b>Tout ce qui sert se voit.</b> Une lampe, un coup de hache, une toile au milieu du pré : un jour, quelqu\'un finira par les voir. Pour l\'instant, les Allemands ne sont pas montés sur le plateau.';
+  document.querySelectorAll('#briefing svg text').forEach(t=>{ if(/patrouilles/.test(t.textContent)) t.textContent='la route'; }); }
+
 function boucle(){
   requestAnimationFrame(boucle); FRAME++;
   const dtReel=clock.getDelta(); majResolution(dtReel); majBench(dtReel);
   const dt=Math.min(0.05, dtReel); t+=dt;
   majObstacles();
-  if(lock && G.phase!=='bilan'){ majJoueur(dt); majFantome(); }
+  if(lock && G.phase!=='bilan' && !CINE.intro){ majJoueur(dt); majFantome(); }
+  if(CINE.intro) majIntro(dt); else if(!lock && G.phase!=='bilan') camTitre(dt);
+  majCoach(dt);
   majCoupe(dt);
   if(pret) majPresence(dt);
   if(estHote() && pret){
@@ -1763,7 +1821,7 @@ afficher('21 h 15. <span class="d">Le poste est devant la cabane. On écoute les
 boucle();
 
 // ---- acces de test (Playwright) : pas utilise par le jeu ----
-window.MAQUIS={H,GFX,POST,changerGfx,SIF,ECL,ENTAILLE,arbres,nbHumains,nbConteneurs,patrouillesBase,objectifLivraison,lancerBench,BENCH,INST,PERF,RES,CULL,TUILES_SOL,trierArbres,OBST:()=>OBST_STAT.concat(OBST_DYN),BATI_V:()=>BATI_V,batiAjout,repousser,bloque,G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,renderer,scene,
+window.MAQUIS={CINE,COACH,H,GFX,POST,changerGfx,SIF,ECL,ENTAILLE,arbres,nbHumains,nbConteneurs,patrouillesBase,objectifLivraison,lancerBench,BENCH,INST,PERF,RES,CULL,TUILES_SOL,trierArbres,OBST:()=>OBST_STAT.concat(OBST_DYN),BATI_V:()=>BATI_V,batiAjout,repousser,bloque,G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,renderer,scene,
   aller:(x,z,yaw=0,pitch=-0.05)=>{J.x=x;J.z=z;J.yaw=yaw;J.pitch=pitch; NET.presT=0; majPresence(0);},
   verrou:()=>{ lock=true; pret=true; document.getElementById('start').style.display='none'; },
   entrer:(nom,code)=>{ pret=true; lock=true; J.nom=nom; document.getElementById('start').style.display='none'; return brancherReseau(code); },

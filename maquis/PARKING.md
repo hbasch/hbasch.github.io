@@ -16,3 +16,11 @@ Une ligne par idée écartée du lot en cours, avec sa date et qui l'a proposée
 - 2026-12-12 · REMETTRE LES PATROUILLES : `R.patrouilles=true` dans jeu.js (elles sont coupées à la demande de Hadrien, « elles viendront plus tard ») · Hadrien
 - 2026-12-12 · DLSS 5 / rendu neuronal dans le navigateur : écarté pour l'instant (three-dlss-nr : WebGPURenderer + three r180+, ~660 ms par image en 720p sur une 3060 Ti, poids NVIDIA non fournis) · Hadrien
 - 2026-12-12 · voix de meilleure qualité : générer les lignes fixes avec ElevenLabs (fichiers audio) à la place de la synthèse du navigateur · Claude
+
+## Début de l'expérience (12 déc.)
+- Accueil : scène du camp visible derrière (caméra qui tourne), plus de noir, plus de coupure sur petit écran.
+- Plan d'ouverture 17 s (voix + texte, Espace pour passer) qui finit exactement sur la vue du joueur, HUD masqué pendant ce temps.
+- Consignes de départ une par une (marcher, rejoindre la radio, E), mémorisées (`maquis_coach`), disparaissent seules.
+- Nom de camp aléatoire mémorisé, ou `?camp=`. Touches de marche selon le clavier (AZERTY/QWERTY). Bruits de pas dans la neige. Debug caché (`?debug`).
+- Briefing sans patrouilles tant que `R.patrouilles=false`.
+- NON mesuré : rendu sur vrai GPU, intro sur vrai navigateur (voix réelle).
