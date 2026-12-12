@@ -40,6 +40,13 @@ export function materiauVent(m, amp, FOG, neigeux=false, fondu=false){
       #ifdef USE_FOG
       if(vFogDepth<uFondu){ float th=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715)))); if(th>smoothstep(0.25,uFondu,vFogDepth)) discard; }
       #endif`);
+    // lumiere de remplissage : le ciel et la neige renvoient de la lumiere dans les creux (jamais de noir pur) + liseré clair sur les bords, qui detache les arbres du fond
+    sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`
+      #ifdef USE_FOG
+      { float fr=pow(1.0-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.0,1.0),3.0);
+        outgoingLight += diffuseColor.rgb*uFill*0.8 + uFill*(0.30+fr*0.35); }
+      #endif
+      #include <opaque_fragment>`);
     if(neigeux){ sh.uniforms.uNeige=NEIGE;
       sh.fragmentShader='uniform float uNeige;\nvarying float vNeige;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.90,0.93,0.98), smoothstep(0.35,0.75,vNeige)*uNeige*0.85);`); }

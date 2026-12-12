@@ -46,9 +46,9 @@ const C = { sol:0x2f3a2a, roche:0x4a4a44, sapin:[0x1d2c28,0x23382f,0x2b4238], fe
   bois:0x2a2118, rondin:0x5a4632, toile:0xcfc6ad, toileNuit:0x6b6450 };
 const AMB = {
   nuit:{ astre:0xb4ccff, astreI:2.0, hemiC:0x5a6c9a, hemiS:0x4a5670, hemiI:1.5, cielBas:0x46557a, cielHaut:0x0f1734, etoiles:1,
-         ramp:[0x27333f,0x3d4a5c,0x6e6a78,0x9a8a92], soleilFog:0x6f7fa8, dens:0.0017, expo:1.55 },
+         ramp:[0x27333f,0x3d4a5c,0x6e6a78,0x9a8a92], fill:0x3a4c78, soleilFog:0x6f7fa8, dens:0.0017, expo:1.55 },
   jour:{ astre:0xffdcb8, astreI:3.4, hemiC:0xb4c6dc, hemiS:0x8a909a, hemiI:1.25, cielBas:0xe6dccf, cielHaut:0x7f97b4, etoiles:0,
-         ramp:[0x8a96a0,0xa9b3bb,0xc9cdd0,0xe4ddd4], soleilFog:0xf3dcc2, dens:0.0026, expo:1.0 },
+         ramp:[0x8a96a0,0xa9b3bb,0xc9cdd0,0xe4ddd4], fill:0x2a3038, soleilFog:0xf3dcc2, dens:0.0026, expo:1.0 },
 };
 
 const scene = new THREE.Scene();
@@ -68,7 +68,7 @@ THREE.ShaderChunk.fog_pars_fragment = `
   uniform vec3 fogColor; varying vec3 vFogWorldPos; varying float vFogDepth;
   uniform vec3 uRamp0; uniform vec3 uRamp1; uniform vec3 uRamp2; uniform vec3 uRamp3;
   uniform float uD1; uniform float uD2; uniform float uD3;
-  uniform vec3 uSunDir; uniform vec3 uSunFog; uniform float uSunPow;
+  uniform vec3 uFill; uniform vec3 uSunDir; uniform vec3 uSunFog; uniform float uSunPow;
   uniform float uFogDensite; uniform float uFogSol; uniform float uFogHauteur; uniform vec3 uCamPos;
 #endif`;
 THREE.ShaderChunk.fog_fragment = `
@@ -96,7 +96,7 @@ const FOG = {
   uRamp0:{value:new THREE.Color()}, uRamp1:{value:new THREE.Color()}, uRamp2:{value:new THREE.Color()}, uRamp3:{value:new THREE.Color()},
   uD1:{value:70}, uD2:{value:240}, uD3:{value:700},
   uSunDir:{value:new THREE.Vector3(-0.6,0.25,0.75).normalize()}, uSunFog:{value:new THREE.Color()}, uSunPow:{value:5.0},
-  uFogDensite:{value:0.0017}, uFogSol:{value:0}, uFogHauteur:{value:120}, uCamPos:{value:new THREE.Vector3()}
+  uFill:{value:new THREE.Color()}, uFogDensite:{value:0.0017}, uFogSol:{value:0}, uFogHauteur:{value:120}, uCamPos:{value:new THREE.Vector3()}
 };
 function brancherFog(m){ m.fog=true; m.onBeforeCompile=(sh)=>{ Object.assign(sh.uniforms, FOG); }; m.customProgramCacheKey=()=>'fogramp'; return m; }
 
@@ -115,7 +115,7 @@ function ambiance(nom){
   CIEL.a.value.set(a.cielBas); CIEL.b.value.set(a.cielHaut); CIEL.et.value=a.etoiles; CIEL.nuit.value=nom==='nuit'?1:0;
   if(typeof BRUME!=='undefined') BRUME.uCouleur.value.set(nom==='nuit'?0x9aa8c4:0xe4e6ea);
   for(let i=0;i<4;i++) FOG['uRamp'+i].value.set(a.ramp[i]);
-  FOG.uSunFog.value.set(a.soleilFog); FOG.uFogDensite.value=a.dens; renderer.toneMappingExposure=a.expo;
+  FOG.uFill.value.set(a.fill); FOG.uSunFog.value.set(a.soleilFog); FOG.uFogDensite.value=a.dens; renderer.toneMappingExposure=a.expo;
   matToile.color.set(nom==='jour'?C.toile:C.toileNuit);
 }
 
@@ -147,6 +147,23 @@ function H(x,z){
 // le chemin forestier (patrouilles) et le sentier du camp, tires de la BD TOPO
 function distPoly(x,z,poly){ let best=1e9; for(let i=0;i<poly.length-1;i++){ const [ax,az]=poly[i],[bx,bz]=poly[i+1]; const vx=bx-ax,vz=bz-az; const l2=vx*vx+vz*vz||1; let t=((x-ax)*vx+(z-az)*vz)/l2; t=Math.max(0,Math.min(1,t)); best=Math.min(best,Math.hypot(x-ax-vx*t,z-az-vz*t)); } return best; }
 const CHEMINS=(TER.chemins||[]), SENTIERS=(TER.sentiers||[]);
+// ---- la cabane dans les bois : une foret plus dense autour du camp (du bois a abattre, c'est le but) ----
+// Ajoutees a la fin de la liste : les arbres reels gardent leur numero. Elles laissent le sentier vers le pre, les chemins et les pentes raides.
+{
+  const rnd=mulberry32(4411), bosquet=(x,z)=>{ const q=Math.sin(x*0.071+1.3)*Math.sin(z*0.083+0.4)+Math.sin((x+z)*0.043)*0.6; return 0.55+0.45*Math.max(-1,Math.min(1,q)); };
+  const pris=new Map(); const ajout=(x,z)=>{ const k=Math.floor(x/4)+','+Math.floor(z/4); if(!pris.has(k)) pris.set(k,[]); pris.get(k).push([x,z]); };
+  const libre=(x,z,d)=>{ const cx=Math.floor(x/4), cz=Math.floor(z/4); for(let i=-1;i<=1;i++) for(let k=-1;k<=1;k++){ const l=pris.get((cx+i)+','+(cz+k)); if(l) for(const [a,b] of l) if((a-x)**2+(b-z)**2<d*d) return false; } return true; };
+  for(const [x,z] of ARBRES_DATA) ajout(x,z);
+  const ux=DZ.x-CAMP.x, uz=DZ.z-CAMP.z, ul=Math.hypot(ux,uz); let n=0;
+  for(let i=0;i<30000 && n<520;i++){
+    const ang=rnd()*6.2832, r=15+Math.sqrt(rnd())*68, x=CAMP.x+Math.cos(ang)*r, z=CAMP.z+Math.sin(ang)*r;
+    if(rnd()>(r<45?1:1-(r-45)/40)*bosquet(x,z)) continue;              // dense pres de la cabane, rejoint la foret d'origine vers 85 m
+    const t=((x-CAMP.x)*ux+(z-CAMP.z)*uz)/(ul*ul), dl=Math.abs((x-CAMP.x)*uz-(z-CAMP.z)*ux)/ul; if(t>0&&t<0.6&&dl<3) continue;
+    if(CHEMINS.some(c=>distPoly(x,z,c)<4)||SENTIERS.some(c=>distPoly(x,z,c)<3)) continue;
+    if(Math.abs(H(x+2,z)-H(x-2,z))>2.2||Math.abs(H(x,z+2)-H(x,z-2))>2.2) continue;
+    if(!libre(x,z,3.4)) continue;
+    ajout(x,z); ARBRES_DATA.push([x,z,12+rnd()*rnd()*16]); DENS.set(Math.floor(x/6)+','+Math.floor(z/6),(DENS.get(Math.floor(x/6)+','+Math.floor(z/6))||0)+1); n++; }
+}
 const TUILES_SOL=[];
 {
   const g=new THREE.PlaneGeometry(SZ+360,SZ+360,560,560); g.rotateX(-Math.PI/2);   // 1,6 m par maille
@@ -417,7 +434,7 @@ function moteur(on, x, z){
 const G={
   phase:'radio', nuit:1, feux:[0,0,0,0], code:0, notre:3, tGarde:0, avion:null, tAvion:0, alerte:0, livres:0,
   bouches:26, vivres:3, stock:{rondins:2, toiles:0, cordes:1, munitions:20, explosif:1}, boums:[],
-  jr:{appel:0,bois:0,soupe:0,piege:0,midi:0,soir:0,matin:0}, malades:0,
+  jr:{appel:0,bois:0,soupe:0,piege:0,midi:0,soir:0,matin:0,convoi:0}, malades:0,
   tJour:0, tJourVis:0, mt:-1, vuDuCiel:0, deuxAbris:false, radioT:0, tPhase:0, fin:null,
   msg:{id:0,code:'',a:[]}, pv:{}
 };
@@ -488,7 +505,7 @@ const MSG={
   midi:()=>'Midi. <span class="d">La soupe attend au foyer.</span>',
   soupe_ok:()=>'La soupe est servie. <span class="d">Un peu de chaud pour ceux qui toussent. Les vivres baissent.</span>',
   bois_ok:()=>'Six rondins au tas. <span class="d">Le poêle tiendra la nuit.</span>',
-  soir:()=>'16 h. <span class="d">La lumière baisse. Rentre au foyer avant la nuit, et finis tes pièges.</span>',
+  soir:()=>'16 h. <span class="d">La lumière baisse. Rentre au foyer avant la nuit.</span>',
   piege_ok:()=>'Piège posé sur la route. <span class="d">Elle passe à moins de six mètres.</span>',
   arrivants:a=>`Huit nouveaux sont montés cette nuit, des réfractaires au STO. <span class="k">${+a[0]||0} bouches</span>. <span class="d">La cabane en loge ${R.placesCabane}. Les autres dorment dehors tant qu'on n'a pas bâti.</span>`,
   arbre:()=>`L'arbre est à terre. <span class="d">${R.rondinsParArbre} rondins à porter au tas. On l'a entendu tomber jusqu'en bas.</span>`,
@@ -497,7 +514,7 @@ const MSG={
   lourd:a=>`${(PIECES[+a[0]]||PIECES[0]).nom} : <span class="k">il faut être deux</span>. <span class="d">Quelqu'un doit venir tenir l'autre bout.</span>`,
   tenu:a=>`${(PIECES[+a[0]]||PIECES[0]).nom} en place. <span class="d">À deux, ça tient.</span>`,
   abris2:()=>'Deux abris debout. <span class="d">On peut finir la journée au foyer (E), ou continuer.</span>',
-  quinze:()=>'15 h. <span class="d">Il reste une heure de jour. Le bois au tas, les pièges, puis le foyer avant la nuit.</span>',
+  quinze:()=>'15 h. <span class="d">Il reste une heure de jour. Le bois au tas, puis le foyer avant la nuit.</span>',
   nuit:a=>`Nuit ${+a[0]||1}. <span class="d">La radio, à 21 h 15.</span>`,
   arrive:a=>`${qui(a[0])} rejoint le camp.`,
   deux:a=>`${qui(a[0])} prend l'autre bout du conteneur. <span class="d">À deux, on court presque.</span>`,
@@ -622,9 +639,9 @@ const r1=v=>Math.round(v*10)/10;
 const num=(v,d=0)=>Number.isFinite(+v)?+v:d;
 function emettreEtat(){
   const d={ ph:G.phase, n:G.nuit, no:G.notre, tg:Math.round(G.tGarde), fx:G.feux, cd:G.code, ta:r1(G.tAvion), al:Math.round(G.alerte), li:G.livres, bch:G.bouches, vi:r1(G.vivres),
-    st:[G.stock.rondins,G.stock.toiles,G.stock.cordes,G.stock.munitions,G.stock.explosif], tj:Math.round(G.tJour), jr:[G.jr.appel,G.jr.bois,G.jr.soupe,G.jr.piege,G.jr.midi,G.jr.soir,G.jr.matin], ma:G.malades|0, mt:r1(G.mt), vc:G.vuDuCiel, da:G.deuxAbris?1:0, rt:r1(G.radioT), tp:r1(G.tPhase), fin:G.fin,
+    st:[G.stock.rondins,G.stock.toiles,G.stock.cordes,G.stock.munitions,G.stock.explosif], tj:Math.round(G.tJour), jr:[G.jr.appel,G.jr.bois,G.jr.soupe,G.jr.piege,G.jr.midi,G.jr.soir,G.jr.matin,G.jr.convoi], ma:G.malades|0, mt:r1(G.mt), vc:G.vuDuCiel, da:G.deuxAbris?1:0, rt:r1(G.radioT), tp:r1(G.tPhase), fin:G.fin,
     m:[G.msg.id,G.msg.code,G.msg.a,G.msg.dur], pv:G.pv,
-    av:G.avion?[r1(G.avion.x),r1(G.avion.z),G.avion.largue]:0,
+    av:G.avion?[r1(G.avion.x),r1(G.avion.z),G.avion.largue]:0, op:[OPS.indexOf(OP.etat),Math.round(OP.prog*100),OP.occ,OP.cvOn?1:0], cv:OP.conv.map(v=>[r1(v.x),r1(v.z),Math.round(v.ry*100)/100,CV_E.indexOf(v.e),CV_T.indexOf(v.t)]),
     c:CONT.map(c=>[r1(c.x),r1(c.y),r1(c.z),c.e,c.p||0,c.p2||0]),
     e:ENN.map(e=>[r1(e.x),r1(e.z),Math.round(e.ry*100)/100,e.etat[0],e.mort?1:0,e.tirs|0]),
     b:BOTS.map(b=>[r1(b.x),r1(b.z),Math.round(b.ry*100)/100,b.ch?(b.ch.k+b.ch.i):0,b.marche?1:0]),
@@ -640,10 +657,12 @@ function recevoirEtat(d){
   G.nuit=num(d.n,1); G.notre=num(d.no,-1); G.tGarde=num(d.tg); if(Array.isArray(d.fx)) G.feux=[0,1,2,3].map(i=>d.fx[i]?1:0); G.code=d.cd?1:0; G.tAvion=num(d.ta);
   G.alerte=num(d.al); G.livres=num(d.li); G.bouches=num(d.bch,26); G.vivres=num(d.vi);
   if(Array.isArray(d.st)) G.stock={rondins:num(d.st[0]),toiles:num(d.st[1]),cordes:num(d.st[2]),munitions:num(d.st[3]),explosif:num(d.st[4])};
-  if(Array.isArray(d.jr)){ const J2=['appel','bois','soupe','piege','midi','soir','matin']; J2.forEach((k,i)=>G.jr[k]=num(d.jr[i])); } G.malades=num(d.ma);
+  if(Array.isArray(d.jr)){ const J2=['appel','bois','soupe','piege','midi','soir','matin','convoi']; J2.forEach((k,i)=>G.jr[k]=num(d.jr[i])); } G.malades=num(d.ma);
   G.tJour=num(d.tj); G.mt=num(d.mt,-1); G.vuDuCiel=num(d.vc); G.deuxAbris=!!d.da; G.radioT=num(d.rt); G.tPhase=num(d.tp); G.fin=d.fin==='mort'?'mort':null;
   if(Array.isArray(d.m) && MSG[d.m[1]]) G.msg={id:num(d.m[0]),code:d.m[1],a:Array.isArray(d.m[2])?d.m[2].slice(0,4).map(v=>typeof v==='number'?v:String(v).slice(0,40)):[],dur:num(d.m[3],4.5)};
   if(d.pv && typeof d.pv==='object'){ const pv={}; for(const k of Object.keys(d.pv).slice(0,16)) pv[String(k).slice(0,40)]=num(d.pv[k],100); G.pv=pv; }
+  if(Array.isArray(d.op)){ OP.etat=OPS[num(d.op[0])]||'repos'; OP.prog=num(d.op[1])/100; OP.occ=num(d.op[2])|0; OP.cvOn=!!d.op[3]; }
+  if(Array.isArray(d.cv)){ OP.conv=d.cv.slice(0,5).map(v=>({x:num(v[0]),z:num(v[1]),ry:num(v[2]),e:CV_E[num(v[3])]||'roule',t:CV_T[num(v[4])]||'esc',s:0})); }
   G.avion=Array.isArray(d.av)?{x:num(d.av[0]),z:num(d.av[1]),largue:num(d.av[2])}:null;
   const porteur=v=>v?String(v).slice(0,40):null;
   if(Array.isArray(d.c)){ CONT.length=0; for(const c of d.c.slice(0,20)) CONT.push({x:num(c[0]),y:num(c[1]),z:num(c[2]),e:['air','sol','porte','livre'].includes(c[3])?c[3]:'sol',p:porteur(c[4]),p2:porteur(c[5])}); }
@@ -710,7 +729,9 @@ function appliquerAction(a,p){
   else if(t==='mun' && pres(CAISSE,4)) G.stock.munitions=Math.max(0,G.stock.munitions-Math.max(0,Math.min(30,num(a.n))));
   else if(t==='appel' && G.phase==='jour' && pres(FOYER,4) && !G.jr.appel && heureJeu()<9.5){ G.jr.appel=1; G.alerte=Math.max(0,G.alerte-4); annonce('appel_ok',[G.bouches],5); }
   else if(t==='soupe' && G.phase==='jour' && pres(FOYER,4) && !G.jr.soupe && heureJeu()>=11.5 && heureJeu()<14){ G.jr.soupe=1; G.vivres=Math.max(0,G.vivres-0.25); G.malades=Math.max(0,(G.malades||0)-1); annonce('soupe_ok',[],5); }
-  else if(t==='fin_jour' && G.phase==='jour' && pres(FOYER,4) && heureJeu()>=16) bilan();
+  else if(t==='fin_jour' && G.phase==='jour' && pres(FOYER,4) && heureJeu()>=16 && !opOccupeJournee()) bilan();
+  else if(t==='tenir') opTenir(num(a.s,-1),p);
+  else if(t==='appuyer') opAppuyer(p,pos);
   else if(t==='suite' && G.phase==='bilan' && G.fin!=='mort') nuitSuivante();
 }
 function tirH(o,yaw){
@@ -749,6 +770,7 @@ function verifierAbris(){ if(abris()>=2 && !G.deuxAbris){ G.deuxAbris=true; anno
 function aube(){ G.phase='aube'; G.tPhase=0; annonce('aube',[],6); }
 function bilan(){ G.phase='bilan'; G.tPhase=0; }
 function nuitSuivante(){
+  ENN.length=0; OP.etat='repos'; OP.cvOn=false; OP.conv=[];
   G.nuit++; G.tracesVues=0; G.phase='radio'; G.feux=[0,0,0,0]; G.livres=0; G.avion=null; G.fin=null; G.radioT=0; G.tPhase=0;
   const dehors=Math.max(0,G.bouches-places()); G.malades=Math.max(0,(G.malades||0)+Math.floor(dehors/6)+(G.jr.bois>=R.bois?-1:1));
   G.vivres=Math.max(0,G.vivres-1-dehors*0.01); G.alerte=Math.max(0,G.alerte*0.7); G.pv={};
@@ -797,26 +819,27 @@ function simuler(dt){
   for(const r of RONDINS){ if(r.p){ const q=posPorteur(r.p); if(q){ r.x=q.x; r.z=q.z; } else r.p=null; } }
   if(G.phase==='aube' && G.tPhase>2.9){
     G.phase='jour'; G.tPhase=0; ENN.length=0; CONT.length=0; G.feux=[0,0,0,0];
-    G.bouches+=R.arrivants; G.tJour=0; G.tJourVis=0; G.jr={appel:0,bois:0,soupe:0,piege:0,midi:0,soir:0,matin:0}; G.mt=-1; G.vuDuCiel=0; G.deuxAbris=abris()>=2; G.pv={};
+    G.bouches+=R.arrivants; G.tJour=0; G.tJourVis=0; G.jr={appel:0,bois:0,soupe:0,piege:0,midi:0,soir:0,matin:0,convoi:0}; opNouveauJour(); G.mt=-1; G.vuDuCiel=0; G.deuxAbris=abris()>=2; G.pv={};
     BOTS.forEach((b,i)=>{ b.x=CAMP.x+3+i*2; b.z=CAMP.z+6; b.ch=null; });
     annonce('arrivants',[G.bouches],7);
   }
   if(G.phase==='jour'){
-    G.tJour+=dt; G.tJourVis=G.tJour;
+    G.tJour+=dt*opHorloge(); G.tJourVis=G.tJour;
     { const h=heureJeu(); if(!G.jr.matin && G.tJour>9){ G.jr.matin=1; annonce('matin',[],6); }
       if(!G.jr.midi && h>=11.5){ G.jr.midi=1; annonce('midi',[],5); }
       if(!G.jr.quinze && h>=15 && h<16){ G.jr.quinze=1; annonce('quinze',[],6); }
       if(!G.jr.soir && h>=16){ G.jr.soir=1; annonce('soir',[],6); } }
     if(G.mt<0 && !G.mouchardFait && G.tJour>R.dureeJour*R.mouchardA){ G.mt=0; annonce('mouchard',[],5); }
     if(G.mt>=0){ G.mt+=dt; if(G.mt>28){ G.mt=-1; G.mouchardFait=true; const n=exposees(); G.vuDuCiel=n; G.alerte=Math.min(100,G.alerte+n*9); annonce('vu',[n],6); } }
-    if(G.tJour>=R.dureeJour) bilan();
+    if(G.tJour>=R.dureeJour && !opOccupeJournee()) bilan();
+    simOperation(dt);
     for(const b of BATI){ if(!b.pend) continue;   // pieces lourdes : deux paires de bras a cote
       const n=joueursActifs().filter(j=>Math.hypot(j.x-b.x,j.z-b.z)<5).length + BOTS.filter(q=>Math.hypot(q.x-b.x,q.z-b.z)<3.2).length;
       if(n>=2){ b.t=(b.t||0)+dt; if(b.t>1.6){ b.pend=false; BATI_V++; emettreBati(BATI.indexOf(b)); bruitH(b.x,b.z,R.bruitPoseLourde);
         if(PIECES[b.type].nom==='Barrage' && distPoly(b.x,b.z,ROUTE)<4){ ABATIS.push({x:b.x,z:b.z}); annonce('barrage',[],5); } else annonce('tenu',[b.type],2.5); verifierAbris(); } } }
   } else G.mouchardFait=false;
   noterTraces(dt);
-  if(['balisage','attente','ramassage','garde'].includes(G.phase)) simEnnemis(dt);       // pas de patrouille pendant la radio
+  if(['balisage','attente','ramassage','garde'].includes(G.phase) || (G.phase==='jour' && ENN.length)) simEnnemis(dt);       // pas de patrouille pendant la radio
   simBots(dt);
   if(G.phase!=='bilan' && G.phase!=='aube'){ const vivants=joueursActifs().filter(j=>(G.pv[j.peer]??100)>0); if(vivants.length===0){ G.fin='mort'; bilan(); } }
 }
@@ -868,6 +891,7 @@ function simEnnemis(dt){
     if(e.etat==='piste'){ const q=TRACES.find(q=>q.id===e.piste.id && q.t>e.piste.t);
       if(!q){ e.etat='cherche'; e.cx=e.x+(Math.random()-0.5)*20; e.cz=e.z+(Math.random()-0.5)*20; e.piste=null; tx=e.cx; tz=e.cz; v=3; }
       else { tx=q.x; tz=q.z; v=2.9; if(Math.hypot(q.x-e.x,q.z-e.z)<1.6) e.piste.t=q.t; } }
+    else if(e.etat==='patrouille' && e.conv){ tx=e.x; tz=e.z; v=0.001; }
     else if(e.etat==='patrouille'){ e.t+=e.sens*e.vit*dt; if(e.t>0.97||e.t<0.03) e.sens*=-1; const q=posRoute(e.t); tx=q.x; tz=q.z; v=2.2;
       const ab=ABATIS.find(a=>Math.hypot(a.x-e.x,a.z-e.z)<3.5);
       if(ab){ e.sens*=-1; e.t+=e.sens*0.01; e.alerte=Math.min(1,e.alerte+0.3); if(!ab.vu){ ab.vu=1; annonce('bute',[],5); bruitH(ab.x,ab.z,6); } } }
@@ -882,7 +906,7 @@ function simEnnemis(dt){
   }
 }
 function simBots(dt){
-  SIF.t=Math.max(0,SIF.t-dt);
+  SIF.t=Math.max(0,SIF.t-dt); opBots();
   BOTS.forEach((b,i)=>{
     const id='b'+i; let tx,tz;
     if(G.phase==='ramassage' && !b.ch){                               // un camarade libre va d'abord aider a porter un conteneur qu'un humain tient seul
@@ -901,6 +925,7 @@ function simBots(dt){
       if(b.ch && b.ch.k==='r'){ const r=RONDINS.find(r=>r.id===b.ch.i); if(!r||r.p!==id) b.ch=null; else { tx=TAS.x; tz=TAS.z; if(Math.hypot(b.x-TAS.x,b.z-TAS.z)<3){ RONDINS.splice(RONDINS.indexOf(r),1); b.ch=null; G.stock.rondins++; auTas(); } } }
     }
     if(SIF.t>0 && !b.ch){ tx=SIF.x+(i?1.5:-1.5); tz=SIF.z+1.0; }       // sifflet : ils lachent tout et rappliquent
+    { const oc=OP.botCible&&OP.botCible[i]; if(oc && !b.ch){ tx=oc.x; tz=oc.z; if(oc.i>=0 && Math.hypot(b.x-tx,b.z-tz)<1.5){ if(oc.i===4) opBotAppuie(); else OP.tenu.set(oc.i+'|'+id,horloge); } } }
     // suit en retrait, de biais, jamais devant la camera
     if(tx===undefined){ const sy=Math.sin(J.yaw), cy=Math.cos(J.yaw), cote=i?2.2:-2.2; tx=J.x+sy*2.6+cy*cote; tz=J.z+cy*2.6-sy*cote;
       if(Math.hypot(b.x-tx,b.z-tz)<3.5 && Math.hypot(b.x-J.x,b.z-J.z)>1.8){ tx=b.x; tz=b.z; } }
@@ -911,6 +936,212 @@ function simBots(dt){
     const autour=[[J.x,J.z,1.3],...joueursActifs().filter(j=>j.peer!==NET.moi).map(j=>[j.x,j.z,1.3]),...BOTS.filter(q=>q!==b).map(q=>[q.x,q.z,0.9])];
     for(const [ox,oz,rmin] of autour){ const ex=b.x-ox, ez=b.z-oz, de=Math.hypot(ex,ez); if(de<rmin){ const k=de>0.01?1/de:1, ux=de>0.01?ex*k:Math.cos(i*2.1), uz=de>0.01?ez*k:Math.sin(i*2.1); const nx=ox+ux*rmin, nz=oz+uz*rmin; if(!bloque(nx,nz)){ b.x=nx; b.z=nz; } } }
   });
+}
+
+// =====================================================================
+//  L'EMBUSCADE : piéger la route, attendre le convoi, le frapper, fouiller.
+//  A trois (les camarades simules completent) : un tient le levier, un tend le fil, un glisse la charge ;
+//  puis l'un tient le contact pendant que l'autre appuie quand le premier camion passe la borne blanche.
+//  Les Allemands ne paraissent qu'ici : le reste de la journee, on n'entend que des moteurs, tres loin.
+// =====================================================================
+const OPS=['repos','pose','pret','embuscade','butin','fini'];
+const CV_E=['roule','stop','detruit','fuite'], CV_T=['esc','ravit'];
+const OP={init:false,etat:'repos',prog:0,occ:0,tenu:new Map(),conv:[],cvOn:false,cvFait:false,tEmb:0,botCible:null,attente:false,lt1:false,lt2:false,rens:false,
+  postes:null,S:null,d:null,n:null,boite:null,cover:null,ch:null,L:null,total:0,sS:0};
+Object.assign(MSG,{
+  renseignement:()=>'Un gars de la gare est monté ce matin. <span class="k">Un convoi de ravitaillement</span> remontera la route vers 15 h. <span class="d">Trois camions. Une charge sous le virage : à trois, un tient le levier, un tend le fil, un glisse le plastic.</span>',
+  lointain:a=>+a[0]?'Des voix, très loin, de l\'autre côté du plateau. <span class="d">Un ordre, peut-être. Personne ne bouge.</span>':'Un moteur, très loin, vers la route. <span class="d">Il s\'éloigne. Personne ne bouge.</span>',
+  charge_ok:()=>'La charge est en place sous le virage, le fil file jusqu\'à la boîte, dans les arbres. <span class="d">L\'un tient le contact, l\'autre appuie quand le premier camion passe la borne blanche. Pas avant.</span>',
+  convoi_vient:a=>+a[0]?'<span class="k">Des moteurs, au nord. Le convoi monte la route.</span> <span class="d">Tous à la boîte. Le contact, et le plongeur.</span>':'<span class="k">Des moteurs, au nord.</span> <span class="d">Le convoi monte, et la charge n\'est pas posée. Levier, fil, charge : vite !</span>',
+  rate:()=>'La charge a sauté dans le vide. <span class="d">Trop tôt, ou trop tard. Il faut en poser une autre avant que le convoi passe.</span>',
+  embus:a=>`<span class="k">Le premier camion est en flammes.</span> <span class="d">${+a[0]?(+a[0])+' soldat'+(+a[0]>1?'s descendent':' descend')+' des autres, et remontent le fil vers la boîte.':'Les autres filent vers la vallée.'}</span>`,
+  soldats_fin:()=>'Plus un soldat debout. <span class="k">Fouille le camion de ravitaillement</span> <span class="d">: des vivres, des tickets d\'alimentation.</span>',
+  retraite:()=>'Les derniers soldats décrochent, en tirant. <span class="d">Le camion de ravitaillement est à vous, vite.</span>',
+  butin:()=>'Farine, lard, cartes et tickets d\'alimentation. <span class="k">Deux jours de vivres de plus.</span> <span class="d">Ils reviendront. Rentre au foyer.</span>',
+  perdu:()=>'Le camion de ravitaillement a brûlé avec le reste. <span class="d">Les vivres sont perdus. On en saura plus tard sur ceux qui montent.</span>',
+  passe:()=>'Le convoi est passé, intact, vers la vallée. <span class="d">Il redescendra chargé de ce qu\'il a pris aux fermes.</span>',
+  sanscontact:()=>'Rien ne part. <span class="d">Quelqu\'un doit tenir le contact (E maintenu) pendant que tu appuies.</span>',
+  pastot:()=>'Pas encore. <span class="d">Le convoi n\'est pas là.</span>'
+});
+function opPos(s){ const L=OP.L, P=OP.ch; s=Math.max(0,Math.min(OP.total,s)); let i=1; while(i<L.length-1 && L[i]<s) i++;
+  const a=P[i-1], b=P[i], f=(s-L[i-1])/((L[i]-L[i-1])||1), dx=b[0]-a[0], dz=b[1]-a[1]; return {x:a[0]+dx*f, z:a[1]+dz*f, ry:Math.atan2(dx,dz)}; }
+function opInit(){
+  if(OP.init) return; OP.init=true;
+  const dC=p=>Math.hypot(p[0]-CAMP.x,p[1]-CAMP.z);
+  let pts=ROUTE.map(p=>[p[0],p[1]]); if(dC(pts[0])<dC(pts[pts.length-1])) pts.reverse();      // le convoi vient du bout le plus loin du camp
+  const ext=(a,b)=>{ const dx=a[0]-b[0], dz=a[1]-b[1], l=Math.hypot(dx,dz)||1; return [a[0]+dx/l*70,a[1]+dz/l*70]; };
+  pts=[ext(pts[0],pts[1]),...pts,ext(pts[pts.length-1],pts[pts.length-2])];
+  const L=[0]; for(let i=1;i<pts.length;i++) L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  OP.ch=pts; OP.L=L; OP.total=L[L.length-1];
+  OP.sS=L[1]+(L[L.length-2]-L[1])*0.70;
+  const S=opPos(OP.sS), S2=opPos(OP.sS+3), d={x:S2.x-S.x,z:S2.z-S.z}, dl=Math.hypot(d.x,d.z)||1; d.x/=dl; d.z/=dl;
+  const n={x:-d.z,z:d.x}; if((CAMP.x-S.x)*n.x+(CAMP.z-S.z)*n.z<0){ n.x=-n.x; n.z=-n.z; }
+  OP.S={x:S.x,z:S.z}; OP.d=d; OP.n=n;
+  const at=(a,b)=>({x:S.x+n.x*a+d.x*b, z:S.z+n.z*a+d.z*b});
+  let P=null; ess: for(const a of [24,21,27,30,18,33]) for(const b of [0,-6,6,-12,12]){ const q=at(a,b), q2=at(a,b+3); if(!bloqueFixe(q.x,q.z)&&!bloqueFixe(q2.x,q2.z)&&!bloqueFixe((q.x+q2.x)/2,(q.z+q2.z)/2)){ P=[q,q2]; break ess; } }
+  if(!P) P=[at(24,0),at(24,3)];
+  const mk=(k,nom,ph,ty,q,r)=>({k,nom,ph,ty,x:q.x,z:q.z,r});
+  OP.postes=[ mk('levier','le levier','pose','tenir',at(3.4,2.6),1.9), mk('fil','le fil','pose','tenir',at(3.4,-2.6),1.9), mk('charge','la charge','pose','tenir',at(1.5,0),1.7),
+    mk('contact','le contact','pret','tenir',P[0],1.7), mk('plongeur','le plongeur','pret','appuyer',P[1],1.7), mk('butin','le camion','butin','appuyer',{x:S.x,z:S.z},3.4) ];
+  OP.postes.forEach((p,i)=>p.i=i); OP.boite=OP.postes[3]; OP.cover=at(11,-9);
+}
+function opNouveauJour(){ opInit(); OP.etat='pose'; OP.prog=0; OP.occ=0; OP.tenu.clear(); OP.conv=[]; OP.cvOn=false; OP.cvFait=false; OP.attente=false; OP.lt1=OP.lt2=OP.rens=false; OP.botCible=null; }
+const opActif=i=>{ const p=OP.postes[i]; return !!p && p.ph===OP.etat; };
+function opHorloge(){ if(OP.cvOn||OP.etat==='embuscade'||OP.etat==='butin') return 0; return OP.attente?3:1; }         // le temps s'arrete pendant l'action, file un peu quand on attend le convoi
+function opOccupeJournee(){ return OP.cvOn||OP.etat==='embuscade'||OP.etat==='butin'; }
+function opOccupe(i){ const p=OP.postes[i];
+  for(const [k,ts] of OP.tenu){ if(horloge-ts>0.9){ OP.tenu.delete(k); continue; } const [si,pid]=k.split('|'); if(+si!==i) continue;
+    const q=posPorteur(pid); if(q && Math.hypot(q.x-p.x,q.z-p.z)<p.r+0.9) return pid; }
+  return null; }
+function opTenir(i,peer){ opInit(); const p=OP.postes[i]; if(!p||p.ty!=='tenir'||!opActif(i)) return; OP.tenu.set(i+'|'+peer,horloge); }
+function opAppuyer(peer,pos){ opInit(); if(G.phase!=='jour') return;
+  if(OP.etat==='pret'){ const p=OP.postes[4]; if(Math.hypot(pos.x-p.x,pos.z-p.z)>p.r+1) return;
+    if(!OP.cvOn){ annonce('pastot',[],2.5); return; }
+    const c=opOccupe(3); if(!c||c===peer){ annonce('sanscontact',[],3); return; }
+    opDetonner(); }
+  else if(OP.etat==='butin'){ const p=OP.postes[5]; if(Math.hypot(pos.x-p.x,pos.z-p.z)>p.r+1) return;
+    OP.etat='fini'; G.jr.convoi=1; G.vivres+=2; annonce('butin',[],8); } }
+function opBotAppuie(){ if(OP.etat!=='pret'||!OP.cvOn) return; const S=OP.S, lead=OP.conv.find(v=>v.e==='roule'&&v.t==='esc'); if(!lead||!opOccupe(3)) return;
+  if(Math.hypot(lead.x-S.x,lead.z-S.z)<3.2 && lead.s<OP.sS+1) opDetonner(); }
+function opBots(){
+  OP.botCible=null; if(G.phase!=='jour'||!BOTS.length||!OP.postes) return;
+  if(OP.etat!=='pose'&&OP.etat!=='pret') return;
+  const hs=joueursActifs().filter(j=>(G.pv[j.peer]??100)>0), ids=OP.etat==='pose'?[0,1,2]:[3,4], c=OP.etat==='pose'?OP.S:OP.postes[3];
+  if(!hs.some(j=>Math.hypot(j.x-c.x,j.z-c.z)<30)) return;                       // ils ne s'y mettent que quand un humain est la
+  const libres=ids.filter(i=>!hs.some(j=>Math.hypot(j.x-OP.postes[i].x,j.z-OP.postes[i].z)<1.7)), prises=new Set(), out=[];
+  BOTS.forEach((b,k)=>{ let best=-1,bd=1e9;
+    for(const i of libres){ if(prises.has(i)) continue; const p=OP.postes[i], d=Math.hypot(b.x-p.x,b.z-p.z)+(i===4?60:0)+(i===2?30:0); if(d<bd){ bd=d; best=i; } }       // ils tiennent d'abord ; l'humain garde le geste qui compte
+    if(best>=0){ prises.add(best); out[k]={i:best,x:OP.postes[best].x,z:OP.postes[best].z}; } else out[k]={i:-1,x:OP.cover.x+(k?2:-2),z:OP.cover.z}; });
+  OP.botCible=out;
+}
+function opPlacer(v){ const p=opPos(v.s); v.x=p.x; v.z=p.z; v.ry=p.ry; }
+function opLancerConvoi(){ OP.conv=[{t:'esc',s:40},{t:'ravit',s:24},{t:'esc',s:8}].map(v=>({...v,e:'roule',x:0,z:0,ry:0})); OP.conv.forEach(opPlacer); OP.cvOn=true; OP.cvFait=true; }
+function opDetonner(){
+  const S=OP.S, dans=OP.conv.filter(v=>v.e==='roule'&&Math.hypot(v.x-S.x,v.z-S.z)<9);
+  explosion(S.x,S.z); OP.tenu.clear();
+  if(!dans.length){ OP.etat='pose'; OP.prog=0; G.jr.piege=0; annonce('rate',[],6); return; }
+  for(const v of dans) v.e='detruit';
+  for(const v of OP.conv){ if(v.e!=='roule') continue; v.e=v.s<OP.sS?'stop':'fuite'; }
+  const P=OP.boite, ns=1+Math.min(2,nbHumains()); let nsol=0;
+  for(const v of OP.conv){ if(v.e!=='stop'||v.t!=='esc') continue;
+    for(let k=0;k<ns;k++){ nsol++; ENN.push({x:v.x+OP.n.x*(2.8+k*1.3)-OP.d.x*k*0.6, z:v.z+OP.n.z*(2.8+k*1.3)-OP.d.z*k*0.6, ry:v.ry, t:0.5, sens:1, vit:0.018, etat:'cherche', alerte:0.4, pv:2, tir:1.5, mort:false, tirs:0, cx:P.x, cz:P.z, delai:1.4+k*0.7, conv:true}); } }
+  OP.etat='embuscade'; OP.tEmb=0; annonce('embus',[nsol],7);
+  if(!nsol) opApresCombat(false);
+}
+function opApresCombat(retraite){
+  if(OP.conv.some(v=>v.t==='ravit'&&v.e==='stop')){ OP.etat='butin'; annonce(retraite?'retraite':'soldats_fin',[],7); }
+  else { OP.etat='fini'; G.jr.convoi=1; annonce('perdu',[],6); }
+}
+function simOperation(dt){
+  opInit(); const h=heureJeu();
+  if(OP.etat==='repos') OP.etat='pose';
+  let occ=0; for(let i=0;i<OP.postes.length;i++) if(opOccupe(i)) occ|=1<<i; OP.occ=occ;
+  const bu=OP.conv.find(v=>v.t==='ravit'&&v.e==='stop'); if(bu){ OP.postes[5].x=bu.x+OP.n.x*2.2; OP.postes[5].z=bu.z+OP.n.z*2.2; }
+  if(OP.etat==='pose'){ const tout=(occ&7)===7; OP.prog=tout?Math.min(1,OP.prog+dt/5):Math.max(0,OP.prog-dt/3);
+    if(OP.prog>=1){ OP.etat='pret'; OP.prog=0; G.jr.piege=1; annonce('charge_ok',[],9); bruitH(OP.S.x,OP.S.z,1.5); } }
+  // on attend le convoi a la boite : le temps file, tant que tout le monde y est
+  { const att=OP.etat==='pret' && !OP.cvFait && h<14.8 && joueursActifs().every(j=>Math.hypot(j.x-OP.boite.x,j.z-OP.boite.z)<40); OP.attente=att; }
+  // la presence lointaine : un renseignement, un moteur, des voix
+  if(!OP.rens && h>=9.3){ OP.rens=true; annonce('renseignement',[],10); }
+  if(!OP.lt1 && G.tJour>70){ OP.lt1=true; annonce('lointain',[0],6); }
+  if(!OP.lt2 && h>=12.2 && h<14){ OP.lt2=true; annonce('lointain',[1],6); }
+  if(!OP.cvFait && h>=15){ opLancerConvoi(); annonce('convoi_vient',[OP.etat==='pret'?1:0],8); }
+  if(OP.cvOn){
+    for(const v of OP.conv){ if(v.e==='roule') v.s+=5.2*dt; else if(v.e==='fuite') v.s+=9*dt; opPlacer(v); }
+    OP.conv=OP.conv.filter(v=>!((v.e==='roule'||v.e==='fuite')&&v.s>OP.total+6));
+    if(!OP.conv.some(v=>v.e==='roule'||v.e==='fuite')){ OP.cvOn=false; if(OP.etat==='pose'||OP.etat==='pret'){ OP.etat='fini'; G.jr.convoi=1; annonce('passe',[],6); } }
+  }
+  if(OP.etat==='embuscade'){ OP.tEmb+=dt; const vivants=ENN.filter(e=>e.conv&&!e.mort).length;
+    if(vivants===0 && OP.tEmb>2) opApresCombat(false);
+    else if(OP.tEmb>150){ ENN.forEach(e=>{ if(e.conv) e.mort=true; }); opApresCombat(true); } }
+}
+// ---- cote joueur : ou suis-je, que dit le bandeau ----
+function opPosteProche(m=0.6){ if(G.phase!=='jour'||!OP.postes) return null; let best=null,bd=1e9;
+  for(let i=0;i<OP.postes.length;i++){ if(!opActif(i)) continue; const p=OP.postes[i]; if(i===5&&!OP.conv.some(v=>v.t==='ravit'&&v.e==='stop')) continue; const d=Math.hypot(J.x-p.x,J.z-p.z); if(d<p.r+m&&d<bd){ bd=d; best=p; } }
+  return best; }
+const nbOcc=m=>((m&1)+((m>>1)&1)+((m>>2)&1));
+function opPrompt(){
+  const p=opPosteProche(); if(!p) return '';
+  const E='<span class="k">E</span>';
+  if(p.k==='butin') return `${E} fouiller le camion <span class="d">(vivres, tickets d'alimentation)</span>`;
+  if(p.k==='plongeur') return ((OP.occ>>3)&1)?(OP.cvOn?`${E} appuyer <span class="d">(quand le premier camion passe la borne blanche)</span>`:'<span class="d">Le contact est tenu. On attend le convoi.</span>'):'<span class="d">Il faut quelqu\'un au contact (E maintenu) pour que ça parte</span>';
+  if(p.k==='contact') return `${E} maintenir le contact <span class="d">(pendant que l'autre appuie)</span>`;
+  const verbe={levier:'soulever la planche',fil:'tendre le fil',charge:'glisser la charge'}[p.k], n=nbOcc(OP.occ);
+  return `${E} maintenir · ${verbe} <span class="d">(${n}/3 postes tenus${n===3?` · pose ${Math.round(OP.prog*100)} %`:' · il faut les trois en même temps'})</span>`;
+}
+function opObjectif(){ if(G.phase!=='jour'||!OP.postes) return null; const h=heureJeu();
+  if(OP.etat==='butin') return {txt:'Fouille le camion de ravitaillement <span class="d">&middot; vivres et tickets</span>', cible:OP.postes[5]};
+  if(OP.etat==='embuscade'){ const n=ENN.filter(e=>!e.mort).length; return {txt:`Les soldats remontent le fil <span class="d">&middot; ${n} debout. Tire, ou décroche.</span>`, cible:null}; }
+  if(OP.cvOn&&OP.etat==='pret') return {txt:'Le convoi arrive <span class="d">&middot; contact (E maintenu), plongeur (E) à la boîte</span>', cible:OP.boite};
+  if(OP.cvOn&&OP.etat==='pose') return {txt:'Le convoi arrive et la charge n\'est pas prête ! <span class="d">&middot; levier, fil, charge, vite</span>', cible:OP.postes[2]};
+  if(OP.etat==='pret'&&h>=13.5) return {txt:'La charge est posée <span class="d">&middot; le convoi passe vers 15 h : à la boîte</span>', cible:OP.boite};
+  return null; }
+// ---- sons : un moteur qui s'approche (le convoi), un moteur tres loin (la presence) ----
+let drone2=null;
+function moteurCamion(on,x,z){ const a=audio(); if(!a) return;
+  if(on && !drone2){ const o=a.createOscillator(), o2=a.createOscillator(), f=a.createBiquadFilter(), g=a.createGain(), m=a.createGain(); o.type='sawtooth'; o.frequency.value=47; o2.type='sine'; o2.frequency.value=7.5; m.gain.value=0.35; o2.connect(m); m.connect(g.gain);
+    f.type='lowpass'; f.frequency.value=230; g.gain.value=0.5; o.connect(f); f.connect(g); const mg=a.createGain(); mg.gain.value=0; g.connect(mg); mg.connect(a.destination); o.start(); o2.start(); drone2={o,o2,mg}; }
+  if(!on && drone2){ drone2.mg.gain.value=0; drone2.o.stop(); drone2.o2.stop(); drone2=null; }
+  if(drone2){ const d=Math.hypot(x-J.x,z-J.z); drone2.mg.gain.value=Math.max(0,1-d/260)*0.3; } }
+function moteurLointain(k){ if(+k) return appel('chien'); const a=audio(); if(!a) return; const t=a.currentTime;
+  const o=a.createOscillator(), f=a.createBiquadFilter(), g=a.createGain(), pan=a.createStereoPanner?a.createStereoPanner():null; o.type='sawtooth'; o.frequency.setValueAtTime(52,t); o.frequency.linearRampToValueAtTime(44,t+8);
+  f.type='lowpass'; f.frequency.value=180; o.connect(f); f.connect(g); if(pan){ pan.pan.value=Math.random()<0.5?-0.6:0.6; g.connect(pan); pan.connect(a.destination); } else g.connect(a.destination);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.05,t+2.5); g.gain.exponentialRampToValueAtTime(0.0001,t+8); o.start(t); o.stop(t+8.2); }
+// ---- ce qu'on voit : les postes (anneaux au sol), le levier, la boite, le fil, la borne, les camions (PLACEHOLDERS en boites : a remplacer par des modeles Blender) ----
+const OPV={ok:false,g:null,rings:[],camions:[],fil:null,filPts:null,plongeur:null,charge:null,planche:null,flam:null,lum:null};
+const opMat=c=>brancherFog(new THREE.MeshStandardMaterial({color:c,roughness:1,flatShading:true}));
+function mCamion(type){
+  const g=new THREE.Group(), mats=[]; const add=(geo,col,x,y,z)=>{ const m=opMat(col); mats.push([m,col]); const me=new THREE.Mesh(geo,m); me.position.set(x,y,z); me.castShadow=true; g.add(me); return me; };
+  add(new THREE.BoxGeometry(2.3,0.55,6.0),0x2b2d27,0,0.75,0);
+  add(new THREE.BoxGeometry(2.25,1.35,1.9),0x4d5442,0,1.75,2.15);
+  add(new THREE.BoxGeometry(2.5,1.75,3.7),type==='ravit'?0x756d50:0x55583f,0,1.95,-0.8);
+  for(const [x,z] of [[-1.1,2.0],[1.1,2.0],[-1.1,-1.8],[1.1,-1.8]]){ const w=add(new THREE.CylinderGeometry(0.5,0.5,0.4,8),0x15161a,x,0.5,z); w.rotation.z=Math.PI/2; }
+  g.userData.mats=mats; scene.add(g); return g; }
+function opVisuels(){
+  if(OPV.ok) return; OPV.ok=true; opInit();
+  const g=OPV.g=new THREE.Group(); scene.add(g); const S=OP.S, P=OP.boite, bois=opMat(0x5a4632), clair=opMat(0xd8d2c2), sombre=opMat(0x1d1b18), ferre=opMat(0x4b4f52);
+  const poser=(m,x,z,dy=0)=>{ m.position.set(x,H(x,z)+dy,z); m.castShadow=true; g.add(m); return m; };
+  // levier : une planche posee sur un appui
+  { const p=OP.postes[0]; const pl=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.12,3.4),bois); poser(pl,p.x,p.z,0.55); pl.rotation.set(0.28,Math.atan2(OP.d.x,OP.d.z),0); OPV.planche=pl;
+    poser(new THREE.Mesh(new THREE.BoxGeometry(0.4,0.4,0.4),opMat(0x6a6a62)),p.x,p.z,0.2); }
+  // fil : une bobine sur un piquet
+  { const p=OP.postes[1]; const b=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.26,8),ferre); b.rotation.x=Math.PI/2; poser(b,p.x,p.z,0.5); poser(new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.05,0.7,5),bois),p.x,p.z,0.35); }
+  // charge : une caisse au bord de la route, puis un tas de terre
+  { const p=OP.postes[2]; OPV.charge=poser(new THREE.Mesh(new THREE.BoxGeometry(0.55,0.28,0.4),opMat(0x3e3426)),p.x,p.z,0.16); }
+  // boite d'explosion : caisse en bois, plongeur en T
+  { poser(new THREE.Mesh(new THREE.BoxGeometry(0.55,0.34,0.42),bois),P.x,P.z,0.17); const pl=OP.postes[4]; poser(new THREE.Mesh(new THREE.BoxGeometry(0.5,0.34,0.4),bois),pl.x,pl.z,0.17);
+    const tige=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.4,5),ferre); const poign=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.06,0.06),ferre); const gp=new THREE.Group(); tige.position.y=0.2; poign.position.y=0.42; gp.add(tige,poign); gp.position.set(pl.x,H(pl.x,pl.z)+0.34,pl.z); g.add(gp); OPV.plongeur=gp; }
+  // borne blanche : repere de tir, de l'autre cote de la route
+  { const bx=S.x-OP.n.x*5.5, bz=S.z-OP.n.z*5.5; poser(new THREE.Mesh(new THREE.BoxGeometry(0.16,1.7,0.16),clair),bx,bz,0.85); poser(new THREE.Mesh(new THREE.BoxGeometry(0.7,0.5,0.06),clair),bx,bz,1.55); }
+  // fil de la charge a la boite
+  { const pts=[]; for(let k=0;k<=12;k++){ const f=k/12, x=S.x+(P.x-S.x)*f, z=S.z+(P.z-S.z)*f; pts.push(new THREE.Vector3(x,H(x,z)+0.1,z)); }
+    OPV.fil=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x8a857a,fog:false})); g.add(OPV.fil); }
+  // anneaux au sol : ou se tenir
+  OP.postes.forEach((p,i)=>{ const r=new THREE.Mesh(new THREE.RingGeometry(p.r*0.5,p.r*0.66,28),new THREE.MeshBasicMaterial({color:0xe8b04a,transparent:true,opacity:0.5,depthWrite:false,fog:false,side:THREE.DoubleSide})); r.rotation.x=-Math.PI/2; r.renderOrder=2; g.add(r); OPV.rings.push(r); });
+  // le feu des epaves : une seule lumiere, creee tout de suite (ajouter une lumiere en cours de partie fait recompiler les shaders)
+  OPV.lum=new THREE.PointLight(0xff8a40,0,26,2); g.add(OPV.lum);
+  OPV.flam=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_FEU,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,fog:false})); OPV.flam.visible=false; g.add(OPV.flam);
+}
+function rendreOperation(dt,t){
+  if(G.phase!=='jour' && !OP.conv.length){ if(OPV.g) OPV.g.visible=false; moteurCamion(false); return; }
+  opVisuels(); OPV.g.visible=G.phase==='jour'||OP.conv.length>0;
+  const jour=G.phase==='jour';
+  OPV.rings.forEach((r,i)=>{ const p=OP.postes[i]; const on=jour&&opActif(i)&&(i!==5||OP.conv.some(v=>v.t==='ravit'&&v.e==='stop')); r.visible=on; if(!on) return;
+    r.position.set(p.x,H(p.x,p.z)+0.06,p.z); const occ=(OP.occ>>i)&1; r.material.color.set(occ?0x58d27a:0xe8b04a); r.material.opacity=occ?0.7:0.35+0.2*Math.sin(t*3+i); });
+  OPV.fil.visible=OP.etat==='pret'; OPV.charge.visible=OP.etat==='pose'; OPV.planche.rotation.x=((OP.occ&1)||OP.etat!=='pose')?0.06:0.28; OPV.plongeur.position.y=H(OP.postes[4].x,OP.postes[4].z)+((OP.etat==='pret')?0.34:0.34)-((OP.occ>>4)&1?0.12:0);
+  // camions
+  while(OPV.camions.length<OP.conv.length) OPV.camions.push(mCamion(OP.conv[OPV.camions.length].t));
+  let feu=null, lead=null;
+  OPV.camions.forEach((m,i)=>{ const v=OP.conv[i]; m.visible=!!v; if(!v) return;
+    if(m.userData.sx===undefined){ m.userData.sx=v.x; m.userData.sz=v.z; m.userData.sry=v.ry; }
+    const k=1-Math.exp(-dt*9); m.userData.sx+=(v.x-m.userData.sx)*k; m.userData.sz+=(v.z-m.userData.sz)*k; m.userData.sry+=(v.ry-m.userData.sry)*k;
+    const x=m.userData.sx, z=m.userData.sz, ry=m.userData.sry, sn=Math.sin(ry), cs=Math.cos(ry), hf=H(x+sn*2.6,z+cs*2.6), hb=H(x-sn*2.6,z-cs*2.6);
+    m.position.set(x,(hf+hb)/2,z); m.rotation.set(-Math.atan2(hf-hb,5.2),ry,0,'YXZ');
+    const mort=v.e==='detruit'; if(mort!==!!m.userData.mort){ m.userData.mort=mort; for(const [mat,col] of m.userData.mats) mat.color.set(mort?0x1b1815:col); }
+    if(mort&&!feu) feu=m; if(v.e==='roule'&&!lead) lead=v; });
+  if(feu){ OPV.flam.visible=true; const s=3.4+Math.sin(t*13)*0.5+Math.sin(t*7.3)*0.4; OPV.flam.scale.set(s,s*1.3,1); OPV.flam.position.set(feu.position.x,feu.position.y+2.6,feu.position.z);
+    OPV.lum.position.set(feu.position.x,feu.position.y+3,feu.position.z); OPV.lum.intensity=jour?70+Math.sin(t*11)*18:0; } else { OPV.flam.visible=false; OPV.lum.intensity=0; }
+  if(lead) moteurCamion(true,lead.x,lead.z); else moteurCamion(false);
 }
 
 // =====================================================================
@@ -1016,6 +1247,7 @@ function pres(o,r){ return Math.hypot(J.x-o.x,J.z-o.z)<r; }
 function agir(){
   if(monPV()<=0||J.construire) return;
   const ch=maCharge();
+  { const po=opPosteProche(); if(po && !ch){ if(po.ty==='appuyer') action({t:'appuyer'}); return; } }
   if(G.phase==='radio' && pres(RADIO,3)){ action({t:'radio'}); return; }
   if(G.phase==='jour' && pres(FOYER,3) && !ch){ const h=heureJeu();
     if(!G.jr.appel && heureJeu()<9.5) action({t:'appel'}); else if(!G.jr.soupe && h>=11.5 && h<14) action({t:'soupe'}); else if(h>=16) action({t:'fin_jour'}); else afficher('<span class="d">Trop tôt pour finir la journée. Le soir, vers 16 h.</span>',2.5); return; }
@@ -1176,11 +1408,12 @@ function majJoueur(dt){
     else if(w.t>=R.dureeAbattage){ action({t:'abattre',i:w.arbre.id}); J.travail=null; }
   }
   const ch=maCharge();
+  { const po=(!mort&&!ch&&!J.construire)?opPosteProche(0.2):null; if(po && po.ty==='tenir' && K['KeyE']){ J.tient=po.i; J.tientT=(J.tientT||0)-dt; if(J.tientT<=0){ J.tientT=0.3; action({t:'tenir',s:po.i}); } } else J.tient=null; }
   const sprint=!!K['ShiftLeft'] && !J.vise && !J.accroupi && !J.air;
   const sp=mort?0:(J.accroupi?2.0:(sprint?7.2:4.1))*(ch?(ch.k==='r'?Math.max(0.4,0.68-0.08*nbR(NET.moi)):(CONT[ch.i]&&CONT[ch.i].p2?0.82:0.45)):1)*(J.vise?0.55:1);
   J.accroupi=!!K['KeyC']||!!K['ControlLeft'];
   let fx=0,fz=0;
-  if(!J.travail){ if(K['KeyW']||K['ArrowUp']) fz-=1; if(K['KeyS']||K['ArrowDown']) fz+=1; if(K['KeyA']||K['ArrowLeft']) fx-=1; if(K['KeyD']||K['ArrowRight']) fx+=1; }
+  if(!J.travail && J.tient==null){ if(K['KeyW']||K['ArrowUp']) fz-=1; if(K['KeyS']||K['ArrowDown']) fz+=1; if(K['KeyA']||K['ArrowLeft']) fx-=1; if(K['KeyD']||K['ArrowRight']) fx+=1; }
   const l=Math.hypot(fx,fz)||1; fx/=l; fz/=l;
   // vitesse voulue, puis acceleration limitee : on demarre et on s'arrete en quelques centimetres, pas d'un coup ; peu de prise en l'air
   const cvx=(fx*Math.cos(J.yaw)+fz*Math.sin(J.yaw))*sp, cvz=(-fx*Math.sin(J.yaw)+fz*Math.cos(J.yaw))*sp;
@@ -1268,7 +1501,7 @@ function rendre(dt,t){
   }
   const f=document.getElementById('fondu');
   if(G.phase==='aube'){ const k=G.tPhase; f.style.opacity=k<1.6?Math.min(1,k/1.2):Math.max(0,1-(k-1.6)/1.2); if(k>1.5) ambiance('jour'); } else f.style.opacity=0;
-  if(G.msg.id!==V.msg && MSG[G.msg.code]){ V.msg=G.msg.id; dire(MSG[G.msg.code](G.msg.a||[]), G.msg.dur||4.5, {radio:G.msg.code==='radio', muet:G.msg.code==='radio' && +G.msg.a[0]!==G.notre}); }
+  if(G.msg.id!==V.msg && MSG[G.msg.code]){ V.msg=G.msg.id; dire(MSG[G.msg.code](G.msg.a||[]), G.msg.dur||4.5, {radio:G.msg.code==='radio', muet:G.msg.code==='radio' && +G.msg.a[0]!==G.notre}); if(G.msg.code==='lointain') moteurLointain(G.msg.a[0]); }
   FEUX.forEach((fe,i)=>{ const on=!!G.feux[i]; if(on && !V.feux[i]) son('clic',fe.x,fe.z,0.8); V.feux[i]=on; fe.fx.maj(dt,t,on); });
   const jour=ambianceCourante==='jour';
   FEU_CAMP.maj(dt,t,true,jour); POELE.maj(dt,jour);
@@ -1285,10 +1518,10 @@ function rendre(dt,t){
     m.userData.p.visible=c.e!=='porte'; if(c.e==='air'){ m.rotation.y+=dt*0.4; m.userData.p.rotation.x=0; m.userData.p.position.set(0,2.6,0); }
     if(c.e==='sol'){ m.userData.p.rotation.x=1.4; m.userData.p.position.set(1.6,-0.2,0.8); } });
   // ennemis
-  while(V.enn.length<ENN.length){ const m=nouveauPerso('soldat',V.enn.length); const to=new THREE.SpotLight(0xffe2a8,0,34,0.34,0.6,1.5); scene.add(to); scene.add(to.target); m.userData.to=to; V.enn.push(m); V.tirs.push(0); }
-  V.enn.forEach((m,i)=>{ const e=ENN[i]; m.visible=!!e; m.userData.to.intensity=0; if(!e) return;
+  while(V.enn.length<ENN.length){ const m=nouveauPerso('soldat',V.enn.length); const to=ambianceCourante==='jour'?null:new THREE.SpotLight(0xffe2a8,0,34,0.34,0.6,1.5); if(to){ scene.add(to); scene.add(to.target); } m.userData.to=to; V.enn.push(m); V.tirs.push(0); }
+  V.enn.forEach((m,i)=>{ const e=ENN[i]; m.visible=!!e; if(m.userData.to) m.userData.to.intensity=0; if(!e) return;
     placerPerso(m,e.x,e.z,e.ry,dt,e.mort?'mort':(e.etat==='combat'&&e.tirs>0?'viser':(e.etat==='cherche'?'course':'auto')));
-    const to=m.userData.to; to.intensity=e.mort?0:(e.etat==='patrouille'?38:48); to.position.set(m.position.x,m.position.y+1.7,m.position.z); to.target.position.set(m.position.x+Math.sin(e.ry)*24,m.position.y+0.2,m.position.z+Math.cos(e.ry)*24);
+    const to=m.userData.to; if(to){ to.intensity=e.mort?0:(e.etat==='patrouille'?38:48); to.position.set(m.position.x,m.position.y+1.7,m.position.z); to.target.position.set(m.position.x+Math.sin(e.ry)*24,m.position.y+0.2,m.position.z+Math.cos(e.ry)*24); }
     if(e.tirs<V.tirs[i]) V.tirs[i]=e.tirs;
     if(e.tirs>V.tirs[i]){ V.tirs[i]=e.tirs; son('tir',e.x,e.z,0.8); const l=new THREE.PointLight(0xffd9a0,60,22,2); l.position.set(e.x,m.position.y+1.6,e.z); scene.add(l); setTimeout(()=>scene.remove(l),70); } });
   // camarades simules
@@ -1355,6 +1588,7 @@ function rendre(dt,t){
   if(G.mt>=0){ if(!V.mouchard) V.mouchard=mAvion(true); const a=G.mt*0.22, x=CAMP.x+Math.cos(a)*160, z=CAMP.z+Math.sin(a)*160;
     V.mouchard.position.set(x,H(CAMP.x,CAMP.z)+190,z); V.mouchard.rotation.y=-a; moteur(true,x,z); }
   else if(V.mouchard){ scene.remove(V.mouchard); V.mouchard=null; if(!G.avion) moteur(false); }
+  rendreOperation(dt,t);
   const pv=monPV(); if(pv<V.pv) flash('#c4442e',.5,220); V.pv=pv;
 }
 function mPiege(type){
@@ -1373,10 +1607,11 @@ function mPiege(type){
 }
 const TEX_FEU=(()=>{ const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'); const g=x.createRadialGradient(32,32,0,32,32,32);
   g.addColorStop(0,'rgba(255,240,200,1)'); g.addColorStop(0.3,'rgba(255,150,50,0.9)'); g.addColorStop(1,'rgba(120,40,10,0)'); x.fillStyle=g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+const TEX_FUMEE=(()=>{ const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'); const g=x.createRadialGradient(32,32,0,32,32,32); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.5,'rgba(255,255,255,0.6)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
 const BOUMS=[];
 function effetExplosion(x,y,z){
   const boule=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_FEU,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,fog:false})); boule.position.set(x,y+1,z); scene.add(boule);
-  const fumee=new THREE.Sprite(new THREE.SpriteMaterial({color:0x3a3530,transparent:true,depthWrite:false,opacity:0,fog:false})); fumee.position.set(x,y+2,z); scene.add(fumee);
+  const fumee=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_FUMEE,color:0x3a3530,transparent:true,depthWrite:false,opacity:0,fog:false})); fumee.position.set(x,y+2,z); scene.add(fumee);
   const lum=new THREE.PointLight(0xffa050,400,80,2); lum.position.set(x,y+2,z); scene.add(lum);
   for(let k=0;k<4;k++) impact(new THREE.Vector3(x+(Math.random()-0.5)*2,y+0.3,z+(Math.random()-0.5)*2),0x4a3a28);
   BOUMS.push({boule,fumee,lum,t:0});
@@ -1472,18 +1707,19 @@ function programme(){
     f('bois',7.5,12,'Corvée de bois : rondins au tas',j.bois,R.bois),
     f('soupe',11.5,14,'La soupe de midi, au foyer',j.soupe),
     f('abris',7,16,'Deux abris sous les arbres',abris(),2),
-    f('piege',13,16.5,'Un piège sur la route',j.piege),
+    f('piege',11,15,'Piéger la route, à trois : le levier, le fil, la charge',j.piege),
+    f('convoi',15,17.5,'Le convoi : à la boîte, le contact et le plongeur',j.convoi),
     f('fin',16,17.5,'Rentrer au foyer avant la nuit',0),
   ];
 }
 function tacheCourante(){ const l=programme(), h=heureJeu(); return l.find(t=>t.etat==='ouvert' && t.id!=='fin') || l.find(t=>t.id==='fin' && h>=16) || null; }
 // le soleil : bas en novembre, il se leve a l'est-sud-est, passe au sud, se couche a l'ouest-sud-ouest
 AMB.aube={ astre:0xffb48a, astreI:2.3, hemiC:0xaaa8c6, hemiS:0x6e7080, hemiI:1.0, cielBas:0xf0b89a, cielHaut:0x6f86b0, etoiles:0,
-           ramp:[0x7d8896,0x9ca3b4,0xc4b9bc,0xe6c4ae], soleilFog:0xffc090, dens:0.0032, expo:1.05 };
+           ramp:[0x7d8896,0x9ca3b4,0xc4b9bc,0xe6c4ae], fill:0x3a3a4c, soleilFog:0xffc090, dens:0.0032, expo:1.05 };
 AMB.soir={ astre:0xff9460, astreI:2.7, hemiC:0x8e98c0, hemiS:0x6b6a78, hemiI:1.0, cielBas:0xe99a68, cielHaut:0x42527e, etoiles:0.1,
-           ramp:[0x5f6c88,0x7c82a0,0xa8939a,0xd49c78], soleilFog:0xff9860, dens:0.0030, expo:1.15 };
+           ramp:[0x5f6c88,0x7c82a0,0xa8939a,0xd49c78], fill:0x40384c, soleilFog:0xff9860, dens:0.0030, expo:1.15 };
 const _c1=new THREE.Color(), _c2=new THREE.Color();
-function melanger(a,b,f){ const o={}; for(const k in a){ const va=a[k], vb=b[k]; o[k]=Array.isArray(va)?va.map((x,i)=>_c1.set(x).lerp(_c2.set(vb[i]),f).getHex()):(k==='astre'||k==='hemiC'||k==='hemiS'||k==='cielBas'||k==='cielHaut'||k==='soleilFog')?_c1.set(va).lerp(_c2.set(vb),f).getHex():va+(vb-va)*f; } return o; }
+function melanger(a,b,f){ const o={}; for(const k in a){ const va=a[k], vb=b[k]; o[k]=Array.isArray(va)?va.map((x,i)=>_c1.set(x).lerp(_c2.set(vb[i]),f).getHex()):(k==='astre'||k==='hemiC'||k==='hemiS'||k==='cielBas'||k==='cielHaut'||k==='soleilFog'||k==='fill')?_c1.set(va).lerp(_c2.set(vb),f).getHex():va+(vb-va)*f; } return o; }
 function soleilJour(k){                                     // k : 0 au lever, 1 au coucher
   const phi=Math.PI*(0.04+0.92*k), elev=(3+23*Math.pow(Math.sin(Math.PI*k),0.75))*Math.PI/180;
   return new THREE.Vector3(Math.cos(phi)*Math.cos(elev), Math.sin(elev), -Math.sin(phi)*Math.cos(elev)).normalize();
@@ -1495,7 +1731,7 @@ function lumiereJournee(k){
   astre.color.set(a.astre); astre.intensity=a.astreI; hemi.color.set(a.hemiC); hemi.groundColor.set(a.hemiS); hemi.intensity=a.hemiI;
   CIEL.a.value.set(a.cielBas); CIEL.b.value.set(a.cielHaut); CIEL.et.value=a.etoiles;
   for(let i=0;i<4;i++) FOG['uRamp'+i].value.set(a.ramp[i]);
-  FOG.uSunFog.value.set(a.soleilFog); FOG.uFogDensite.value=a.dens; renderer.toneMappingExposure=a.expo; ombreAJour=true;
+  FOG.uFill.value.set(a.fill); FOG.uSunFog.value.set(a.soleilFog); FOG.uFogDensite.value=a.dens; renderer.toneMappingExposure=a.expo; ombreAJour=true;
 }
 function dateJeu(){ let j=13+G.nuit-1, m=0; while(j>(m===0?30:31)){ j-=(m===0?30:31); m++; } return `${j} ${MOIS[m]} ${m>=2?1944:1943}`; }
 function heure(){ if(G.phase==='jour') return hhmm(heureJeu()); if(G.phase==='aube') return hhmm(H0); return G.phase==='radio'?'21 h 15':'nuit'; }
@@ -1563,7 +1799,8 @@ function cibleObjectif(){
   if(p==='balisage') return plus(FEUX.filter(f=>!G.feux[f.i]));
   if(p==='attente') return FEUX.find(f=>f.blanc)||null;
   if(p==='ramassage') return (ch&&ch.k==='c')?CAMP:plus(CONT.filter(c=>c.e==='sol'));
-  if(p==='jour'){ const tc=tacheCourante(); if(!tc) return null;
+  if(p==='jour'){ { const oo=opObjectif(); if(oo) return oo.cible; } const tc=tacheCourante(); if(!tc) return null;
+    if(tc.id==='piege'){ opInit(); return OP.postes[2]; } if(tc.id==='convoi'){ opInit(); return OP.boite; }
     if(tc.id==='appel'||tc.id==='soupe'||tc.id==='fin') return FOYER;
     if(tc.id==='bois'){ if(ch&&ch.k==='r') return TAS; return plus(RONDINS.filter(r=>!r.p))||TAS; } }
   return null;
@@ -1603,7 +1840,7 @@ function majHud(dt){
   else if(G.phase==='garde') o=`Nuit de garde : tenir jusqu'à l'aube &middot; <span class="k">${Math.max(0,Math.ceil(G.tGarde))}s</span>`;
   else if(G.phase==='attente') o=`Tenir le terrain jusqu'au passage &middot; <span class="k">${Math.max(0,Math.ceil(G.tAvion))}s</span>`;
   else if(G.phase==='ramassage') o=`Rentrer les conteneurs au camp &middot; <span class="k">${G.livres}/${objectifLivraison()}</span>`;
-  else if(G.phase==='jour'){ const tc=tacheCourante(); okey+=':'+(tc?tc.id:'rien'); o=tc?`${tc.txt}${tc.cible?` &middot; <span class="k">${Math.min(tc.val,tc.cible)}/${tc.cible}</span>`:''} <span class="d">&middot; Tab : le programme</span>`:`Rien de pressant. <span class="d">Bâtis, pose des pièges. Tab : le programme</span>`; }
+  else if(G.phase==='jour'){ const tc=tacheCourante(); okey+=':'+(tc?tc.id:'rien'); o=tc?`${tc.txt}${tc.cible?` &middot; <span class="k">${Math.min(tc.val,tc.cible)}/${tc.cible}</span>`:''} <span class="d">&middot; Tab : le programme</span>`:`Rien de pressant. <span class="d">Bâtis, pose des pièges. Tab : le programme</span>`; { const oo=opObjectif(); if(oo){ okey+=':op'+OP.etat+(OP.cvOn?1:0); o=oo.txt; } } }
   ecrire(obj,''); obj.style.opacity=0; majObjectif(o);
   // le narrateur redit l'objectif quand il change (une fois la voix libre), pas a chaque seconde du decompte
   if(okey!==V.okey && lock && G.phase!=='bilan' && G.phase!=='aube' && !CINE.intro){ V.okey=okey; VOIX.attente='Objectif. '+o; }
@@ -1622,6 +1859,7 @@ function majHud(dt){
     for(const c of CONT){ if(c.e==='sol'&&pres(c,3.2)) a2='<span class="k">E</span> charger le conteneur'; else if(c.e==='porte'&&!c.p2&&c.p!==NET.moi&&pres(c,3.6)) a2='<span class="k">E</span> aider à porter <span class="d">(à deux)</span>'; }
     { const nr=nbR(NET.moi); for(const r of RONDINS) if(!r.p&&pres(r,2.4)&&nr<MAX_RONDINS&&!(nr&&pres(TAS,4))) a2=nr?`<span class="k">E</span> en prendre un autre <span class="d">(${nr}/${MAX_RONDINS})</span>`:'<span class="k">E</span> prendre le rondin'; }
     for(const p of PIEGES) if(pres(p,2)) a2=`<span class="k">E</span> désarmer ${p.type==='charge'?'la charge':'le fil'}`;
+    { const op=opPrompt(); if(op) a2=op; }
     if(!a2 && arbreVise()) a2=J.objet==='hache'?'<span class="k">clic</span> abattre <span class="d">(ça s\'entend)</span>':'<span class="k">E</span> abattre <span class="d">(à mains nues c\'est long : prends la hache, touche 3)</span>';
   } else if(ch.k==='r'){ const nr=nbR(NET.moi), autre=nr<MAX_RONDINS && !pres(TAS,4) && RONDINS.some(r=>!r.p&&pres(r,2.4));
     a2=pres(TAS,4)?`<span class="k">E</span> jeter au tas <span class="d">(${nr})</span>`:autre?`<span class="k">E</span> en prendre un autre <span class="d">(${nr}/${MAX_RONDINS})</span>`:'<span class="k">E</span> poser'; }
@@ -1683,7 +1921,7 @@ function montrerBilan(){
     `<div class="st-kicker">Vercors &middot; ${dateJeu()} &middot; 17 h 30</div><h1 class="br-titre">Fin de la journée ${G.nuit}</h1>
      <p class="st-lead">${dehors?`Le camp tient, mais pas pour tout le monde. Ce soir, ${dehors} hommes dormiront dehors.`:`Tout le monde est à l'abri ce soir.`}</p>
      <div class="bl-cartes"><div class="bl-c"><span>Abris debout</span><b>${ab}</b><small>${pl} places</small></div><div class="bl-c${dehors?' bl-r':''}"><span>Bouches</span><b>${G.bouches}</b><small>${dehors?dehors+' dorment dehors':'toutes à l\'abri'}</small></div><div class="bl-c"><span>Vivres</span><b>${G.vivres.toFixed(1)} <em>jours</em></b><small>&nbsp;</small></div></div>
-     <div class="br-alerte">${G.vuDuCiel?`Le mouchard a vu <b>${G.vuDuCiel} chose${G.vuDuCiel>1?'s':''}</b>. `:''}Alerte ${Math.round(G.alerte)} %. <b>Cette nuit, au moins ${patrouilles} hommes en patrouille sur la route.</b></div>
+     <div class="br-alerte">${G.vuDuCiel?`Le mouchard a vu <b>${G.vuDuCiel} chose${G.vuDuCiel>1?'s':''}</b>. `:''}${R.patrouilles?`Alerte ${Math.round(G.alerte)} %. <b>Cette nuit, au moins ${patrouilles} hommes en patrouille sur la route.</b>`:(OP.conv.some(v=>v.e==='detruit')?'Le convoi est tombé. <b>Ils sauront d\'où venait le coup, et ils reviendront.</b>':'<b>Rien ne bouge sur la route.</b> Pour l\'instant.')}</div>
      <div class="go st-go" id="rejouer" style="margin-top:22px;display:inline-flex;align-items:center">Nuit suivante</div>`;
   document.getElementById('rejouer').onclick=()=>{ if(G.fin==='mort') location.reload(); else { action({t:'suite'}); dom.requestPointerLock(); } };
 }
@@ -1738,7 +1976,7 @@ function majBench(dtReel){
 }
 // ============ ouverture : l'ecran-titre tourne autour du camp, puis un plan d'ouverture (voix + texte) avant la premiere nuit ============
 const CINE={t:0,intro:null};
-function camTitre(dt){ CINE.t+=dt; const gy=H(CAMP.x,CAMP.z), a=0.6+CINE.t*0.04, r=15+Math.sin(CINE.t*0.07)*2.5;
+function camTitre(dt){ CINE.t+=dt; const gy=H(CAMP.x,CAMP.z), a=0.6+CINE.t*0.04, r=10.5+Math.sin(CINE.t*0.07)*1.5;
   const x=CAMP.x+Math.cos(a)*r, z=CAMP.z+Math.sin(a)*r, y=Math.max(H(x,z)+2.6,gy+3.6)+Math.sin(CINE.t*0.23)*0.35;
   cam.position.set(x,y,z); cam.lookAt(CAMP.x,gy+2.4,CAMP.z); lampe.position.copy(cam.position); lampe.intensity=0; }
 const INTRO_T=17.5, INTRO_BEATS=[
@@ -1751,7 +1989,7 @@ function debutIntro(){
   document.getElementById('introL').classList.remove('on'); ov.classList.remove('on');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ document.getElementById('introNoir').style.transition='opacity 2.6s ease'; ov.classList.add('on'); document.getElementById('introNoir').style.opacity=0; }));
   // point de depart : haut, a l'oppose du joueur par rapport au foyer ; arrivee : exactement la vue du joueur
-  const dx=CAMP.x-J.x, dz=CAMP.z-J.z, l=Math.hypot(dx,dz)||1; I.de=new THREE.Vector3(CAMP.x+dx/l*21, H(CAMP.x+dx/l*21,CAMP.z+dz/l*21)+9.5, CAMP.z+dz/l*21);
+  const dx=CAMP.x-J.x, dz=CAMP.z-J.z, l=Math.hypot(dx,dz)||1; I.de=new THREE.Vector3(CAMP.x+dx/l*12.5, H(CAMP.x+dx/l*12.5,CAMP.z+dz/l*12.5)+11, CAMP.z+dz/l*12.5);
   I.vers=new THREE.Vector3(J.x,J.y+1.72,J.z); I.v0=new THREE.Vector3(CAMP.x,H(CAMP.x,CAMP.z)+3.2,CAMP.z);
   I.dir=new THREE.Vector3(0,0,-1).applyEuler(new THREE.Euler(J.pitch,J.yaw,0,'YXZ')); I.v1=I.vers.clone().addScaledVector(I.dir,10);
 }
@@ -1821,7 +2059,7 @@ afficher('21 h 15. <span class="d">Le poste est devant la cabane. On écoute les
 boucle();
 
 // ---- acces de test (Playwright) : pas utilise par le jeu ----
-window.MAQUIS={CINE,COACH,H,GFX,POST,changerGfx,SIF,ECL,ENTAILLE,arbres,nbHumains,nbConteneurs,patrouillesBase,objectifLivraison,lancerBench,BENCH,INST,PERF,RES,CULL,TUILES_SOL,trierArbres,OBST:()=>OBST_STAT.concat(OBST_DYN),BATI_V:()=>BATI_V,batiAjout,repousser,bloque,G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,renderer,scene,
+window.MAQUIS={avancer:(n,dt=0.05)=>{ for(let i=0;i<n;i++){ majObstacles(); majJoueur(dt); simuler(dt); } },OP,opInit,opDetonner,opLancerConvoi,opPosteProche,simOperation,CINE,COACH,H,GFX,POST,changerGfx,SIF,ECL,ENTAILLE,arbres,nbHumains,nbConteneurs,patrouillesBase,objectifLivraison,lancerBench,BENCH,INST,PERF,RES,CULL,TUILES_SOL,trierArbres,OBST:()=>OBST_STAT.concat(OBST_DYN),BATI_V:()=>BATI_V,batiAjout,repousser,bloque,G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,renderer,scene,
   aller:(x,z,yaw=0,pitch=-0.05)=>{J.x=x;J.z=z;J.yaw=yaw;J.pitch=pitch; NET.presT=0; majPresence(0);},
   verrou:()=>{ lock=true; pret=true; document.getElementById('start').style.display='none'; },
   entrer:(nom,code)=>{ pret=true; lock=true; J.nom=nom; document.getElementById('start').style.display='none'; return brancherReseau(code); },

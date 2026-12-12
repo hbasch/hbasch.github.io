@@ -24,3 +24,14 @@ Une ligne par idée écartée du lot en cours, avec sa date et qui l'a proposée
 - Nom de camp aléatoire mémorisé, ou `?camp=`. Touches de marche selon le clavier (AZERTY/QWERTY). Bruits de pas dans la neige. Debug caché (`?debug`).
 - Briefing sans patrouilles tant que `R.patrouilles=false`.
 - NON mesuré : rendu sur vrai GPU, intro sur vrai navigateur (voix réelle).
+
+## Embuscade du convoi (12 déc.)
+- Étape coopérative à 3 : poser le piège (levier tenu, fil tendu, charge posée, 5 s à trois), puis à 15 h le convoi (3 camions) arrive : un tient le contact, un autre appuie sur le plongeur. Les soldats n'apparaissent qu'après l'explosion, puis butin (+2 vivres) et fin.
+- `R.patrouilles=false` : AUCUNE patrouille pendant la journée, seulement une présence lointaine (moteur, voix, chien). REMETTRE `R.patrouilles=true` plus tard, idéalement comme représailles après une embuscade réussie.
+- Camions, levier, bobine, boîte et borne sont des PLACEHOLDERS en boîtes : à remplacer par des modèles Blender (demander à Hadrien d'ouvrir Blender et de cliquer « Connect to MCP server »).
+- Non mesuré : fps sur vrai GPU, équilibrage (vitesse du convoi 5,2 m/s, zone 9 m, nombre de soldats), réseau multi-machines réel.
+- Lumière d'appoint (`uFill`) sur les feuillages/troncs : modeste, à juger sur écran réel.
+
+## Cabane dans les bois (12 déc.)
+- +520 arbres abattables ajoutés autour du camp (15 à 83 m), déterministes (graine 4411), ajoutés en fin de `ARBRES_DATA` pour ne pas décaler les numéros existants (sync `ABATTUS`). Ils évitent le sentier vers le pré, les chemins, les pentes raides.
+- Densité de la zone camp : ~0,4 → ~3 arbres / 100 m². Caméra d'intro et d'écran titre rapprochées pour rester dans la clairière.
