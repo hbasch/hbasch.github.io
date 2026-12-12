@@ -15,6 +15,8 @@
  .k{color:#e8b25c;font-weight:600}
  .d{color:#8d9aa6}
  #cross{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px;background:#e8dcc8;opacity:.55;border-radius:50%;transition:all .08s}
+ #coupe{position:absolute;left:50%;top:calc(50% + 28px);width:120px;margin-left:-60px;height:4px;background:rgba(0,0,0,.5);border-radius:2px;opacity:0;transition:opacity .15s;pointer-events:none}
+ #coupe i{display:block;height:100%;width:0;background:#e8b25c;border-radius:2px}
  #cross.touche{width:9px;height:9px;margin:-4.5px;background:#e8584a;opacity:.9}
  #bar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:220px;height:2px;background:rgba(255,255,255,.12)}
  #bar i{display:block;height:100%;width:0;background:#e8b25c}
@@ -82,7 +84,7 @@
 <div id="hud">
  <div class="pan" id="tl"></div><div class="pan" id="tr"></div>
  <div id="barre"></div><div class="pan" id="obj"></div><div class="pan" id="msg"></div><div class="pan" id="act"></div>
- <div id="boussole"></div><div id="cross"></div><div id="bar"><i></i></div><div id="vig"></div><div id="flash"></div>
+ <div id="boussole"></div><div id="cross"></div><div id="coupe"><i></i></div><div id="bar"><i></i></div><div id="vig"></div><div id="flash"></div>
 </div>
 <div id="plein"><div>Salle pleine<br><span style="font-size:13px;opacity:.7">8 joueurs au maximum. Tu regardes la partie ; tu pourras jouer quand quelqu'un part.</span></div></div><div id="bench"></div><div id="touches"><div class="tete">debug touches &middot; F3 pour masquer</div><div class="rang" id="tcEnfonce"></div><div class="der" id="tcDer"></div><div class="perf" id="tcPerf"></div></div><div id="carnet"><div class="feuille" id="carnetIn"></div></div><div id="fondu"></div><div id="bilan"><div class="in"></div></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>

@@ -276,31 +276,37 @@ function arbresPres(x,z,r){
 }
 function bloqueFixe(x,z){ const cx=x-CAMP.x, cz=z-CAMP.z; if(Math.abs(cx)<4.0 && cz>-2.95 && cz<3.35) return true; for(const a of arbresPres(x,z,3.5)){ if((x-a.x)**2+(z-a.z)**2 < a.r*a.r) return true; } return false; }
 // ---- collisions : des segments epais (rondins, pieces baties, tas) et le mobilier du camp. Reconstruits a chaque image : quelques dizaines de segments. ----
-let OBST=[];
+let OBST_STAT=[], OBST_DYN=[], OBST_V=-1; const GRID_O=new Map(), CO=8, VIDE=[];
+const cleO=(i,k)=>(i+2048)*4096+(k+2048);
 const MARGE=0.32;                       // rayon d'un corps
+function ajouterGrille(o){ const r=o.rg+1.0, x0=Math.floor((Math.min(o.ax,o.bx)-r)/CO), x1=Math.floor((Math.max(o.ax,o.bx)+r)/CO), z0=Math.floor((Math.min(o.az,o.bz)-r)/CO), z1=Math.floor((Math.max(o.az,o.bz)+r)/CO);
+  for(let i=x0;i<=x1;i++) for(let k=z0;k<=z1;k++){ const c=cleO(i,k); let l=GRID_O.get(c); if(!l){ l=[]; GRID_O.set(c,l); } l.push(o); } }
+const listeO=(x,z)=>GRID_O.get(cleO(Math.floor(x/CO),Math.floor(z/CO)))||VIDE;
 function majObstacles(){
-  const o=[]; const seg=(ax,az,bx,bz,rg,h)=>o.push({ax,az,bx,bz,rg,h});
-  const loc=(b,lx)=>[b.x+lx*Math.cos(b.yaw), b.z-lx*Math.sin(b.yaw)];       // le long de l'axe x local de la piece
-  for(const b of BATI){ const nom=PIECES[b.type].nom, bas=b.y-H(b.x,b.z);
-    if(nom==='Poteau') seg(b.x,b.z,b.x,b.z,0.17,2.5);
-    else if(nom==='Poutre'){ if(bas<1.7){ const [x2,z2]=loc(b,3.4); seg(b.x,b.z,x2,z2,0.15,bas+0.3); } }     // une poutre haute se passe dessous
-    else if(nom==='Mur de rondins'){ const [x2,z2]=loc(b,3.4); seg(b.x,b.z,x2,z2,0.2,1.7); }
-    else if(nom==='Barrage'){ const [x1,z1]=loc(b,-2.1), [x2,z2]=loc(b,2.1); seg(x1,z1,x2,z2,0.28,1.5); }
-    else if(nom==='Banc'){ const [x2,z2]=loc(b,2.0); seg(b.x,b.z,x2,z2,0.22,0.6); } }
-  for(const r of RONDINS){ if(r.p) continue; const c=Math.cos(r.dir||0), s=Math.sin(r.dir||0); seg(r.x-1.5*c,r.z+1.5*s,r.x+1.5*c,r.z-1.5*s,0.17,0.35); }
-  seg(TAS.x-1.5,TAS.z,TAS.x+1.5,TAS.z,0.3,1.1);                           // le tas de rondins
-  seg(FOYER.x,FOYER.z,FOYER.x,FOYER.z,0.95,0.4);                          // les pierres du foyer
-  seg(RADIO.x,RADIO.z,RADIO.x,RADIO.z,0.45,1.0);                          // le poste sur son billot
-  seg(CAISSE.x-0.3,CAISSE.z,CAISSE.x+0.3,CAISSE.z,0.55,0.9);             // les caisses
-  OBST=o;
+  if(OBST_V!==BATI_V){ OBST_V=BATI_V; const o=[]; const seg=(ax,az,bx,bz,rg,h)=>o.push({ax,az,bx,bz,rg,h});
+    const loc=(b,lx)=>[b.x+lx*Math.cos(b.yaw), b.z-lx*Math.sin(b.yaw)];       // le long de l'axe x local de la piece
+    for(const b of BATI){ const nom=PIECES[b.type].nom, bas=b.y-H(b.x,b.z);
+      if(nom==='Poteau') seg(b.x,b.z,b.x,b.z,0.17,2.5);
+      else if(nom==='Poutre'){ if(bas<1.7){ const [x2,z2]=loc(b,3.4); seg(b.x,b.z,x2,z2,0.15,bas+0.3); } }     // une poutre haute se passe dessous
+      else if(nom==='Mur de rondins'){ const [x2,z2]=loc(b,3.4); seg(b.x,b.z,x2,z2,0.2,1.7); }
+      else if(nom==='Barrage'){ const [x1,z1]=loc(b,-2.1), [x2,z2]=loc(b,2.1); seg(x1,z1,x2,z2,0.28,1.5); }
+      else if(nom==='Banc'){ const [x2,z2]=loc(b,2.0); seg(b.x,b.z,x2,z2,0.22,0.6); } }
+    seg(TAS.x-1.5,TAS.z,TAS.x+1.5,TAS.z,0.3,1.1);                           // le tas de rondins
+    seg(FOYER.x,FOYER.z,FOYER.x,FOYER.z,0.95,0.4);                          // les pierres du foyer
+    seg(RADIO.x,RADIO.z,RADIO.x,RADIO.z,0.45,1.0);                          // le poste sur son billot
+    seg(CAISSE.x-0.3,CAISSE.z,CAISSE.x+0.3,CAISSE.z,0.55,0.9);             // les caisses
+    OBST_STAT=o; GRID_O.clear(); for(const s of o) ajouterGrille(s); }
+  const d=[]; for(const r of RONDINS){ if(r.p) continue; const c=Math.cos(r.dir||0), s=Math.sin(r.dir||0); d.push({ax:r.x-1.5*c,az:r.z+1.5*s,bx:r.x+1.5*c,bz:r.z-1.5*s,rg:0.17,h:0.35}); }
+  OBST_DYN=d;
 }
 function dSeg2(x,z,o){ const vx=o.bx-o.ax, vz=o.bz-o.az, l2=vx*vx+vz*vz; let t=l2>1e-6?((x-o.ax)*vx+(z-o.az)*vz)/l2:0; t=t<0?0:t>1?1:t; const dx=x-(o.ax+vx*t), dz=z-(o.az+vz*t); return dx*dx+dz*dz; }
-function heurte(x,z,marge,hmin){ for(const o of OBST){ if(o.h<hmin) continue; const r=o.rg+marge; if(dSeg2(x,z,o)<r*r) return true; } return false; }
+function heurte(x,z,marge,hmin){ for(const o of listeO(x,z)){ if(o.h<hmin) continue; const r=o.rg+marge; if(dSeg2(x,z,o)<r*r) return true; } for(const o of OBST_DYN){ if(o.h<hmin) continue; const r=o.rg+marge; if(dSeg2(x,z,o)<r*r) return true; } return false; }
 function bloque(x,z){ return bloqueFixe(x,z) || heurte(x,z,MARGE,0); }
 function masque(x,z){ return bloqueFixe(x,z) || heurte(x,z,0,1.3); }           // ce qui cache a la vue : seulement ce qui est haut
 function repousser(x,z,pieds=0){                                               // sort un corps des obstacles en glissant le long d'eux ; en l'air on passe ce qui est plus bas que les pieds
-  for(let k=0;k<2;k++) for(const o of OBST){ if(o.h<pieds-0.05) continue; const r=o.rg+MARGE, d2=dSeg2(x,z,o); if(d2<r*r){ const vx=o.bx-o.ax, vz=o.bz-o.az, l2=vx*vx+vz*vz; let t=l2>1e-6?((x-o.ax)*vx+(z-o.az)*vz)/l2:0; t=t<0?0:t>1?1:t;
-      const px=o.ax+vx*t, pz=o.az+vz*t; let dx=x-px, dz=z-pz; const d=Math.sqrt(d2); if(d<1e-4){ dx=-vz; dz=vx; const l=Math.hypot(dx,dz)||1; dx/=l; dz/=l; } else { dx/=d; dz/=d; } x=px+dx*r; z=pz+dz*r; } }
+  const un=(o)=>{ if(o.h<pieds-0.05) return; const r=o.rg+MARGE, d2=dSeg2(x,z,o); if(d2<r*r){ const vx=o.bx-o.ax, vz=o.bz-o.az, l2=vx*vx+vz*vz; let t=l2>1e-6?((x-o.ax)*vx+(z-o.az)*vz)/l2:0; t=t<0?0:t>1?1:t;
+      const px=o.ax+vx*t, pz=o.az+vz*t; let dx=x-px, dz=z-pz; const d=Math.sqrt(d2); if(d<1e-4){ dx=-vz; dz=vx; const l=Math.hypot(dx,dz)||1; dx/=l; dz/=l; } else { dx/=d; dz/=d; } x=px+dx*r; z=pz+dz*r; } };
+  for(let k=0;k<2;k++){ for(const o of listeO(x,z)) un(o); for(const o of OBST_DYN) un(o); }
   return [x,z];
 }
 
@@ -356,7 +362,7 @@ const BLANC={};
 function bruitBlanc(dur){ const a=audio(); const k=dur.toFixed(2); if(BLANC[k]) return BLANC[k]; const b=a.createBuffer(1,Math.ceil(a.sampleRate*dur),a.sampleRate); const d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; BLANC[k]=b; return b; }
 function son(type, x, z, vol=1){
   const a=audio(); if(!a) return;
-  const dist=x===undefined?0:Math.hypot(x-J.x,z-J.z); const att=Math.max(0,1-dist/(type==='boum'||type==='boites'?900:220))*vol; if(att<=0.01) return;
+  const dist=x===undefined?0:Math.hypot(x-J.x,z-J.z); const att=Math.max(0,1-dist/(type==='boum'||type==='boites'?900:(type==='sifflet'?150:220)))*vol; if(att<=0.01) return;
   const g=a.createGain(); g.connect(a.destination); const t=a.currentTime;
   const src=a.createBufferSource(); const f=a.createBiquadFilter(); src.connect(f); f.connect(g);
   if(type==='toc'){ src.buffer=bruitBlanc(0.12); f.type='bandpass'; f.frequency.value=650+Math.random()*200; f.Q.value=3; g.gain.setValueAtTime(0.9*att,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.12); }
@@ -367,6 +373,8 @@ function son(type, x, z, vol=1){
     g.gain.setValueAtTime(Math.min(1,1.6*att+0.25),t); g.gain.exponentialRampToValueAtTime(0.001,t+3.0); }
   else if(type==='boites'){ for(let k=0;k<7;k++){ const o=a.createOscillator(); o.type='triangle'; o.frequency.value=1700+Math.random()*1300; const e=a.createGain(); o.connect(e); e.connect(a.destination);
       const t0=t+k*0.07+Math.random()*0.05; e.gain.setValueAtTime(0.0001,t0); e.gain.exponentialRampToValueAtTime(0.06*Math.max(att,0.35),t0+0.005); e.gain.exponentialRampToValueAtTime(0.0001,t0+0.18); o.start(t0); o.stop(t0+0.2); } return; }
+  else if(type==='sifflet'){ const o=a.createOscillator(), o2=a.createOscillator(), e=a.createGain(); o.type='sine'; o2.type='sine'; o.frequency.setValueAtTime(2350,t); o.frequency.linearRampToValueAtTime(2750,t+0.18); o.frequency.linearRampToValueAtTime(2250,t+0.55); o2.frequency.value=40; const m=a.createGain(); m.gain.value=90; o2.connect(m); m.connect(o.frequency); o.connect(e); e.connect(a.destination);
+    e.gain.setValueAtTime(0.0001,t); e.gain.exponentialRampToValueAtTime(0.32*att,t+0.03); e.gain.exponentialRampToValueAtTime(0.0001,t+0.6); o.start(t); o2.start(t); o.stop(t+0.62); o2.stop(t+0.62); return; }
   else if(type==='clic'){ src.buffer=bruitBlanc(0.04); f.type='highpass'; f.frequency.value=2500; g.gain.setValueAtTime(0.5*att,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.04); }
   src.start(t);
 }
@@ -412,6 +420,9 @@ const CONT=[];          // {x,y,z,e:'air'|'sol'|'porte'|'livre', p:porteur}
 const ENN=[];           // ennemis
 const BOTS=[];          // camarades simules
 const BATI=[];          // {id,type,x,y,z,yaw,appui,pend,t}
+// Preparation a beaucoup de pieces : un index par id, un compteur de version, et tout ce qui en derive (instances, grille de collision, accroches, abris) se recalcule seulement quand la version change.
+const BATI_ID=new Map(); let BATI_V=0; const MAX_BATI=900;
+function batiAjout(b){ BATI.push(b); BATI_ID.set(b.id,b); BATI_V++; }
 const RONDINS=[];       // {id,x,z,p,dir}
 const ABATTUS=[];
 // Pieges. Les conteneurs apportaient du plastic et des crayons-allumeurs ; les maquis barraient les routes d'arbres abattus.
@@ -502,7 +513,8 @@ PIECES.forEach(p=>p.g=p.geo());
 // tout est illimite : rondins, toiles, cordes, cartouches, plastic (seuls les vivres comptent encore)
 const INFINI={rondins:true,toiles:true,cordes:true,munitions:true,explosif:true};
 function abordable(c){ for(const k in c) if(!INFINI[k] && (G.stock[k]||0)<c[k]) return false; return true; }
-function abris(){ return BATI.filter(b=>!b.pend && PIECES[b.type].nom==='Toile' && b.appui).length; }
+let _abV=-1,_abN=0;
+function abris(){ if(_abV!==BATI_V){ _abV=BATI_V; _abN=BATI.filter(b=>!b.pend && PIECES[b.type].nom==='Toile' && b.appui).length; } return _abN; }
 function places(){ return R.placesCabane + abris()*R.placesAbri; }
 function exposees(){ let n=0; for(const b of BATI){ const nom=PIECES[b.type].nom; if(nom!=='Toile'&&nom!=='Mur de rondins') continue; if(arbresPres(b.x,b.z,R.couvert).length===0) n++; } return n; }
 
@@ -551,10 +563,11 @@ async function brancherReseau(code){
       if(p.sameTab){ if(NET.moi!==p.peer){ const ancien=NET.moi; NET.moi=p.peer; if(NET.hote===ancien) NET.hote=p.peer; for(const k in G.pv) if(k===ancien){ G.pv[p.peer]=G.pv[k]; delete G.pv[k]; } } continue; }
       if(p.kind!=='viewer') continue;
       const pr=p.presence||{}; const neuf=!JOUEURS.has(p.peer); const j=JOUEURS.get(p.peer)||{};
-      Object.assign(j,{x:num(pr.x),z:num(pr.z),yaw:num(pr.yaw),acc:!!pr.acc,lampe:!!pr.lampe,it:['mains','fusil','hache','torche','carte','plan'].includes(pr.it)?pr.it:'mains',ch:pr.ch==='c'||pr.ch==='r'?pr.ch:null,w:!!pr.w,nom:String(pr.nom||'Maquisard').slice(0,24),pretBrut:!!pr.pret,t0:num(pr.t0,Date.now())});
+      Object.assign(j,{x:num(pr.x),z:num(pr.z),yaw:num(pr.yaw),acc:!!pr.acc,lampe:!!pr.lampe,it:['mains','fusil','hache','torche','carte','plan'].includes(pr.it)?pr.it:'mains',ch:pr.ch==='c'||pr.ch==='r'?pr.ch:null,w:!!pr.w,nom:String(pr.nom||'Maquisard').slice(0,24),pretBrut:!!pr.pret,t0:num(pr.t0,Date.now()),sif:num(pr.sif)});
+      if(!neuf && j.sif>(j.sifVu||0)){ j.sifVu=j.sif; sifflerRecu(j); } else if(neuf) j.sifVu=j.sif;
       if(neuf) JOUEURS.set(p.peer,j);
       appliquerPlafond();
-      if(neuf && estHote() && j.pret) annonce('arrive',[p.peer]);
+      if(neuf && estHote() && j.pret){ annonce('arrive',[p.peer]); NET.renvoiT=0.3; }
     }
     for(const p of ch.left){ JOUEURS.delete(p.peer); retirerAvatar(p.peer); }
     appliquerPlafond(); elireHote();
@@ -592,7 +605,7 @@ function emettreEtat(){
     r:RONDINS.slice(0,40).map(r=>[r.id,r1(r.x),r1(r.z),r.p||0,Math.round((r.dir||0)*100)/100]), pg:PIEGES.slice(0,30).map(p=>[p.id,p.type==='charge'?1:0,r1(p.x),r1(p.z),Math.round(p.yaw*100)/100,p.arme?1:0]), bo:G.boums.slice(-4), ab:ABATIS.slice(0,20).map(a=>[r1(a.x),r1(a.z)]), nb:BATI.length, na:ABATTUS.length };
   envoyer('etat',d);
 }
-function emettreBati(depuis=0){ for(let i=depuis;i<BATI.length;i+=30) envoyer('bati',{l:BATI.slice(i,i+30).map(b=>[b.id,b.type,r1(b.x),Math.round(b.y*100)/100,r1(b.z),Math.round(b.yaw*100)/100,b.appui||0,b.pend?1:0])}); }
+function emettreBati(depuis=0){ for(let i=depuis;i<BATI.length;i+=60) envoyer('bati',{l:BATI.slice(i,i+60).map(b=>[b.id,b.type,r1(b.x),Math.round(b.y*100)/100,r1(b.z),Math.round(b.yaw*100)/100,b.appui||0,b.pend?1:0])}); }
 function emettreAbattus(){ for(let i=0;i<ABATTUS.length;i+=600) envoyer('abat',{o:i,l:ABATTUS.slice(i,i+600)}); }
 function recevoirEtat(d){
   if(!d||typeof d!=='object') return;
@@ -616,9 +629,11 @@ function recevoirEtat(d){
   if(Array.isArray(d.r)){ RONDINS.length=0; for(const r of d.r.slice(0,40)) RONDINS.push({id:num(r[0]),x:num(r[1]),z:num(r[2]),p:porteur(r[3]),dir:num(r[4])}); }
 }
 function recevoirBati(d){ if(!d||!Array.isArray(d.l)) return;
-  for(const v of d.l.slice(0,30)){ if(!Array.isArray(v)) continue; const id=num(v[0]); const type=Math.max(0,Math.min(PIECES.length-1,num(v[1])|0));
-    let b=BATI.find(x=>x.id===id); if(!b){ b={id,type}; BATI.push(b); }
-    Object.assign(b,{type,x:num(v[2]),y:num(v[3]),z:num(v[4]),yaw:num(v[5]),appui:num(v[6])||null,pend:!!v[7]}); } }
+  for(const v of d.l.slice(0,60)){ if(!Array.isArray(v)) continue; const id=num(v[0]); const type=Math.max(0,Math.min(PIECES.length-1,num(v[1])|0));
+    let b=BATI_ID.get(id); if(!b){ if(BATI.length>=MAX_BATI) continue; b={id,type}; batiAjout(b); }
+    const n={type,x:num(v[2]),y:num(v[3]),z:num(v[4]),yaw:num(v[5]),appui:num(v[6])||null,pend:!!v[7]};
+    if(b.pend!==n.pend||b.x!==n.x||b.z!==n.z||b.y!==n.y||b.yaw!==n.yaw||b.type!==n.type) BATI_V++;
+    Object.assign(b,n); } }
 function recevoirAbattus(d){ if(!d||!Array.isArray(d.l)) return; const o=num(d.o);
   d.l.slice(0,600).forEach((id,i)=>{ id=num(id,-1); if(id<0||id>=arbres.length) return; if(ABATTUS[o+i]===undefined) ABATTUS[o+i]=id; }); }
 
@@ -645,13 +660,14 @@ function appliquerAction(a,p){
   else if(t==='prendre_r'){ const r=RONDINS.find(r=>r.id===num(a.id)); if(r && !r.p && !porte(p) && pres(r,3.4)) r.p=p; }
   else if(t==='poser_r'){ const r=RONDINS.find(r=>r.p===p); if(r){ if(pres(TAS,5)){ RONDINS.splice(RONDINS.indexOf(r),1); G.stock.rondins++; auTas(); } else { r.p=null; r.x=pos.x; r.z=pos.z; } } }
   else if(t==='abattre'){ const ar=arbres[num(a.i,-1)]; if(ar && ar.debout && !ABATTUS.includes(ar.id) && pres(ar,6)) abattreH(ar,pos); }
-  else if(t==='poser'){ const type=num(a.type,-1); const P=PIECES[type]; if(!P||!abordable(P.cout)) return;
+  else if(t==='poser'){ const type=num(a.type,-1); const P=PIECES[type]; if(!P||!abordable(P.cout)||BATI.length>=MAX_BATI) return;
     const x=num(a.x),y=num(a.y),z=num(a.z); if(Math.hypot(x-pos.x,z-pos.z)>R.portee+1.5) return;
     for(const k in P.cout) if(!INFINI[k]) G.stock[k]-=P.cout[k];
     const b={id:prochainId++,type,x,y,z,yaw:num(a.yaw),appui:num(a.appui)||null,pend:P.lourd,t:0};
-    BATI.push(b); emettreBati(BATI.length-1);
+    batiAjout(b); emettreBati(BATI.length-1);
     if(P.lourd) annonce('lourd',[type],3.5); else { bruitH(x,z,2); verifierAbris(); } }
   else if(t==='tir') tirH(pos,num(a.yaw));
+  else if(t==='siffler'){ SIF.x=pos.x; SIF.z=pos.z; SIF.t=6; bruitH(pos.x,pos.z,2.5); }
   else if(t==='piege'){ const ty=a.type==='charge'?'charge':'fil', k=ty==='charge'?'explosif':'cordes';
     if((!INFINI[k] && (G.stock[k]||0)<1) || PIEGES.length>=30) return;
     const x=num(a.x),z=num(a.z); if(Math.hypot(x-pos.x,z-pos.z)>4) return;
@@ -669,6 +685,7 @@ function tirH(o,yaw){
   if(best){ best.pv--; if(best.pv<=0) best.mort=true; }
   bruitH(o.x,o.z,22);
 }
+function sifflerRecu(j){ son('sifflet',j.x,j.z); const d=Math.round(Math.hypot(j.x-J.x,j.z-J.z)); if(d<=150) afficher(`${j.nom} siffle <span class="d">&middot; ${d} m</span>`,2.2); }
 function bruitH(x,z,force){
   G.alerte=Math.min(100,G.alerte+force*0.5);
   for(const e of ENN){ if(e.mort)continue; if(Math.hypot(e.x-x,e.z-z)<force*9){ e.etat='cherche'; e.cx=x; e.cz=z; } }
@@ -750,7 +767,7 @@ function simuler(dt){
     if(G.tJour>=R.dureeJour) bilan();
     for(const b of BATI){ if(!b.pend) continue;   // pieces lourdes : deux paires de bras a cote
       const n=joueursActifs().filter(j=>Math.hypot(j.x-b.x,j.z-b.z)<5).length + BOTS.filter(q=>Math.hypot(q.x-b.x,q.z-b.z)<3.2).length;
-      if(n>=2){ b.t=(b.t||0)+dt; if(b.t>1.6){ b.pend=false; emettreBati(BATI.indexOf(b)); bruitH(b.x,b.z,R.bruitPoseLourde);
+      if(n>=2){ b.t=(b.t||0)+dt; if(b.t>1.6){ b.pend=false; BATI_V++; emettreBati(BATI.indexOf(b)); bruitH(b.x,b.z,R.bruitPoseLourde);
         if(PIECES[b.type].nom==='Barrage' && distPoly(b.x,b.z,ROUTE)<4){ ABATIS.push({x:b.x,z:b.z}); annonce('barrage',[],5); } else annonce('tenu',[b.type],2.5); verifierAbris(); } } }
   } else G.mouchardFait=false;
   noterTraces(dt);
@@ -820,6 +837,7 @@ function simEnnemis(dt){
   }
 }
 function simBots(dt){
+  SIF.t=Math.max(0,SIF.t-dt);
   BOTS.forEach((b,i)=>{
     const id='b'+i; let tx,tz;
     if(G.phase==='ramassage' && !b.ch){ const k=CONT.findIndex(c=>c.e==='sol'); if(k>=0){ const c=CONT[k]; tx=c.x; tz=c.z; if(Math.hypot(b.x-tx,b.z-tz)<2.4){ c.e='porte'; c.p=id; b.ch={k:'c',i:k}; } } }
@@ -833,10 +851,11 @@ function simBots(dt){
         else { const r=RONDINS.find(r=>!r.p); if(r){ tx=r.x; tz=r.z; if(Math.hypot(b.x-tx,b.z-tz)<2.0){ r.p=id; b.ch={k:'r',i:r.id}; } } } }
       if(b.ch && b.ch.k==='r'){ const r=RONDINS.find(r=>r.id===b.ch.i); if(!r||r.p!==id) b.ch=null; else { tx=TAS.x; tz=TAS.z; if(Math.hypot(b.x-TAS.x,b.z-TAS.z)<3){ RONDINS.splice(RONDINS.indexOf(r),1); b.ch=null; G.stock.rondins++; auTas(); } } }
     }
+    if(SIF.t>0 && !b.ch){ tx=SIF.x+(i?1.5:-1.5); tz=SIF.z+1.0; }       // sifflet : ils lachent tout et rappliquent
     // suit en retrait, de biais, jamais devant la camera
     if(tx===undefined){ const sy=Math.sin(J.yaw), cy=Math.cos(J.yaw), cote=i?2.2:-2.2; tx=J.x+sy*2.6+cy*cote; tz=J.z+cy*2.6-sy*cote;
       if(Math.hypot(b.x-tx,b.z-tz)<3.5 && Math.hypot(b.x-J.x,b.z-J.z)>1.8){ tx=b.x; tz=b.z; } }
-    const dx=tx-b.x, dz=tz-b.z, d=Math.hypot(dx,dz)||1; const v=b.ch?2.6:(d>12?5.6:3.4);
+    const dx=tx-b.x, dz=tz-b.z, d=Math.hypot(dx,dz)||1; const v=b.ch?2.6:((d>12||(SIF.t>0&&d>3))?5.6:3.4);
     if(d>1.2){ let nx=b.x+dx/d*v*dt, nz=b.z+dz/d*v*dt; const df=Math.hypot(nx-FOYER.x,nz-FOYER.z); if(df<1.6){ nx=FOYER.x+(nx-FOYER.x)/df*1.6; nz=FOYER.z+(nz-FOYER.z)/df*1.6; } if(!bloque(nx,nz)){ b.x=nx; b.z=nz; } else { b.x+=dz/d*v*dt; b.z-=dx/d*v*dt; } b.ry=Math.atan2(dx,dz); b.marche=true; } else b.marche=false;
     { const [rx,rz]=repousser(b.x,b.z); b.x=rx; b.z=rz; }
     // ne traverse personne : ecart minimal avec les joueurs et les autres camarades
@@ -848,7 +867,8 @@ function simBots(dt){
 // =====================================================================
 //  JOUEUR LOCAL
 // =====================================================================
-const J={x:CAMP.x+6,z:CAMP.z+6,y:0,yaw:Math.PI*0.25,pitch:-0.05,vit:0,accroupi:false,lampe:false,travail:null,construire:false,piece:0,rot:0,nom:'Maquisard',balles:5,reserve:10,recharge:0,recul:0,fusil:false,objet:'mains',dernier:'mains',vx:0,vz:0,vy:0,air:false,coyote:0,tampon:0,vise:false,dip:0};
+const SIF={x:0,z:0,t:0};   // dernier coup de sifflet entendu par l'hote : les camarades y courent
+const J={sif:0,sifCd:0,x:CAMP.x+6,z:CAMP.z+6,y:0,yaw:Math.PI*0.25,pitch:-0.05,vit:0,accroupi:false,lampe:false,travail:null,construire:false,piece:0,rot:0,nom:'Maquisard',balles:5,reserve:10,recharge:0,recul:0,fusil:false,objet:'mains',dernier:'mains',vx:0,vz:0,vy:0,air:false,coyote:0,tampon:0,vise:false,dip:0};
 const CHARGEUR=5, PORTE_MAX=30;
 const lampe=new THREE.SpotLight(0xfff0d0, 0, 46, 0.42, 0.55, 1.4); scene.add(lampe); scene.add(lampe.target);
 const dom=renderer.domElement;
@@ -906,6 +926,7 @@ addEventListener('keydown',e=>{ if(!lock) return; K[e.code]=true; if(e.repeat) r
   else if(k==='e') agir();
   else if(k==='f') J.lampe=!J.lampe;
   else if(k==='x' && !J.construire && !maCharge()){ J.objet==='fusil'?choisirObjet(J.dernier||'mains'):choisirObjet('fusil'); }
+  else if(k==='v' && J.sifCd<=0 && !maCharge() && monPV()>0){ J.sifCd=4; J.sif++; son('sifflet'); action({t:'siffler'}); }
   else if(k==='m') choisirObjet(J.objet==='carte'?'mains':'carte');
   else if(k==='b') basculerConstruction();
   else if(k==='r'){ if(J.construire) J.rot+=Math.PI/4; else recharger(); }
@@ -941,7 +962,7 @@ function agir(){
   for(const r of RONDINS) if(!r.p && pres(r,2.4)){ action({t:'prendre_r',id:r.id}); return; }
   { const p=PIEGES.find(p=>pres(p,2)); if(p){ action({t:'desarmer',id:p.id}); afficher(p.type==='charge'?'Tu désarmes la charge. <span class="d">Le plastic retourne au stock.</span>':'Tu détends le fil.',2.5); return; } }
   const a=arbreVise();
-  if(a && !J.travail){ J.travail={arbre:a,t:0,tic:0}; afficher('Tu cognes. <span class="d">Chaque coup s\'entend. Bouger arrête.</span>',2.5); }
+  if(a && !J.travail){ J.travail={arbre:a,t:0,s:0,nc:0}; afficher('Tu cognes. <span class="d">Chaque coup s\'entend. Bouger arrête.</span>',2.5); }
 }
 let _avF=-1,_av=null;
 function arbreVise(){
@@ -990,7 +1011,9 @@ fantome.visible=false; scene.add(fantome);
 const FANT={ok:false,pos:new THREE.Vector3(),yaw:0,appui:null,raison:''};
 function basculerConstruction(){ if(maCharge()||monPV()<=0) return; J.construire=!J.construire; fantome.visible=J.construire;
   if(J.construire) afficher('Construire. <span class="d">1 à 6 ou molette : la pièce. R : tourner. Clic : poser. B : sortir.</span>',4); }
-function accrochesMonde(){ const out=[]; for(const b of BATI){ if(b.pend) continue; const p=PIECES[b.type]; for(const a of p.accroches){ const v=new THREE.Vector3(...a).applyAxisAngle(new THREE.Vector3(0,1,0),b.yaw).add(new THREE.Vector3(b.x,b.y,b.z)); out.push({v,b}); } } return out; }
+let _acV=-1,_acL=[];
+function accrochesMonde(){ if(_acV===BATI_V) return _acL; _acV=BATI_V; const out=[]; const Y=new THREE.Vector3(0,1,0);
+  for(const b of BATI){ if(b.pend) continue; const p=PIECES[b.type]; for(const a of p.accroches){ const v=new THREE.Vector3(...a).applyAxisAngle(Y,b.yaw).add(new THREE.Vector3(b.x,b.y,b.z)); out.push({v,b}); } } return _acL=out; }
 function majFantome(){
   if(!J.construire) return;
   const p=PIECES[J.piece]; if(fantome.geometry!==p.g) fantome.geometry=p.g;
@@ -998,7 +1021,7 @@ function majFantome(){
   let hit=null; for(let t=0.6;t<R.portee;t+=0.08){ const q=o.clone().addScaledVector(d,t); if(q.y<=H(q.x,q.z)){ hit=q; hit.y=H(q.x,q.z); break; } }
   if(!hit){ hit=o.clone().addScaledVector(d,R.portee*0.8); hit.y=H(hit.x,hit.z); }
   let snap=null, best=0.7; const acc=accrochesMonde();
-  for(const a of acc){ const w=a.v.clone().sub(o); const along=w.dot(d); if(along<0.5||along>R.portee+2) continue; const perp=w.clone().addScaledVector(d,-along).length(); if(perp<best){ best=perp; snap=a; } }
+  for(const a of acc){ const wx=a.v.x-o.x, wy=a.v.y-o.y, wz=a.v.z-o.z, along=wx*d.x+wy*d.y+wz*d.z; if(along<0.5||along>R.portee+2) continue; const perp=Math.sqrt(Math.max(0,wx*wx+wy*wy+wz*wz-along*along)); if(perp<best){ best=perp; snap=a; } }
   const pos=snap?snap.v.clone():new THREE.Vector3(Math.round(hit.x*2)/2, hit.y, Math.round(hit.z*2)/2);
   let yaw=J.rot+Math.round(J.yaw/(Math.PI/4))*(Math.PI/4);
   if(snap && p.nom==='Poutre'){ for(const a of acc){ if(a===snap) continue; const v=a.v.clone().sub(pos); const l=Math.hypot(v.x,v.z); if(Math.abs(l-3.4)<0.9 && Math.abs(v.y)<0.6){ yaw=Math.atan2(-v.z,v.x); break; } } }
@@ -1008,6 +1031,7 @@ function majFantome(){
   else if(p.appui && !snap){ ok=false; raison='une toile doit s\'appuyer sur un poteau ou une poutre'; }
   else if(p.appui && snap.v.y-H(snap.v.x,snap.v.z)<1.2){ ok=false; raison='trop bas : accroche la toile en haut d\'un poteau'; }
   else if(Math.hypot(pos.x-J.x,pos.z-J.z)>R.portee){ ok=false; raison='trop loin'; }
+  else if(BATI.length>=MAX_BATI){ ok=false; raison='le camp est plein de pièces'; }
   FANT.ok=ok; FANT.raison=raison; fantome.material.color.set(ok?0x9fd08a:0xd0705a);
 }
 function poserPiece(){
@@ -1015,13 +1039,32 @@ function poserPiece(){
   action({t:'poser',type:J.piece,x:r1(FANT.pos.x),y:Math.round(FANT.pos.y*100)/100,z:r1(FANT.pos.z),yaw:Math.round(FANT.yaw*100)/100,appui:FANT.appui?FANT.appui.b.id:0});
 }
 
+// ---- coupe du bois : eclats a chaque coup, entaille qui grandit sur le tronc, barre de progression ----
+const ECL={n:48,pos:new Float32Array(144).fill(-1000),vel:new Float32Array(144),vie:new Float32Array(48),i:0,vivants:0};
+const eclGeo=new THREE.BufferGeometry(); eclGeo.setAttribute('position',new THREE.BufferAttribute(ECL.pos,3));
+const eclPts=new THREE.Points(eclGeo,new THREE.PointsMaterial({color:0xd9b87c,size:0.1,sizeAttenuation:true,transparent:true,opacity:0.95,depthWrite:false})); eclPts.frustumCulled=false; scene.add(eclPts);
+const ENTAILLE=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xd8bd8a,roughness:1,flatShading:true})); ENTAILLE.visible=false; scene.add(ENTAILLE);
+function pointDeCoupe(a){ const dx=J.x-a.x, dz=J.z-a.z, l=Math.hypot(dx,dz)||1, ux=dx/l, uz=dz/l, r=Math.min(a.r,1.3); return {ux,uz,x:a.x+ux*r*0.92,z:a.z+uz*r*0.92,y:H(a.x,a.z)+1.1,r}; }
+function eclatsBois(a){ const p=pointDeCoupe(a);
+  for(let k=0;k<12;k++){ const i=ECL.i; ECL.i=(i+1)%ECL.n; ECL.pos[i*3]=p.x; ECL.pos[i*3+1]=p.y+(Math.random()-0.5)*0.2; ECL.pos[i*3+2]=p.z; const s=1.5+Math.random()*2.6;
+    ECL.vel[i*3]=p.ux*s+(Math.random()-0.5)*2.2; ECL.vel[i*3+1]=1.0+Math.random()*2.4; ECL.vel[i*3+2]=p.uz*s+(Math.random()-0.5)*2.2; ECL.vie[i]=0.45+Math.random()*0.4; } }
+function majCoupe(dt){
+  let v=0; for(let i=0;i<ECL.n;i++){ if(ECL.vie[i]<=0){ if(ECL.pos[i*3+1]>-900) ECL.pos[i*3+1]=-1000; continue; } ECL.vie[i]-=dt; ECL.vel[i*3+1]-=9*dt; ECL.pos[i*3]+=ECL.vel[i*3]*dt; ECL.pos[i*3+1]+=ECL.vel[i*3+1]*dt; ECL.pos[i*3+2]+=ECL.vel[i*3+2]*dt; v++; }
+  if(v||ECL.vivants) eclGeo.attributes.position.needsUpdate=true; ECL.vivants=v;
+  const w=J.travail, bar=document.getElementById('coupe');
+  if(w){ const k=Math.min(1,w.t/R.dureeAbattage), p=pointDeCoupe(w.arbre);
+    ENTAILLE.visible=true; ENTAILLE.position.set(p.x,p.y,p.z); ENTAILLE.rotation.y=Math.atan2(p.ux,p.uz); ENTAILLE.scale.set(0.25+0.65*k,0.08+0.3*k,0.04+0.2*k);
+    if(bar){ bar.style.opacity=1; bar.firstChild.style.width=(k*100)+'%'; } }
+  else { ENTAILLE.visible=false; if(bar) bar.style.opacity=0; }
+}
 function majJoueur(dt){
+  J.sifCd=Math.max(0,J.sifCd-dt);
   const mort=monPV()<=0;
   if(J.travail && !mort){
     const w=J.travail;
     const aide=BOTS.some(b=>Math.hypot(b.x-w.arbre.x,b.z-w.arbre.z)<3.4) || [...JOUEURS.values()].some(j=>j.pret&&Math.hypot(j.x-w.arbre.x,j.z-w.arbre.z)<3.4);
-    w.t+=dt*(aide?2:1); w.tic-=dt;
-    if(w.tic<=0){ w.tic=0.62; son('toc',w.arbre.x,w.arbre.z); }
+    w.t+=dt*(aide?2:1)*(J.objet==='hache'?1.35:0.7); w.s+=dt;     // la hache en main va presque deux fois plus vite qu'a mains nues
+    { const nc=Math.floor(w.s*1.6+0.45); if(nc>w.nc){ w.nc=nc; son('toc',w.arbre.x,w.arbre.z); eclatsBois(w.arbre); J.dip=Math.max(J.dip,0.03); } }       // un coup tous les 0,62 s, au bas du geste
     if(K['KeyW']||K['KeyS']||K['KeyA']||K['KeyD']||K['Space']||!w.arbre.debout) J.travail=null;
     else if(w.t>=R.dureeAbattage){ action({t:'abattre',i:w.arbre.id}); J.travail=null; }
   }
@@ -1063,7 +1106,7 @@ function majJoueur(dt){
 function majPresence(dt){
   NET.presT-=dt;
   if(NET.salle && NET.presT<=0){ NET.presT=0.05; const c=maCharge();
-    NET.salle.presence({x:r1(J.x),z:r1(J.z),yaw:Math.round(J.yaw*100)/100,acc:J.accroupi,lampe:J.lampe,it:J.construire?'plan':J.objet,ch:c?c.k:null,w:!!J.travail,nom:J.nom,pret:true,t0:T0}).catch(()=>{}); }
+    NET.salle.presence({x:r1(J.x),z:r1(J.z),yaw:Math.round(J.yaw*100)/100,acc:J.accroupi,lampe:J.lampe,it:J.construire?'plan':J.objet,ch:c?c.k:null,w:!!J.travail,nom:J.nom,pret:true,t0:T0,sif:J.sif}).catch(()=>{}); }
 }
 
 // =====================================================================
@@ -1097,13 +1140,15 @@ function placerPerso(m,x,z,ry,dt,etat){
   if(etat==='porte_rondin'||etat==='porte_caisse'||etat==='accroupi'){} else if(etat==='auto') etat=v>5?'course':(v>0.4?'marche':'repos');
   animer(m,etat,dt,v);
 }
-const V={ cont:[], enn:[], bots:[], joueurs:new Map(), bati:new Map(), rondins:new Map(), abattus:0, avion:null, mouchard:null, tas:[], feux:[0,0,0,0], pieges:new Map(), torches:new Map(), abatis:[], boums:new Set(), msg:0, phase:'', tirs:[], pv:100 };
+const V={ cont:[], enn:[], bots:[], joueurs:new Map(), bati:new Map(), batiV:-1, batiVu:new Map(), rondins:new Map(), abattus:0, avion:null, mouchard:null, tas:[], feux:[0,0,0,0], pieges:new Map(), torches:new Map(), abatis:[], boums:new Set(), msg:0, phase:'', tirs:[], pv:100 };
 function mCont(){ const g=new THREE.Group(); const b=CAMPM.Conteneur.clone(); b.position.y=-0.27; b.traverse(o=>{o.castShadow=true;}); g.add(b);
   const p=CAMPM.Parachute.clone(); p.traverse(o=>{ if(o.isMesh){ o.material=o.material.clone(); o.material.side=THREE.DoubleSide; } }); p.position.y=2.6; g.add(p); g.userData.p=p; scene.add(g); return g; }
 function mAvion(gris){ const g=new THREE.Group(); const m=new THREE.MeshStandardMaterial({color:gris?0x6a6e66:0x14181f,roughness:1,flatShading:true});
   const f=new THREE.Mesh(new THREE.BoxGeometry(gris?1.2:2.4,gris?1.1:2.2,gris?8:15),m); g.add(f); const w=new THREE.Mesh(new THREE.BoxGeometry(gris?14:26,gris?0.25:0.5,gris?1.8:3.2),m); w.position.y=0.6; g.add(w); scene.add(g); return g; }
 const TOMBENT=[];
 const matPend=new THREE.MeshBasicMaterial({color:0xe8b25c,transparent:true,opacity:0.5,depthWrite:false});
+const _ob=new THREE.Object3D();
+const IB=PIECES.map(p=>{ const f=(m)=>{ const im=new THREE.InstancedMesh(p.g,m,MAX_BATI); im.castShadow=true; im.receiveShadow=true; im.frustumCulled=false; im.count=0; scene.add(im); return im; }; return {ok:f(p.mat()),pend:f(matPend)}; });
 function rendre(dt,t){
   if(V.phase!==G.phase){
     const avant=V.phase; V.phase=G.phase;
@@ -1154,13 +1199,13 @@ function rendre(dt,t){
       if(T && !on){ scene.remove(T.g); V.torches.delete(p); T=null; }
       if(T){ const fx=-Math.sin(j.yaw), fz=-Math.cos(j.yaw), rx=Math.cos(j.yaw), rz=-Math.sin(j.yaw), x=j.x+fx*0.45+rx*0.32, z=j.z+fz*0.45+rz*0.32;
         T.g.position.set(x,H(x,z)+(j.acc?0.7:0.98),z); T.g.rotation.y=j.yaw; T.g.rotation.x=-0.4; T.f.maj(dt,t,true,false); T.f.lum.intensity=jr?5:26+Math.sin(t*11+x)*4; } } }
-  // pieces baties
-  for(const b of BATI){
-    let m=V.bati.get(b.id);
-    if(!m){ m=new THREE.Mesh(PIECES[b.type].g, matPend); m.castShadow=true; m.receiveShadow=true; scene.add(m); V.bati.set(b.id,m); m.userData.pend=undefined; }
-    m.position.set(b.x,b.y,b.z); m.rotation.y=b.yaw;
-    if(m.userData.pend!==b.pend){ son('pose',b.x,b.z,b.pend?0.6:1.2); m.userData.pend=b.pend; m.material=b.pend?matPend:PIECES[b.type].mat(); }
-  }
+  // pieces baties : une InstancedMesh par type et par etat (en cours / posee), soit 12 appels quel que soit le nombre de pieces. Les matrices ne sont refaites que si la version change.
+  for(let i=0;i<IB.length;i++) IB[i].ok.material=PIECES[i].mat();
+  if(V.batiV!==BATI_V){ V.batiV=BATI_V; const n=PIECES.map(()=>[0,0]); let sons=0;
+    for(const b of BATI){ const k=b.pend?1:0, im=k?IB[b.type].pend:IB[b.type].ok, i=n[b.type][k]++;
+      _ob.position.set(b.x,b.y,b.z); _ob.rotation.set(0,b.yaw,0); _ob.updateMatrix(); im.setMatrixAt(i,_ob.matrix);
+      if(V.batiVu.get(b.id)!==b.pend){ if(V.batiVu.has(b.id)||t>6){ if(sons++<3) son('pose',b.x,b.z,b.pend?0.6:1.2); } V.batiVu.set(b.id,b.pend); } }
+    for(let i=0;i<IB.length;i++){ IB[i].ok.count=n[i][0]; IB[i].pend.count=n[i][1]; IB[i].ok.instanceMatrix.needsUpdate=true; IB[i].pend.instanceMatrix.needsUpdate=true; } }
   // arbres abattus
   while(V.abattus<ABATTUS.length){ const id=ABATTUS[V.abattus++]; const a=arbres[id]; if(!a||!a.debout) continue; a.debout=false;
     CULL.sale=true;
@@ -1292,7 +1337,7 @@ function majVue(dt,t){
   MAINS.children.forEach((a,i)=>{ const b=a.userData.base, ph=t*(K['ShiftLeft']?12:8)+i*Math.PI; a.position.set(b.x, b.y+(J.vit>0.5?Math.sin(ph)*0.012:Math.sin(t*1.3+i)*0.004), b.z+(J.vit>0.5?Math.cos(ph)*0.015:0)); });
   const pas=J.vit>0.5?Math.sin(t*(K['ShiftLeft']?12:8))*0.012:0;
   VUE.position.set(0,pas,0);
-  if(J.travail){ const a=(J.travail.t*1.6)%1; vueHache.rotation.x=0.2-(a<0.55?a/0.55:1-(a-0.55)/0.45)*1.4; } else vueHache.rotation.x=0.2;
+  if(J.travail){ const a=(J.travail.s*1.6)%1; vueHache.rotation.x=0.2-(a<0.55?a/0.55:1-(a-0.55)/0.45)*1.4; } else vueHache.rotation.x=0.2;
   if(J.recharge>0){ J.recharge-=dt; if(J.recharge<=0){ const n=Math.min(CHARGEUR-J.balles,J.reserve); J.balles+=n; if(!INFINI.munitions) J.reserve-=n; } }
   J.recul=Math.max(0,J.recul-dt*7);
   vueFusil.position.set(0.2,-0.27-(J.recharge>0?0.12:0),-0.3+J.recul*0.06); vueFusil.rotation.x=0.04+J.recul*0.12+(J.recharge>0?0.5:0);
@@ -1435,7 +1480,7 @@ function majHud(dt){
     for(const c of CONT) if(c.e==='sol'&&pres(c,3.2)) a2='<span class="k">E</span> charger le conteneur';
     for(const r of RONDINS) if(!r.p&&pres(r,2.4)) a2='<span class="k">E</span> prendre le rondin';
     for(const p of PIEGES) if(pres(p,2)) a2=`<span class="k">E</span> désarmer ${p.type==='charge'?'la charge':'le fil'}`;
-    if(!a2 && G.phase==='jour' && arbreVise()) a2='<span class="k">E</span> abattre <span class="d">(ça s\'entend)</span>';
+    if(!a2 && arbreVise()) a2=J.objet==='hache'?'<span class="k">clic</span> abattre <span class="d">(ça s\'entend)</span>':'<span class="k">E</span> abattre <span class="d">(à mains nues c\'est long : prends la hache, touche 3)</span>';
   } else if(ch.k==='r') a2=pres(TAS,4)?'<span class="k">E</span> jeter au tas':'<span class="k">E</span> poser';
   else a2=pres(CAMP,CAMP.r*0.75)?'<span class="k">E</span> déposer au camp':'<span class="k">E</span> poser';
   ecrire(act,a2); act.style.opacity=a2?1:0;
@@ -1476,7 +1521,7 @@ function majCarnet(dt){
   const on=!!K['Tab'] && lock; if(carnet.style.display!==(on?'flex':'none')) carnet.style.display=on?'flex':'none'; if(!on) return;
   _carnetT-=dt; if(_carnetT>0) return; _carnetT=0.25;
   const objets=OBJETS.map((o,i)=>`<div class="lig${o.id===J.objet?' k':''}"><span class="t">${i+1}</span>${o.nom}</div>`).join('')+`<div class="lig${J.construire?' k':''}"><span class="t">6</span>Construire <span class="d">(B)</span></div>`+
-    `<div class="pied">Molette : changer d'objet<br>F lampe · G charge · H fil à boîtes<br>Espace sauter · C accroupi · clic droit viser</div>`;
+    `<div class="pied">Molette : changer d'objet<br>F lampe · G charge · H fil à boîtes · V sifflet<br>Espace sauter · C accroupi · clic droit viser</div>`;
   let prog='';
   if(G.phase==='jour'){ prog=programme().map(t=>`<div class="lig ${t.etat==='fait'?'fait':t.etat==='manque'?'manque':t.etat==='avenir'?'d':''}"><span class="t">${hh(t.a)}</span>${t.txt}${t.cible?` <span class="d">${Math.min(t.val,t.cible)}/${t.cible}</span>`:''}</div>`).join('')+`<div class="pied">${hhmm(heureJeu())} · la nuit tombe vers 17 h 30</div>`; }
   else prog=`<div class="d">${G.phase==='radio'?'La radio de 21 h 15, devant la cabane.':G.phase==='balisage'||G.phase==='attente'||G.phase==='ramassage'?'Le parachutage : balisage, avion, conteneurs.':'Le programme de la journée s\'affiche le matin.'}</div>`;
@@ -1554,12 +1599,13 @@ function boucle(){
   const dt=Math.min(0.05, dtReel); t+=dt;
   majObstacles();
   if(lock && G.phase!=='bilan'){ majJoueur(dt); majFantome(); }
+  majCoupe(dt);
   if(pret) majPresence(dt);
   if(estHote() && pret){
     simuler(dt);
     NET.etatT-=dt; NET.renvoiT-=dt;
     if(NET.salle && NET.etatT<=0){ NET.etatT=0.2; emettreEtat(); }
-    if(NET.salle && NET.renvoiT<=0){ NET.renvoiT=4; emettreBati(); emettreAbattus(); }
+    if(NET.salle && NET.renvoiT<=0){ NET.renvoiT=10; emettreBati(); emettreAbattus(); }
   }
   rendre(dt,t);
   trierArbres(cam);
@@ -1587,7 +1633,7 @@ afficher('21 h 15. <span class="d">Le poste est devant la cabane. On écoute les
 boucle();
 
 // ---- acces de test (Playwright) : pas utilise par le jeu ----
-window.MAQUIS={nbHumains,nbConteneurs,patrouillesBase,objectifLivraison,lancerBench,BENCH,INST,PERF,RES,CULL,TUILES_SOL,trierArbres,OBST:()=>OBST,repousser,bloque,G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,renderer,scene,
+window.MAQUIS={SIF,ECL,ENTAILLE,arbres,nbHumains,nbConteneurs,patrouillesBase,objectifLivraison,lancerBench,BENCH,INST,PERF,RES,CULL,TUILES_SOL,trierArbres,OBST:()=>OBST_STAT.concat(OBST_DYN),BATI_V:()=>BATI_V,batiAjout,repousser,bloque,G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,renderer,scene,
   aller:(x,z,yaw=0,pitch=-0.05)=>{J.x=x;J.z=z;J.yaw=yaw;J.pitch=pitch; NET.presT=0; majPresence(0);},
   verrou:()=>{ lock=true; pret=true; document.getElementById('start').style.display='none'; },
   entrer:(nom,code)=>{ pret=true; lock=true; J.nom=nom; document.getElementById('start').style.display='none'; return brancherReseau(code); },
