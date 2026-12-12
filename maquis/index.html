@@ -6,17 +6,17 @@
  html,body{margin:0;height:100%;background:#0b0f14;overflow:hidden;font-family:ui-sans-serif,system-ui,sans-serif;color:#e8dcc8}
  canvas{display:block}
  #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
- .pan{position:absolute;padding:10px 13px;background:rgba(10,13,18,.62);border:1px solid rgba(232,220,200,.16);border-radius:3px;font-size:13px;line-height:1.5;backdrop-filter:blur(3px)}
- #tl{top:14px;left:14px;min-width:190px}
- #tr{top:14px;right:14px;text-align:right}
- #obj{bottom:70px;left:50%;transform:translateX(-50%);text-align:center;font-size:14px;letter-spacing:.2px}
- #msg{top:40%;left:50%;transform:translateX(-50%);text-align:center;font-size:15px;max-width:620px;opacity:0;transition:opacity .5s;background:rgba(10,13,18,.8)}
- #act{bottom:148px;left:50%;transform:translateX(-50%);font-size:13px;opacity:0;transition:opacity .15s;border-color:rgba(232,220,200,.4)}
+ .pan{position:absolute;padding:6px 10px;font-size:13px;line-height:1.5;text-shadow:0 0 8px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.9)}
+ #tl{top:0;left:0;padding:12px 40px 16px 14px;font-size:12px;line-height:1.45;background:radial-gradient(ellipse at 0 0,rgba(9,12,16,.7),rgba(9,12,16,0) 72%)}
+ #tr{top:0;right:0;padding:12px 14px 16px 40px;text-align:right;font-size:12px;background:radial-gradient(ellipse at 100% 0,rgba(9,12,16,.7),rgba(9,12,16,0) 72%)}
+ #obj{bottom:44px;left:50%;transform:translateX(-50%);text-align:center;font-size:13px;letter-spacing:.2px;white-space:nowrap;background:rgba(9,12,16,.42);border-radius:3px}
+ #msg{bottom:150px;left:50%;transform:translateX(-50%);text-align:center;font-size:14px;width:min(540px,82vw);box-sizing:border-box;opacity:0;transition:opacity .6s;padding:11px 18px;background:rgba(9,12,16,.58);border-radius:3px;backdrop-filter:blur(4px)}
+ #act{top:calc(50% + 26px);left:50%;transform:translateX(-50%);font-size:13px;opacity:0;transition:opacity .15s;white-space:nowrap;background:rgba(9,12,16,.42);border-radius:3px}
  .k{color:#e8b25c;font-weight:600}
  .d{color:#8d9aa6}
  #cross{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px;background:#e8dcc8;opacity:.55;border-radius:50%;transition:all .08s}
  #cross.touche{width:9px;height:9px;margin:-4.5px;background:#e8584a;opacity:.9}
- #bar{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:260px;height:3px;background:rgba(255,255,255,.12)}
+ #bar{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:220px;height:2px;background:rgba(255,255,255,.12)}
  #bar i{display:block;height:100%;width:0;background:#e8b25c}
  #start{position:fixed;inset:0;z-index:9;background:#0b0f14;display:flex;align-items:center;justify-content:center}
  #start .in{max-width:560px;padding:0 28px}

@@ -55,6 +55,18 @@ export async function chargerArbres(b64,FOG){
   return v;
 }
 
+// ---- camp (camp.py dans Blender) : une piece par noeud, materiaux mats a facettes, une seule instance par couleur ----
+export async function chargerCamp(b64,brancher){
+  const g=await new GLTFLoader().parseAsync(base64VersTampon(b64),''); const v={}; const mats={};
+  for(const n of g.scene.children){
+    n.traverse(o=>{ if(o.isMesh){ const src=o.material, nm=src.name;
+      if(!mats[nm]) mats[nm]=brancher(new THREE.MeshStandardMaterial({color:src.color.clone(),roughness:nm==='Metal'?0.55:1,metalness:nm==='Metal'?0.35:0,flatShading:true}));
+      o.material=mats[nm]; o.castShadow=true; o.receiveShadow=true; } });
+    n.position.set(0,0,0); v[n.name]=n;
+  }
+  return v;
+}
+
 // ---- herbe : touffes en cartes croisees, une seule passe de rendu ----
 function texHerbe(){
   const c=document.createElement('canvas'); c.width=64; c.height=128; const g=c.getContext('2d');
@@ -118,6 +130,7 @@ export function neige(scene){
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P,3));
   const c=document.createElement('canvas'); c.width=c.height=32; const x=c.getContext('2d'); const gr=x.createRadialGradient(16,16,0,16,16,16); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=gr; x.fillRect(0,0,32,32);
   const m=new THREE.PointsMaterial({size:0.09,map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,opacity:0.9,fog:false});
+  m.onBeforeCompile=sh=>{ sh.vertexShader=sh.vertexShader.replace('#include <logdepthbuf_vertex>','gl_PointSize=min(gl_PointSize,16.0);\n#include <logdepthbuf_vertex>'); };
   const pts=new THREE.Points(g,m); pts.frustumCulled=false; scene.add(pts);
   let ox=0, oz=0;
   return { pts, maj(dt,camPos,jour){
@@ -159,6 +172,7 @@ export function brume(scene,H,zone){
 function texRond(r,g,b,dur){ const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d');
   const gr=x.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,`rgba(${r},${g},${b},1)`); gr.addColorStop(dur,`rgba(${r},${g},${b},0.5)`); gr.addColorStop(1,`rgba(${r},${g},${b},0)`);
   x.fillStyle=gr; x.fillRect(0,0,64,64); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; }
+export const TEX_POINT=texRond(255,255,255,0.3);
 const TEX_FLAMME=texRond(255,170,70,0.35), TEX_FUMEE=texRond(170,170,165,0.25);
 export function feu(scene,pos,taille=1,fumeeJour=false){
   const g=new THREE.Group(); g.position.copy(pos); scene.add(g);
@@ -166,7 +180,7 @@ export function feu(scene,pos,taille=1,fumeeJour=false){
     s.scale.setScalar(taille*(1.2-i*0.18)); s.position.y=taille*0.45; g.add(s); flammes.push(s); }
   const NB=36, bp=new Float32Array(NB*3), bv=[]; for(let i=0;i<NB;i++){ bv.push({t:Math.random()*2,x:0,z:0,vx:0,vz:0}); }
   const bg=new THREE.BufferGeometry(); bg.setAttribute('position',new THREE.BufferAttribute(bp,3));
-  const braises=new THREE.Points(bg,new THREE.PointsMaterial({fog:false,color:0xffa040,size:0.07*taille+0.03,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false})); g.add(braises);
+  const braises=new THREE.Points(bg,new THREE.PointsMaterial({fog:false,map:TEX_POINT,color:0xffb060,size:0.1*taille+0.04,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false})); g.add(braises);
   const fumees=[]; for(let i=0;i<10;i++){ const s=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:TEX_FUMEE,transparent:true,depthWrite:false,opacity:0})); g.add(s); fumees.push({s,t:i*0.9}); }
   const lum=new THREE.PointLight(0xff8b3d,0,26*taille,2); lum.position.y=taille*0.8; g.add(lum);
   return { g, lum,
@@ -180,6 +194,43 @@ export function feu(scene,pos,taille=1,fumeeJour=false){
       const fu=on && (jour||fumeeJour);
       for(const f of fumees){ f.t+=dt; if(f.t>9) f.t=0; const k=f.t/9; f.s.position.set(Math.sin(f.t*0.7)*0.4+k*1.5,0.8*taille+k*9,Math.cos(f.t*0.5)*0.3); f.s.scale.setScalar(0.6+k*4); f.s.material.opacity=fu?(1-k)*0.28:0; }
     } };
+}
+
+// ---- empreintes dans la neige : instances multipliees sur le sol, que la neige qui tombe recouvre peu a peu ----
+export function empreintes(scene,H,vie=240,surChemin=()=>false){
+  const N=2200, c=document.createElement('canvas'); c.width=32; c.height=64; const x=c.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,32,64); x.filter='blur(2.5px)'; x.fillStyle='#a3a8b2';
+  x.beginPath(); x.ellipse(16,22,9,15,0,0,6.29); x.fill(); x.beginPath(); x.ellipse(16,51,7.5,8,0,0,6.29); x.fill();
+  const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace;
+  const geo=new THREE.PlaneGeometry(0.2,0.36); geo.rotateX(-Math.PI/2);
+  const mat=new THREE.MeshBasicMaterial({map:tex,blending:THREE.MultiplyBlending,premultipliedAlpha:true,transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});
+  mat.onBeforeCompile=sh=>{ sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','').replace('#include <map_fragment>',`#include <map_fragment>
+    #if defined(USE_COLOR) || defined(USE_INSTANCING_COLOR)
+      diffuseColor.rgb=mix(vec3(1.0),diffuseColor.rgb,vColor.r);
+    #endif`); };
+  const im=new THREE.InstancedMesh(geo,mat,N); im.frustumCulled=false; im.renderOrder=1; scene.add(im);
+  const Z=new THREE.Matrix4().makeScale(0,0,0), col=new THREE.Color(0,0,0); const nes=new Float32Array(N).fill(-1e9);
+  for(let i=0;i<N;i++){ im.setMatrixAt(i,Z); im.setColorAt(i,col); }
+  const der=new Map(); let k=0, horloge=0, tm=0; const M=new THREE.Matrix4(), Q=new THREE.Quaternion(), P=new THREE.Vector3(), S=new THREE.Vector3(1,1,1), E=new THREE.Euler();
+  function poser(x,z,ry,f){ P.set(x,H(x,z)+0.035,z); E.set(0,ry,0); Q.setFromEuler(E); S.setScalar(f); M.compose(P,Q,S); im.setMatrixAt(k,M); nes[k]=horloge; im.setColorAt(k,col.setRGB(1,1,1)); k=(k+1)%N; im.instanceMatrix.needsUpdate=true; im.instanceColor.needsUpdate=true; }
+  return {
+    pas(id,x,z,taille=1){ const d=der.get(id); if(!d){ der.set(id,{x,z,cote:1}); return; }
+      const dx=x-d.x, dz=z-d.z, l=Math.hypot(dx,dz); if(l>6){ d.x=x; d.z=z; return; } if(l<0.62*taille) return;
+      const ux=dx/l, uz=dz/l; d.cote=-d.cote; d.x=x; d.z=z; if(surChemin(x,z)) return;
+      poser(x+uz*0.11*d.cote, z-ux*0.11*d.cote, Math.atan2(-dx,-dz), taille); },
+    maj(dt){ horloge+=dt; tm-=dt; if(tm>0) return; tm=0.4;
+      for(let i=0;i<N;i++){ const a=(horloge-nes[i])/vie; im.setColorAt(i,col.setRGB(a>=1?0:Math.pow(1-a,0.7),0,0)); }
+      im.instanceColor.needsUpdate=true; }
+  };
+}
+
+// ---- fumee seule (tuyau de poele) : un filet qui monte et se couche dans le vent ----
+export function fumee(scene,pos){
+  const g=new THREE.Group(); g.position.copy(pos); scene.add(g); const L=[];
+  for(let i=0;i<14;i++){ const s=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,map:TEX_FUMEE,transparent:true,depthWrite:false,opacity:0})); g.add(s); L.push({s,t:i*0.6}); }
+  return { maj(dt,jour){ for(const f of L){ f.t+=dt; if(f.t>8.4) f.t=0; const k=f.t/8.4;
+    f.s.position.set(k*k*3.2+Math.sin(f.t*0.9)*0.15, k*5.5, Math.cos(f.t*0.6)*0.2+k*0.8); f.s.scale.setScalar(0.35+k*2.6);
+    f.s.material.color.set(jour?0xd9d9d4:0x5d6472); f.s.material.opacity=Math.min(1,f.t*2)*(1-k)*(jour?0.32:0.22); } } };
 }
 
 // ---- ciel : degrade, lune et halo, etoiles qui scintillent, nuages en bandes ----

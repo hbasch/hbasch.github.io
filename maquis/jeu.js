@@ -12,10 +12,11 @@ import * as THREE from 'three';
 // =====================================================================
 
 import { TB64, TINFO, ARB64 } from './terrain_b64.js';
-import { TEMPS, NEIGE, chargerArbres, HAUT_REF, herbe, fleurs, pieds, brume, neige, feu, ciel, postprod } from './decor.js';
+import { TEMPS, NEIGE, chargerArbres, chargerCamp, TEX_POINT, HAUT_REF, herbe, fleurs, pieds, brume, neige, feu, fumee, empreintes, ciel, postprod } from './decor.js';
 import { chargerPersos, creerPerso, animer } from './persos.js';
 import ARBRES_GLB from './modeles/arbres_glb.js';
 import PERSOS_GLB from './modeles/persos_glb.js';
+import CAMP_GLB from './modeles/camp_glb.js';
 const TER = TINFO;
 const _bin = atob(TB64);
 const _u8 = new Uint8Array(_bin.length);
@@ -25,7 +26,7 @@ const TN = TER.n, TSPAN = TER.taille_m, TRANGE = TER.alt_max - TER.alt_min;
 
 // ---- reglages ----
 const R = {
-  dureeJour: 420, mouchardA: 0.45, couvert: 4.8,
+  dureeJour: 420, vieTraces: 240, mouchardA: 0.45, couvert: 4.8,
   placesCabane: 10, placesAbri: 4, arrivants: 8,
   rondinsParArbre: 3, dureeAbattage: 4.0, portee: 9,
   bruitAbattre: 24, bruitPoseLourde: 7,
@@ -143,7 +144,7 @@ function H(x,z){
 function distPoly(x,z,poly){ let best=1e9; for(let i=0;i<poly.length-1;i++){ const [ax,az]=poly[i],[bx,bz]=poly[i+1]; const vx=bx-ax,vz=bz-az; const l2=vx*vx+vz*vz||1; let t=((x-ax)*vx+(z-az)*vz)/l2; t=Math.max(0,Math.min(1,t)); best=Math.min(best,Math.hypot(x-ax-vx*t,z-az-vz*t)); } return best; }
 const CHEMINS=(TER.chemins||[]), SENTIERS=(TER.sentiers||[]);
 {
-  const g=new THREE.PlaneGeometry(SZ+700,SZ+700,480,480); g.rotateX(-Math.PI/2);   // 2,5 m par maille
+  const g=new THREE.PlaneGeometry(SZ+360,SZ+360,560,560); g.rotateX(-Math.PI/2);   // 1,6 m par maille
   const p=g.attributes.position; const col=[];
   for(let i=0;i<p.count;i++){
     const x=p.getX(i), z=p.getZ(i), y=H(x,z); p.setY(i,y);
@@ -160,7 +161,26 @@ const CHEMINS=(TER.chemins||[]), SENTIERS=(TER.sentiers||[]);
   g.setAttribute('color', new THREE.Float32BufferAttribute(col,3)); g.computeVertexNormals();
   const mt=new THREE.MeshStandardMaterial({vertexColors:true, roughness:1, metalness:0});
   mt.fog=true; mt.onBeforeCompile=(sh)=>{ Object.assign(sh.uniforms, FOG);
-    sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    // neige : rides de vent en relief (normale perturbee) et paillettes qui scintillent quand on bouge
+    sh.fragmentShader=sh.fragmentShader.replace('void main() {',`
+      float hS(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+      float nS(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hS(i),hS(i+vec2(1,0)),f.x),mix(hS(i+vec2(0,1)),hS(i+vec2(1,1)),f.x),f.y); }
+      float rides(vec2 p){ float w=nS(p*0.35); return sin(dot(p,vec2(0.82,0.57))*2.2+w*5.0)*0.5*w + nS(p*1.7)*0.35 + nS(p*5.0)*0.12; }
+      void main() {`).replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
+      #ifdef USE_FOG
+      { vec2 sp=vFogWorldPos.xz; float d=distance(vFogWorldPos,cameraPosition); float k=0.10*(1.0-smoothstep(25.0,70.0,d));
+        float h0=rides(sp), gx=(rides(sp+vec2(0.06,0.0))-h0)/0.06, gz=(rides(sp+vec2(0.0,0.06))-h0)/0.06;
+        normal=normalize(normal+(viewMatrix*vec4(-gx*k,0.0,-gz*k,0.0)).xyz); }
+      #endif`).replace('#include <opaque_fragment>',`
+      #ifdef USE_FOG
+      { vec3 wp=vFogWorldPos; float d=distance(wp,cameraPosition); vec2 c=floor(wp.xz*22.0); float s=hS(c);
+        vec3 v=normalize(cameraPosition-wp); float ph=dot(v,vec3(hS(c+3.1)-0.5,hS(c+7.7)-0.5,hS(c+1.3)-0.5))*60.0;
+        vec2 fc=fract(wp.xz*22.0)-0.5+vec2(hS(c+5.3),hS(c+9.1))*0.5-0.25; float rond=1.0-smoothstep(0.05,0.13,length(fc)*(1.0+d*0.04));
+        float sc=step(0.86,s)*rond*pow(max(0.0,sin(ph)),30.0)*(1.0-smoothstep(5.0,28.0,d));
+        float lum=dot(outgoingLight,vec3(0.3,0.5,0.2));
+        outgoingLight+=vec3(0.9,0.95,1.0)*sc*clamp(lum*2.2,0.0,1.6)*(0.4+0.6*vColor.b); }
+      #endif
+      #include <opaque_fragment>`).replace('#include <color_fragment>',`#include <color_fragment>
       #ifdef USE_FOG
         vec2 sp=vFogWorldPos.xz;
         float n1=fract(sin(dot(floor(sp*0.5),vec2(12.9898,78.233)))*43758.5453);
@@ -214,7 +234,7 @@ function arbresPres(x,z,r){
   for(let i=-n;i<=n;i++) for(let j=-n;j<=n;j++){ const l=GRILLE.get((cx+i)+','+(cz+j)); if(l) for(const a of l) if(a.debout && (a.x-x)**2+(a.z-z)**2<r*r) out.push(a); }
   return out;
 }
-function bloque(x,z){ for(const a of arbresPres(x,z,3.5)){ if((x-a.x)**2+(z-a.z)**2 < a.r*a.r) return true; } return false; }
+function bloque(x,z){ const cx=x-CAMP.x, cz=z-CAMP.z; if(Math.abs(cx)<4.0 && cz>-2.95 && cz<3.35) return true; for(const a of arbresPres(x,z,3.5)){ if((x-a.x)**2+(z-a.z)**2 < a.r*a.r) return true; } return false; }
 
 // ============ decor fixe ============
 const matBois=brancherFog(new THREE.MeshStandardMaterial({color:C.bois,roughness:1,flatShading:true}));
@@ -222,20 +242,22 @@ const matToile=brancherFog(new THREE.MeshStandardMaterial({color:C.toileNuit,rou
 const matRondin=brancherFog(new THREE.MeshStandardMaterial({color:C.rondin,roughness:1,flatShading:true}));
 const matToileJour=brancherFog(new THREE.MeshStandardMaterial({color:C.toile,roughness:1,flatShading:true,side:THREE.DoubleSide}));
 function poser(o,x,z,dy=0){ o.position.set(x,H(x,z)+dy,z); o.traverse(c=>{c.castShadow=true; c.receiveShadow=true;}); scene.add(o); return o; }
-{ const c=poser(new THREE.Mesh(new THREE.BoxGeometry(7,3.2,5),matBois),CAMP.x,CAMP.z,1.6);
-  const r=new THREE.Mesh(new THREE.ConeGeometry(5.6,2.2,4),matBois); r.rotation.y=Math.PI/4; r.position.set(0,2.6,0); c.add(r);
-  const n=new THREE.Mesh(new THREE.ConeGeometry(5.75,1.9,4),brancherFog(new THREE.MeshStandardMaterial({color:0xe9eef5,roughness:1,flatShading:true}))); n.rotation.y=Math.PI/4; n.position.set(0,2.95,0); n.receiveShadow=true; c.add(n); }
+// le camp, modele dans Blender (camp.py) : cabane en rondins, foyer, poste, caisses, conteneur type C
+const CAMPM=await chargerCamp(CAMP_GLB,brancherFog);
+function poserModele(nom,x,z,ry=0,dy=0,bas=false){ const o=CAMPM[nom].clone(); o.rotation.y=ry; o.updateMatrixWorld(true);
+  let y=H(x,z); if(bas){ const b=new THREE.Box3().setFromObject(o); for(const [a,c] of [[b.min.x,b.min.z],[b.max.x,b.min.z],[b.min.x,b.max.z],[b.max.x,b.max.z]]) y=Math.min(y,H(x+a,z+c)); y=Math.max(y,H(x,z)-0.7); }
+  return poser(o,x,z,y-H(x,z)+dy); }
+const CABANE=poserModele('Cabane',CAMP.x,CAMP.z,0,0.12,true);
 const RADIO={x:CAMP.x+4.2, z:CAMP.z-1.2};
-poser(new THREE.Mesh(new THREE.BoxGeometry(0.7,0.5,0.45),new THREE.MeshStandardMaterial({color:0x3b3227,roughness:0.8})),RADIO.x,RADIO.z,0.55);
+poserModele('Poste',RADIO.x,RADIO.z,Math.PI/2);
 const FOYER={x:CAMP.x+4, z:CAMP.z+4};
+const PAS=empreintes(scene,H,R.vieTraces,(x,z)=>distPoly(x,z,ROUTE)<2.4);
+const POELE=fumee(scene,new THREE.Vector3(CAMP.x-1.7,CABANE.position.y+5.5,CAMP.z-1.1));
 const FEU_CAMP=feu(scene,new THREE.Vector3(FOYER.x,H(FOYER.x,FOYER.z)+0.1,FOYER.z),0.9,true);
-{ const pierres=new THREE.MeshStandardMaterial({color:0x6a665e,roughness:1,flatShading:true}); for(let i=0;i<9;i++){ const a=i/9*6.28; poser(new THREE.Mesh(new THREE.DodecahedronGeometry(0.22,0),pierres),FOYER.x+Math.cos(a)*0.75,FOYER.z+Math.sin(a)*0.75,0.08); } }
+poserModele('Foyer',FOYER.x,FOYER.z);
 const TAS={x:CAMP.x-6, z:CAMP.z+5};
 const CAISSE={x:CAMP.x-3.2, z:CAMP.z-3.4};
-{ const g=new THREE.Group(); const bois=new THREE.MeshStandardMaterial({color:0x5b4a33,roughness:1,flatShading:true});
-  const c=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.45,0.55),bois); c.position.y=0.22; g.add(c);
-  const c2=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.38,0.5),bois); c2.position.set(0.1,0.64,0.02); c2.rotation.y=0.2; g.add(c2);
-  poser(g,CAISSE.x,CAISSE.z,0); }
+poserModele('Caisses',CAISSE.x,CAISSE.z,0.4);
 // Balisage de 1944 (Musee de la Resistance en ligne, doc. 69) : des lampes electriques, trois rouges et une blanche
 // disposees en L ; la blanche indique le sens du vent. Au debut de la guerre, c'etaient des feux aux coins du terrain.
 const LF=Math.min(36,DZ.r*0.75);
@@ -363,6 +385,7 @@ const MSG={
   monter:()=>'Le terrain est en bas, au pré. <span class="d">Trois lampes rouges et la blanche, en L. La blanche donne le vent.</span>',
   abatis:()=>'L\'arbre est tombé en travers du chemin. <span class="k">Un abattis.</span> <span class="d">La patrouille ne passera plus par là.</span>',
   barrage:()=>'Le barrage de rondins coupe le chemin. <span class="d">La patrouille devra faire demi-tour, et elle saura que vous êtes là.</span>',
+  traces:()=>'Une patrouille est tombée sur nos traces dans la neige. <span class="d">Elle les suit. Le chemin tassé, lui, ne garde rien.</span>',
   bute:()=>'La patrouille bute sur l\'abattis. <span class="d">Elle fait demi-tour, en cherchant qui l\'a mis là.</span>',
   charge_pose:()=>'Le plastic est enterré, le fil tendu à hauteur de cheville. <span class="d">Retenez où il est.</span>',
   fil_pose:()=>'Le fil à boîtes est tendu. <span class="d">Si ça tinte, quelqu\'un est passé.</span>',
@@ -573,7 +596,7 @@ function verifierAbris(){ if(abris()>=2 && !G.deuxAbris){ G.deuxAbris=true; anno
 function aube(){ G.phase='aube'; G.tPhase=0; annonce('aube',[],6); }
 function bilan(){ G.phase='bilan'; G.tPhase=0; }
 function nuitSuivante(){
-  G.nuit++; G.phase='radio'; G.feux=[0,0,0,0]; G.livres=0; G.avion=null; G.fin=null; G.radioT=0; G.tPhase=0;
+  G.nuit++; G.tracesVues=0; G.phase='radio'; G.feux=[0,0,0,0]; G.livres=0; G.avion=null; G.fin=null; G.radioT=0; G.tPhase=0;
   const dehors=Math.max(0,G.bouches-places()); G.malades=(G.malades||0)+Math.floor(dehors/6);
   G.vivres=Math.max(0,G.vivres-1-dehors*0.01); G.alerte=Math.max(0,G.alerte*0.7); G.pv={};
   const n=3+Math.floor(G.alerte/25)+Math.max(0,joueursActifs().length-1);
@@ -629,6 +652,7 @@ function simuler(dt){
       if(n>=2){ b.t=(b.t||0)+dt; if(b.t>1.6){ b.pend=false; emettreBati(BATI.indexOf(b)); bruitH(b.x,b.z,R.bruitPoseLourde);
         if(PIECES[b.type].nom==='Barrage' && distPoly(b.x,b.z,ROUTE)<4){ ABATIS.push({x:b.x,z:b.z}); annonce('barrage',[],5); } else annonce('tenu',[b.type],2.5); verifierAbris(); } } }
   } else G.mouchardFait=false;
+  noterTraces(dt);
   if(['radio','balisage','attente','ramassage','garde'].includes(G.phase)) simEnnemis(dt);
   simBots(dt);
   if(G.phase!=='bilan' && G.phase!=='aube'){ const vivants=joueursActifs().filter(j=>(G.pv[j.peer]??100)>0); if(vivants.length===0){ G.fin='mort'; bilan(); } }
@@ -657,6 +681,19 @@ function simPieges(dt){
     else { p.arme=false; p.t=25; G.boums.push([prochainId++,r1(p.x),r1(p.z),-999]); if(G.boums.length>4) G.boums.shift(); annonce('fil',[Math.round(p.x),Math.round(p.z)],5); }
   }
 }
+// traces dans la neige (hote) : chaque maquisard laisse une piste ; une patrouille qui la croise la remonte.
+// Sur le chemin forestier, la neige est tassee : pas de trace.
+const TRACES=[], DERN=new Map(); let horloge=0;
+function noterTraces(dt){ horloge+=dt;
+  const qui=[...joueursActifs().map(j=>[j.peer,j.x,j.z]), ...BOTS.map((b,i)=>['b'+i,b.x,b.z])];
+  for(const [id,x,z] of qui){ const d=DERN.get(id); if(d && Math.hypot(x-d[0],z-d[1])<1.6) continue; DERN.set(id,[x,z]);
+    if(distPoly(x,z,ROUTE)<2.4) continue; TRACES.push({id,x,z,t:horloge}); }
+  while(TRACES.length && (TRACES.length>2500 || horloge-TRACES[0].t>R.vieTraces)) TRACES.shift();
+}
+function suivreTrace(e){
+  if(!e.piste){ for(let i=TRACES.length-1;i>=0;i--){ const q=TRACES[i]; if(Math.hypot(q.x-e.x,q.z-e.z)<3.6){ e.piste={id:q.id,t:q.t}; e.etat='piste'; e.alerte=Math.min(1,e.alerte+0.2);
+      if(!G.tracesVues){ G.tracesVues=1; annonce('traces',[],6); G.alerte=Math.min(100,G.alerte+8); } return; } } }
+}
 function simEnnemis(dt){
   simPieges(dt);
   const js=joueursActifs().filter(j=>(G.pv[j.peer]??100)>0);
@@ -664,7 +701,11 @@ function simEnnemis(dt){
     const cible=js.find(j=>vuPar(e,j));
     if(cible){ e.etat='combat'; e.cx=cible.x; e.cz=cible.z; e.cible=cible.peer; e.alerte=Math.min(1,e.alerte+dt*1.6); } else e.alerte=Math.max(0,e.alerte-dt*0.3);
     let tx,tz,v;
-    if(e.etat==='patrouille'){ e.t+=e.sens*e.vit*dt; if(e.t>0.97||e.t<0.03) e.sens*=-1; const q=posRoute(e.t); tx=q.x; tz=q.z; v=2.2;
+    if(e.etat==='patrouille'){ e.cT=(e.cT||0)-dt; if(e.cT<=0){ e.cT=0.5; suivreTrace(e); } }
+    if(e.etat==='piste'){ const q=TRACES.find(q=>q.id===e.piste.id && q.t>e.piste.t);
+      if(!q){ e.etat='cherche'; e.cx=e.x+(Math.random()-0.5)*20; e.cz=e.z+(Math.random()-0.5)*20; e.piste=null; tx=e.cx; tz=e.cz; v=3; }
+      else { tx=q.x; tz=q.z; v=2.9; if(Math.hypot(q.x-e.x,q.z-e.z)<1.6) e.piste.t=q.t; } }
+    else if(e.etat==='patrouille'){ e.t+=e.sens*e.vit*dt; if(e.t>0.97||e.t<0.03) e.sens*=-1; const q=posRoute(e.t); tx=q.x; tz=q.z; v=2.2;
       const ab=ABATIS.find(a=>Math.hypot(a.x-e.x,a.z-e.z)<3.5);
       if(ab){ e.sens*=-1; e.t+=e.sens*0.01; e.alerte=Math.min(1,e.alerte+0.3); if(!ab.vu){ ab.vu=1; annonce('bute',[],5); bruitH(ab.x,ab.z,6); } } }
     else if(e.etat==='cherche'){ tx=e.cx; tz=e.cz; v=3.4; if(Math.hypot(e.x-tx,e.z-tz)<3) e.etat='patrouille'; }
@@ -690,9 +731,14 @@ function simBots(dt){
         else { const r=RONDINS.find(r=>!r.p); if(r){ tx=r.x; tz=r.z; if(Math.hypot(b.x-tx,b.z-tz)<2.0){ r.p=id; b.ch={k:'r',i:r.id}; } } } }
       if(b.ch && b.ch.k==='r'){ const r=RONDINS.find(r=>r.id===b.ch.i); if(!r||r.p!==id) b.ch=null; else { tx=TAS.x; tz=TAS.z; if(Math.hypot(b.x-TAS.x,b.z-TAS.z)<3){ RONDINS.splice(RONDINS.indexOf(r),1); b.ch=null; G.stock.rondins++; } } }
     }
-    if(tx===undefined){ tx=J.x+(i?2.6:-2.4); tz=J.z-1.8; }
+    // suit en retrait, de biais, jamais devant la camera
+    if(tx===undefined){ const sy=Math.sin(J.yaw), cy=Math.cos(J.yaw), cote=i?2.2:-2.2; tx=J.x+sy*2.6+cy*cote; tz=J.z+cy*2.6-sy*cote;
+      if(Math.hypot(b.x-tx,b.z-tz)<3.5 && Math.hypot(b.x-J.x,b.z-J.z)>1.8){ tx=b.x; tz=b.z; } }
     const dx=tx-b.x, dz=tz-b.z, d=Math.hypot(dx,dz)||1; const v=b.ch?2.6:(d>12?5.6:3.4);
     if(d>1.2){ let nx=b.x+dx/d*v*dt, nz=b.z+dz/d*v*dt; const df=Math.hypot(nx-FOYER.x,nz-FOYER.z); if(df<1.6){ nx=FOYER.x+(nx-FOYER.x)/df*1.6; nz=FOYER.z+(nz-FOYER.z)/df*1.6; } if(!bloque(nx,nz)){ b.x=nx; b.z=nz; } else { b.x+=dz/d*v*dt; b.z-=dx/d*v*dt; } b.ry=Math.atan2(dx,dz); b.marche=true; } else b.marche=false;
+    // ne traverse personne : ecart minimal avec les joueurs et les autres camarades
+    const autour=[[J.x,J.z,1.3],...joueursActifs().filter(j=>j.peer!==NET.moi).map(j=>[j.x,j.z,1.3]),...BOTS.filter(q=>q!==b).map(q=>[q.x,q.z,0.9])];
+    for(const [ox,oz,rmin] of autour){ const ex=b.x-ox, ez=b.z-oz, de=Math.hypot(ex,ez); if(de<rmin){ const k=de>0.01?1/de:1, ux=de>0.01?ex*k:Math.cos(i*2.1), uz=de>0.01?ez*k:Math.sin(i*2.1); const nx=ox+ux*rmin, nz=oz+uz*rmin; if(!bloque(nx,nz)){ b.x=nx; b.z=nz; } } }
   });
 }
 
@@ -777,7 +823,7 @@ function impact(p,couleur){
   const pts=new THREE.BufferGeometry(); const n=14, a=new Float32Array(n*3), v=[];
   for(let i=0;i<n;i++){ a.set([p.x,p.y,p.z],i*3); v.push(new THREE.Vector3((Math.random()-0.5)*2.4,Math.random()*2.8,(Math.random()-0.5)*2.4)); }
   pts.setAttribute('position',new THREE.BufferAttribute(a,3));
-  const m=new THREE.Points(pts,new THREE.PointsMaterial({color:couleur,size:0.12,transparent:true,fog:false,depthWrite:false})); scene.add(m);
+  const m=new THREE.Points(pts,new THREE.PointsMaterial({color:couleur,map:TEX_POINT,size:0.16,transparent:true,fog:false,depthWrite:false})); scene.add(m);
   IMPACTS.push({m,v,t:0,p:p.clone()});
 }
 function majImpacts(dt){
@@ -876,6 +922,8 @@ function placerPerso(m,x,z,ry,dt,etat){
   const ox=m.position.x, oz=m.position.z;
   const k=Math.min(1,dt*12); const saut=Math.hypot(x-ox,z-oz)>15;
   m.position.set(saut?x:ox+(x-ox)*k,0,saut?z:oz+(z-oz)*k); m.position.y=H(m.position.x,m.position.z);
+  // un corps colle a la camera remplirait l'ecran de noir : on le cache tant qu'il est dans la tete
+  m.visible=Math.hypot(m.position.x-cam.position.x,m.position.z-cam.position.z)>0.9;
   let d=ry-m.rotation.y; d=Math.atan2(Math.sin(d),Math.cos(d)); m.rotation.y+=d*Math.min(1,dt*10);
   const v=Math.hypot(m.position.x-ox,m.position.z-oz)/Math.max(dt,1e-3);
   if(!etat) etat=v>5?'course':(v>0.4?'marche':'repos');
@@ -883,8 +931,8 @@ function placerPerso(m,x,z,ry,dt,etat){
   animer(m,etat,dt,v);
 }
 const V={ cont:[], enn:[], bots:[], joueurs:new Map(), bati:new Map(), rondins:new Map(), abattus:0, avion:null, mouchard:null, tas:[], feux:[0,0,0,0], pieges:new Map(), abatis:[], boums:new Set(), msg:0, phase:'', tirs:[], pv:100 };
-function mCont(){ const g=new THREE.Group(); const b=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,1.9,8),new THREE.MeshStandardMaterial({color:0x5a5443,roughness:1,flatShading:true})); b.rotation.z=Math.PI/2; b.castShadow=true; g.add(b);
-  const p=new THREE.Mesh(new THREE.SphereGeometry(2.6,9,6,0,6.28,0,1.2),new THREE.MeshStandardMaterial({color:0xd8cfb4,roughness:1,side:THREE.DoubleSide})); p.position.y=2.6; g.add(p); g.userData.p=p; scene.add(g); return g; }
+function mCont(){ const g=new THREE.Group(); const b=CAMPM.Conteneur.clone(); b.position.y=-0.27; b.traverse(o=>{o.castShadow=true;}); g.add(b);
+  const p=CAMPM.Parachute.clone(); p.traverse(o=>{ if(o.isMesh){ o.material=o.material.clone(); o.material.side=THREE.DoubleSide; } }); p.position.y=2.6; g.add(p); g.userData.p=p; scene.add(g); return g; }
 function mAvion(gris){ const g=new THREE.Group(); const m=new THREE.MeshStandardMaterial({color:gris?0x6a6e66:0x14181f,roughness:1,flatShading:true});
   const f=new THREE.Mesh(new THREE.BoxGeometry(gris?1.2:2.4,gris?1.1:2.2,gris?8:15),m); g.add(f); const w=new THREE.Mesh(new THREE.BoxGeometry(gris?14:26,gris?0.25:0.5,gris?1.8:3.2),m); w.position.y=0.6; g.add(w); scene.add(g); return g; }
 const TOMBENT=[];
@@ -903,7 +951,12 @@ function rendre(dt,t){
   if(G.msg.id!==V.msg && MSG[G.msg.code]){ V.msg=G.msg.id; afficher(MSG[G.msg.code](G.msg.a||[]), G.msg.dur||4.5); if(G.msg.code==='radio') son('radio'); }
   FEUX.forEach((fe,i)=>{ const on=!!G.feux[i]; if(on && !V.feux[i]) son('clic',fe.x,fe.z,0.8); V.feux[i]=on; fe.fx.maj(dt,t,on); });
   const jour=ambianceCourante==='jour';
-  FEU_CAMP.maj(dt,t,true,jour);
+  FEU_CAMP.maj(dt,t,true,jour); POELE.maj(dt,jour);
+  // empreintes : chacun laisse les siennes, les patrouilles aussi
+  PAS.maj(dt); if(monPV()>0) PAS.pas('moi',J.x,J.z);
+  V.bots.forEach((m,i)=>{ if(BOTS[i]) PAS.pas('b'+i,m.position.x,m.position.z); });
+  V.enn.forEach((m,i)=>{ const e=ENN[i]; if(e && !e.mort) PAS.pas('e'+i,m.position.x,m.position.z,1.08); });
+  for(const [p,m] of V.joueurs) PAS.pas('j'+p,m.position.x,m.position.z);
   // conteneurs
   while(V.cont.length<CONT.length) V.cont.push(mCont());
   V.cont.forEach((m,i)=>{ const c=CONT[i]; m.visible=!!c && c.e!=='livre'; if(!m.visible) return;
@@ -1029,7 +1082,7 @@ scene.add(cam);
 const VUE=new THREE.Group(); cam.add(VUE); cam.add(ECLAIR);
 const vueFusil=creerPerso('maquis',0,brancherFog).userData.os.fusil.clone(true); vueFusil.visible=true; vueFusil.position.set(0.2,-0.27,-0.3); vueFusil.rotation.set(0.04,Math.PI+0.06,0.05); vueFusil.scale.setScalar(0.75); VUE.add(vueFusil);
 const vueHache=creerPerso('maquis',0,brancherFog).userData.os.hache.clone(true); vueHache.position.set(0.3,-0.3,-0.45); vueHache.rotation.set(0.2,0,0.3); VUE.add(vueHache);
-VUE.traverse(o=>{ if(o.isMesh){ o.castShadow=false; o.material=o.material.clone(); o.material.fog=false; } });
+VUE.traverse(o=>{ if(o.isMesh){ o.castShadow=false; o.material=o.material.clone(); o.material.fog=false; if(o.material.emissive){ o.material.emissive.copy(o.material.color).multiplyScalar(0.45); } } });
 function majVue(dt,t){
   const ch=maCharge(), mort=monPV()<=0;
   vueHache.visible=!mort && !ch && !J.construire && (!!J.travail || (G.phase==='jour' && !!arbreVise()));
@@ -1196,6 +1249,6 @@ window.MAQUIS={G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,r
   verrou:()=>{ lock=true; pret=true; document.getElementById('start').style.display='none'; },
   entrer:(nom,code)=>{ pret=true; lock=true; J.nom=nom; document.getElementById('start').style.display='none'; return brancherReseau(code); },
   force:(ph)=>{ if(ph==='jour'){ G.phase='aube'; G.tPhase=2.95; } },
-  V, animer, placerPerso,
+  V, animer, placerPerso, nbTraces:()=>TRACES.length, TRACES, suivreTrace,
   dessiner:()=>{ majJoueur(0.016); majFantome(); rendre(0.016,0); majVue(0.016,0); majHud(0.016); POST.comp.render(0.016); },
   basculerCarte, ROUTE, FANT, PIEGES, ABATIS, ENN, explosion, effetExplosion, simPieges, action, CAMP, TAS, FOYER, RADIO, DZ, FEUX, arbresPres, arbres, poserPiece, basculer:basculerConstruction, majFantome, places, abris, exposees, estHote };
