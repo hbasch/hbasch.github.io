@@ -299,7 +299,6 @@ function son(type, x, z, vol=1){
   else if(type==='boites'){ for(let k=0;k<7;k++){ const o=a.createOscillator(); o.type='triangle'; o.frequency.value=1700+Math.random()*1300; const e=a.createGain(); o.connect(e); e.connect(a.destination);
       const t0=t+k*0.07+Math.random()*0.05; e.gain.setValueAtTime(0.0001,t0); e.gain.exponentialRampToValueAtTime(0.06*Math.max(att,0.35),t0+0.005); e.gain.exponentialRampToValueAtTime(0.0001,t0+0.18); o.start(t0); o.stop(t0+0.2); } return; }
   else if(type==='clic'){ src.buffer=bruitBlanc(0.04); f.type='highpass'; f.frequency.value=2500; g.gain.setValueAtTime(0.5*att,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.04); }
-  else if(type==='radio'){ src.buffer=bruitBlanc(1.40); f.type='bandpass'; f.frequency.value=1600; f.Q.value=0.8; g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.18*att,t+0.2); g.gain.linearRampToValueAtTime(0.0001,t+1.4); }
   src.start(t);
 }
 // Sons de la nature : jamais une nappe (on joue par-dessus une conversation), des appels espaces, venus d'un cote.
@@ -745,7 +744,7 @@ function simBots(dt){
 // =====================================================================
 //  JOUEUR LOCAL
 // =====================================================================
-const J={x:CAMP.x+6,z:CAMP.z+6,y:0,yaw:Math.PI*0.25,pitch:-0.05,vit:0,accroupi:false,lampe:false,travail:null,construire:false,piece:0,rot:0,nom:'Maquisard',balles:5,reserve:10,recharge:0,recul:0};
+const J={x:CAMP.x+6,z:CAMP.z+6,y:0,yaw:Math.PI*0.25,pitch:-0.05,vit:0,accroupi:false,lampe:false,travail:null,construire:false,piece:0,rot:0,nom:'Maquisard',balles:5,reserve:10,recharge:0,recul:0,fusil:false};
 const CHARGEUR=5, PORTE_MAX=30;
 const lampe=new THREE.SpotLight(0xfff0d0, 0, 46, 0.42, 0.55, 1.4); scene.add(lampe); scene.add(lampe.target);
 const dom=renderer.domElement;
@@ -765,6 +764,7 @@ const K={};
 addEventListener('keydown',e=>{ if(!lock) return; K[e.code]=true;
   if(e.code==='KeyE') agir();
   if(e.code==='KeyF') J.lampe=!J.lampe;
+  if(e.code==='KeyX' && !J.construire && !maCharge()){ J.fusil=!J.fusil; son('pose',undefined,undefined,0.25); }
   if(e.code==='KeyM') basculerCarte();
   if((e.code==='KeyG'||e.code==='KeyH') && !J.construire && !maCharge() && monPV()>0){
     const ty=e.code==='KeyG'?'charge':'fil', k=ty==='charge'?'explosif':'cordes';
@@ -776,7 +776,7 @@ addEventListener('keydown',e=>{ if(!lock) return; K[e.code]=true;
   else if(e.code==='KeyR') recharger();
 });
 addEventListener('keyup',e=>K[e.code]=false);
-addEventListener('mousedown',e=>{ if(!lock) return; if(e.button===0){ if(J.construire) poserPiece(); else tirer(); } if(e.button===2 && J.construire) basculerConstruction(); });
+addEventListener('mousedown',e=>{ if(!lock) return; if(e.button===0){ if(J.construire) poserPiece(); else if(J.fusil) tirer(); else agir(); } if(e.button===2 && J.construire) basculerConstruction(); });
 addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('wheel',e=>{ if(J.construire) J.piece=(J.piece+(e.deltaY>0?1:PIECES.length-1))%PIECES.length; });
 function pres(o,r){ return Math.hypot(J.x-o.x,J.z-o.z)<r; }
@@ -814,7 +814,7 @@ function tirer(){
   action({t:'tir',yaw:Math.round(J.yaw*1000)/1000});
 }
 function recharger(){
-  if(J.recharge>0||J.balles>=CHARGEUR||J.reserve<=0||maCharge()) return;
+  if(!J.fusil||J.recharge>0||J.balles>=CHARGEUR||J.reserve<=0||maCharge()) return;
   J.recharge=1.6; son('clic'); setTimeout(()=>son('pose',undefined,undefined,0.4),900);
 }
 const ECLAIR=new THREE.PointLight(0xffc880,0,18,2); ECLAIR.position.set(0.25,-0.15,-1.0);
@@ -948,7 +948,7 @@ function rendre(dt,t){
   }
   const f=document.getElementById('fondu');
   if(G.phase==='aube'){ const k=G.tPhase; f.style.opacity=k<1.6?Math.min(1,k/1.2):Math.max(0,1-(k-1.6)/1.2); if(k>1.5) ambiance('jour'); } else f.style.opacity=0;
-  if(G.msg.id!==V.msg && MSG[G.msg.code]){ V.msg=G.msg.id; afficher(MSG[G.msg.code](G.msg.a||[]), G.msg.dur||4.5); if(G.msg.code==='radio') son('radio'); }
+  if(G.msg.id!==V.msg && MSG[G.msg.code]){ V.msg=G.msg.id; afficher(MSG[G.msg.code](G.msg.a||[]), G.msg.dur||4.5) }
   FEUX.forEach((fe,i)=>{ const on=!!G.feux[i]; if(on && !V.feux[i]) son('clic',fe.x,fe.z,0.8); V.feux[i]=on; fe.fx.maj(dt,t,on); });
   const jour=ambianceCourante==='jour';
   FEU_CAMP.maj(dt,t,true,jour); POELE.maj(dt,jour);
@@ -1082,11 +1082,17 @@ scene.add(cam);
 const VUE=new THREE.Group(); cam.add(VUE); cam.add(ECLAIR);
 const vueFusil=creerPerso('maquis',0,brancherFog).userData.os.fusil.clone(true); vueFusil.visible=true; vueFusil.position.set(0.2,-0.27,-0.3); vueFusil.rotation.set(0.04,Math.PI+0.06,0.05); vueFusil.scale.setScalar(0.75); VUE.add(vueFusil);
 const vueHache=creerPerso('maquis',0,brancherFog).userData.os.hache.clone(true); vueHache.position.set(0.3,-0.3,-0.45); vueHache.rotation.set(0.2,0,0.3); VUE.add(vueHache);
+// les mains : les avant-bras du personnage, vus a la premiere personne
+const MAINS=new THREE.Group(); VUE.add(MAINS);
+{ const os=creerPerso('maquis',0,brancherFog).userData.os;
+  for(const [i,s] of [[0,-1],[1,1]]){ const a=os.avb[i].clone(true); a.position.set(s*0.23,-0.2,-0.06); a.rotation.set(1.42,s*-0.22,s*-0.12); a.userData.base=a.position.clone(); MAINS.add(a); } }
 VUE.traverse(o=>{ if(o.isMesh){ o.castShadow=false; o.material=o.material.clone(); o.material.fog=false; if(o.material.emissive){ o.material.emissive.copy(o.material.color).multiplyScalar(0.45); } } });
 function majVue(dt,t){
   const ch=maCharge(), mort=monPV()<=0;
   vueHache.visible=!mort && !ch && !J.construire && (!!J.travail || (G.phase==='jour' && !!arbreVise()));
-  vueFusil.visible=!mort && !ch && !J.construire && !vueHache.visible && G.phase!=='jour';
+  vueFusil.visible=!mort && !ch && !J.construire && !vueHache.visible && J.fusil;
+  MAINS.visible=!mort && !ch && !vueHache.visible && !vueFusil.visible;
+  MAINS.children.forEach((a,i)=>{ const b=a.userData.base, ph=t*(K['ShiftLeft']?12:8)+i*Math.PI; a.position.set(b.x, b.y+(J.vit>0.5?Math.sin(ph)*0.012:Math.sin(t*1.3+i)*0.004), b.z+(J.vit>0.5?Math.cos(ph)*0.015:0)); });
   const pas=J.vit>0.5?Math.sin(t*(K['ShiftLeft']?12:8))*0.012:0;
   VUE.position.set(0,pas,0);
   if(J.travail){ const a=(J.travail.t*1.6)%1; vueHache.rotation.x=0.2-(a<0.55?a/0.55:1-(a-0.55)/0.45)*1.4; } else vueHache.rotation.x=0.2;
@@ -1169,7 +1175,7 @@ function majHud(dt){
     `<div class="d">${NET.mode==='reseau'?`${nj} joueur${nj>1?'s':''}${estHote()?' &middot; tu héberges':''}`:'seul'}${BOTS.length?` &middot; ${BOTS.length} camarade${BOTS.length>1?'s':''}`:''}</div>`;
   const ch=maCharge();
   tr.innerHTML=J.construire? PIECES.map((p,i)=>`<div class="${i===J.piece?'k':'d'}">${i+1}. ${p.nom} <span class="d">${Object.entries(p.cout).map(([k,v])=>v+' '+k.replace(/s$/,'')+(v>1?'s':'')).join(', ')}${p.lourd?' &middot; à deux':''}</span></div>`).join('') :
-    `<div>Fusil &middot; <span class="${J.balles?'':'k'}">${J.recharge>0?'recharge…':J.balles+' / '+CHARGEUR}</span> <span class="d">&middot; ${J.reserve} en réserve</span></div><div class="d">${ch?(ch.k==='r'?'un rondin sur l\'épaule':'conteneur sur le dos'):(J.accroupi?'accroupi':'')}</div><div class="d">${J.lampe?'lampe allumée':''}</div>`;
+    `<div>${J.fusil?'Fusil':'<span class="d">Fusil à l\'épaule</span>'} &middot; <span class="${J.balles?'':'k'}">${J.recharge>0?'recharge…':J.balles+' / '+CHARGEUR}</span> <span class="d">&middot; ${J.reserve} en réserve &middot; X</span></div><div class="d">${ch?(ch.k==='r'?'un rondin sur l\'épaule':'conteneur sur le dos'):(J.accroupi?'accroupi':'')}</div><div class="d">${J.lampe?'lampe allumée':''}</div>`;
   let o='';
   if(G.phase==='radio') o='Écouter la radio de 21 h 15, devant la cabane';
   else if(G.phase==='balisage') o=`Allumer le balisage : trois lampes rouges et la blanche &middot; <span class="k">${G.feux.reduce((s,v)=>s+v,0)}/4</span>`;

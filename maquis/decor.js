@@ -12,7 +12,7 @@ export const NEIGE={value:1};   // 1 = hiver : neige posee sur le dessus des bra
 export function base64VersTampon(b64){ const s=atob(b64); const u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u.buffer; }
 
 // ---- vent : les materiaux plient avec la hauteur, chaque instance a sa phase ----
-export function materiauVent(m, amp, FOG, neigeux=false){
+export function materiauVent(m, amp, FOG, neigeux=false, fondu=false){
   m.fog=true;
   m.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,FOG); sh.uniforms.uTemps=TEMPS;
@@ -31,11 +31,16 @@ export function materiauVent(m, amp, FOG, neigeux=false){
       #else
         vNeige = normalize(mat3(modelMatrix) * objectNormal).y;
       #endif`).replace('void main() {','varying float vNeige;\nvoid main() {');
+    // feuillage tout pres de la tete : il se dissout en trame (comme une transparence a petits trous) au lieu de former une dalle pleine
+    if(fondu) sh.fragmentShader=sh.fragmentShader.replace('void main() {',`void main() {
+      #ifdef USE_FOG
+      if(vFogDepth<3.4){ float th=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715)))); if(th>smoothstep(0.3,3.4,vFogDepth)) discard; }
+      #endif`);
     if(neigeux){ sh.uniforms.uNeige=NEIGE;
       sh.fragmentShader='uniform float uNeige;\nvarying float vNeige;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.90,0.93,0.98), smoothstep(0.35,0.75,vNeige)*uNeige*0.85);`); }
   };
-  m.customProgramCacheKey=()=>'vent'+amp+(neigeux?'n':'');
+  m.customProgramCacheKey=()=>'vent'+amp+(neigeux?'n':'')+(fondu?'f':'');
   return m;
 }
 
@@ -48,7 +53,10 @@ export async function chargerArbres(b64,FOG){
   for(const n of g.scene.children){
     const prims=[];
     n.traverse(o=>{ if(o.isMesh){ const nm=o.material.name;
-      if(!mats[nm]) mats[nm]=materiauVent(new THREE.MeshStandardMaterial({color:TEINTES[nm]??0x3f5b3c,roughness:1,flatShading:true}), nm.startsWith('Ecorce')?0.00005:0.00028, FOG, !nm.startsWith('Ecorce'));
+      if(!mats[nm]){ const mt=new THREE.MeshStandardMaterial({color:TEINTES[nm]??0x3f5b3c,roughness:1,flatShading:true});
+        // dessous des branches : jamais noir, la neige du sol renvoie un peu de lumiere vers le haut
+        if(nm.endsWith('Dessous')) mt.emissive=new THREE.Color(0x2b3d47);
+        mats[nm]=materiauVent(mt, nm.startsWith('Ecorce')?0.00005:0.00028, FOG, !nm.startsWith('Ecorce'), true); }
       prims.push({geo:o.geometry,mat:mats[nm]}); } });
     v[n.name]=prims;
   }
@@ -275,6 +283,12 @@ const ETALON={ uniforms:{tDiffuse:{value:null},uTemps:TEMPS,uVig:{value:0.42},uG
 export function postprod(renderer,scene,cam){
   const comp=new EffectComposer(renderer);
   comp.addPass(new RenderPass(scene,cam));
+  // garde-fou : un seul pixel NaN ou infini dans l'image HDR devient, apres le flou du bloom, un grand carre noir
+  comp.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null}},
+    vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader:`uniform sampler2D tDiffuse; varying vec2 vUv;
+      bool mauvais(vec3 c){ return any(isnan(c)) || any(isinf(c)) || !(c.r<6.0e4 && c.g<6.0e4 && c.b<6.0e4 && c.r>-1.0 && c.g>-1.0 && c.b>-1.0); }
+      void main(){ vec4 c=texture2D(tDiffuse,vUv); if(mauvais(c.rgb)) c=vec4(0.0,0.0,0.0,1.0); c.rgb=min(c.rgb,vec3(40.0)); gl_FragColor=c; }`}));
   const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.6,0.55,0.85); comp.addPass(bloom);
   const etalon=new ShaderPass(ETALON); comp.addPass(etalon);
   comp.addPass(new OutputPass());
