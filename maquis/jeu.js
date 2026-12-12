@@ -422,8 +422,8 @@ const PIECES=[
   { nom:'Banc', cout:{rondins:1}, lourd:false, geo(){ const c=cyl(2.0,0.2); c.rotateZ(Math.PI/2); c.translate(1.0,0.4,0); const a=cyl(0.4,0.1); a.translate(0.2,0.2,0); const b=cyl(0.4,0.1); b.translate(1.8,0.2,0); const g=mergeGeos([c,a,b]); g.computeVertexNormals(); return g; }, mat:()=>matRondin, accroches:[] },
 ];
 PIECES.forEach(p=>p.g=p.geo());
-// rondins infinis : le tas est toujours garni, construire ne les consomme pas (les autres ressources comptent toujours)
-const INFINI={rondins:true};
+// tout est illimite : rondins, toiles, cordes, cartouches, plastic (seuls les vivres comptent encore)
+const INFINI={rondins:true,toiles:true,cordes:true,munitions:true,explosif:true};
 function abordable(c){ for(const k in c) if(!INFINI[k] && (G.stock[k]||0)<c[k]) return false; return true; }
 function abris(){ return BATI.filter(b=>!b.pend && PIECES[b.type].nom==='Toile' && b.appui).length; }
 function places(){ return R.placesCabane + abris()*R.placesAbri; }
@@ -560,9 +560,9 @@ function appliquerAction(a,p){
     if(P.lourd) annonce('lourd',[type],3.5); else { bruitH(x,z,2); verifierAbris(); } }
   else if(t==='tir') tirH(pos,num(a.yaw));
   else if(t==='piege'){ const ty=a.type==='charge'?'charge':'fil', k=ty==='charge'?'explosif':'cordes';
-    if((G.stock[k]||0)<1 || PIEGES.length>=30) return;
+    if((!INFINI[k] && (G.stock[k]||0)<1) || PIEGES.length>=30) return;
     const x=num(a.x),z=num(a.z); if(Math.hypot(x-pos.x,z-pos.z)>4) return;
-    G.stock[k]--; PIEGES.push({id:prochainId++,type:ty,x,z,yaw:num(a.yaw),arme:true,t:0}); bruitH(x,z,1); annonce(ty==='charge'?'charge_pose':'fil_pose',[],4); }
+    if(!INFINI[k]) G.stock[k]--; PIEGES.push({id:prochainId++,type:ty,x,z,yaw:num(a.yaw),arme:true,t:0}); bruitH(x,z,1); annonce(ty==='charge'?'charge_pose':'fil_pose',[],4); }
   else if(t==='desarmer'){ const p=PIEGES.find(p=>p.id===num(a.id)); if(p && pres(p,3)){ PIEGES.splice(PIEGES.indexOf(p),1); G.stock[p.type==='charge'?'explosif':'cordes']++; } }
   else if(t==='mun' && pres(CAISSE,4)) G.stock.munitions=Math.max(0,G.stock.munitions-Math.max(0,Math.min(30,num(a.n))));
   else if(t==='fin_jour' && G.phase==='jour' && pres(FOYER,4)) bilan();
@@ -770,7 +770,7 @@ addEventListener('keydown',e=>{ if(!lock) return; K[e.code]=true;
   if(e.code==='KeyM') basculerCarte();
   if((e.code==='KeyG'||e.code==='KeyH') && !J.construire && !maCharge() && monPV()>0){
     const ty=e.code==='KeyG'?'charge':'fil', k=ty==='charge'?'explosif':'cordes';
-    if((G.stock[k]||0)<1) afficher(ty==='charge'?'Plus de plastic. <span class="d">Il arrive dans les conteneurs.</span>':'Plus de corde.',2.5);
+    if(!INFINI[k] && (G.stock[k]||0)<1) afficher(ty==='charge'?'Plus de plastic. <span class="d">Il arrive dans les conteneurs.</span>':'Plus de corde.',2.5);
     else { const d=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion); d.y=0; d.normalize();
       action({t:'piege',type:ty,x:r1(J.x+d.x*1.6),z:r1(J.z+d.z*1.6),yaw:Math.round(J.yaw*100)/100}); son('pose',undefined,undefined,0.3); } }
   if(e.code==='KeyB'||e.code==='Tab'){ e.preventDefault(); basculerConstruction(); }
@@ -788,7 +788,7 @@ function agir(){
   if(G.phase==='radio' && pres(RADIO,3)){ action({t:'radio'}); return; }
   if(G.phase==='jour' && pres(FOYER,3) && !ch){ action({t:'fin_jour'}); return; }
   if(pres(CAISSE,2.6) && !ch){ const manque=PORTE_MAX-(J.balles+J.reserve), n=Math.min(manque,G.stock.munitions);
-    if(n>0){ J.reserve+=n; action({t:'mun',n}); son('pose',CAISSE.x,CAISSE.z,0.5); afficher(`Tu prends ${n} cartouches. <span class="d">Il en reste ${G.stock.munitions-n} dans la caisse.</span>`,3); }
+    if(n>0){ J.reserve+=n; action({t:'mun',n}); son('pose',CAISSE.x,CAISSE.z,0.5); afficher(`Tu prends ${n} cartouches. <span class="d">Elles sont illimitées.</span>`,3); }
     else afficher(manque<=0?'Tu en as assez sur toi.':'<span class="k">La caisse est vide.</span> <span class="d">Il faudra un autre parachutage.</span>',3); return; }
   for(const f of FEUX) if(G.phase==='balisage' && !G.feux[f.i] && pres(f,3.2)){ action({t:'feu',i:f.i}); return; }
   if(ch){ action({t:ch.k==='c'?'poser_c':'poser_r'}); return; }
@@ -1098,7 +1098,7 @@ function majVue(dt,t){
   const pas=J.vit>0.5?Math.sin(t*(K['ShiftLeft']?12:8))*0.012:0;
   VUE.position.set(0,pas,0);
   if(J.travail){ const a=(J.travail.t*1.6)%1; vueHache.rotation.x=0.2-(a<0.55?a/0.55:1-(a-0.55)/0.45)*1.4; } else vueHache.rotation.x=0.2;
-  if(J.recharge>0){ J.recharge-=dt; if(J.recharge<=0){ const n=Math.min(CHARGEUR-J.balles,J.reserve); J.balles+=n; J.reserve-=n; } }
+  if(J.recharge>0){ J.recharge-=dt; if(J.recharge<=0){ const n=Math.min(CHARGEUR-J.balles,J.reserve); J.balles+=n; if(!INFINI.munitions) J.reserve-=n; } }
   J.recul=Math.max(0,J.recul-dt*7);
   vueFusil.position.set(0.2,-0.27-(J.recharge>0?0.12:0),-0.3+J.recul*0.06); vueFusil.rotation.x=0.04+J.recul*0.12+(J.recharge>0?0.5:0);
   majImpacts(dt);
@@ -1173,11 +1173,11 @@ function majHud(dt){
     `<div>Bouches <span class="${G.bouches>pl?'k':''}">${G.bouches}</span> <span class="d">/ ${pl} à l'abri</span></div>`+
     `<div>Vivres <span class="${G.vivres<2?'k':''}">${G.vivres.toFixed(1)} jours</span></div>`+
     `<div>Alerte <span class="${al>55?'k':'d'}">${al}%</span></div>`+
-    `<div class="d">Rondins &infin; &middot; toiles ${G.stock.toiles} &middot; cordes ${G.stock.cordes} &middot; cartouches ${G.stock.munitions} &middot; plastic ${G.stock.explosif}</div>`+
+    `<div class="d">Rondins, toiles, cordes, cartouches, plastic : &infin;</div>`+
     `<div class="d">${NET.mode==='reseau'?`${nj} joueur${nj>1?'s':''}${estHote()?' &middot; tu héberges':''}`:'seul'}${BOTS.length?` &middot; ${BOTS.length} camarade${BOTS.length>1?'s':''}`:''}</div>`;
   const ch=maCharge();
   tr.innerHTML=J.construire? PIECES.map((p,i)=>`<div class="${i===J.piece?'k':'d'}">${i+1}. ${p.nom} <span class="d">${Object.entries(p.cout).filter(([k])=>!INFINI[k]).map(([k,v])=>v+' '+k.replace(/s$/,'')+(v>1?'s':'')).join(', ')}${p.lourd?(Object.keys(p.cout).some(k=>!INFINI[k])?' &middot; ':'')+'à deux':''}</span></div>`).join('') :
-    `<div>${J.fusil?'Fusil':'<span class="d">Fusil à l\'épaule</span>'} &middot; <span class="${J.balles?'':'k'}">${J.recharge>0?'recharge…':J.balles+' / '+CHARGEUR}</span> <span class="d">&middot; ${J.reserve} en réserve &middot; X</span></div><div class="d">${ch?(ch.k==='r'?'un rondin sur l\'épaule':'conteneur sur le dos'):(J.accroupi?'accroupi':'')}</div><div class="d">${J.lampe?'lampe allumée':''}</div>`;
+    `<div>${J.fusil?'Fusil':'<span class="d">Fusil à l\'épaule</span>'} &middot; <span class="${J.balles?'':'k'}">${J.recharge>0?'recharge…':J.balles+' / '+CHARGEUR}</span> <span class="d">&middot; &infin; en réserve &middot; X</span></div><div class="d">${ch?(ch.k==='r'?'un rondin sur l\'épaule':'conteneur sur le dos'):(J.accroupi?'accroupi':'')}</div><div class="d">${J.lampe?'lampe allumée':''}</div>`;
   let o='';
   if(G.phase==='radio') o='Écouter la radio de 21 h 15, devant la cabane';
   else if(G.phase==='balisage') o=`Allumer le balisage : trois lampes rouges et la blanche &middot; <span class="k">${G.feux.reduce((s,v)=>s+v,0)}/4</span>`;
@@ -1194,7 +1194,7 @@ function majHud(dt){
   else if(!ch){
     if(G.phase==='radio' && pres(RADIO,3)) a2='<span class="k">E</span> allumer le poste';
     if(G.phase==='jour' && pres(FOYER,3)) a2='<span class="k">E</span> finir la journée';
-    if(pres(CAISSE,2.6)) a2='<span class="k">E</span> prendre des cartouches <span class="d">('+G.stock.munitions+' dans la caisse)</span>';
+    if(pres(CAISSE,2.6)) a2='<span class="k">E</span> prendre des cartouches <span class="d">(illimitées)</span>';
     for(const f of FEUX) if(G.phase==='balisage' && !G.feux[f.i] && pres(f,3.2)) a2=`<span class="k">E</span> allumer la lampe ${f.blanc?'blanche (le vent)':'rouge'}`;
     for(const c of CONT) if(c.e==='sol'&&pres(c,3.2)) a2='<span class="k">E</span> charger le conteneur';
     for(const r of RONDINS) if(!r.p&&pres(r,2.4)) a2='<span class="k">E</span> prendre le rondin';
@@ -1212,7 +1212,7 @@ function montrerBilan(){
     `<h1>Personne n'est rentré du pré</h1><h2>Nuit ${G.nuit}</h2><p>Le camp attendra d'autres porteurs.</p><div class="go" id="rejouer">Recommencer</div>` :
     `<h1>Fin de la journée ${G.nuit}</h1><h2>Vercors &mdash; juin 1944</h2>
      <p><span class="k">${ab}</span> abri${ab>1?'s':''} bâti${ab>1?'s':''}. <span class="k">${pl}</span> places pour <span class="k">${G.bouches}</span> bouches${dehors?` : <span class="k">${dehors}</span> dorment dehors`:''}.</p>
-     <p>Vivres : ${G.vivres.toFixed(1)} jours. Rondins au tas : illimités. Toiles : ${G.stock.toiles}.</p>
+     <p>Vivres : ${G.vivres.toFixed(1)} jours.</p>
      <p>${G.vuDuCiel?`Le mouchard a vu ${G.vuDuCiel} chose${G.vuDuCiel>1?'s':''}. `:''}Alerte ${Math.round(G.alerte)} %. <span class="d">Cette nuit, au moins ${patrouilles} hommes en patrouille sur la route.</span></p>
      <div class="go" id="rejouer">Nuit suivante</div>`;
   document.getElementById('rejouer').onclick=()=>{ if(G.fin==='mort') location.reload(); else { action({t:'suite'}); dom.requestPointerLock(); } };
