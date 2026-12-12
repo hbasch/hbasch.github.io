@@ -12,3 +12,7 @@ Une ligne par idée écartée du lot en cours, avec sa date et qui l'a proposée
 - 2026-12-12 · LOD du terrain et des modèles du camp si le banc de mesure montre qu'il en faut · Claude
 - (fait le 2026-12-12 : cailloux, touche T, attirent les soldats à une dizaine de mètres)
 - (fait le 2026-12-12 : porter un conteneur à deux, camarade ou autre joueur, touche E)
+- (fait le 2026-12-12 : plusieurs rondins portés (4 max), arbre abattu qui reste (souche, entaille, tronc couché sur la neige), difficulté adoucie, voix + sous-titres (F7), graphismes + (F6))
+- 2026-12-12 · REMETTRE LES PATROUILLES : `R.patrouilles=true` dans jeu.js (elles sont coupées à la demande de Hadrien, « elles viendront plus tard ») · Hadrien
+- 2026-12-12 · DLSS 5 / rendu neuronal dans le navigateur : écarté pour l'instant (three-dlss-nr : WebGPURenderer + three r180+, ~660 ms par image en 720p sur une 3060 Ti, poids NVIDIA non fournis) · Hadrien
+- 2026-12-12 · voix de meilleure qualité : générer les lignes fixes avec ElevenLabs (fichiers audio) à la place de la synthèse du navigateur · Claude

@@ -6,12 +6,15 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 
 export const TEMPS={value:0};
 export const NEIGE={value:1};   // 1 = hiver : neige posee sur le dessus des branches
 export function base64VersTampon(b64){ const s=atob(b64); const u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u.buffer; }
 
 // ---- vent : les materiaux plient avec la hauteur, chaque instance a sa phase ----
+// distance en dessous de laquelle le feuillage se dissout (reduite pendant qu'on coupe un arbre, pour qu'il reste visible)
+export const FONDU={value:2.0};
 export function materiauVent(m, amp, FOG, neigeux=false, fondu=false){
   m.fog=true;
   m.onBeforeCompile=sh=>{
@@ -32,9 +35,10 @@ export function materiauVent(m, amp, FOG, neigeux=false, fondu=false){
         vNeige = normalize(mat3(modelMatrix) * objectNormal).y;
       #endif`).replace('void main() {','varying float vNeige;\nvoid main() {');
     // feuillage tout pres de la tete : il se dissout en trame (comme une transparence a petits trous) au lieu de former une dalle pleine
+    if(fondu){ sh.uniforms.uFondu=FONDU; sh.fragmentShader='uniform float uFondu;\n'+sh.fragmentShader; }
     if(fondu) sh.fragmentShader=sh.fragmentShader.replace('void main() {',`void main() {
       #ifdef USE_FOG
-      if(vFogDepth<3.4){ float th=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715)))); if(th>smoothstep(0.3,3.4,vFogDepth)) discard; }
+      if(vFogDepth<uFondu){ float th=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715)))); if(th>smoothstep(0.25,uFondu,vFogDepth)) discard; }
       #endif`);
     if(neigeux){ sh.uniforms.uNeige=NEIGE;
       sh.fragmentShader='uniform float uNeige;\nvarying float vNeige;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -56,7 +60,7 @@ export async function chargerArbres(b64,FOG){
       if(!mats[nm]){ const mt=new THREE.MeshStandardMaterial({color:TEINTES[nm]??0x3f5b3c,roughness:1,flatShading:true});
         // dessous des branches : jamais noir, la neige du sol renvoie un peu de lumiere vers le haut
         if(nm.endsWith('Dessous')) mt.emissive=new THREE.Color(0x2b3d47);
-        mats[nm]=materiauVent(mt, nm.startsWith('Ecorce')?0.00005:0.00028, FOG, !nm.startsWith('Ecorce'), true); }
+        mats[nm]=materiauVent(mt, nm.startsWith('Ecorce')?0.00005:0.00028, FOG, !nm.startsWith('Ecorce'), !nm.startsWith('Ecorce')); mats[nm].userData.ecorce=nm.startsWith('Ecorce'); }
       prims.push({geo:o.geometry,mat:mats[nm]}); } });
     v[n.name]=prims;
   }
@@ -305,9 +309,28 @@ const ETALON={ uniforms:{tDiffuse:{value:null},uTemps:TEMPS,uVig:{value:0.42},uG
       float v=smoothstep(0.85,0.2,distance(vUv,vec2(0.5))); c*=mix(1.0-uVig,1.0,v);
       c+=(h(vUv*vec2(1920.0,1080.0)+fract(uTemps)*91.0)-0.5)*uGrain*max(l,0.05);
       gl_FragColor=vec4(c,t.a); }`};
+// ---- "graphismes+" : le web n'a pas acces a DLSS (c'est un SDK DirectX/Vulkan), on s'en approche par post-traitement ----
+// niveau 0 = comme avant ; 1 = anti-crenelage MSAA x4 + netteté ; 2 = + occlusion ambiante (GTAO : les recoins, le pied des arbres et des cabanes s'assombrissent)
+class GtaoSansVoiles extends GTAOPass{
+  overrideVisibility(){ const c=this._visibilityCache; this.scene.traverse(o=>{ c.set(o,o.visible); if(o.isPoints||o.isLine||o.isSprite||(o.material&&!Array.isArray(o.material)&&(o.material.transparent||o.material.depthWrite===false))) o.visible=false; }); }
+}
+const NETTE={ uniforms:{tDiffuse:{value:null},uPas:{value:new THREE.Vector2(1/1920,1/1080)},uForce:{value:0.28}},
+  vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader:`uniform sampler2D tDiffuse; uniform vec2 uPas; uniform float uForce; varying vec2 vUv;
+    // netteté adaptative (CAS simplifie) : renforce le detail sans halo sur les contours deja contrastes
+    void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb, n=texture2D(tDiffuse,vUv+vec2(0.0,-uPas.y)).rgb, s=texture2D(tDiffuse,vUv+vec2(0.0,uPas.y)).rgb, e=texture2D(tDiffuse,vUv+vec2(uPas.x,0.0)).rgb, w=texture2D(tDiffuse,vUv+vec2(-uPas.x,0.0)).rgb;
+      vec3 mn=min(c,min(min(n,s),min(e,w))), mx=max(c,max(max(n,s),max(e,w)));
+      vec3 amp=sqrt(clamp(min(mn,1.0-mx)/max(mx,vec3(0.001)),0.0,1.0));
+      vec3 k=-amp*mix(0.07,0.2,uForce*3.0);
+      vec3 r=(c+(n+s+e+w)*k)/(1.0+4.0*k);
+      gl_FragColor=vec4(clamp(r,0.0,1.0),1.0); }`};
 export function postprod(renderer,scene,cam){
   const comp=new EffectComposer(renderer);
   comp.addPass(new RenderPass(scene,cam));
+  const gtao=new GtaoSansVoiles(scene,cam,innerWidth,innerHeight); gtao.enabled=false;
+  gtao.updateGtaoMaterial({radius:1.6,distanceExponent:1.6,thickness:1.2,scale:1.1,samples:12,distanceFallOff:1.0,screenSpaceRadius:false});
+  gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:5,radiusExponent:1,rings:2,samples:12}); gtao.blendIntensity=0.85;
+  comp.addPass(gtao);
   // garde-fou : un seul pixel NaN ou infini dans l'image HDR devient, apres le flou du bloom, un grand carre noir
   comp.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null}},
     vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
@@ -317,6 +340,12 @@ export function postprod(renderer,scene,cam){
   const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.6,0.55,0.85); comp.addPass(bloom);
   const etalon=new ShaderPass(ETALON); comp.addPass(etalon);
   comp.addPass(new OutputPass());
-  addEventListener('resize',()=>{ comp.setSize(innerWidth,innerHeight); });
-  return {comp,bloom,etalon};
+  const nette=new ShaderPass(NETTE); nette.enabled=false; comp.addPass(nette);
+  const maj=()=>{ const px=renderer.getPixelRatio(); nette.uniforms.uPas.value.set(1/(innerWidth*px),1/(innerHeight*px)); };
+  addEventListener('resize',()=>{ comp.setSize(innerWidth,innerHeight); maj(); });
+  const res={comp,bloom,etalon,gtao,nette,niveau:0,
+    regler(n){ res.niveau=n; const ms=n>=1?Math.min(4,renderer.capabilities.maxSamples||0):0;
+      for(const rt of [comp.renderTarget1,comp.renderTarget2]){ if(rt.samples!==ms){ rt.samples=ms; rt.dispose(); } }
+      nette.enabled=n>=1; gtao.enabled=n>=2; maj(); } };
+  return res;
 }
