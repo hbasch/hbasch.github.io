@@ -518,6 +518,9 @@ const MSG={
   nuit:a=>`Nuit ${+a[0]||1}. <span class="d">La radio, à 21 h 15.</span>`,
   arrive:a=>`${qui(a[0])} rejoint le camp.`,
   deux:a=>`${qui(a[0])} prend l'autre bout du conteneur. <span class="d">À deux, on court presque.</span>`,
+  deux_g:a=>`${qui(a[0])} prend l'autre bout de la grume. <span class="d">Seul, on ne la fait pas avancer.</span>`,
+  releve:a=>`${qui(a[0])} relève ${qui(a[1])}. <span class="d">Il tient debout, pas plus.</span>`,
+  grume:()=>'Une grume. <span class="d">Trop lourde seul : il faut un second porteur (E). Elle vaut quatre rondins.</span>',
 };
 let msgT=0;
 function annonce(code,a=[],dur=4.5){ G.msg={id:G.msg.id+1,code,a,dur}; }
@@ -606,7 +609,7 @@ async function brancherReseau(code){
       if(p.sameTab){ if(NET.moi!==p.peer){ const ancien=NET.moi; NET.moi=p.peer; if(NET.hote===ancien) NET.hote=p.peer; for(const k in G.pv) if(k===ancien){ G.pv[p.peer]=G.pv[k]; delete G.pv[k]; } } continue; }
       if(p.kind!=='viewer') continue;
       const pr=p.presence||{}; const neuf=!JOUEURS.has(p.peer); const j=JOUEURS.get(p.peer)||{};
-      Object.assign(j,{x:num(pr.x),z:num(pr.z),yaw:num(pr.yaw),acc:!!pr.acc,lampe:!!pr.lampe,it:['mains','fusil','hache','torche','carte','plan'].includes(pr.it)?pr.it:'mains',ch:pr.ch==='c'||pr.ch==='r'?pr.ch:null,w:!!pr.w,nom:String(pr.nom||'Maquisard').slice(0,24),pretBrut:!!pr.pret,t0:num(pr.t0,Date.now()),sif:num(pr.sif)});
+      Object.assign(j,{x:num(pr.x),z:num(pr.z),yaw:num(pr.yaw),acc:!!pr.acc,lampe:!!pr.lampe,it:['mains','fusil','hache','torche','carte','plan'].includes(pr.it)?pr.it:'mains',ch:pr.ch==='c'||pr.ch==='r'||pr.ch==='g'?pr.ch:null,w:!!pr.w,nom:String(pr.nom||'Maquisard').slice(0,24),pretBrut:!!pr.pret,t0:num(pr.t0,Date.now()),sif:num(pr.sif)});
       if(!neuf && j.sif>(j.sifVu||0)){ j.sifVu=j.sif; sifflerRecu(j); } else if(neuf) j.sifVu=j.sif;
       if(neuf) JOUEURS.set(p.peer,j);
       appliquerPlafond();
@@ -645,7 +648,7 @@ function emettreEtat(){
     c:CONT.map(c=>[r1(c.x),r1(c.y),r1(c.z),c.e,c.p||0,c.p2||0]),
     e:ENN.map(e=>[r1(e.x),r1(e.z),Math.round(e.ry*100)/100,e.etat[0],e.mort?1:0,e.tirs|0]),
     b:BOTS.map(b=>[r1(b.x),r1(b.z),Math.round(b.ry*100)/100,b.ch?(b.ch.k+b.ch.i):0,b.marche?1:0]),
-    r:RONDINS.slice(0,150).map(r=>[r.id,r1(r.x),r1(r.z),r.p||0,Math.round((r.dir||0)*100)/100]), pg:PIEGES.slice(0,30).map(p=>[p.id,p.type==='charge'?1:0,r1(p.x),r1(p.z),Math.round(p.yaw*100)/100,p.arme?1:0]), bo:G.boums.slice(-4), ab:ABATIS.slice(0,20).map(a=>[r1(a.x),r1(a.z)]), nb:BATI.length, na:ABATTUS.length };
+    r:RONDINS.slice(0,150).map(r=>[r.id,r1(r.x),r1(r.z),r.p||0,Math.round((r.dir||0)*100)/100,r.g?1:0,r.p2||0]), rl:[...RELEVE].slice(0,8).map(([q,r])=>[q,Math.round(r.t/3*100)]), pg:PIEGES.slice(0,30).map(p=>[p.id,p.type==='charge'?1:0,r1(p.x),r1(p.z),Math.round(p.yaw*100)/100,p.arme?1:0]), bo:G.boums.slice(-4), ab:ABATIS.slice(0,20).map(a=>[r1(a.x),r1(a.z)]), nb:BATI.length, na:ABATTUS.length };
   envoyer('etat',d);
 }
 function emettreBati(depuis=0){ for(let i=depuis;i<BATI.length;i+=60) envoyer('bati',{l:BATI.slice(i,i+60).map(b=>[b.id,b.type,r1(b.x),Math.round(b.y*100)/100,r1(b.z),Math.round(b.yaw*100)/100,b.appui||0,b.pend?1:0])}); }
@@ -671,7 +674,8 @@ function recevoirEtat(d){
   if(Array.isArray(d.pg)){ PIEGES.length=0; for(const p of d.pg.slice(0,30)) PIEGES.push({id:num(p[0]),type:p[1]?'charge':'fil',x:num(p[2]),z:num(p[3]),yaw:num(p[4]),arme:!!p[5]}); }
   if(Array.isArray(d.bo)) G.boums=d.bo.slice(-4).filter(Array.isArray).map(b=>[num(b[0]),num(b[1]),num(b[2]),num(b[3])]);
   if(Array.isArray(d.ab)){ ABATIS.length=0; for(const a of d.ab.slice(0,20)) ABATIS.push({x:num(a[0]),z:num(a[1])}); }
-  if(Array.isArray(d.r)){ RONDINS.length=0; for(const r of d.r.slice(0,150)) RONDINS.push({id:num(r[0]),x:num(r[1]),z:num(r[2]),p:porteur(r[3]),dir:num(r[4])}); }
+  if(Array.isArray(d.r)){ RONDINS.length=0; for(const r of d.r.slice(0,150)) RONDINS.push({id:num(r[0]),x:num(r[1]),z:num(r[2]),p:porteur(r[3]),dir:num(r[4]),g:r[5]?1:0,p2:porteur(r[6])}); }
+  G.rel={}; if(Array.isArray(d.rl)) for(const e of d.rl.slice(0,8)) if(Array.isArray(e)) G.rel[String(e[0]).slice(0,40)]=num(e[1]);
 }
 function recevoirBati(d){ if(!d||!Array.isArray(d.l)) return;
   for(const v of d.l.slice(0,60)){ if(!Array.isArray(v)) continue; const id=num(v[0]); const type=Math.max(0,Math.min(PIECES.length-1,num(v[1])|0));
@@ -688,8 +692,11 @@ function recevoirAbattus(d){ if(!d||!Array.isArray(d.l)) return; const o=num(d.o
 function posJoueur(p){ if(p===NET.moi) return {x:J.x,z:J.z}; const j=JOUEURS.get(p); return j?{x:j.x,z:j.z}:null; }
 function posPorteur(p){ if(typeof p==='string' && /^b\d$/.test(p)) return BOTS[+p.slice(1)]||null; return posJoueur(p); }
 const MAX_RONDINS=4;
-const nbR=p=>{ let n=0; for(const r of RONDINS) if(r.p===p) n++; return n; };
-function porte(p){ return CONT.some(c=>c.e==='porte'&&(c.p===p||c.p2===p)) || RONDINS.some(r=>r.p===p); }
+const RELEVE=new Map();                 // hote : camarade a terre -> {t,last} (3 s de maintien pour le relever)
+const relPct=q=>estHote()?(RELEVE.has(q)?RELEVE.get(q).t/3*100:0):((G.rel&&G.rel[q])||0);
+const estGrume=p=>RONDINS.find(r=>r.g&&(r.p===p||r.p2===p));
+const nbR=p=>{ let n=0; for(const r of RONDINS) if(r.p===p&&!r.g) n++; return n; };
+function porte(p){ return CONT.some(c=>c.e==='porte'&&(c.p===p||c.p2===p)) || RONDINS.some(r=>r.p===p||r.p2===p); }
 function appliquerAction(a,p){
   if(!a||typeof a!=='object') return;
   let pos=posJoueur(p); if(!pos) return;
@@ -708,7 +715,17 @@ function appliquerAction(a,p){
       if(Math.hypot(pos.x-CAMP.x,pos.z-CAMP.z)<CAMP.r*0.75) livrer(c,p);
       else if(c.p2===p) c.p2=null;                                  // le second lache : l'autre garde tout le poids
       else { c.e='sol'; c.p=null; c.p2=null; c.x=pos.x; c.z=pos.z; c.y=H(pos.x,pos.z)+0.5; } } }
+  else if(t==='relever'){ const q=String(a.q||'').slice(0,40); if(q!==p && (G.pv[q]??100)<=0 && !porte(p)){ const pq=posJoueur(q); if(pq && pres(pq,2.8)){
+      const now=performance.now()/1000; let r=RELEVE.get(q); if(!r||now-r.last>1.3) r={t:0,last:now}; r.t+=Math.min(0.6,now-r.last); r.last=now; RELEVE.set(q,r);
+      if(r.t>=3){ RELEVE.delete(q); G.pv[q]=40; annonce('releve',[p,q],4); } } } }
+  else if(t==='prendre_r' && (RONDINS.find(r=>r.id===num(a.id))||{}).g){ const r=RONDINS.find(r=>r.id===num(a.id));
+    if(!porte(p) && pres(r,3.6)){ if(!r.p) { r.p=p; annonce('grume',[],5); } else if(!r.p2 && r.p!==p){ r.p2=p; annonce('deux_g',[p],3); } } }
   else if(t==='prendre_r'){ const r=RONDINS.find(r=>r.id===num(a.id)); if(r && !r.p && !CONT.some(c=>c.e==='porte'&&(c.p===p||c.p2===p)) && nbR(p)<MAX_RONDINS && pres(r,3.4)) r.p=p; }
+  else if(t==='poser_r' && estGrume(p)){ const g=estGrume(p);
+    if(pres(TAS,5) && g.p2){ RONDINS.splice(RONDINS.indexOf(g),1); for(let k=0;k<4;k++){ G.stock.rondins++; auTas(); } }
+    else if(g.p2===p) g.p2=null;
+    else if(g.p2){ g.p=g.p2; g.p2=null; }
+    else { g.p=null; g.x=pos.x; g.z=pos.z; } }
   else if(t==='poser_r'){ const mine=RONDINS.filter(r=>r.p===p); if(mine.length){ if(pres(TAS,5)){ for(const r of mine){ RONDINS.splice(RONDINS.indexOf(r),1); G.stock.rondins++; auTas(); } }       // au tas : tout ce qu'on porte
       else { const r=mine[mine.length-1]; r.p=null; r.x=pos.x+(Math.random()-0.5)*1.2; r.z=pos.z+(Math.random()-0.5)*1.2; } } }
   else if(t==='abattre'){ const ar=arbres[num(a.i,-1)]; if(ar && ar.debout && !ABATTUS.includes(ar.id) && pres(ar,6)) abattreH(ar,pos); }
@@ -760,6 +777,7 @@ function abattreH(a,pos){
   ABATTUS.push(a.id); emettreAbattus();
   const dir=Math.atan2(a.x-pos.x, a.z-pos.z);
   for(let r=0;r<R.rondinsParArbre;r++){ const d=2+r*2.6, lat=(r%2?-1:1)*(1.3+0.15*r); RONDINS.push({id:prochainId++,x:a.x+Math.sin(dir)*d+Math.cos(dir)*lat,z:a.z+Math.cos(dir)*d-Math.sin(dir)*lat,p:null,dir}); }       // poses a cote du tronc couche
+  if((a.haut||0)>=20) RONDINS.push({id:prochainId++,x:a.x+Math.sin(dir)*(2+R.rondinsParArbre*2.6+1.8),z:a.z+Math.cos(dir)*(2+R.rondinsParArbre*2.6+1.8),p:null,p2:null,dir,g:1});
   bruitH(a.x,a.z,R.bruitAbattre);
   // si le tronc couvre le chemin des patrouilles, c'est un abattis
   let surChemin=false; for(let d=0; d<=16; d+=2){ const x=a.x+Math.sin(dir)*d, z=a.z+Math.cos(dir)*d; if(distPoly(x,z,ROUTE)<2.5){ surChemin=true; ABATIS.push({x,z}); break; } }
@@ -793,7 +811,7 @@ function simuler(dt){
   G.tPhase+=dt;
   const nb=Math.max(0, R.groupe - joueursActifs().length);   // camarades simules : completent le groupe
   while(BOTS.length<nb){ const i=BOTS.length; BOTS.push({nom:NOMS_BOTS[i],x:J.x-2+i*4,z:J.z-2,ry:0,ch:null}); }
-  while(BOTS.length>nb){ const i=BOTS.length-1, id='b'+i; BOTS.pop(); for(const c of CONT) if(c.p===id){ c.e='sol'; c.p=null; } for(const r of RONDINS) if(r.p===id) r.p=null; }
+  while(BOTS.length>nb){ const i=BOTS.length-1, id='b'+i; BOTS.pop(); for(const c of CONT) if(c.p===id){ c.e='sol'; c.p=null; } for(const r of RONDINS){ if(r.p===id) r.p=null; if(r.p2===id) r.p2=null; } }
   if(G.phase==='radio' && G.radioT>0){ const avant=Math.floor((G.radioT-1)/2.6); G.radioT+=dt; const i=Math.floor((G.radioT-1)/2.6);
     if(i!==avant && i>=0 && i<MESSAGES.length) annonce('radio',[i,MESSAGES[i]], i===G.notre?6:2.6);
     if(i>=MESSAGES.length){ G.radioT=0;
@@ -816,7 +834,12 @@ function simuler(dt){
         c.x=x; c.z=z; c.y=H(x,z)+1.1; }
       else if(c.p2 && posPorteur(c.p2)){ c.p=c.p2; c.p2=null; }       // le premier est tombe : le second reprend seul
       else { c.e='sol'; c.p=null; c.p2=null; c.y=H(c.x,c.z)+0.5; } } }
-  for(const r of RONDINS){ if(r.p){ const q=posPorteur(r.p); if(q){ r.x=q.x; r.z=q.z; } else r.p=null; } }
+  for(const r of RONDINS){ if(r.g){ const q1=r.p&&posPorteur(r.p), q2=r.p2&&posPorteur(r.p2);
+      if(!q1&&q2){ r.p=r.p2; r.p2=null; } else if(!q1&&!q2){ r.p=null; r.p2=null; }
+      const a1=r.p&&posPorteur(r.p), a2=r.p2&&posPorteur(r.p2); if(a1&&a2){ r.x=(a1.x+a2.x)/2; r.z=(a1.z+a2.z)/2; r.dir=Math.atan2(a2.x-a1.x,a2.z-a1.z); } else if(a1){ r.x=a1.x; r.z=a1.z; }
+      continue; }
+    if(r.p){ const q=posPorteur(r.p); if(q){ r.x=q.x; r.z=q.z; } else r.p=null; } }
+  { const now=performance.now()/1000; for(const [q,r] of RELEVE) if(now-r.last>1.3) RELEVE.delete(q); }
   if(G.phase==='aube' && G.tPhase>2.9){
     G.phase='jour'; G.tPhase=0; ENN.length=0; CONT.length=0; G.feux=[0,0,0,0];
     G.bouches+=R.arrivants; G.tJour=0; G.tJourVis=0; G.jr={appel:0,bois:0,soupe:0,piege:0,midi:0,soir:0,matin:0,convoi:0}; opNouveauJour(); G.mt=-1; G.vuDuCiel=0; G.deuxAbris=abris()>=2; G.pv={};
@@ -916,12 +939,14 @@ function simBots(dt){
     if(b.ch && b.ch.k==='c2'){ const c=CONT[b.ch.i]; if(!c||c.e!=='porte'||c.p2!==id) b.ch=null; else { tx=c.x+(i?1.3:-1.3); tz=c.z+0.8; } }
     if(b.ch && b.ch.k==='c'){ const c=CONT[b.ch.i]; if(!c||c.e!=='porte'||c.p!==id) b.ch=null; else { tx=CAMP.x; tz=CAMP.z; if(Math.hypot(b.x-CAMP.x,b.z-CAMP.z)<CAMP.r*0.75){ b.ch=null; livrer(c,id); } } }
     if(G.phase==='jour'){
+      if(!b.ch){ const gh=RONDINS.find(r=>r.g&&r.p&&!r.p2&&!/^b\d$/.test(r.p)&&Math.hypot(r.x-b.x,r.z-b.z)<45); if(gh){ tx=gh.x+(i?1.4:-1.4); tz=gh.z+0.8; if(Math.hypot(b.x-gh.x,b.z-gh.z)<2.8){ gh.p2=id; b.ch={k:'h',i:gh.id}; annonce('deux_g',[id],3); } } }
+      if(b.ch && b.ch.k==='h'){ const g=RONDINS.find(r=>r.id===b.ch.i); if(!g||g.p2!==id) b.ch=null; else { tx=g.x+(i?1.4:-1.4); tz=g.z+0.8; } }
       const ch=BATI.find(x=>x.pend && (!x.aide||x.aide===id));
-      if(ch && !b.ch){ ch.aide=id; tx=ch.x+0.8; tz=ch.z+0.8; }
+      if(ch && !b.ch && !(b.ch&&b.ch.k==='h')){ ch.aide=id; tx=ch.x+0.8; tz=ch.z+0.8; }
       else if(!b.ch){
         const w=i===0 ? joueursActifs().find(j=>j.w) : null;
         if(w){ const a=(w.peer===NET.moi&&J.travail)?J.travail.arbre:null; tx=(a?a.x:w.x)+1.6; tz=(a?a.z:w.z)+1.2; }
-        else { const r=RONDINS.find(r=>!r.p); if(r){ tx=r.x; tz=r.z; if(Math.hypot(b.x-tx,b.z-tz)<2.0){ r.p=id; b.ch={k:'r',i:r.id}; } } } }
+        else { const r=RONDINS.find(r=>!r.p&&!r.g); if(r){ tx=r.x; tz=r.z; if(Math.hypot(b.x-tx,b.z-tz)<2.0){ r.p=id; b.ch={k:'r',i:r.id}; } } } }
       if(b.ch && b.ch.k==='r'){ const r=RONDINS.find(r=>r.id===b.ch.i); if(!r||r.p!==id) b.ch=null; else { tx=TAS.x; tz=TAS.z; if(Math.hypot(b.x-TAS.x,b.z-TAS.z)<3){ RONDINS.splice(RONDINS.indexOf(r),1); b.ch=null; G.stock.rondins++; auTas(); } } }
     }
     if(SIF.t>0 && !b.ch){ tx=SIF.x+(i?1.5:-1.5); tz=SIF.z+1.0; }       // sifflet : ils lachent tout et rappliquent
@@ -929,7 +954,7 @@ function simBots(dt){
     // suit en retrait, de biais, jamais devant la camera
     if(tx===undefined){ const sy=Math.sin(J.yaw), cy=Math.cos(J.yaw), cote=i?2.2:-2.2; tx=J.x+sy*2.6+cy*cote; tz=J.z+cy*2.6-sy*cote;
       if(Math.hypot(b.x-tx,b.z-tz)<3.5 && Math.hypot(b.x-J.x,b.z-J.z)>1.8){ tx=b.x; tz=b.z; } }
-    const dx=tx-b.x, dz=tz-b.z, d=Math.hypot(dx,dz)||1; const v=b.ch?(b.ch.k==='c2'?(d>3?5.2:3.4):(b.ch.k==='c'&&CONT[b.ch.i]&&CONT[b.ch.i].p2?3.4:2.6)):((d>12||(SIF.t>0&&d>3))?5.6:3.4);
+    const dx=tx-b.x, dz=tz-b.z, d=Math.hypot(dx,dz)||1; const v=b.ch?((b.ch.k==='c2'||b.ch.k==='h')?(d>3?5.2:3.4):(b.ch.k==='c'&&CONT[b.ch.i]&&CONT[b.ch.i].p2?3.4:2.6)):((d>12||(SIF.t>0&&d>3))?5.6:3.4);
     if(d>1.2){ let nx=b.x+dx/d*v*dt, nz=b.z+dz/d*v*dt; const df=Math.hypot(nx-FOYER.x,nz-FOYER.z); if(df<1.6){ nx=FOYER.x+(nx-FOYER.x)/df*1.6; nz=FOYER.z+(nz-FOYER.z)/df*1.6; } if(!bloque(nx,nz)){ b.x=nx; b.z=nz; } else { b.x+=dz/d*v*dt; b.z-=dx/d*v*dt; } b.ry=Math.atan2(dx,dz); b.marche=true; } else b.marche=false;
     { const [rx,rz]=repousser(b.x,b.z); b.x=rx; b.z=rz; }
     // ne traverse personne : ecart minimal avec les joueurs et les autres camarades
@@ -1153,7 +1178,7 @@ const CHARGEUR=5, PORTE_MAX=30;
 const lampe=new THREE.SpotLight(0xfff0d0, 0, 46, 0.42, 0.55, 1.4); scene.add(lampe); scene.add(lampe.target);
 const dom=renderer.domElement;
 let lock=false, pret=false;
-function maCharge(){ const c=CONT.findIndex(c=>c.e==='porte'&&(c.p===NET.moi||c.p2===NET.moi)); if(c>=0) return {k:'c',i:c}; const r=RONDINS.find(r=>r.p===NET.moi); return r?{k:'r',i:r.id}:null; }
+function maCharge(){ const c=CONT.findIndex(c=>c.e==='porte'&&(c.p===NET.moi||c.p2===NET.moi)); if(c>=0) return {k:'c',i:c}; { const g=estGrume(NET.moi); if(g) return {k:'g',i:g.id}; } const r=RONDINS.find(r=>r.p===NET.moi); return r?{k:'r',i:r.id}:null; }
 function monPV(){ return G.pv[NET.moi]??100; }
 let BRIEF=false;
 { const c=document.getElementById('code'); let v=null; const m=location.search.match(/[?&]camp=([^&]+)/);
@@ -1256,10 +1281,11 @@ function agir(){
     else afficher(manque<=0?'Tu en as assez sur toi.':'<span class="k">La caisse est vide.</span> <span class="d">Il faudra un autre parachutage.</span>',3); return; }
   for(const f of FEUX) if(G.phase==='balisage' && !G.feux[f.i] && pres(f,3.2)){ action({t:'feu',i:f.i}); return; }
   if(ch && ch.k==='r' && !pres(TAS,4) && nbR(NET.moi)<MAX_RONDINS){ const r=RONDINS.find(r=>!r.p && pres(r,2.4)); if(r){ action({t:'prendre_r',id:r.id}); return; } }       // on en prend plusieurs
-  if(ch){ action({t:ch.k==='c'?'poser_c':'poser_r'}); return; }
+  if(ch){ action({t:ch.k==='c'?'poser_c':'poser_r'}); return; }  // (la grume passe aussi par poser_r)
   for(let i=0;i<CONT.length;i++){ const c=CONT[i]; if(c.e==='sol' && pres(c,3.2)){ action({t:'prendre_c',i}); afficher('Soixante kilos. <span class="d">Tu ne peux pas tirer en portant ça.</span>',3); return; } }
   for(const c of CONT) if(c.e==='porte' && !c.p2 && c.p!==NET.moi && pres(c,3.6)){ action({t:'aider_c'}); afficher('Tu prends l\'autre bout. <span class="d">À deux, ça va presque aussi vite que sans rien.</span>',3); return; }
-  for(const r of RONDINS) if(!r.p && pres(r,2.4)){ action({t:'prendre_r',id:r.id}); return; }
+  for(const r of RONDINS) if(r.g && r.p && !r.p2 && r.p!==NET.moi && pres(r,3.6)){ action({t:'prendre_r',id:r.id}); return; }
+  for(const r of RONDINS) if(!r.p && pres(r,r.g?3.0:2.4)){ action({t:'prendre_r',id:r.id}); return; }
   { const p=PIEGES.find(p=>pres(p,2)); if(p){ action({t:'desarmer',id:p.id}); afficher(p.type==='charge'?'Tu désarmes la charge. <span class="d">Le plastic retourne au stock.</span>':'Tu détends le fil.',2.5); return; } }
   const a=arbreVise();
   if(a && !J.travail){ J.travail={arbre:a,t:0,s:0,nc:0}; afficher('Tu cognes. <span class="d">Chaque coup s\'entend. Bouger arrête.</span>',2.5); }
@@ -1408,9 +1434,10 @@ function majJoueur(dt){
     else if(w.t>=R.dureeAbattage){ action({t:'abattre',i:w.arbre.id}); J.travail=null; }
   }
   const ch=maCharge();
+  { J.releve=null; if(!mort&&!ch&&!J.construire&&K['KeyE']) for(const [q,jq] of JOUEURS){ if((G.pv[q]??100)<=0 && Math.hypot(jq.x-J.x,jq.z-J.z)<2.4){ J.releve=q; J.relT=(J.relT||0)-dt; if(J.relT<=0){ J.relT=0.3; action({t:'relever',q}); } break; } } }
   { const po=(!mort&&!ch&&!J.construire)?opPosteProche(0.2):null; if(po && po.ty==='tenir' && K['KeyE']){ J.tient=po.i; J.tientT=(J.tientT||0)-dt; if(J.tientT<=0){ J.tientT=0.3; action({t:'tenir',s:po.i}); } } else J.tient=null; }
   const sprint=!!K['ShiftLeft'] && !J.vise && !J.accroupi && !J.air;
-  const sp=mort?0:(J.accroupi?2.0:(sprint?7.2:4.1))*(ch?(ch.k==='r'?Math.max(0.4,0.68-0.08*nbR(NET.moi)):(CONT[ch.i]&&CONT[ch.i].p2?0.82:0.45)):1)*(J.vise?0.55:1);
+  const sp=mort?0:(J.accroupi?2.0:(sprint?7.2:4.1))*(ch?(ch.k==='r'?Math.max(0.4,0.68-0.08*nbR(NET.moi)):(ch.k==='g'?(((RONDINS.find(r=>r.id===ch.i)||{}).p2)?0.8:0.12):(CONT[ch.i]&&CONT[ch.i].p2?0.82:0.45))):1)*(J.vise?0.55:1);
   J.accroupi=!!K['KeyC']||!!K['ControlLeft'];
   let fx=0,fz=0;
   if(!J.travail && J.tient==null){ if(K['KeyW']||K['ArrowUp']) fz-=1; if(K['KeyS']||K['ArrowDown']) fz+=1; if(K['KeyA']||K['ArrowLeft']) fx-=1; if(K['KeyD']||K['ArrowRight']) fx+=1; }
@@ -1429,7 +1456,7 @@ function majJoueur(dt){
   // saut : tampon de 0,13 s (la touche pressee juste avant de toucher le sol compte) et 0,1 s de grace apres avoir quitte le bord
   const sol=H(J.x,J.z); J.tampon=Math.max(0,J.tampon-dt);
   if(!J.air){ J.coyote=0.1; if(J.y-sol>0.35){ J.air=true; J.vy=0; } else J.y=sol; } else J.coyote=Math.max(0,J.coyote-dt);
-  if(J.tampon>0 && (!J.air||J.coyote>0) && !mort && !J.accroupi && !J.travail && !J.construire && !(ch&&ch.k==='c')){
+  if(J.tampon>0 && (!J.air||J.coyote>0) && !mort && !J.accroupi && !J.travail && !J.construire && !(ch&&(ch.k==='c'||ch.k==='g'))){
     J.vy=ch?4.2:5.6; J.air=true; J.coyote=0; J.tampon=0; J.y=Math.max(J.y,sol)+0.001; son('pose',J.x,J.z,0.12); }
   if(J.air){ J.vy-=20*dt; J.y+=J.vy*dt;
     if(J.y<=sol && J.vy<=0){ const v=-J.vy; J.y=sol; J.vy=0; J.air=false; J.dip=Math.min(0.22,v*0.018); if(v>3 && estHote()) bruitH(J.x,J.z,Math.min(1,v*0.1)); son('pose',J.x,J.z,Math.min(0.5,v*0.06)); } }
@@ -1532,7 +1559,7 @@ function rendre(dt,t){
   // les autres joueurs
   for(const [p,j] of JOUEURS){ if(!j.pret) continue;
     if(!V.joueurs.has(p)) V.joueurs.set(p,nouveauPerso('maquis',V.joueurs.size+3));
-    const m=V.joueurs.get(p); placerPerso(m,j.x,j.z,j.yaw+Math.PI,dt,(G.pv[p]??100)<=0?'mort':j.w?'abattre':j.ch==='r'?'porte_rondin':j.ch==='c'?'porte_caisse':j.acc?'accroupi':'auto'); }
+    const m=V.joueurs.get(p); placerPerso(m,j.x,j.z,j.yaw+Math.PI,dt,(G.pv[p]??100)<=0?'mort':j.w?'abattre':j.ch==='r'?'porte_rondin':(j.ch==='c'||j.ch==='g')?'porte_caisse':j.acc?'accroupi':'auto'); }
   // la torche des autres : le baton et sa flamme, tenus devant eux
   { const jr=ambianceCourante==='jour';
     for(const [p,j] of JOUEURS){ const on=j.pret && j.it==='torche' && (G.pv[p]??100)>0; let T=V.torches.get(p);
@@ -1559,8 +1586,9 @@ function rendre(dt,t){
   // rondins au sol ou portes (ils apparaissent quand l'arbre a fini de tomber)
   const vus=new Set(), pile=new Map(), nMoi=nbR(NET.moi);
   for(const r of RONDINS){ vus.add(r.id); let m=V.rondins.get(r.id); const k=r.p?(pile.get(r.p)||0):0; if(r.p) pile.set(r.p,k+1);
-    if(!m){ if(TOMBENT.some(c=>Math.hypot(c.a.x-r.x,c.a.z-r.z)<9)) continue; m=new THREE.Mesh(cyl(3.0,0.17),matRondin); m.castShadow=true; scene.add(m); V.rondins.set(r.id,m); }
-    if(r.p===NET.moi){ const d=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion), o=(k-(nMoi-1)/2)*0.27; m.position.set(J.x+d.x*0.4-d.z*o,J.y+1.55+Math.abs(o)*0.1,J.z+d.z*0.4+d.x*o); m.rotation.set(0,J.yaw+Math.PI/2,Math.PI/2); }
+    if(!m){ if(TOMBENT.some(c=>Math.hypot(c.a.x-r.x,c.a.z-r.z)<9)) continue; m=new THREE.Mesh(r.g?cyl(4.6,0.3):cyl(3.0,0.17),matRondin); m.castShadow=true; scene.add(m); V.rondins.set(r.id,m); }
+    if(r.g){ if(r.p===NET.moi||r.p2===NET.moi){ const d=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion); m.position.set(J.x+d.x*0.7,J.y+1.2,J.z+d.z*0.7); m.rotation.set(0,J.yaw,Math.PI/2); } else if(r.p) { m.position.set(r.x,H(r.x,r.z)+1.45,r.z); m.rotation.set(0,r.dir||0,Math.PI/2); } else { m.position.set(r.x,H(r.x,r.z)+0.3,r.z); m.rotation.set(0,r.dir||0,Math.PI/2); } }
+    else if(r.p===NET.moi){ const d=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion), o=(k-(nMoi-1)/2)*0.27; m.position.set(J.x+d.x*0.4-d.z*o,J.y+1.55+Math.abs(o)*0.1,J.z+d.z*0.4+d.x*o); m.rotation.set(0,J.yaw+Math.PI/2,Math.PI/2); }
     else if(r.p){ m.position.set(r.x,H(r.x,r.z)+1.55+k*0.3,r.z); m.rotation.set(0,0,Math.PI/2); }
     else { m.position.set(r.x,H(r.x,r.z)+0.18,r.z); m.rotation.set(0,r.dir||0,Math.PI/2); } }
   for(const [id,m] of V.rondins) if(!vus.has(id)){ scene.remove(m); V.rondins.delete(id); }
@@ -1833,7 +1861,7 @@ function majHud(dt){
   const ch=maCharge();
   ecrire(tr,J.construire?`<div class="k">${PIECES[J.piece].nom}${PIECES[J.piece].lourd?' <span class="d">&middot; à deux</span>':''}</div><div class="d">R tourner &middot; clic poser &middot; B sortir</div>`:
     `${J.objet==='fusil'?`<div><span class="${J.balles?'':'k'}">${J.recharge>0?'recharge…':J.balles+' / '+CHARGEUR}</span> <span class="d">&middot; &infin; en réserve &middot; R</span></div>`:''}`+
-    `<div class="d">${ch?(ch.k==='r'?(nbR(NET.moi)>1?nbR(NET.moi)+' rondins sur l\'épaule':'un rondin sur l\'épaule'):(CONT[ch.i]&&CONT[ch.i].p2?'conteneur porté à deux':'conteneur sur le dos')):(J.accroupi?'accroupi':'')}</div><div class="d">${J.lampe?'lampe allumée':''}</div>`);
+    `<div class="d">${ch?(ch.k==='g'?'grume (à deux)':ch.k==='r'?(nbR(NET.moi)>1?nbR(NET.moi)+' rondins sur l\'épaule':'un rondin sur l\'épaule'):(CONT[ch.i]&&CONT[ch.i].p2?'conteneur porté à deux':'conteneur sur le dos')):(J.accroupi?'accroupi':'')}</div><div class="d">${J.lampe?'lampe allumée':''}</div>`);
   let o='', okey=G.phase;
   if(G.phase==='radio') o='Écouter la radio de 21 h 15, devant la cabane';
   else if(G.phase==='balisage') o=`Allumer le balisage : trois lampes rouges et la blanche &middot; <span class="k">${G.feux.reduce((s,v)=>s+v,0)}/4</span>`;
@@ -1847,7 +1875,7 @@ function majHud(dt){
   if(VOIX.attente && VOIX.n===0 && VOIX.on && lock && !CINE.intro){ const t=VOIX.attente; VOIX.attente=null; if(G.phase!=='bilan') parler(t); }
   bar.style.width=Math.max(0,monPV())+'%';
   let a2='';
-  if(monPV()<=0) a2='<span class="d">Blessé. Les autres doivent finir sans toi.</span>';
+  if(monPV()<=0) a2=(()=>{ const p=relPct(NET.moi); return p>0?`<span class="k">On te relève</span> <span class="d">${Math.round(p)}%</span>`:'<span class="d">Blessé. Un camarade peut te relever.</span>'; })();
   else if(J.construire) a2=FANT.ok?`<span class="k">clic</span> poser ${PIECES[J.piece].nom.toLowerCase()}`:`<span class="d">${FANT.raison}</span>`;
   else if(J.travail) a2=`Abattre &middot; <span class="k">${Math.round(J.travail.t/R.dureeAbattage*100)}%</span>`;
   else if(!ch){
@@ -1859,9 +1887,12 @@ function majHud(dt){
     for(const c of CONT){ if(c.e==='sol'&&pres(c,3.2)) a2='<span class="k">E</span> charger le conteneur'; else if(c.e==='porte'&&!c.p2&&c.p!==NET.moi&&pres(c,3.6)) a2='<span class="k">E</span> aider à porter <span class="d">(à deux)</span>'; }
     { const nr=nbR(NET.moi); for(const r of RONDINS) if(!r.p&&pres(r,2.4)&&nr<MAX_RONDINS&&!(nr&&pres(TAS,4))) a2=nr?`<span class="k">E</span> en prendre un autre <span class="d">(${nr}/${MAX_RONDINS})</span>`:'<span class="k">E</span> prendre le rondin'; }
     for(const p of PIEGES) if(pres(p,2)) a2=`<span class="k">E</span> désarmer ${p.type==='charge'?'la charge':'le fil'}`;
+    for(const [q,jq] of JOUEURS) if((G.pv[q]??100)<=0 && Math.hypot(jq.x-J.x,jq.z-J.z)<2.4){ const p=relPct(q); a2=`<span class="k">E</span> maintenir : relever ${jq.nom||'le camarade'}${p>0?` <span class="d">${Math.round(p)}%</span>`:''}`; }
+    for(const r of RONDINS) if(r.g && r.p && !r.p2 && r.p!==NET.moi && pres(r,3.6)) a2='<span class="k">E</span> prendre l\'autre bout de la grume <span class="d">(à deux)</span>';
     { const op=opPrompt(); if(op) a2=op; }
     if(!a2 && arbreVise()) a2=J.objet==='hache'?'<span class="k">clic</span> abattre <span class="d">(ça s\'entend)</span>':'<span class="k">E</span> abattre <span class="d">(à mains nues c\'est long : prends la hache, touche 3)</span>';
-  } else if(ch.k==='r'){ const nr=nbR(NET.moi), autre=nr<MAX_RONDINS && !pres(TAS,4) && RONDINS.some(r=>!r.p&&pres(r,2.4));
+  } else if(ch.k==='g'){ const g=RONDINS.find(r=>r.id===ch.i); a2=(g&&g.p2)?(pres(TAS,5)?'<span class="k">E</span> poser au tas <span class="d">(+4 rondins)</span>':'<span class="k">E</span> poser'):'<span class="d">Trop lourde seul. Il faut un second porteur.</span> <span class="k">E</span> poser'; }
+  else if(ch.k==='r'){ const nr=nbR(NET.moi), autre=nr<MAX_RONDINS && !pres(TAS,4) && RONDINS.some(r=>!r.p&&pres(r,2.4));
     a2=pres(TAS,4)?`<span class="k">E</span> jeter au tas <span class="d">(${nr})</span>`:autre?`<span class="k">E</span> en prendre un autre <span class="d">(${nr}/${MAX_RONDINS})</span>`:'<span class="k">E</span> poser'; }
   else a2=pres(CAMP,CAMP.r*0.75)?'<span class="k">E</span> déposer au camp':'<span class="k">E</span> poser';
   ecrire(act,a2); act.style.opacity=a2?1:0;
@@ -2059,7 +2090,7 @@ afficher('21 h 15. <span class="d">Le poste est devant la cabane. On écoute les
 boucle();
 
 // ---- acces de test (Playwright) : pas utilise par le jeu ----
-window.MAQUIS={avancer:(n,dt=0.05)=>{ for(let i=0;i<n;i++){ majObstacles(); majJoueur(dt); simuler(dt); } },OP,opInit,opDetonner,opLancerConvoi,opPosteProche,simOperation,CINE,COACH,H,GFX,POST,changerGfx,SIF,ECL,ENTAILLE,arbres,nbHumains,nbConteneurs,patrouillesBase,objectifLivraison,lancerBench,BENCH,INST,PERF,RES,CULL,TUILES_SOL,trierArbres,OBST:()=>OBST_STAT.concat(OBST_DYN),BATI_V:()=>BATI_V,batiAjout,repousser,bloque,G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,renderer,scene,
+window.MAQUIS={RELEVE,appliquerAction,avancer:(n,dt=0.05)=>{ for(let i=0;i<n;i++){ majObstacles(); majJoueur(dt); simuler(dt); } },OP,opInit,opDetonner,opLancerConvoi,opPosteProche,simOperation,CINE,COACH,H,GFX,POST,changerGfx,SIF,ECL,ENTAILLE,arbres,nbHumains,nbConteneurs,patrouillesBase,objectifLivraison,lancerBench,BENCH,INST,PERF,RES,CULL,TUILES_SOL,trierArbres,OBST:()=>OBST_STAT.concat(OBST_DYN),BATI_V:()=>BATI_V,batiAjout,repousser,bloque,G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,renderer,scene,
   aller:(x,z,yaw=0,pitch=-0.05)=>{J.x=x;J.z=z;J.yaw=yaw;J.pitch=pitch; NET.presT=0; majPresence(0);},
   verrou:()=>{ lock=true; pret=true; document.getElementById('start').style.display='none'; },
   entrer:(nom,code)=>{ pret=true; lock=true; J.nom=nom; document.getElementById('start').style.display='none'; return brancherReseau(code); },
