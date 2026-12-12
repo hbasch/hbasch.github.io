@@ -3,11 +3,11 @@
 <title>Maquis - proto</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <style>
- html,body{margin:0;height:100%;background:#0b0f14;overflow:hidden;font-family:ui-sans-serif,system-ui,sans-serif;color:#e8dcc8}
+ html,body{margin:0;height:100%;background:#0b0f14;overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#e8dcc8}
  canvas{display:block}
  #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
  .pan{position:absolute;padding:6px 10px;font-size:13px;line-height:1.5;text-shadow:0 0 8px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.9)}
- #tl{top:0;left:0;padding:12px 40px 16px 14px;font-size:12px;line-height:1.45;background:radial-gradient(ellipse at 0 0,rgba(9,12,16,.7),rgba(9,12,16,0) 72%)}
+ #tl{top:22px;left:24px;width:236px;box-sizing:border-box;padding:13px 15px;font-size:13px;line-height:1.45;background:rgba(10,14,19,.72);border:1px solid rgba(255,255,255,.1);border-radius:6px;display:flex;flex-direction:column;gap:9px}
  #tr{top:0;right:0;padding:12px 14px 16px 40px;text-align:right;font-size:12px;background:radial-gradient(ellipse at 100% 0,rgba(9,12,16,.7),rgba(9,12,16,0) 72%)}
  #obj{bottom:122px;left:50%;transform:translateX(-50%);text-align:center;font-size:13px;letter-spacing:.2px;white-space:nowrap;background:rgba(9,12,16,.42);border-radius:3px}
  #msg{bottom:176px;left:50%;transform:translateX(-50%);text-align:center;font-size:14px;width:min(540px,82vw);box-sizing:border-box;opacity:0;transition:opacity .6s;padding:11px 18px;background:rgba(9,12,16,.58);border-radius:3px;backdrop-filter:blur(4px)}
@@ -20,14 +20,69 @@
  #cross.touche{width:9px;height:9px;margin:-4.5px;background:#e8584a;opacity:.9}
  #bar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:220px;height:2px;background:rgba(255,255,255,.12)}
  #bar i{display:block;height:100%;width:0;background:#e8b25c}
- #start{position:fixed;inset:0;z-index:9;background:#0b0f14;display:flex;align-items:center;justify-content:center}
- #start .in{max-width:560px;padding:0 28px}
+ #start{position:fixed;inset:0;z-index:9;background:#0b0f14 linear-gradient(90deg,rgba(8,11,15,1),rgba(14,20,28,.94));display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:auto}
+ #start .st-in{display:flex;gap:56px;padding:36px 64px 24px;max-width:1160px;box-sizing:border-box;width:100%;align-items:flex-start;flex-wrap:wrap}
+ .st-gauche{flex:1 1 520px;min-width:0}
+ .st-kicker{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#e8b25c;margin-bottom:14px}
+ .st-titre{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(64px,9vw,108px);line-height:.95;letter-spacing:-1px;margin:0 0 18px;color:#e9eef3}
+ .st-lead{font-family:Newsreader,Georgia,serif;font-size:21px;line-height:1.45;color:#cdd6de;margin:0 0 22px;max-width:560px}
+ .st-label{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:#9fb0bf;margin-bottom:10px}
+ .st-cartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px}
+ .st-carte{padding:13px 15px;background:rgba(18,24,31,.8);border:1px solid rgba(255,255,255,.1);border-radius:6px}
+ .st-carte b{font-size:12px;color:#e8b25c;font-weight:600}
+ .st-carte h3{font-size:15px;font-weight:600;margin:4px 0 6px;color:#e9eef3}
+ .st-carte span{font-size:13px;line-height:1.45;color:#aebbc7;display:block}
+ .st-form{flex:0 0 340px;box-sizing:border-box;padding:26px;background:rgba(14,18,24,.9);border:1px solid rgba(232,178,92,.28);border-radius:8px;display:flex;flex-direction:column;gap:16px}
+ .st-ft{font-family:Newsreader,Georgia,serif;font-size:26px;color:#e9eef3}
+ .st-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#aebbc7}
+ .st-form input:not([type=range]){height:42px;box-sizing:border-box;padding:0 12px;background:#0f151c;color:#e9eef3;border:1px solid rgba(255,255,255,.2);border-radius:5px;font-size:15px;font-family:inherit}
+ .st-form input[type=range]{width:100%;accent-color:#e8b25c}
+ .go.st-go{margin:0;height:50px;border:0;border-radius:5px;background:#e8b25c;color:#14100a;font-size:16px;font-weight:600;letter-spacing:.3px;padding:0 30px;cursor:pointer;font-family:inherit}
+ .st-note{font-size:13px;line-height:1.5;color:#9fb0bf}
+ .st-touches{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;padding:14px 64px 26px;font-size:12.5px;color:#9fb0bf}
+ .st-touches span{display:flex;gap:5px;align-items:center}
+ kbd{font-family:inherit;font-size:12px;color:#e9eef3;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:1px 6px}
+ #briefing{position:fixed;inset:0;z-index:9;background:rgba(8,11,15,.99);display:none;align-items:center;justify-content:center;overflow:auto}
+ .br-in{max-width:1080px;width:100%;box-sizing:border-box;padding:34px 56px}
+ .br-titre{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:46px;line-height:1.05;margin:0 0 14px;color:#e9eef3}
+ .br-cols{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
+ .br-etapes{flex:1 1 440px;display:flex;flex-direction:column;gap:10px}
+ .br-e{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:rgba(18,24,31,.82);border:1px solid rgba(255,255,255,.1);border-radius:6px}
+ .br-e.on{border-color:rgba(232,178,92,.45)}
+ .br-e i{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.3);font-style:normal;font-weight:600;display:flex;align-items:center;justify-content:center;color:#e9eef3}
+ .br-e.on i{background:#e8b25c;color:#14100a;border-color:#e8b25c}
+ .br-e b{display:block;font-size:16px;font-weight:600;color:#e9eef3}
+ .br-e span{display:block;font-size:14px;line-height:1.45;color:#aebbc7;margin-top:2px}
+ .br-droite{flex:0 1 400px;display:flex;flex-direction:column;gap:10px;min-width:280px}
+ .br-droite svg{display:block;font-family:inherit;background:rgba(14,18,24,.9);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px;box-sizing:border-box}
+ .br-alerte{padding:13px 15px;background:rgba(18,24,31,.82);border-left:3px solid #d9695a;border-radius:0 6px 6px 0;font-size:14px;line-height:1.5;color:#cdd6de}
+ .br-alerte b{color:#e9eef3}
+ .br-pied{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:13px;color:#9fb0bf;gap:16px;flex-wrap:wrap}
  h1{font-size:26px;font-weight:600;margin:0 0 4px;letter-spacing:.5px}
  h2{font-size:12px;font-weight:500;margin:0 0 22px;color:#8d9aa6;letter-spacing:2.4px;text-transform:uppercase}
  p{font-size:14px;line-height:1.75;color:#bfb6a6;margin:0 0 14px}
  .go{margin-top:22px;color:#e8b25c;font-size:13px;letter-spacing:1px;background:none;border:1px solid rgba(232,178,92,.5);padding:9px 18px;border-radius:2px;cursor:pointer;font-family:inherit}
  .champs{display:flex;gap:14px;margin:6px 0 16px} .champs label{font-size:12px;color:#8d9aa6;display:flex;flex-direction:column;gap:4px}
  .champs input{background:#141a22;border:1px solid rgba(232,220,200,.2);color:#e8dcc8;padding:7px 9px;font-size:14px;border-radius:2px;width:170px;font-family:inherit}
+ #objectif{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:min(560px,92vw);box-sizing:border-box;padding:11px 20px 13px;background:rgba(10,14,19,.78);border:1px solid rgba(232,178,92,.35);border-radius:8px;display:flex;flex-direction:column;gap:9px;opacity:0;transition:opacity .3s;pointer-events:none;backdrop-filter:blur(4px)}
+ #objectif .oh{display:flex;justify-content:space-between;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#aebbc7}
+ #oEtapes{position:relative;display:flex}
+ #oEtapes:before{content:"";position:absolute;left:10%;right:10%;top:5px;height:1.5px;background:rgba(255,255,255,.2)}
+ #oEtapes div{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+ #oEtapes i{width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid #7e8c99;background:#0e1319}
+ #oEtapes span{font-size:12px;color:#7e8c99}
+ #oEtapes .fait i{background:#e9eef3;border-color:#e9eef3} #oEtapes .fait span{color:#e9eef3}
+ #oEtapes .on i{background:#e8b25c;border-color:#e8b25c;box-shadow:0 0 0 4px rgba(232,178,92,.25)} #oEtapes .on span{color:#e8b25c;font-weight:600}
+ #objectif.sans #oEtapes{display:none}
+ #objectif .ol{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:9px;border-top:1px solid rgba(255,255,255,.1);font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.25;color:#e9eef3}
+ #objectif.sans .ol{padding-top:2px;border-top:0}
+ #objectif .ol .k{color:#e8b25c}
+ #objectif .ol .d{font-family:Inter,sans-serif;font-size:13px;color:#aebbc7}
+ #oDist{flex:none;display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-size:13px}
+ #oFl{transition:transform .1s}
+ .jg{height:3px;background:rgba(255,255,255,.12);border-radius:2px;margin-top:3px} .jg i{display:block;height:3px;border-radius:2px}
+ .jl{display:flex;justify-content:space-between}
+ #tl .hh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px} #tl .hr{font-family:Newsreader,Georgia,serif;font-size:26px;line-height:1}
  #vig{position:absolute;inset:0;box-shadow:inset 0 0 220px 40px rgba(0,0,0,.75);pointer-events:none}
  #flash{position:absolute;inset:0;background:#c4442e;opacity:0;pointer-events:none;transition:opacity .25s}
  #boussole{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:360px;height:22px;overflow:hidden;border-bottom:1px solid rgba(232,220,200,.25);font-size:12px;letter-spacing:1px;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
@@ -67,21 +122,57 @@
  #carnet .pied{margin-top:10px;font-size:11px;color:#8d9aa6}
  #fondu{position:fixed;inset:0;background:#0b0f14;opacity:0;pointer-events:none;z-index:6}
  #bilan{position:fixed;inset:0;z-index:10;background:rgba(11,15,20,.92);display:none;align-items:center;justify-content:center}
- #bilan .in{max-width:560px;padding:0 28px}
- #bilan .go{cursor:pointer;display:inline-block;border:1px solid rgba(232,178,92,.5);padding:8px 16px;border-radius:2px}
+ #bilan .in{max-width:820px;width:100%;box-sizing:border-box;padding:0 40px}
+ .bl-cartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 16px}
+ .bl-c{padding:16px 18px;background:rgba(18,24,31,.85);border:1px solid rgba(255,255,255,.1);border-radius:6px} .bl-c.bl-r{border-color:rgba(217,105,90,.55)}
+ .bl-c span{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9fb0bf} .bl-c b{display:block;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:42px;margin-top:4px;color:#e9eef3} .bl-c em{font-size:18px;font-style:normal} .bl-c small{font-size:13px;color:#aebbc7} .bl-r small{color:#e9998c}
 </style></head><body>
-<div id="start"><div class="in">
- <h1>Maquis</h1><h2>Vercors &mdash; 13 novembre 1943</h2>
- <p>La première neige est tombée sur le plateau. Le camp grossit plus vite qu'on ne peut le nourrir et l'abriter : les réfractaires au STO montent chaque semaine. Ce soir, à la radio de 21 h 15, Londres doit annoncer le premier parachutage sur le Vercors.</p>
- <p>La nuit, on allume le balisage (trois lampes rouges et une blanche, en L), on envoie la lettre à la lampe quand l'avion passe, et on rentre ce qui tombe du ciel. Le jour, on abat, on porte et on bâtit avec. Tout ce qui sert au camp le fait aussi repérer : les lampes, les coups de hache, une toile au milieu du pré.</p>
- <p class="d">Seul, deux camarades t'accompagnent. À plusieurs, entrez le même nom de camp : chaque joueur prend la place d'un camarade.</p>
- <div class="champs"><label>Ton nom <input id="nom" maxlength="24" placeholder="Maquisard"></label><label>Nom du camp <input id="code" maxlength="24" value="darbounouse"></label></div>
- <p class="d">ZQSD ou WASD &middot; souris &middot; Maj courir &middot; Espace sauter &middot; C s'accroupir &middot; E ou clic agir &middot; clic droit viser<br>1 à 5 ou molette : mains, fusil, hache, torche, carte &middot; 6 ou B construire (1 à 6 la pièce, R tourner) &middot; X fusil &middot; R recharger &middot; F lampe &middot; G charge &middot; H fil à boîtes &middot; Tab carnet &middot; F3 touches</p>
- <div class="champs"><label>Sensibilité de la souris <input id="sens" type="range" min="0.4" max="2.5" step="0.05" value="1" style="width:170px"></label></div>
- <button class="go" id="go">Entrer dans le camp</button>
-<p class="d" style="font-size:12px">Le 13 novembre 1943, la BBC diffusa « Nous irons visiter Marrakech » : quatre avions venus d'Alger larguèrent soixante conteneurs sur le terrain de Darbounouze. Les messages de la radio sont authentiques.</p>
-</div></div>
+<div id="start">
+ <div class="st-in">
+  <div class="st-gauche">
+   <div class="st-kicker">Vercors &middot; 13 novembre 1943</div>
+   <h1 class="st-titre">Maquis</h1>
+   <p class="st-lead">La première neige est tombée sur le plateau. Les réfractaires au STO montent chaque semaine, et il n'y a ni toit ni vivres pour tous. Ce soir, Londres doit annoncer le premier parachutage.</p>
+   <div class="st-label">Une journée au camp</div>
+   <div class="st-cartes">
+    <div class="st-carte"><b>21 h 15</b><h3>La radio</h3><span>Un message personnel dit si le parachutage est pour nous.</span></div>
+    <div class="st-carte"><b>La nuit</b><h3>Le terrain</h3><span>Quatre lampes en L, la lettre à l'avion, puis on rentre les conteneurs.</span></div>
+    <div class="st-carte"><b>Le jour</b><h3>Le camp</h3><span>On abat, on porte, on bâtit. Tout ce qui sert au camp le fait repérer.</span></div>
+   </div>
+  </div>
+  <div class="st-form">
+   <div class="st-ft">Rejoindre le camp</div>
+   <label>Ton nom<input id="nom" maxlength="24" placeholder="Maquisard"></label>
+   <label>Nom du camp<input id="code" maxlength="24" value="darbounouse"></label>
+   <label>Sensibilité de la souris<input id="sens" type="range" min="0.4" max="2.5" step="0.05" value="1"></label>
+   <button class="go st-go" id="go">Entrer dans le camp</button>
+   <div class="st-note">Seul, deux camarades t'accompagnent. À plusieurs, entrez le même nom de camp : chacun prend la place d'un camarade. Huit joueurs au plus.</div>
+  </div>
+ </div>
+ <div class="st-touches"><span><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> marcher</span><span><kbd>Maj</kbd> courir</span><span><kbd>Espace</kbd> sauter</span><span><kbd>E</kbd> ou clic agir</span><span><kbd>1</kbd>&ndash;<kbd>6</kbd> objets</span><span><kbd>V</kbd> sifflet</span><span><kbd>T</kbd> caillou</span><span><kbd>Tab</kbd> carnet</span></div>
+</div>
+<div id="briefing">
+ <div class="br-in">
+  <div class="st-kicker">Première nuit &middot; 13 novembre 1943</div>
+  <h1 class="br-titre">Ce soir, un avion doit passer.</h1>
+  <p class="st-lead">Il n'y a rien à manger pour trente bouches. Si le message passe à la radio, on a quelques heures pour guider l'avion, rentrer ce qu'il largue, et que personne ne nous voie.</p>
+  <div class="br-cols">
+   <div class="br-etapes">
+    <div class="br-e on"><i>1</i><div><b>Écouter la radio de 21 h 15</b><span>Devant la cabane. Le message personnel dit si c'est pour nous.</span></div></div>
+    <div class="br-e"><i>2</i><div><b>Allumer les quatre lampes du pré</b><span>Trois rouges et une blanche, en L. La blanche donne le sens du vent.</span></div></div>
+    <div class="br-e"><i>3</i><div><b>Envoyer la lettre à l'avion</b><span>Près de la lampe blanche, quand le moteur approche : <kbd>F</kbd></span></div></div>
+    <div class="br-e"><i>4</i><div><b>Rentrer les conteneurs au camp</b><span>Ils sont lourds : on les porte seul ou à deux, jusqu'au foyer, avant l'aube.</span></div></div>
+   </div>
+   <div class="br-droite">
+    <svg viewBox="0 0 412 250" width="100%" role="img" aria-label="Plan schématique : le camp en haut, le chemin des patrouilles, le pré avec les quatre lampes en L en bas"><rect width="412" height="250" rx="4" fill="#0f151c"/><path d="M0 150 C80 130 150 175 240 150 S380 120 412 135" fill="none" stroke="#3a4856" stroke-width="10" stroke-linecap="round"/><path d="M0 150 C80 130 150 175 240 150 S380 120 412 135" fill="none" stroke="#6b7c8c" stroke-width="1.5" stroke-dasharray="6 6"/><text x="300" y="118" fill="#9fb0bf" font-size="11">chemin des patrouilles</text><polygon points="96,34 120,18 144,34 144,56 96,56" fill="#a8582f"/><circle cx="120" cy="72" r="6" fill="#e8b25c"/><text x="154" y="52" fill="#e9eef3" font-size="13" font-weight="600">Le camp</text><text x="154" y="70" fill="#9fb0bf" font-size="11">foyer et cabane</text><circle cx="262" cy="204" r="7" fill="#d9695a"/><circle cx="296" cy="204" r="7" fill="#d9695a"/><circle cx="330" cy="204" r="7" fill="#d9695a"/><circle cx="330" cy="172" r="7" fill="#f3f6f9"/><text x="262" y="232" fill="#e9eef3" font-size="13" font-weight="600">Le pré : les lampes en L</text><path d="M124 80 C150 120 200 170 250 196" fill="none" stroke="#e8b25c" stroke-width="2" stroke-dasharray="3 5"/><text x="30" y="226" fill="#9fb0bf" font-size="11">schéma, pas à l'échelle</text></svg>
+    <div class="br-alerte"><b>Tout ce qui sert se voit.</b> Une lampe, un coup de hache, une toile au milieu du pré : la jauge d'alerte monte, et les patrouilles s'en souviennent.</div>
+   </div>
+  </div>
+  <div class="br-pied"><span>Tu retrouveras les étapes en haut de l'écran.</span><button class="go st-go" id="brGo">Commencer la nuit</button></div>
+ </div>
+</div>
 <div id="hud">
+ <div id="objectif"><div class="oh"><span id="oTitre"></span><span>Tab : le carnet</span></div><div id="oEtapes"><div><i></i><span>Radio</span></div><div><i></i><span>Lampes</span></div><div><i></i><span>Lettre</span></div><div><i></i><span>Conteneurs</span></div><div><i></i><span>Aube</span></div></div><div class="ol"><span id="oTexte"></span><span id="oDist"><svg id="oFl" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#e8b25c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg><b id="oM"></b></span></div></div>
  <div class="pan" id="tl"></div><div class="pan" id="tr"></div>
  <div id="barre"></div><div class="pan" id="obj"></div><div class="pan" id="msg"></div><div class="pan" id="act"></div>
  <div id="boussole"></div><div id="cross"></div><div id="coupe"><i></i></div><div id="bar"><i></i></div><div id="vig"></div><div id="flash"></div>
