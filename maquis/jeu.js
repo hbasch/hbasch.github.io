@@ -54,13 +54,15 @@ const AMB = {
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x1b2947, 0.00001);
 const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:/[?&](fixe|test|capture)/.test(location.search)});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const PIX_MAX=3.4e6;   // plafond de pixels rendus : au-dela, les cibles MSAA de la post-production peuvent echouer en silence (ecran noir) sur certaines cartes
+const ratioMax=()=>Math.max(0.5,Math.min(devicePixelRatio,1.75,Math.sqrt(PIX_MAX/Math.max(1,innerWidth*innerHeight))));
+renderer.setPixelRatio(ratioMax());
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.55;
 document.body.appendChild(renderer.domElement);
 const cam = new THREE.PerspectiveCamera(72, innerWidth/innerHeight, 0.1, 4000);
-addEventListener('resize', ()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+addEventListener('resize', ()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight); if(typeof RES!=='undefined'){ RES.max=ratioMax(); RES.r=Math.min(RES.r,RES.max); appliquerResolution(); } });
 
 // ============ brouillard stratifie ============
 THREE.ShaderChunk.fog_pars_fragment = `
@@ -551,8 +553,8 @@ function annonce(code,a=[],dur=4.5){ G.msg={id:G.msg.id+1,code,a,dur}; }
 function afficher(html,dur=4.5){ const e=document.getElementById('msg'); e.innerHTML=html; e.style.opacity=1; msgT=dur; }
 // ---- voix : un narrateur annonce les heures et ce qu'il y a a faire. Tout est aussi ecrit (bandeau du bas), pour tout le monde. F7 coupe la voix. ----
 // Synthese vocale du navigateur (aucun fichier audio) : la qualite depend des voix francaises installees (sous Windows/Edge, les voix « Natural » sont bonnes).
-const VOIX={ok:'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined', on:true, voix:null, n:0, attente:null};
-{ let s=null; try{ s=localStorage.getItem('maquis_voix'); }catch(e){} VOIX.on=!/[?&]voix=0/.test(location.search) && s!=='0'; }
+const VOIX={ok:false, on:false, voix:null, n:0, attente:null};
+{ let s=null; try{ s=localStorage.getItem('maquis_voix'); }catch(e){} VOIX.on=false; }
 function choisirVoix(){ if(!VOIX.ok) return; const l=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)); if(!l.length) return;
   const sc=v=>(/natural|online/i.test(v.name)?6:0)+(/google/i.test(v.name)?2:0)+(/henri|remy|paul|claude|thomas/i.test(v.name)?2:0)+(/^fr[-_]FR/i.test(v.lang)?1:0)+(v.localService?0:1);
   VOIX.voix=l.sort((a,b)=>sc(b)-sc(a))[0]; }
@@ -1260,7 +1262,7 @@ addEventListener('keydown',e=>{ if(e.code==='KeyW'&&(e.key==='z'||e.key==='Z')) 
   if(CINE.intro && !/^F\d+$/.test(e.code)){ if(e.code==='Space'||e.code==='Enter'||e.code==='KeyE') finIntro(); e.stopImmediatePropagation(); e.preventDefault(); return; }
   if(e.code==='F3'){ e.preventDefault(); DBG.on=!DBG.on; return; }
   if(e.code==='F4'){ e.preventDefault(); if(pret) lancerBench(); return; }
-  if(e.code==='F7'){ e.preventDefault(); if(!e.repeat) basculerVoix(); return; }
+  if(e.code==='F7'){ e.preventDefault(); return; }
   if(e.code==='F6'){ e.preventDefault(); if(!e.repeat) changerGfx((GFX.n+1)%3); return; }
   if(e.repeat) return; if(e.code==='Tab') e.preventDefault(); DBG.der=`${nomTouche(e.code)} (${e.code})`; if(!lock) K[e.code]=true; },true);
 addEventListener('mousedown',e=>{ if(CINE.intro){ finIntro(); e.stopImmediatePropagation(); return; } DBG.souris=[...(DBG.souris||[]).filter(m=>m!==['clic G','clic M','clic D'][e.button]),['clic G','clic M','clic D'][e.button]||'clic']; DBG.der=['clic gauche','clic molette','clic droit'][e.button]||'clic'; },true);
@@ -2175,7 +2177,7 @@ function montrerBilan(){
 const clock=new THREE.Clock();
 let t=0, FRAME=0;
 // ---- performance : resolution dynamique (vise 55 images/s), compteurs d'appels et de triangles ----
-const RES={max:Math.min(devicePixelRatio,1.75), r:Math.min(devicePixelRatio,1.75), auto:!/[?&]fixe/.test(location.search), cumul:0, n:0, hausse:0};
+const RES={max:ratioMax(), r:ratioMax(), auto:!/[?&]fixe/.test(location.search), cumul:0, n:0, hausse:0};
 const PERF={fps:0,ms:0,calls:0,tris:0,visibles:0};
 renderer.shadowMap.autoUpdate=false;
 renderer.info.autoReset=false;
@@ -2256,30 +2258,39 @@ function majCoach(dt){ const el=document.getElementById('coach'); if(!el) return
   COACH.t+=dt; let h='';
   if(COACH.etape===0){ h=`${touchesMarche()} marcher <span class="cd">&middot; la souris pour regarder</span>`; if(Math.hypot(J.x-COACH.x0,J.z-COACH.z0)>3.5||COACH.t>45){ COACH.etape=1; COACH.t=0; } }
   else if(COACH.etape===1){ h='Rejoins le poste de radio, devant la cabane <span class="cd">&middot; la flèche dorée en haut te le montre</span>'; if(pres(RADIO,3.5)||COACH.t>90){ COACH.etape=2; COACH.t=0; } }
-  else if(COACH.etape===2){ h='<kbd>E</kbd> allumer le poste <span class="cd">&middot; <kbd>Tab</kbd> carnet &middot; <kbd>Maj</kbd> courir &middot; <kbd>F7</kbd> couper la voix</span>'; if(G.radioT>0||COACH.t>25){ COACH.fait=true; try{ localStorage.setItem('maquis_coach','1'); }catch(e){} } }
+  else if(COACH.etape===2){ h='<kbd>E</kbd> allumer le poste <span class="cd">&middot; <kbd>Tab</kbd> carnet &middot; <kbd>Maj</kbd> courir</span>'; if(G.radioT>0||COACH.t>25){ COACH.fait=true; try{ localStorage.setItem('maquis_coach','1'); }catch(e){} } }
   if(h!==COACH.html){ COACH.html=h; el.innerHTML=h; } el.classList.toggle('on',!!h); }
 // le briefing ne parle plus de patrouilles tant qu'il n'y en a pas
 if(!R.patrouilles){ const al=document.querySelector('.br-alerte'); if(al) al.innerHTML='<b>Tout ce qui sert se voit.</b> Une lampe, un coup de hache, une toile au milieu du pré : un jour, quelqu\'un finira par les voir. Pour l\'instant, les Allemands ne sont pas montés sur le plateau.';
   document.querySelectorAll('#briefing svg text').forEach(t=>{ if(/patrouilles/.test(t.textContent)) t.textContent='la route'; }); }
 
+// ---- filet de securite : une erreur dans une etape ne doit jamais empecher de dessiner. Les erreurs s'affichent en bas a gauche (pour les signaler).
+const RENDU={ok:0,erreurs:{}};
+function signaler(nom,e){ const m=nom+' : '+(e&&e.message||e); if(RENDU.erreurs[m]===undefined){ RENDU.erreurs[m]=0; try{ console.error('[maquis]',m,e&&e.stack); }catch(_){}
+    let d=document.getElementById('erreurs'); if(!d){ d=document.createElement('div'); d.id='erreurs'; d.style.cssText='position:fixed;left:8px;bottom:8px;max-width:46vw;z-index:99;font:11px/1.35 monospace;color:#ffb4a8;background:rgba(20,6,4,.82);padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre-wrap'; document.body.appendChild(d); }
+    if(d.childElementCount<4){ const l=document.createElement('div'); l.textContent=m.slice(0,200); d.appendChild(l); } }
+  RENDU.erreurs[m]++; }
+function sur(nom,f){ try{ f(); }catch(e){ signaler(nom,e); } }
+{ const cv=renderer.domElement; cv.addEventListener('webglcontextlost',e=>{ e.preventDefault(); signaler('webgl','contexte perdu (carte graphique)'); },false);
+  cv.addEventListener('webglcontextrestored',()=>{ location.reload(); },false); }
 function boucle(){
   requestAnimationFrame(boucle); FRAME++;
   const dtReel=clock.getDelta(); majResolution(dtReel); majBench(dtReel);
   const dt=Math.min(0.05, dtReel); t+=dt;
-  majObstacles();
-  if(lock && G.phase!=='bilan' && !CINE.intro){ majJoueur(dt); majFantome(); }
+  sur('obst',()=>majObstacles());
+  if(!(isFinite(J.x)&&isFinite(J.z)&&isFinite(J.y))){ J.x=CAMP.x+6; J.z=CAMP.z+6; J.y=H(J.x,J.z); J.vx=J.vz=J.vy=0; }
+  if(lock && G.phase!=='bilan' && !CINE.intro){ sur('joueur',()=>{ majJoueur(dt); majFantome(); }); }
   if(CINE.intro) majIntro(dt); else if(!lock && G.phase!=='bilan') camTitre(dt);
-  majCoach(dt);
-  majCoupe(dt);
-  if(pret) majPresence(dt);
+  sur('coach',()=>{ majCoach(dt); majCoupe(dt); });
+  if(pret) sur('presence',()=>majPresence(dt));
   if(estHote() && pret){
-    simuler(dt);
+    sur('simu',()=>simuler(dt));
     NET.etatT-=dt; NET.renvoiT-=dt;
-    if(NET.salle && NET.etatT<=0){ NET.etatT=0.2; emettreEtat(); }
-    if(NET.salle && NET.renvoiT<=0){ NET.renvoiT=10; emettreBati(); emettreAbattus(); }
+    if(NET.salle && NET.etatT<=0){ NET.etatT=0.2; sur('etat',()=>emettreEtat()); }
+    if(NET.salle && NET.renvoiT<=0){ NET.renvoiT=10; sur('bati',()=>{ emettreBati(); emettreAbattus(); }); }
   }
-  rendre(dt,t);
-  trierArbres(cam);
+  sur('rendre',()=>rendre(dt,t));
+  sur('arbres',()=>trierArbres(cam));
   if(G.phase==='jour'){ if(estHote()) G.tJourVis=G.tJour; else { G.tJourVis+=dt; if(Math.abs(G.tJourVis-G.tJour)>2) G.tJourVis=G.tJour; } }
   const jour=ambianceCourante==='jour';
   let ad;
@@ -2291,11 +2302,12 @@ function boucle(){
   const cible=G.phase==='aube'?0.9:(jour?Math.max(0,0.7-G.tJour/60):0.75); BRUME.uOpacite.value+=(cible-BRUME.uOpacite.value)*Math.min(1,dt*0.5);
   CIEL.soleil.value.copy(ad).normalize(); CIEL.lune.value.copy(ad).normalize();
   POST.bloom.strength=jour?0.25:0.7;
-  majVue(dt,t); majBoums(dt);
-  if(pret) majNature(dt,jour);
-  majHud(dt); majBarre(); majCarnet(dt); majTouches();
+  sur('vue',()=>{ majVue(dt,t); majBoums(dt); });
+  if(pret) sur('nature',()=>majNature(dt,jour));
+  sur('hud',()=>{ majHud(dt); majBarre(); majCarnet(dt); majTouches(); });
   renderer.shadowMap.needsUpdate=ombreAJour || (FRAME&1)===0; ombreAJour=false;      // les ombres : une image sur deux
-  renderer.info.reset(); POST.comp.render(dt);
+  renderer.info.reset();
+  try{ POST.comp.render(dt); RENDU.ok++; }catch(e){ signaler('rendu',e); try{ renderer.setRenderTarget(null); renderer.render(scene,cam); }catch(e2){} }
   PERF.calls=renderer.info.render.calls; PERF.tris=renderer.info.render.triangles;
 }
 ambiance('nuit');
