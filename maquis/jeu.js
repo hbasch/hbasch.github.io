@@ -36,6 +36,7 @@ const R = {
   bruitAbattre: 8,
   patrouilles: false,      // pas de patrouilles allemandes pour l'instant (elles viendront plus tard) : passer a true pour les remettre
  bruitPoseLourde: 7,
+  mains: false,           // mains en vue subjective : coupees pour l'instant (modele a refaire)
   groupe: 3,              // taille du groupe : les camarades simules completent jusqu'a ce nombre
 };
 
@@ -1966,6 +1967,8 @@ const _mq=new THREE.Euler();
 function majMains(dt,t,c){
   const {mort,ch,libre}=c;
   let mode='libre'; const pr=vueHache.visible?'hache':vueFusil.visible?'fusil':vueTorche.visible?'torche':null;
+  if(!R.mains){ for(const k of ['D','G']) HM[k].r.visible=false; LAMPEV.visible=false; MAINS.visible=false; return; }
+  for(const k of ['D','G']) HM[k].r.visible=true;
   if(mort){ MAINS.visible=false; return; } MAINS.visible=true;
   // inertie : les mains retardent sur le regard
   { let dy=J.yaw-MX.yaw; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); const dp=J.pitch-MX.pitch; MX.yaw=J.yaw; MX.pitch=J.pitch;
