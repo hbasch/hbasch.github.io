@@ -40,4 +40,25 @@ Une ligne par idée écartée du lot en cours, avec sa date et qui l'a proposée
 ## Coop PRD (12 déc.)
 - Grume : tout arbre de 20 m ou plus laisse une grume en plus des rondins. Trop lourde seule (vitesse x0,12), il faut un second porteur (E) : vitesse x0,8. Au tas : +4 rondins. Un camarade simulé vient aider un humain qui la porte seul. Synchro : `r:[id,x,z,p,dir,g,p2]`.
 - Relever : un camarade à terre (pv 0) est relevé à 40 pv si un autre humain reste à moins de 2,4 m en maintenant E 3 s (progression partagée, `rl` dans l'état). Les camarades simulés ne relèvent pas (en solo, tout le monde à terre = fin de nuit).
-- Pas encore fait (PRD) : lampe unique qu'on se passe, retour au camp en dix secondes, baroud d'honneur (mitrailleuse, mort définitive, spectateur), sauvegarde du camp entre deux nuits.
+
+## Coop 2 (13 déc.)
+- Retour au camp : après la livraison du dernier conteneur, phase `retour` : tout le monde rentre dans le camp (10 s dans le rayon pour déclencher l'aube ; sinon l'aube vient quand même au bout d'un délai et les absents sont notés « en retard »).
+- Veille (`VEILLE_POSTE`, E) : une seule personne écoute. Seule elle voit la jauge `#veille` et entend le grondement du moteur ; quand le niveau passe `VEILLE_SEUIL` (0,55), elle doit prévenir les autres (la parole, V ou le fil) : ceux qui bougent ou gardent la lampe allumée sont « entendus » (`fautes`, alerte +). En solo, les camarades simulés s'arrêtent seuls (`chut`).
+- Corde à deux (O tenu) : le porteur de corde, entre 4 et 26 m de l'arbre, choisit le côté de chute ; rondin en plus, bruit divisé par deux.
+- Traîner un blessé (U) : demi-vitesse, pas de sprint, relâcher avec U.
+- Colis en chaîne : à `ramassage`, 3 colis ; E pour prendre, E près d'un camarade pour passer, E au camp pour déposer (vivres en plus si passé de main en main).
+- Lampe unique : une seule lampe, F seulement pour le porteur, E pour la passer (ou la poser/ramasser).
+- Baroud d'honneur (E au poste de couverture de l'embuscade, 2 joueurs humains minimum, soldats encore debout) : le joueur couvre la retraite sans munitions comptées, ne peut plus s'éloigner de plus de 7 m, mort définitive à zéro pv (spectateur : caméra libre sur les autres).
+- Sauvegarde du camp entre deux nuits (localStorage de l'hôte, clef `maquis_sauvegarde_v1`) ; bouton « Reprendre » à l'accueil.
+- Tests : coop.py (solo, toutes les mécaniques), coop3.py (2 pages : lampe, colis, traîner synchronisés), régression err/coupe/rondins/reseau/deux/embus/coop2 OK. NON testé : baroud à 2 pages, reprise via l'écran d'accueil, vrai réseau, vrai GPU.
+
+## Nuit plus sombre et optimisation (13 déc.)
+- Nuit : lumière baissée (hémisphère, brume plus dense 0,0062), distance d'affichage des arbres calculée depuis la densité de brume (`CULL.loin` 300 à 760, `proche` 95 à 130) ; LOD des arbres à 44-60 m selon la brume (avant 70).
+- Mesures (swiftshader, bruitées de ±20 % car l'ombre ne se redessine qu'une image sur deux) : nuit, triangles 765k/976k/943k avant, 648k/588k/777k après ; jour 846k/1068k/852k/1052k avant, ~1035k/950k/800k/972k après. Appels de dessin 130 à 310, inchangés. Simulation : 0,02 ms par pas, `simCoop` 0,001 ms. Mémoire JS 50-67 Mo.
+- À faire si fps insuffisants sur vrai GPU : arbres proches à moins de triangles (332 par arbre en LOD proche), ombres plus courtes la nuit.
+
+## Vérification historique (13 déc.)
+- VRAI et sourcé : premier parachutage sur le plateau le 13 novembre 1943 à Darbounouze (terrain « Plume »), message « Nous irons visiter Marrakech » (musée de la Résistance en ligne, doc. 69 ; carte du patrimoine de la Drôme) ; balisage par trois feux rouges et un blanc en L (doc. 69) ; contenu des premiers largages : Sten, Colt, grenades, plastic (doc. 262) ; tous les messages de la BBC utilisés (Rudolph est bien arrivé, Cette barcarolle me berce, La sève monte, Cendrillon aime les citrouilles, Adolf boira un Pernod, Gilbert boit une coupe de Clairette, Il était sur le quai des brumes, Ça ne fait rien c'est la guerre) existent, mais seul Marrakech correspond à notre terrain (les autres sont des fonds de la Drôme ou d'autres terrains du Vercors, déclaré comme fiction dans le code).
+- INVENTÉ (à dire aux joueurs, fait sur l'écran d'accueil) : ce camp et son équipage ; l'embuscade contre un convoi de ravitaillement en novembre 1943. Historiquement le Vercors reste passif avant 1944 (plan Montagnards), première expédition allemande le 25 novembre 1943 (un opérateur radio capturé), expédition punitive du 22 janvier 1944 (Grands Goulets, une vingtaine de morts, Échevis brûlé) après l'embuscade d'une voiture d'état-major.
+- Pistes pour rester proche du vrai : remplacer le convoi par une voiture d'état-major (plus plausible), faire de l'expédition du 22 janvier la conséquence de l'embuscade (réintroduire les patrouilles à ce moment, `R.patrouilles=true`).
+- Non vérifié : armes et véhicules des soldats dans le jeu (modèles génériques), tickets d'alimentation, localisation exacte du camp (inventé).
