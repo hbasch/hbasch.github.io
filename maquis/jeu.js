@@ -424,7 +424,7 @@ let prochainAppel=6;
 function majNature(dt,jour){
   prochainAppel-=dt; if(prochainAppel>0) return;
   const r=Math.random();
-  if(jour){ appel(r<0.75?'oiseau':'coucou'); prochainAppel=5+Math.random()*12; }
+  if(jour){ appel('oiseau'); prochainAppel=5+Math.random()*12; }
   else { appel(r<0.7?'chouette':'chien'); prochainAppel=14+Math.random()*22; }
 }
 let drone=null;
