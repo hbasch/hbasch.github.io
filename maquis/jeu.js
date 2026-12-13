@@ -19,6 +19,8 @@ import ARBRES_LOD_GLB from './modeles/arbres_lod_glb.js';
 import PERSOS_GLB from './modeles/persos_glb.js';
 import CAMP_GLB from './modeles/camp_glb.js';
 import TORCHE_GLB from './modeles/torche_glb.js';
+import MAINS_GLB from './modeles/mains_glb.js';
+import LAMPE_GLB from './modeles/lampe_glb.js';
 const TER = TINFO;
 const _bin = atob(TB64);
 const _u8 = new Uint8Array(_bin.length);
@@ -342,7 +344,9 @@ const matToileJour=brancherFog(new THREE.MeshStandardMaterial({color:C.toile,rou
 function poser(o,x,z,dy=0){ o.position.set(x,H(x,z)+dy,z); o.traverse(c=>{c.castShadow=true; c.receiveShadow=true;}); scene.add(o); return o; }
 // le camp, modele dans Blender (camp.py) : cabane en rondins, foyer, poste, caisses, conteneur type C
 const CAMPM=await chargerCamp(CAMP_GLB,brancherFog);
-const TORCHEM=await chargerCamp(TORCHE_GLB,brancherFog);   // la torche : modelee dans Blender
+const TORCHEM=await chargerCamp(TORCHE_GLB,brancherFog);
+const MAINSM=await chargerCamp(MAINS_GLB,brancherFog);
+const LAMPEM=await chargerCamp(LAMPE_GLB,brancherFog);   // la lampe electrique d'epoque (lampe.py)   // les mains : modelisees dans Blender (mains.py), doigts articules   // la torche : modelee dans Blender
 function poserModele(nom,x,z,ry=0,dy=0,bas=false){ const o=CAMPM[nom].clone(); o.rotation.y=ry; o.updateMatrixWorld(true);
   let y=H(x,z); if(bas){ const b=new THREE.Box3().setFromObject(o); for(const [a,c] of [[b.min.x,b.min.z],[b.max.x,b.min.z],[b.min.x,b.max.z],[b.max.x,b.max.z]]) y=Math.min(y,H(x+a,z+c)); y=Math.max(y,H(x,z)-0.7); }
   return poser(o,x,z,y-H(x,z)+dy); }
@@ -667,7 +671,7 @@ function salleLocale(code){
 const r1=v=>Math.round(v*10)/10;
 const num=(v,d=0)=>Number.isFinite(+v)?+v:d;
 function emettreEtat(){
-  const d={ ph:G.phase, n:G.nuit, no:G.notre, tg:Math.round(G.tGarde), fx:G.feux, cd:G.code, ta:r1(G.tAvion), al:Math.round(G.alerte), li:G.livres, bch:G.bouches, vi:r1(G.vivres),
+  const d={ rp:R.patrouilles?1:0, ph:G.phase, n:G.nuit, no:G.notre, tg:Math.round(G.tGarde), fx:G.feux, cd:G.code, ta:r1(G.tAvion), al:Math.round(G.alerte), li:G.livres, bch:G.bouches, vi:r1(G.vivres),
     st:[G.stock.rondins,G.stock.toiles,G.stock.cordes,G.stock.munitions,G.stock.explosif], tj:Math.round(G.tJour), jr:[G.jr.appel,G.jr.bois,G.jr.soupe,G.jr.piege,G.jr.midi,G.jr.soir,G.jr.matin,G.jr.convoi], ma:G.malades|0, mt:r1(G.mt), vc:G.vuDuCiel, da:G.deuxAbris?1:0, rt:r1(G.radioT), tp:r1(G.tPhase), fin:G.fin,
     m:[G.msg.id,G.msg.code,G.msg.a,G.msg.dur], pv:G.pv, co:coEtat(),
     av:G.avion?[r1(G.avion.x),r1(G.avion.z),G.avion.largue]:0, op:[OPS.indexOf(OP.etat),Math.round(OP.prog*100),OP.occ,OP.cvOn?1:0], cv:OP.conv.map(v=>[r1(v.x),r1(v.z),Math.round(v.ry*100)/100,CV_E.indexOf(v.e),CV_T.indexOf(v.t)]),
@@ -683,6 +687,7 @@ function recevoirEtat(d){
   if(!d||typeof d!=='object') return;
   const PH=['radio','balisage','attente','ramassage','retour','garde','aube','jour','bilan'];
   if(PH.includes(d.ph)) G.phase=d.ph;
+  if(d.rp&&!R.patrouilles){ R.patrouilles=true; G.represailles=true; }
   G.nuit=num(d.n,1); G.notre=num(d.no,-1); G.tGarde=num(d.tg); if(Array.isArray(d.fx)) G.feux=[0,1,2,3].map(i=>d.fx[i]?1:0); G.code=d.cd?1:0; G.tAvion=num(d.ta);
   G.alerte=num(d.al); G.livres=num(d.li); G.bouches=num(d.bch,26); G.vivres=num(d.vi);
   if(Array.isArray(d.st)) G.stock={rondins:num(d.st[0]),toiles:num(d.st[1]),cordes:num(d.st[2]),munitions:num(d.st[3]),explosif:num(d.st[4])};
@@ -1086,6 +1091,7 @@ function opDetonner(){
   explosion(S.x,S.z); OP.tenu.clear();
   if(!dans.length){ OP.etat='pose'; OP.prog=0; G.jr.piege=0; annonce('rate',[],6); return; }
   for(const v of dans) v.e='detruit';
+  if(!R.patrouilles){ R.patrouilles=true; G.represailles=true; }   // le convoi est tombe : a partir de la nuit suivante, les patrouilles reviennent en represailles
   for(const v of OP.conv){ if(v.e!=='roule') continue; v.e=v.s<OP.sS?'stop':'fuite'; }
   const P=OP.boite, ns=1+Math.min(2,nbHumains()); let nsol=0;
   for(const v of OP.conv){ if(v.e!=='stop'||v.t!=='esc') continue;
@@ -1486,19 +1492,31 @@ function majJoueur(dt){
   { J.releve=null; if(!mort&&!ch&&!J.construire&&K['KeyE']) for(const [q,jq] of JOUEURS){ if((G.pv[q]??100)<=0 && Math.hypot(jq.x-J.x,jq.z-J.z)<2.4){ J.releve=q; J.relT=(J.relT||0)-dt; if(J.relT<=0){ J.relT=0.3; action({t:'relever',q}); } break; } } }
   { const po=(!mort&&!ch&&!J.construire)?opPosteProche(0.2):null; if(po && po.ty==='tenir' && K['KeyE']){ J.tient=po.i; J.tientT=(J.tientT||0)-dt; if(J.tientT<=0){ J.tientT=0.3; action({t:'tenir',s:po.i}); } } else J.tient=null; }
   const traine=Object.values(COOP.tire).includes(NET.moi);
-  const sprint=!!K['ShiftLeft'] && !J.vise && !J.accroupi && !J.air && !traine;
+  if(J.endu===undefined) Object.assign(J,{endu:1,essouffle:false,hEye:1.72,bobPh:0,bobA:0,roulis:0,kick:0,pasN:0});
+  const veut=!!(K['KeyW']||K['KeyS']||K['KeyA']||K['KeyD']||K['ArrowUp']||K['ArrowDown']||K['ArrowLeft']||K['ArrowRight']) && !J.travail && J.tient==null && !mort;
+  const sprint=!!K['ShiftLeft'] && veut && !J.vise && !J.accroupi && !J.air && !traine && !J.essouffle && J.endu>0;
   const sp=mort?0:(J.accroupi?2.0:(sprint?7.2:4.1))*(ch?(ch.k==='r'?Math.max(0.4,0.68-0.08*nbR(NET.moi)):(ch.k==='k'?0.88:ch.k==='g'?(((RONDINS.find(r=>r.id===ch.i)||{}).p2)?0.8:0.12):(CONT[ch.i]&&CONT[ch.i].p2?0.82:0.45))):1)*(J.vise?0.55:1)*(traine?0.5:1);
   J.accroupi=!!K['KeyC']||!!K['ControlLeft'];
   let fx=0,fz=0;
   if(!J.travail && J.tient==null){ if(K['KeyW']||K['ArrowUp']) fz-=1; if(K['KeyS']||K['ArrowDown']) fz+=1; if(K['KeyA']||K['ArrowLeft']) fx-=1; if(K['KeyD']||K['ArrowRight']) fx+=1; }
   const l=Math.hypot(fx,fz)||1; fx/=l; fz/=l;
   // vitesse voulue, puis acceleration limitee : on demarre et on s'arrete en quelques centimetres, pas d'un coup ; peu de prise en l'air
-  const cvx=(fx*Math.cos(J.yaw)+fz*Math.sin(J.yaw))*sp, cvz=(-fx*Math.sin(J.yaw)+fz*Math.cos(J.yaw))*sp;
-  const acc=(J.air?5:(fx||fz?34:26))*dt;
+  let cvx=(fx*Math.cos(J.yaw)+fz*Math.sin(J.yaw))*sp, cvz=(-fx*Math.sin(J.yaw)+fz*Math.cos(J.yaw))*sp;
+  // la pente dans le sens de la marche : la montee ralentit et essouffle, la descente pousse un peu
+  let pente=0;
+  if(!J.air && (fx||fz)){ const ul=Math.hypot(cvx,cvz)||1, ux=cvx/ul, uz=cvz/ul; pente=(H(J.x+ux*0.8,J.z+uz*0.8)-H(J.x-ux*0.8,J.z-uz*0.8))/1.6; }
+  { const kp=pente>0?Math.max(0.38,1-pente*0.85):Math.min(1.16,1-pente*0.22); cvx*=kp; cvz*=kp; }
+  // l'endurance : on court environ 6 s, on reprend son souffle en 3 a 5 s ; a bout, il faut attendre
+  if(sprint){ J.endu=Math.max(0,J.endu-dt/6.5*(1+Math.max(0,pente)*2.2)); if(J.endu<=0){ J.essouffle=true; if(msgT<=0) afficher('<span class="d">À bout de souffle. Reprends ton souffle.</span>',2); } }
+  else { J.endu=Math.min(1,J.endu+dt/(veut?5.5:3)); if(J.essouffle && J.endu>0.3) J.essouffle=false; }
+  J.sprintVis=sprint;
+  const acc=(J.air?5:(fx||fz?(J.accroupi?26:34):(J.accroupi?30:26)))*dt;
   J.vx+=Math.max(-acc,Math.min(acc,cvx-J.vx)); J.vz+=Math.max(-acc,Math.min(acc,cvz-J.vz));
   const nx=J.x+J.vx*dt, nz=J.z+J.vz*dt;
-  if(!bloqueFixe(nx,J.z)) J.x=nx; else J.vx=0;
-  if(!bloqueFixe(J.x,nz)) J.z=nz; else J.vz=0;
+  // une marche trop haute (roche, talus raide) arrete : on glisse le long, on ne la grimpe pas
+  const haut=(x,z)=>J.air || H(x,z)-J.y<0.75;
+  if(!bloqueFixe(nx,J.z) && haut(nx,J.z)) J.x=nx; else J.vx=0;
+  if(!bloqueFixe(J.x,nz) && haut(J.x,nz)) J.z=nz; else J.vz=0;
   const sol0=H(J.x,J.z);
   { const [rx,rz]=repousser(J.x,J.z,J.y-sol0); J.x=rx; J.z=rz; }
   if(COOP.baroud[NET.moi]&&OP.cover){ const dx=J.x-OP.cover.x, dz=J.z-OP.cover.z, d=Math.hypot(dx,dz); if(d>7){ J.x=OP.cover.x+dx/d*7; J.z=OP.cover.z+dz/d*7; } }
@@ -1510,17 +1528,29 @@ function majJoueur(dt){
   if(J.tampon>0 && (!J.air||J.coyote>0) && !mort && !J.accroupi && !J.travail && !J.construire && !(ch&&(ch.k==='c'||ch.k==='g'))){
     J.vy=ch?4.2:5.6; J.air=true; J.coyote=0; J.tampon=0; J.y=Math.max(J.y,sol)+0.001; son('pose',J.x,J.z,0.12); }
   if(J.air){ J.vy-=20*dt; J.y+=J.vy*dt;
-    if(J.y<=sol && J.vy<=0){ const v=-J.vy; J.y=sol; J.vy=0; J.air=false; J.dip=Math.min(0.22,v*0.018); if(v>3 && estHote()) bruitH(J.x,J.z,Math.min(1,v*0.1)); son('pose',J.x,J.z,Math.min(0.5,v*0.06)); } }
+    if(J.y<=sol && J.vy<=0){ const v=-J.vy; J.y=sol; J.vy=0; J.air=false; J.dip=Math.min(0.22,v*0.018); J.kick=Math.min(0.07,v*0.009); if(v>5){ J.vx*=0.55; J.vz*=0.55; } if(v>3 && estHote()) bruitH(J.x,J.z,Math.min(1,v*0.1)); son('pose',J.x,J.z,Math.min(0.5,v*0.06)); } }
   J.dip=Math.max(0,J.dip-dt*1.4);
   J.vit=Math.hypot(J.vx,J.vz)*(J.air?0:1);
-  const h=(mort?0.5:(J.accroupi?1.05:1.72))-J.dip;
+  // la tete : hauteur qui s'ajuste en douceur (accroupi, mort), balancement lie aux pas, roulis quand on se deplace de cote
+  const hC=(mort?0.5:(J.accroupi?1.05:1.72));
+  J.hEye+=(hC-J.hEye)*Math.min(1,dt*(hC<J.hEye?11:7));
   const choc=J.travail?Math.max(0,Math.sin(J.travail.t*10))*0.04:0;
-  cam.position.set(J.x,J.y+h-choc,J.z); cam.rotation.set(0,0,0); cam.rotateY(J.yaw); cam.rotateX(J.pitch);
+  { const cy=Math.cos(J.yaw), sy=Math.sin(J.yaw), vl=J.vx*cy-J.vz*sy, vf=-(J.vx*sy+J.vz*cy);
+    const marche=!J.air && !mort && J.vit>0.4;
+    if(marche) J.bobPh+=J.vit*dt*(sprint?3.5:4.2);
+    const cibleA=marche?Math.min(1.25,J.vit/4.1)*(J.accroupi?0.45:1)*(sprint?1.25:1)*(ch?0.7:1):0;
+    J.bobA+=(cibleA-J.bobA)*Math.min(1,dt*(cibleA>J.bobA?9:6));
+    const by=Math.sin(J.bobPh*2)*0.032*J.bobA, bx=Math.sin(J.bobPh)*0.022*J.bobA;
+    J.roulis+=((-vl*0.0042+Math.sin(J.bobPh)*0.0035*J.bobA)-J.roulis)*Math.min(1,dt*9);
+    J.kick=Math.max(0,J.kick-dt*0.5*(0.4+J.kick*12));
+    // un pas touche le sol quand la tete est en bas : le bruit suit le balancement
+    const n=Math.floor(J.bobPh/Math.PI); if(marche && n!==J.pasN){ J.pasN=n; son('pas',undefined,undefined,J.accroupi?0.35:(sprint?1:0.7)); } else if(!marche) J.pasN=Math.floor(J.bobPh/Math.PI);
+    cam.position.set(J.x+cy*bx,J.y+J.hEye-J.dip-choc+by,J.z-sy*bx);
+    cam.rotation.set(0,0,0); cam.rotateY(J.yaw); cam.rotateX(J.pitch-J.kick-(J.air&&J.vy>1?0.01*J.vy:0)); cam.rotateZ(J.roulis); }
   if(COOP.morts[NET.moi]){ const sp=spectateur(); if(sp){ cam.position.set(sp.x+Math.sin(sp.yaw)*3.4,H(sp.x,sp.z)+2.8,sp.z+Math.cos(sp.yaw)*3.4); cam.lookAt(sp.x,H(sp.x,sp.z)+1.4,sp.z); } }
   lampe.position.copy(cam.position);
   const dir=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion);
   lampe.target.position.copy(cam.position.clone().add(dir.multiplyScalar(30))); lampe.intensity=J.lampe?55:0;
-  if(J.vit>0.5 && !J.air){ J.pas=(J.pas||0)+J.vit*dt; if(J.pas>(sprint?2.3:1.75)){ J.pas=0; son('pas',undefined,undefined,J.accroupi?0.35:(sprint?1:0.7)); } }       // des pas qui craquent dans la neige
   if(J.vit>0.5 && !J.accroupi && estHote()) bruitH(J.x,J.z,(sprint?0.9:0.3)*Math.min(dt,0.1)*3);       // le pas fait monter l'alerte par seconde, pas par image
 }
 function majPresence(dt){
@@ -1791,10 +1821,11 @@ function coRecevoir(c){
   if(Array.isArray(c.mo)){ COOP.morts={}; for(const k of c.mo.slice(0,8)) COOP.morts[s(k)]=1; } }
 // --- sauvegarde du camp entre deux nuits (navigateur de l'hote)
 const SAVE_KEY='maquis_sauvegarde_v1';
-function sauver(){ if(!estHote()) return; try{ localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,nuit:G.nuit,bouches:G.bouches,vivres:r1(G.vivres),malades:G.malades|0,alerte:Math.round(G.alerte),stock:G.stock,
+function sauver(){ if(!estHote()) return; try{ localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,rp:R.patrouilles?1:0,nuit:G.nuit,bouches:G.bouches,vivres:r1(G.vivres),malades:G.malades|0,alerte:Math.round(G.alerte),stock:G.stock,
   bati:BATI.filter(b=>!b.pend).slice(0,MAX_BATI).map(b=>[b.type,r1(b.x),Math.round(b.y*100)/100,r1(b.z),Math.round(b.yaw*100)/100,b.appui||0]),abattus:ABATTUS.slice(0,4000),morts:Object.keys(COOP.morts)})); }catch(_){} }
 function lireSauvegarde(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); return (s&&s.v===1&&s.nuit>=2&&Array.isArray(s.bati))?s:null; }catch(_){ return null; } }
 function reprendre(s){
+  if(s.rp){ R.patrouilles=true; G.represailles=true; }
   G.nuit=num(s.nuit,2); G.bouches=num(s.bouches,26); G.vivres=num(s.vivres,3); G.malades=num(s.malades); G.alerte=num(s.alerte);
   if(s.stock&&typeof s.stock==='object') for(const k of ['rondins','toiles','cordes','munitions','explosif']) if(Number.isFinite(+s.stock[k])) G.stock[k]=+s.stock[k];
   for(const b of s.bati.slice(0,MAX_BATI)){ if(!Array.isArray(b)||!PIECES[num(b[0],-1)]) continue; batiAjout({id:prochainId++,type:num(b[0]),x:num(b[1]),y:num(b[2]),z:num(b[3]),yaw:num(b[4]),appui:num(b[5]),pend:false,t:0}); }
@@ -1895,10 +1926,15 @@ vueTorche.position.set(0.30,-0.56,-0.62); vueTorche.rotation.set(-0.30,0.0,-0.14
 const CARTE={fond:null, T:620, cv:document.createElement('canvas'), tex:null, t:0};
 CARTE.cv.width=CARTE.cv.height=CARTE.T;
 const vueCarte=new THREE.Group(); VUE.add(vueCarte);
-// les mains : les avant-bras du personnage, vus a la premiere personne
+// les mains (Blender, mains.py) : deux mains articulees (2 phalanges par doigt, pouce), manche de laine roulee. Poses, prises et gestes plus bas (majMains).
 const MAINS=new THREE.Group(); VUE.add(MAINS);
-{ const os=creerPerso('maquis',0,brancherFog).userData.os;
-  for(const [i,s] of [[0,-1],[1,1]]){ const a=os.avb[i].clone(true); a.position.set(s*0.23,-0.2,-0.06); a.rotation.set(1.42,s*-0.22,s*-0.12); a.userData.base=a.position.clone(); MAINS.add(a); } }
+const HM={};
+for(const c of ['D','G']){ const r=MAINSM['Main_'+c]; r.position.set(0,0,0); const f={};
+  for(const [k,nom] of [['i','Index'],['m','Majeur'],['a','Annulaire'],['p','Auriculaire'],['t','Pouce']]){ f[k]=[r.getObjectByName(nom+'_1_'+c),r.getObjectByName(nom+'_2_'+c)]; for(const j of f[k]) j.userData.r0=j.rotation.x; }
+  r.rotation.order='YXZ'; MAINS.add(r);
+  HM[c]={r,f,s:c==='D'?1:-1,cur:{i:[0,0],m:[0,0],a:[0,0],p:[0,0],t:[0,0]},pos:new THREE.Vector3(),rot:new THREE.Vector3(),parent:MAINS}; }
+const LAMPEV=LAMPEM.Lampe.clone(true); LAMPEV.position.set(0,-0.030,-0.050); LAMPEV.visible=false; HM.G.r.getObjectByName('Paume_G').add(LAMPEV);
+LAMPEV.traverse(o=>{ if(o.isMesh&&o.material.name==='Lentille'){ o.material=o.material.clone(); LAMPEV.userData.lentille=o.material; } });
 VUE.traverse(o=>{ if(o.isMesh){ o.castShadow=false; o.material=o.material.clone(); o.material.fog=false; if(o.material.emissive){ o.material.emissive.copy(o.material.color).multiplyScalar(0.45); } } });
 { CARTE.tex=new THREE.CanvasTexture(CARTE.cv); CARTE.tex.colorSpace=THREE.SRGBColorSpace; CARTE.tex.anisotropy=8;
   CARTE.mat=new THREE.MeshBasicMaterial({map:CARTE.tex,fog:false,side:THREE.DoubleSide,toneMapped:false});
@@ -1907,6 +1943,84 @@ VUE.traverse(o=>{ if(o.isMesh){ o.castShadow=false; o.material=o.material.clone(
   vueCarte.position.set(0,-0.02,-0.5); }
 vueTorche.traverse(o=>{ if(o.isMesh&&o.material.emissive) o.material.emissive.copy(o.material.color).multiplyScalar(0.1); });
 const FLAMME=flammeTorche(vueTorche,1); FLAMME.g.position.set(0,0.72,0);
+
+// ---------- les mains : poses (angles de flexion des deux phalanges, en radians, negatif = on ferme), prises, gestes ----------
+const POSES={
+  repos:{i:[-0.50,-0.65],m:[-0.58,-0.72],a:[-0.68,-0.8],p:[-0.78,-0.85],t:[-0.2,-0.3]},
+  ouvert:{i:[0.02,-0.05],m:[0.02,-0.05],a:[0.02,-0.05],p:[0.02,-0.05],t:[0.12,0]},
+  poing:{i:[-1.3,-1.3],m:[-1.4,-1.35],a:[-1.45,-1.35],p:[-1.5,-1.35],t:[-0.55,-0.55]},
+  porte:{i:[-0.85,-0.9],m:[-0.9,-0.9],a:[-0.9,-0.95],p:[-0.9,-0.95],t:[-0.35,-0.3]},
+  indice:{i:[0.0,-0.02],m:[-1.35,-1.3],a:[-1.4,-1.3],p:[-1.45,-1.3],t:[-0.6,-0.5]},
+  pince:{i:[-0.65,-0.6],m:[-0.6,-0.55],a:[-0.6,-0.6],p:[-0.65,-0.6],t:[-0.45,-0.4]},
+  carte:{i:[-0.45,-0.3],m:[-0.5,-0.3],a:[-0.55,-0.3],p:[-0.6,-0.3],t:[-0.25,-0.2]},
+  pousse:{i:[0.05,-0.1],m:[0.05,-0.1],a:[0.0,-0.1],p:[0.0,-0.1],t:[0.25,0.0]},
+};
+// prises : ou la main se pose sur l'objet tenu (repere de l'objet), a regler a l'ecran
+const PRISES={
+  hache:{parent:()=>vueHache,D:{p:[-0.03,0.10,0.05],r:[0.7,0.45,Math.PI/2],pose:'poing'},G:{p:[-0.03,0.36,0.05],r:[0.8,-0.5,Math.PI/2],pose:'poing'}},
+  torche:{parent:()=>vueTorche,D:{p:[-0.03,0.30,0.05],r:[0.7,0.45,Math.PI/2],pose:'poing'},G:null},
+  fusil:{parent:()=>vueFusil,D:{p:[-0.02,-0.06,0.20],r:[0.7,0.4,Math.PI/2],pose:'poing'},G:{p:[-0.02,-0.06,0.78],r:[0.6,-0.5,Math.PI/2],pose:'porte'}},
+};
+const MX={lagX:0,lagY:0,yaw:0,pitch:0,reach:0,eprev:false,sway:0};
+const _mq=new THREE.Euler();
+function majMains(dt,t,c){
+  const {mort,ch,libre}=c;
+  let mode='libre'; const pr=vueHache.visible?'hache':vueFusil.visible?'fusil':vueTorche.visible?'torche':null;
+  if(mort){ MAINS.visible=false; return; } MAINS.visible=true;
+  // inertie : les mains retardent sur le regard
+  { let dy=J.yaw-MX.yaw; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); const dp=J.pitch-MX.pitch; MX.yaw=J.yaw; MX.pitch=J.pitch;
+    MX.lagX=Math.max(-0.09,Math.min(0.09,MX.lagX+dy*0.45)); MX.lagY=Math.max(-0.07,Math.min(0.07,MX.lagY-dp*0.45));
+    const k=Math.exp(-dt*7); MX.lagX*=k; MX.lagY*=k; }
+  // geste d'agir : la main droite avance, les doigts se joignent
+  { const e=!!K['KeyE']; if(e&&!MX.eprev) MX.reach=0.45; MX.eprev=e; MX.reach=Math.max(0,MX.reach-dt); }
+  const reachK=MX.reach>0?Math.sin(Math.PI*(1-MX.reach/0.45)):0;
+  const sprint=!!J.sprintVis, marche=Math.min(1,(J.vit||0)/4.1), bA=J.bobA||0, ph=J.bobPh||0;
+  const respi=Math.sin(t*1.5)*0.004, vise=J.vise?1:0;
+  const lampeMain=COOP.lampeP===NET.moi && !pr && !vueCarte.visible && !ch;
+  LAMPEV.visible=lampeMain; if(LAMPEV.userData.lentille){ const m=LAMPEV.userData.lentille; m.emissive.set(0xf2e2a8); m.emissiveIntensity=J.lampe?1.4:0.05; }
+  for(const cc of ['D','G']){
+    const h=HM[cc], s=h.s, d=cc==='D';
+    let parent=MAINS, p=[0,0,0], r=[0,0,0], pose='repos', vis=true;
+    const grip=pr&&PRISES[pr][cc];
+    if(pr && grip){ parent=PRISES[pr].parent(); p=grip.p.slice(); r=grip.r.slice(); pose=grip.pose;
+      if(pr==='hache' && J.travail){ const a=(J.travail.s*1.6)%1; pose='poing'; p[2]+=Math.sin(a*Math.PI)*0.01; } }
+    else if(pr && !grip){ vis=false; }                                   // la torche : une seule main
+    else if(vueCarte.visible){ parent=vueCarte; p=[s*0.17,-0.13,0.10]; r=[0.5,s*-0.15,s*-0.9]; pose='carte'; }
+    else if(ch){ const k=ch.k;
+      // on porte : les deux mains devant, ecartees, sous l'objet
+      pose=k==='r'||k==='g'?'porte':'ouvert';
+      p=[s*(k==='g'?0.30:0.28),-0.40+Math.sin(ph*2)*0.012*bA,-0.40]; r=[-0.05,s*-0.25,s*-0.55];
+      if(k==='c'){ p=[s*0.33,-0.34,-0.34]; r=[0.1,s*-0.35,s*-0.9]; pose='porte'; }
+      if(k==='k'){ p=[s*0.26,-0.42,-0.36]; r=[0.25,s*-0.3,s*-0.5]; pose='ouvert'; } }
+    else {
+      // mains libres : posees bas, devant, un peu de souffle ; elles pompent en courant
+      p=[s*0.25,-0.19+respi*(d?1:-1),-0.44]; r=[0.5,s*0.3,s*-0.75];
+      if(sprint){ const sw=Math.sin(ph)*(d?1:-1); p[2]+=sw*0.07; p[1]+=0.04+Math.abs(sw)*0.02; r[0]+=sw*0.2; pose='poing'; }
+      else { p[2]+=Math.cos(ph)*0.012*bA*(d?1:-1); p[1]+=Math.sin(ph*2+(d?0:1.3))*0.008*bA; }
+      if(J.accroupi){ p[1]-=0.03; }
+      if(!d && lampeMain && !sprint){ p=[s*0.22,J.lampe?-0.16:-0.25,-0.46]; r=[J.lampe?0.10:0.4,s*0.10,s*-0.3]; pose='poing'; }
+      if(J.releve){ p=[s*0.14,-0.34,-0.50]; r=[0.9,s*0.1,s*-0.2]; pose='pousse'; }
+      else if(J.tient!=null){ p=[s*0.12,-0.22,-0.46]; r=[0.5,s*0.05,s*-0.3]; pose='pousse'; }
+      else if(J.travail && J.objet!=='hache'){ const a=(J.travail.s*1.6+(d?0:0.5))%1; const sw=Math.sin(a*Math.PI); p=[s*0.14,-0.16+0.05*sw,-0.52+0.04*sw]; r=[0.4-sw*0.5,s*0.1,s*-0.3]; pose='poing'; }
+      else if(J.construire){ p=[s*0.17,-0.26,-0.42]; r=[0.3,s*0.1,s*-0.4]; pose='ouvert'; }
+      else if(d && reachK>0){ p[2]-=0.16*reachK; p[1]+=0.10*reachK; r[0]+=0.25*reachK; pose='indice'; }
+      else if(!d && reachK>0){ p[1]+=0.02*reachK; }
+      if(libre&&J.vise&&!pr){ }
+    }
+    // retard sur le regard, chute a l'atterrissage, saut
+    if(parent===MAINS){ p[0]+=MX.lagX*(d?1:1.1); p[1]+=MX.lagY-(J.kick||0)*0.5+(J.air?0.03:0); }
+    else { p[1]+=0; }
+    h.r.visible=vis;
+    if(h.parent!==parent){ parent.add(h.r); h.parent=parent; const sc=parent.scale.x||1; h.r.scale.setScalar(1/sc);
+      h.pos.set(...p); h.rot.set(...r); }
+    const kk=Math.min(1,dt*(parent===MAINS?13:20));
+    h.pos.x+=(p[0]-h.pos.x)*kk; h.pos.y+=(p[1]-h.pos.y)*kk; h.pos.z+=(p[2]-h.pos.z)*kk;
+    h.rot.x+=(r[0]-h.rot.x)*kk; h.rot.y+=(r[1]-h.rot.y)*kk; h.rot.z+=(r[2]-h.rot.z)*kk;
+    h.r.position.copy(h.pos); h.r.rotation.set(h.rot.x,h.rot.y,h.rot.z);
+    const po=POSES[pose]||POSES.repos, kf=Math.min(1,dt*16);
+    for(const f of ['i','m','a','p','t']){ for(let j=0;j<2;j++){ h.cur[f][j]+=(po[f][j]-h.cur[f][j])*kf; h.f[f][j].rotation.x=h.f[f][j].userData.r0+h.cur[f][j]; } }
+  }
+}
 let _fov=72;
 function majVue(dt,t){
   const ch=maCharge(), mort=monPV()<=0, libre=!mort && !ch && !J.construire;
@@ -1914,21 +2028,21 @@ function majVue(dt,t){
   vueFusil.visible=libre && !vueHache.visible && J.objet==='fusil';
   vueTorche.visible=libre && !vueHache.visible && J.objet==='torche';
   vueCarte.visible=libre && !vueHache.visible && J.objet==='carte';
-  MAINS.visible=!mort && !ch && !vueHache.visible && !vueFusil.visible;
+  majMains(dt,t,{mort,ch,libre});
   { // la flamme : elle vit toute seule, la lumiere vacille ; au grand jour elle eclaire a peine
     const on=vueTorche.visible, jour=ambianceCourante==='jour'; FLAMME.maj(dt,t,on,false);
     FLAMME.lum.intensity=on?(jour?5:(22+Math.sin(t*11)*3.5+Math.sin(t*23.7)*2+Math.sin(t*5.3)*2)):0; vueTorche.rotation.z=-0.16+Math.sin(t*1.7)*0.015; }
   if(vueCarte.visible){ CARTE.t-=dt; if(CARTE.t<=0){ CARTE.t=0.2; dessinerCarte(); CARTE.tex.needsUpdate=true; }
     const nuit=ambianceCourante!=='jour'; CARTE.mat.color.setScalar(nuit?0.62:0.92); const lv=Math.sin(t*1.3)*0.004; vueCarte.position.set(0,-0.02+lv,-0.5); }
-  { const cible=J.vise?50:72; _fov+=(cible-_fov)*Math.min(1,dt*14); if(Math.abs(cam.fov-_fov)>0.05){ cam.fov=_fov; cam.updateProjectionMatrix(); } }
-  MAINS.children.forEach((a,i)=>{ const b=a.userData.base, ph=t*(K['ShiftLeft']?12:8)+i*Math.PI; a.position.set(b.x, b.y+(J.vit>0.5?Math.sin(ph)*0.012:Math.sin(t*1.3+i)*0.004), b.z+(J.vit>0.5?Math.cos(ph)*0.015:0)); });
-  const pas=J.vit>0.5?Math.sin(t*(K['ShiftLeft']?12:8))*0.012:0;
-  VUE.position.set(0,pas,0);
+  { const cible=J.vise?50:(72+(J.sprintVis?5:0)); _fov+=(cible-_fov)*Math.min(1,dt*14); if(Math.abs(cam.fov-_fov)>0.05){ cam.fov=_fov; cam.updateProjectionMatrix(); } }
+  VUE.position.set(Math.sin(J.bobPh||0)*0.010*(J.bobA||0), -Math.sin((J.bobPh||0)*2)*0.014*(J.bobA||0), 0);       // ce qu'on tient bouge un peu plus que la tete
   if(J.travail){ const a=(J.travail.s*1.6)%1; vueHache.rotation.x=0.2-(a<0.55?a/0.55:1-(a-0.55)/0.45)*1.4; } else vueHache.rotation.x=0.2;
   if(J.recharge>0){ J.recharge-=dt; if(J.recharge<=0){ const n=Math.min(CHARGEUR-J.balles,J.reserve); J.balles+=n; if(!INFINI.munitions) J.reserve-=n; } }
   J.recul=Math.max(0,J.recul-dt*7);
   vueFusil.position.set(0.2,-0.27-(J.recharge>0?0.12:0),-0.3+J.recul*0.06); vueFusil.rotation.x=0.04+J.recul*0.12+(J.recharge>0?0.5:0);
   majImpacts(dt);
+  { let e=document.getElementById('endu'); if(!e){ e=document.createElement('div'); e.id='endu'; e.style.cssText='position:fixed;left:50%;bottom:112px;width:150px;height:3px;margin-left:-75px;background:rgba(255,255,255,.12);border-radius:2px;opacity:0;transition:opacity .4s;z-index:5;pointer-events:none'; e.innerHTML='<i style="display:block;height:100%;width:100%;border-radius:2px;background:#e8b25c"></i>'; document.body.appendChild(e); }
+    const v=J.endu===undefined?1:J.endu; e.style.opacity=(v<0.985||J.essouffle)?0.9:0; const i=e.firstChild; i.style.width=(v*100).toFixed(0)+'%'; i.style.background=J.essouffle?'#c86a52':'#e8b25c'; }
 }
 
 // ============ HUD, bilan ============
@@ -2316,7 +2430,7 @@ afficher('21 h 15. <span class="d">Le poste est devant la cabane. On écoute les
 boucle();
 
 // ---- acces de test (Playwright) : pas utilise par le jeu ----
-window.MAQUIS={COOP,COLIS,KL,CORDE,VEILLE_POSTE,LAMPE_TABLE,simCoop,coColis,coLampe,coTraine,coBaroud,coSpawnColis,sauver,lireSauvegarde,reprendre,retourCamp,RELEVE,appliquerAction,avancer:(n,dt=0.05)=>{ for(let i=0;i<n;i++){ majObstacles(); majJoueur(dt); simuler(dt); } },OP,opInit,opDetonner,opLancerConvoi,opPosteProche,simOperation,CINE,COACH,H,GFX,POST,changerGfx,SIF,ECL,ENTAILLE,arbres,nbHumains,nbConteneurs,patrouillesBase,objectifLivraison,lancerBench,BENCH,INST,PERF,RES,CULL,TUILES_SOL,trierArbres,OBST:()=>OBST_STAT.concat(OBST_DYN),BATI_V:()=>BATI_V,batiAjout,repousser,bloque,G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,renderer,scene,
+window.MAQUIS={VUE,vueHache,vueFusil,vueTorche,vueCarte,MAINS,K,H,COOP,COLIS,KL,CORDE,VEILLE_POSTE,LAMPE_TABLE,simCoop,coColis,coLampe,coTraine,coBaroud,coSpawnColis,sauver,lireSauvegarde,reprendre,retourCamp,RELEVE,appliquerAction,avancer:(n,dt=0.05)=>{ for(let i=0;i<n;i++){ majObstacles(); majJoueur(dt); simuler(dt); } },OP,opInit,opDetonner,opLancerConvoi,opPosteProche,simOperation,CINE,COACH,H,GFX,POST,changerGfx,SIF,ECL,ENTAILLE,arbres,nbHumains,nbConteneurs,patrouillesBase,objectifLivraison,lancerBench,BENCH,INST,PERF,RES,CULL,TUILES_SOL,trierArbres,OBST:()=>OBST_STAT.concat(OBST_DYN),BATI_V:()=>BATI_V,batiAjout,repousser,bloque,G,J,R,BOTS,BATI,RONDINS,CONT,ENN,ABATTUS,PIECES,JOUEURS,NET,cam,renderer,scene,
   aller:(x,z,yaw=0,pitch=-0.05)=>{J.x=x;J.z=z;J.yaw=yaw;J.pitch=pitch; NET.presT=0; majPresence(0);},
   verrou:()=>{ lock=true; pret=true; document.getElementById('start').style.display='none'; },
   entrer:(nom,code)=>{ pret=true; lock=true; J.nom=nom; document.getElementById('start').style.display='none'; return brancherReseau(code); },

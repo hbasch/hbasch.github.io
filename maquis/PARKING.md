@@ -62,3 +62,11 @@ Une ligne par idée écartée du lot en cours, avec sa date et qui l'a proposée
 - INVENTÉ (à dire aux joueurs, fait sur l'écran d'accueil) : ce camp et son équipage ; l'embuscade contre un convoi de ravitaillement en novembre 1943. Historiquement le Vercors reste passif avant 1944 (plan Montagnards), première expédition allemande le 25 novembre 1943 (un opérateur radio capturé), expédition punitive du 22 janvier 1944 (Grands Goulets, une vingtaine de morts, Échevis brûlé) après l'embuscade d'une voiture d'état-major.
 - Pistes pour rester proche du vrai : remplacer le convoi par une voiture d'état-major (plus plausible), faire de l'expédition du 22 janvier la conséquence de l'embuscade (réintroduire les patrouilles à ce moment, `R.patrouilles=true`).
 - Non vérifié : armes et véhicules des soldats dans le jeu (modèles génériques), tickets d'alimentation, localisation exacte du camp (inventé).
+
+## Passe 13 dec (deplacement, mains, voix, patrouilles)
+- Voix : coupee partout (`VOIX.ok=false`). Le code reste, pour plus tard.
+- Ecran noir : cap de pixels (`PIX_MAX=3.4e6`, ratio adapte a la fenetre), chaque etape de la boucle en try/catch (`sur`), texte rouge en bas a gauche si une etape plante (`#erreurs`), rendu de secours sans post-traitement. Cause reelle non reproduite sans GPU : demander une capture si ca recommence.
+- Deplacement : pente (montee lente, descente un peu plus vite), endurance (course ~6 s en plat, barre fine `#endu`), marche a bob lie aux pas, roulis en strafe, accroupi progressif, marche limitee a 0,75 m, reception de saut, FOV +5 en course.
+- Mains : modele Blender (`modeles/mains.glb`, 784 triangles, doigts articules, manche en laine), poses (repos, poing, porte, indice, pince, carte, pousse), prises sur hache / torche / fusil, carte tenue a deux mains, geste d'atteinte sur E, inertie du regard, balancier en course. Lampe electrique (`modeles/lampe.glb`, 140 triangles) dans la main gauche du porteur de la lampe unique, lentille allumee selon `J.lampe`.
+- Patrouilles : `R.patrouilles` passe a true quand un convoi est detruit (represailles des la nuit suivante), synchronise (`rp`) et sauvegarde.
+- A faire : mesurer le fps sur vrai GPU, tester le reseau reel a plusieurs machines, ajuster les prises de mains a l'usage.
