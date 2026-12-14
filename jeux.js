@@ -3,6 +3,35 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
+  const TXT = {
+    fr: { bac: 'Bac à sable', grav: 'Gravité', perso: 'Personnage', charge: 'Chargement de la gravité…', err: 'Impossible de charger le moteur physique.',
+      aideG: 'Attrape les morceaux à la souris. <kbd>Espace</kbd> secoue, <kbd>G</kbd> remet en place.',
+      aideP: '<kbd>←</kbd><kbd>→</kbd> pour marcher, <kbd>↑</kbd> ou <kbd>Espace</kbd> pour sauter (double saut). Touche les projets pour les filmer.',
+      filmes: 'Projets filmés', fin: 'Tous les projets sont dans la boîte. Coupez !' },
+    en: { bac: 'Sandbox', grav: 'Gravity', perso: 'Character', charge: 'Loading gravity…', err: 'Could not load the physics engine.',
+      aideG: 'Grab the pieces with the mouse. <kbd>Space</kbd> shakes, <kbd>G</kbd> puts everything back.',
+      aideP: '<kbd>←</kbd><kbd>→</kbd> to walk, <kbd>↑</kbd> or <kbd>Space</kbd> to jump (double jump). Touch the projects to film them.',
+      filmes: 'Projects filmed', fin: "That's a wrap: every project is in the can!" },
+    de: { bac: 'Sandkasten', grav: 'Schwerkraft', perso: 'Figur', charge: 'Schwerkraft wird geladen…', err: 'Die Physik-Engine konnte nicht geladen werden.',
+      aideG: 'Teile mit der Maus greifen. <kbd>Leertaste</kbd> schüttelt, <kbd>G</kbd> stellt alles zurück.',
+      aideP: '<kbd>←</kbd><kbd>→</kbd> gehen, <kbd>↑</kbd> oder <kbd>Leertaste</kbd> springen (Doppelsprung). Berühre die Projekte, um sie zu filmen.',
+      filmes: 'Gefilmte Projekte', fin: 'Alle Projekte sind im Kasten!' },
+    tr: { bac: 'Kum havuzu', grav: 'Yerçekimi', perso: 'Karakter', charge: 'Yerçekimi yükleniyor…', err: 'Fizik motoru yüklenemedi.',
+      aideG: 'Parçaları fareyle tut. <kbd>Boşluk</kbd> sallar, <kbd>G</kbd> her şeyi yerine koyar.',
+      aideP: 'Yürümek için <kbd>←</kbd><kbd>→</kbd>, zıplamak için <kbd>↑</kbd> ya da <kbd>Boşluk</kbd> (çift zıplama). Projelere dokunarak onları çek.',
+      filmes: 'Çekilen projeler', fin: 'Tüm projeler çekildi. Kestik!' },
+    pl: { bac: 'Piaskownica', grav: 'Grawitacja', perso: 'Postać', charge: 'Ładowanie grawitacji…', err: 'Nie udało się załadować silnika fizyki.',
+      aideG: 'Łap kawałki myszą. <kbd>Spacja</kbd> potrząsa, <kbd>G</kbd> wszystko przywraca.',
+      aideP: '<kbd>←</kbd><kbd>→</kbd> chodzenie, <kbd>↑</kbd> lub <kbd>Spacja</kbd> skok (podwójny skok). Dotknij projektów, żeby je sfilmować.',
+      filmes: 'Sfilmowane projekty', fin: 'Wszystkie projekty nakręcone. Cięcie!' },
+    yi: { bac: 'זאַמדקאַסטן', grav: 'גראַוויטאַציע', perso: 'פּערסאָנאַזש', charge: 'מע לאָדט די גראַוויטאַציע…', err: 'מע האָט נישט געקענט לאָדן די פֿיזיק.',
+      aideG: 'כאַפּט די שטיקער מיט דער מויז. <kbd>Space</kbd> טרייסלט, <kbd>G</kbd> שטעלט אַלץ צוריק.',
+      aideP: '<kbd>←</kbd><kbd>→</kbd> צו גיין, <kbd>↑</kbd> אָדער <kbd>Space</kbd> צו שפּרינגען. רירט אָן די פּראָיעקטן כּדי זיי צו פֿילמען.',
+      filmes: 'געפֿילמטע פּראָיעקטן', fin: 'אַלע פּראָיעקטן זײַנען געפֿילמט!' }
+  };
+  const TT = TXT[LANG] || TXT.en;
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const visible = r => r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
   const enSaisie = () => /input|textarea|select/i.test(document.activeElement?.tagName || '');
@@ -13,11 +42,11 @@
 
   /* ---------- Barre ---------- */
   const MODES = [
-    ['gravite', 'Gravité', 'G'],
-    ['perso', 'Personnage', 'P']
+    ['gravite', TT.grav, 'G'],
+    ['perso', TT.perso, 'P']
   ];
   const barre = el('div', 'jx-ui jx-barre');
-  barre.innerHTML = `<button type="button" class="jx-ouvrir" aria-expanded="false" title="Bac à sable"><span aria-hidden="true">✦</span><span class="jx-lib">Bac à sable</span></button>
+  barre.innerHTML = `<button type="button" class="jx-ouvrir" aria-expanded="false" title="${TT.bac}"><span aria-hidden="true">✦</span><span class="jx-lib">${TT.bac}</span></button>
     <div class="jx-modes">${MODES.map(([id, nom, k]) => `<button type="button" data-mode="${id}" aria-pressed="false">${nom}<kbd>${k}</kbd></button>`).join('')}</div>`;
   document.body.appendChild(barre);
   const info = el('div', 'jx-ui jx-info');
@@ -60,8 +89,8 @@
     const STYLES = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'color', 'letterSpacing', 'textTransform', 'textAlign'];
     async function on() {
       actif = true;
-      dire('Chargement de la gravité…', 0);
-      let M; try { M = await chargerMatter(); } catch { dire('Impossible de charger le moteur physique.'); return; }
+      dire(TT.charge, 0);
+      let M; try { M = await chargerMatter(); } catch { dire(TT.err); return; }
       if (!actif) return;
       const cibles = leaves(SEL, e => visible(e.getBoundingClientRect())).slice(0, 120);
       couche = el('div', 'jx-ui jx-couche');
@@ -91,7 +120,7 @@
       souris.pixelRatio = 1;
       M.Composite.add(moteur.world, M.MouseConstraint.create(moteur, { mouse: souris, constraint: { stiffness: .2, render: { visible: false } } }));
       document.body.classList.add('jx-gravite');
-      dire('Attrape les morceaux à la souris. <kbd>Espace</kbd> secoue, <kbd>G</kbd> remet en place.');
+      dire(TT.aideG);
       let t = performance.now();
       const boucle = now => {
         M.Engine.update(moteur, Math.min(32, now - t)); t = now;
@@ -156,10 +185,10 @@
       trouves.clear(); compter();
       document.addEventListener('keydown', kd); document.addEventListener('keyup', ku);
       addEventListener('resize', majPlates);
-      dire('<kbd>←</kbd><kbd>→</kbd> pour marcher, <kbd>↑</kbd> ou <kbd>Espace</kbd> pour sauter (double saut). Touche les projets pour les filmer.');
+      dire(TT.aideP);
       raf = requestAnimationFrame(boucle);
     }
-    const compter = () => { hud.innerHTML = `<span>Projets filmés</span><strong>${trouves.size} / ${$$('a.carte').length}</strong>`; };
+    const compter = () => { hud.innerHTML = `<span>${TT.filmes}</span><strong>${trouves.size} / ${$$('a.carte').length}</strong>`; };
     function boucle(now) {
       if (now - majT > 800) { majPlates(); majT = now; }
       const g = keys['arrowleft'] || keys['a'] || keys['q'], d = keys['arrowright'] || keys['d'];
@@ -183,7 +212,7 @@
         if (!trouves.has(c.c) && S.x + W > c.x && S.x < c.x + c.w && S.y + H > c.y && S.y < c.y + c.h) {
           trouves.add(c.c); c.c.classList.add('jx-filme'); compter();
           const f = el('div', 'jx-ui jx-flash'); f.style.left = (S.x + W / 2) + 'px'; f.style.top = S.y + 'px'; document.body.appendChild(f); setTimeout(() => f.remove(), 700);
-          if (trouves.size === cartes.length) dire('Tous les projets sont dans la boîte. Coupez !', 5000);
+          if (trouves.size === cartes.length) dire(TT.fin, 5000);
         }
       }
       p.style.transform = `translate(${S.x}px, ${S.y}px) scaleX(${S.dir})`;

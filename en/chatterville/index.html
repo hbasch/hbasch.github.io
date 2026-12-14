@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatterville · Hadrien Basch</title>
+<meta name="description" content="Chatterville: a game for learning English by talking to the residents of a small 3D town, in the phone's browser.">
+<meta property="og:title" content="Chatterville · Hadrien Basch">
+<meta property="og:description" content="Learn English by talking to the residents of a small 3D town.">
+<meta property="og:image" content="https://hadrienbasch.com/img/chatterville-matin.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23f5f3ef' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=23">
+</head>
+<body>
+
+<header class="entete">
+<div class="conteneur">
+<a class="nom" href=".././"><span class="sigle" aria-hidden="true">HB</span>Hadrien Basch</a>
+<nav aria-label="Main navigation">
+<a href=".././#projets">Projects</a>
+<a href=".././#apropos">About</a>
+<a href="../../cv/Hadrien-Basch-Resume-EN.pdf">Resume</a>
+<a class="bouton petit" href="../contact.html">Contact</a>
+<details class="langues"><summary aria-label="Language"><span aria-hidden="true">◐</span> EN</summary><ul><li><a href="../../chatterville/" hreflang="fr" lang="fr">Français</a></li><li><a href="../../en/chatterville/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="../../de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../tr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="../../pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="../../yi/" hreflang="yi" lang="yi">ייִדיש</a></li></ul></details>
+</nav>
+</div>
+</header>
+
+<main class="conteneur page-projet" style="max-width: 1080px">
+<p class="fil"><span><a href="../">Portfolio</a> / Chatterville</span><span>A game for learning English</span></p>
+<h1 class="projet-titre">Chatterville</h1>
+<div class="chapeau">
+<p class="lede">A game for learning English by talking to the residents of a small 3D town. You play in your phone's browser, five minutes a day, and the town grows with what you can say.</p>
+<dl class="fiche">
+<div><dt>Role</dt><dd>Founder: design, code, 3D</dd></div>
+<div><dt>Year</dt><dd>2026</dd></div>
+<div><dt>Status</dt><dd>Playable prototype</dd></div>
+<div><dt>Platform</dt><dd>Mobile browser</dd></div>
+<div><dt>Tech</dt><dd>three.js, Web Speech, Supabase</dd></div>
+<div><dt>Link</dt><dd><a href="https://hadrienbasch.com/petite-ville/">Try the prototype ↗</a></dd></div>
+</dl>
+</div>
+
+<img class="visuel" src="../../img/chatterville-matin.jpg" alt="The Chatterville square in the morning, with the fountain and the market" style="object-position: center 62%" width="1080" height="1350">
+
+<section class="bloc">
+<h2>The problem</h2>
+<div class="corps"><p>English apps mostly make you read and tap the screen. Yet you learn a language by speaking it, and speaking out loud to a machine still feels awkward. The town games that exist run on PC or in virtual reality, far from the phone.</p></div>
+</section>
+
+<section class="bloc">
+<h2>The idea</h2>
+<div class="corps"><p>A town of your own that grows with your English. Every sentence you can say opens a district: the square, the shop, the park, the station, the harbour, then the town hall. No ads, no punishment if you are away, and speaking is never mandatory.</p></div>
+</section>
+
+<div class="paire">
+<figure><img src="../../img/chatterville-rosa.jpg" alt="Rosa, a Chatterville resident, in modelling clay" loading="lazy"><figcaption>Rosa, the florist: “Hi! Would you like some flowers?”</figcaption></figure>
+<figure><img src="../../img/chatterville-nuit.jpg" alt="The Chatterville square at night, lit by string lights" loading="lazy"><figcaption>Game time is real time: the square lights up in the evening.</figcaption></figure>
+</div>
+
+<section class="bloc">
+<h2>What I built</h2>
+<div class="corps">
+<ol class="points">
+<li><span class="num">01</span><h3>A town that fits in a phone</h3><p>A clay-style three.js render, three-quarter camera, districts loaded on demand, under 150,000 triangles per scene.</p></li>
+<li><span class="num">02</span><h3>Voice at the centre</h3><p>Forgiving speech recognition that accepts close sounds and keeps listening when a sentence is unfinished. You can also answer by tapping.</p></li>
+<li><span class="num">03</span><h3>A serial</h3><p>The residents live a story over several weeks. Chapter 1, “With nothing”, is playable in beginner and advanced versions.</p></li>
+<li><span class="num">04</span><h3>Residents who talk</h3><p>Characters modelled with Meshy, voices recorded with ElevenLabs, accounts and progress on Supabase.</p></li>
+</ol>
+</div>
+</section>
+
+<div class="identite-bloc">
+<img src="../../img/chatterville-logo.jpg" alt="Chatterville logo: a clay speech bubble with a little house" loading="lazy">
+<div>
+<p class="surtitre">Identity</p>
+<p>A clay speech bubble, a soft palette and round shapes. Everything is designed to make you want to open your mouth.</p>
+</div>
+</div>
+
+<section class="bloc">
+<h2>Where the project stands</h2>
+<div class="corps">
+<div class="etapes">
+<div><p class="quand">November 2026</p><p>Chapter 1 playable, square rebuilt</p></div>
+<div><p class="quand">December 2026</p><p>Christmas market and Instagram launch</p></div>
+<div><p class="quand">Next</p><p>Shop, a studio to furnish, second district</p></div>
+</div>
+<div class="actions">
+<a class="bouton" href="https://hadrienbasch.com/petite-ville/">Try the prototype</a>
+<a class="bouton clair" href="https://github.com/hbasch/petite-ville">See the code</a>
+</div>
+</div>
+</section>
+
+<a class="suivant" href="https://hadrienbasch.com/rangement-express/">
+<span class="haut"><span>Next project</span><span>A 3D simulator for emergency services</span></span>
+<span class="bas"><span class="grand">Rangement Express ↗</span><img src="../../img/rangement-express.jpg" alt="" loading="lazy"></span>
+</a>
+</main>
+
+<footer class="pied">
+<div class="conteneur">
+<span>© 2026 Hadrien Basch</span>
+<nav aria-label="External links">
+<a href="https://www.linkedin.com/in/hadrien-basch-390b62192/">LinkedIn</a>
+<a href="https://www.artstation.com/hbasch">ArtStation</a>
+<a href="https://github.com/hbasch">GitHub</a>
+<a href="https://hadrienbasch.itch.io/">itch.io</a>
+</nav>
+</div>
+</footer>
+
+</body>
+</html>

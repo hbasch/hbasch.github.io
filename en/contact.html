@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Hadrien Basch</title>
+<meta name="description" content="Write to Hadrien Basch: contact form and email address.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23f5f3ef' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=23">
+</head>
+<body>
+
+<header class="entete">
+<div class="conteneur">
+<a class="nom" href="./"><span class="sigle" aria-hidden="true">HB</span>Hadrien Basch</a>
+<nav aria-label="Main navigation">
+<a href="./#projets">Projects</a>
+<a href="./#apropos">About</a>
+<a href="../cv/Hadrien-Basch-Resume-EN.pdf">Resume</a>
+<a class="bouton petit" href="contact.html" aria-current="page">Contact</a>
+<details class="langues"><summary aria-label="Language"><span aria-hidden="true">◐</span> EN</summary><ul><li><a href="../contact.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../en/contact.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../tr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="../yi/" hreflang="yi" lang="yi">ייִדיש</a></li></ul></details>
+</nav>
+</div>
+</header>
+
+<main class="conteneur contact page-projet">
+<p class="fil"><a href="./">← Portfolio</a></p>
+<h1 class="projet-titre">Contact</h1>
+
+<div class="contact-grille">
+<div class="contact-infos">
+<p class="lede">A project, a job, a question: write to me, I reply within a few days.</p>
+<dl class="fiche">
+<div><dt>Email</dt><dd><a href="mailto:hadrienbasch@gmail.com">hadrienbasch@gmail.com</a></dd></div>
+<div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hadrien-basch-390b62192/">Hadrien Basch</a></dd></div>
+<div><dt>ArtStation</dt><dd><a href="https://www.artstation.com/hbasch">hbasch</a></dd></div>
+<div><dt>GitHub</dt><dd><a href="https://github.com/hbasch">hbasch</a></dd></div>
+</dl>
+</div>
+
+<div>
+<p id="merci" class="merci" hidden>Thank you, your message has been sent. I will get back to you soon.</p>
+<form id="formulaire" class="formulaire" action="https://formsubmit.co/hadrienbasch@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New message from hadrienbasch.com (EN)">
+<input type="hidden" name="_next" value="https://hadrienbasch.com/en/contact.html?envoye=1">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Name<input type="text" name="nom" required autocomplete="name"></label>
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>Message<textarea name="message" rows="7" required></textarea></label>
+<button class="bouton" type="submit">Send</button>
+</form>
+</div>
+</div>
+</main>
+
+<footer class="pied">
+<div class="conteneur">
+<span>© 2026 Hadrien Basch</span>
+<nav aria-label="External links">
+<a href="https://www.linkedin.com/in/hadrien-basch-390b62192/">LinkedIn</a>
+<a href="https://www.artstation.com/hbasch">ArtStation</a>
+<a href="https://github.com/hbasch">GitHub</a>
+<a href="https://hadrienbasch.itch.io/">itch.io</a>
+</nav>
+</div>
+</footer>
+
+<script>
+if (new URLSearchParams(location.search).has('envoye')) {
+  document.getElementById('merci').hidden = false;
+  document.getElementById('formulaire').hidden = true;
+}
+</script>
+</body>
+</html>
