@@ -202,4 +202,8 @@ D = {
 "Ranhvalur, platform game": "Ranhvalur, פּלאַטפֿאָרמע־שפּיל",
 "MPL Presqu'îles, game": "MPL Presqu'îles, שפּיל",
 "2015 · Marseille · 1 min 30": "2015 · מאַרסעל · 1:30 מינוט",
+'Sections': 'אָפּטיילן',
+'Cinematics and 3D environments': 'פֿילמען און 3D־סבֿיבֿות',
+'Useful in everyday life': 'נוצלעך אין טאָג־טעגלעכן לעבן',
+"A Resistance fighters' hut at night in the Vercors snow, a lit window, barrels and crates in front": 'אַ פּאַרטיזאַנער־כאַטקע בײַ נאַכט אינעם שניי פֿון ווערקאָר, אַ באַלויכטן פֿענצטער, פֿעסער און קעסטלעך דערפֿאַר',
 }

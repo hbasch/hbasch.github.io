@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="../style.css?v=24" rel="stylesheet"/>
+<link href="../style.css?v=25" rel="stylesheet"/>
 <link rel="alternate" hreflang="fr" href="https://hadrienbasch.com/">
 <link rel="alternate" hreflang="en" href="https://hadrienbasch.com/en/">
 <link rel="alternate" hreflang="de" href="https://hadrienbasch.com/de/">
@@ -50,16 +50,14 @@
 <li><b>Epic Authorized</b> Unreal Instructor</li>
 <li><b>Gobelins</b> Master Game Design</li>
 </ul>
-<div class="actions">
-<a class="bouton" href="#projets">Projekte ansehen</a>
-<a class="bouton clair" href="#films">Filme ansehen</a>
 </div>
 </div>
-</div>
-<figure class="hero-visuel conteneur">
-<a href="../en/sabotage/"><img alt="Sabotage: Eine Frau liest ein Propagandaplakat in einer sonnigen Straße des besetzten Paris" fetchpriority="high" height="1067" src="../img/sabotage-rue.jpg" width="1600"/></a>
-<figcaption><span>Sabotage</span><span>Unreal Engine 5 · Umgebung, Licht, Figur</span></figcaption>
-</figure>
+<nav aria-label="Rubriken" class="rubriques conteneur">
+<a class="rubrique" data-filtre="jeu" href="#jeux"><img alt="" height="800" src="../img/sabotage-proto.jpg" width="800"/><span class="rub-texte"><span class="rub-titre">Spiele</span><span class="rub-desc">Im Browser spielbar</span></span><span class="rub-nb" data-compte="jeu"></span></a>
+<a class="rubrique" href="#films"><img alt="" height="360" src="https://i.ytimg.com/vi/dxxrtKJYgIA/hqdefault.jpg" width="480"/><span class="rub-texte"><span class="rub-titre">Filme</span><span class="rub-desc">Dokumentarfilm und Architektur</span></span><span class="rub-nb" data-compte="films"></span></a>
+<a class="rubrique" href="#unreal"><img alt="" height="360" src="https://i.ytimg.com/vi/YjHkbz25NEc/hqdefault.jpg" width="480"/><span class="rub-texte"><span class="rub-titre">Unreal Engine</span><span class="rub-desc">Cinematics und 3D-Umgebungen</span></span><span class="rub-nb" data-compte="unreal"></span></a>
+<a class="rubrique" data-filtre="outil" href="#jeux"><img alt="" height="800" src="../img/coup-de-pouce.jpg" width="800"/><span class="rub-texte"><span class="rub-titre">Web-Tools</span><span class="rub-desc">Nützlich im Alltag</span></span><span class="rub-nb" data-compte="outil"></span></a>
+</nav>
 </section>
 <section aria-labelledby="refs" class="references">
 <div class="conteneur"><div class="refs-ligne">
@@ -119,6 +117,87 @@
 <p class="jouable-ligne"><span aria-hidden="true">▶</span> Im Browser spielbar, auf Computer und Smartphone</p>
 </div>
 </article>
+</div>
+</section>
+<section aria-labelledby="titre-tous" class="tous" id="jeux">
+<div class="conteneur">
+<div class="entete-section">
+<h2 class="titre-section" id="titre-tous">Alle Projekte</h2>
+<div aria-label="Projekte filtern" class="filtres" role="group">
+<button aria-pressed="true" data-filtre="tout" type="button">Alle</button>
+<button aria-pressed="false" data-filtre="jeu" type="button">Spiele</button>
+<button aria-pressed="false" data-filtre="3d" type="button">Echtzeit-3D</button>
+<button aria-pressed="false" data-filtre="outil" type="button">Web-Tools</button>
+</div>
+</div>
+<ul class="grille">
+<li data-cat="jeu"><a class="carte" href="https://hadrienbasch.com/strates/">
+<span class="carte-img"><img alt="Startbildschirm von Strates: wo und wann, und ein Erdschnitt mit Museumsobjekten" height="800" loading="lazy" src="../img/strates.jpg" style="object-position: left top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
+<span class="carte-meta"><span>Tägliches Spiel · Multiplayer</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Strates</span>
+<span class="carte-desc">Fünf Museumsobjekte kommen aus der Erde: Wo und wann wurden sie hergestellt?</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/la_juste_part/pendant-ce-temps/">
+<span class="carte-img"><img alt="Pendant ce temps: das Spiel als Kassenbon, der Strand des Milliardärs und die Fabrik des Mindestlöhners" height="732" loading="lazy" src="../img/pendant-ce-temps.jpg" style="object-position: left top" width="799"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
+<span class="carte-meta"><span>Engagiertes Spiel · La Juste Part</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Pendant ce temps <span class="doux">(Währenddessen)</span></span>
+<span class="carte-desc">24 Stunden in 40 Sekunden: Der reichste Mensch Frankreichs wird im Schlaf reicher, du bekommst Mindestlohn.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/la_juste_part/depenser/">
+<span class="carte-img"><img alt="Ein riesiger Geldstapel, dutzende Hubschrauber und ein Meer voller Jachten" height="800" loading="lazy" src="../img/qui-arrivera-a-depenser.jpg" style="object-position: center top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
+<span class="carte-meta"><span>Challenge · three.js · La Juste Part</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Qui arrivera à dépenser ? <span class="doux">(Wer schafft es, das auszugeben?)</span></span>
+<span class="carte-desc">Du spielst einen Milliardär und versuchst, das Jahr ärmer zu beenden, als du es begonnen hast.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/sabotage-proto/">
+<span class="carte-img"><img alt="Eine Straße in Montmartre im August 1941 im Prototyp von Sabotage: Kopfsteinpflaster, Platane, Litfaßsäule" height="800" loading="lazy" src="../img/sabotage-proto.jpg" width="800"/><span class="badge">In Arbeit</span><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
+<span class="carte-meta"><span>Prototyp · three.js</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Sabotage, spielbarer Prototyp</span>
+<span class="carte-desc">Die Vertical Slice (1939, 1941, 1942), im Browser getestet, um Mechaniken und Rhythmus vor Unreal abzustimmen.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/petite-ville/">
+<span class="carte-img"><img alt="Der Platz von Chatterville am Mittag, in 3D" height="1350" loading="lazy" src="../img/chatterville-midi.jpg" style="object-position: center 55%" width="1080"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
+<span class="carte-meta"><span>Spiel · three.js, Supabase</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Chatterville</span>
+<span class="carte-desc">Englisch lernen, indem man mit den Bewohnern einer kleinen 3D-Stadt spricht.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/maquis/">
+<span class="carte-img"><img alt="Eine Hütte des Maquis nachts im Schnee des Vercors, ein erleuchtetes Fenster, davor Fässer und Kisten" height="800" loading="lazy" src="../img/maquis.jpg?v=2" width="800"/><span class="badge">In Arbeit</span><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
+<span class="carte-meta"><span>Spiel · three.js, Blender, IGN-LiDAR</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Maquis</span>
+<span class="carte-desc">Vercors, November 1943, im Schnee. Allein oder mit bis zu acht Spielern markiert man nachts die Wiese und birgt gemeinsam die abgeworfenen Container (Stämme zu zweit, Pakete von Hand zu Hand, eine einzige Lampe, einer lauscht auf die Motoren), dann wird gefällt, gebaut und die Straße vermint. Im echten Gelände von Darbounouse, mit den echten BBC-Botschaften.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/crue/">
+<span class="carte-img"><img alt="Ein Floß aus Paletten, blauen Fässern, einer roten Tür und einem Kühlschrank, jedes Teil mit einer Schlammlinie" height="800" loading="lazy" src="../img/crue.jpg" width="800"/><span class="badge">In Arbeit</span><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
+<span class="carte-meta"><span>Spiel · three.js, Rapier, Blender</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Crue <span class="doux">(Hochwasser)</span></span>
+<span class="carte-desc">Nach dem Hochwasser ein Floß aus dem bauen, was das Wasser mitgerissen hat, dann den Fluss hinunterfahren und die Menschen am Ufer aufnehmen.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/tes-ou/">
+<span class="carte-img"><img alt="Ein Kontrolleur in Uniform mit einem Grammophontrichter als Kopf beugt sich zu einem Kind vor einer großen Jahrmarktsmaschine" height="800" loading="lazy" src="../img/tes-ou.jpg" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
+<span class="carte-meta"><span>Multiplayer-Spiel · three.js, Blender</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">T'es où ? <span class="doux">(Wo bist du?)</span></span>
+<span class="carte-desc">Im Nebel verloren, finden sich Freunde nach Gehör und reparieren eine Maschine, ohne dass der Kontrolleur sie hört. 1 bis 6 Spieler, mit Kopfhörern.</span>
+</a></li>
+<li data-cat="3d"><a class="carte" href="https://hadrienbasch.com/rangement-express/">
+<span class="carte-img"><img alt="Ein Feuerwehrfahrzeug in 3D nachgebaut" height="800" loading="lazy" src="../img/rangement-express.jpg" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
+<span class="carte-meta"><span>Simulator · three.js</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Rangement Express</span>
+<span class="carte-desc">Ein Beladesimulator für Rettungsfahrzeuge, um zu lernen, wo jedes Gerät verstaut ist.</span>
+</a></li>
+<li data-cat="outil"><a class="carte" href="https://hadrienbasch.com/coupdepouce/">
+<span class="carte-img"><img alt="Die Startseite von Coup de pouce" height="562" loading="lazy" src="../img/coup-de-pouce.jpg" style="object-position: left top" width="900"/><span class="jouable"><span aria-hidden="true">↗</span> Im Browser nutzbar</span></span>
+<span class="carte-meta"><span>Kostenloses Tool · Design und Code</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Coup de pouce <span class="doux">(Eine helfende Hand)</span></span>
+<span class="carte-desc">Einen Behördenbrief verstehen, Betrug erkennen, einen Brief schreiben. Alles bleibt auf dem Telefon.</span>
+</a></li>
+<li data-cat="outil"><a class="carte" href="https://hadrienbasch.com/ma-commune/saint-laurent-en-royans/">
+<span class="carte-img"><img alt="Ma commune en clair: Gemeinderatsbeschlüsse zusammengefasst" height="800" loading="lazy" src="../img/ma-commune.jpg" style="object-position: left top" width="800"/><span class="jouable"><span aria-hidden="true">↗</span> Im Browser nutzbar</span></span>
+<span class="carte-meta"><span>Bürger-Tool · Design und Code</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Ma commune en clair <span class="doux">(Meine Gemeinde, verständlich)</span></span>
+<span class="carte-desc">Gemeinderatsprotokolle in einfacher Sprache, jeder Beschluss mit seiner Quelle verknüpft.</span>
+</a></li>
+</ul>
 </div>
 </section>
 <section aria-labelledby="titre-films" class="films" id="films">
@@ -185,99 +264,6 @@
 <span class="carte-meta"><span>2015 · Le Teil, Ardèche</span><span aria-hidden="true" class="fleche">↗</span></span>
 <span class="carte-titre">Place Garibaldi</span>
 <span class="carte-desc">Eine Baulücke im Viertel Kléber wird zum Platz, in Planungswerkstätten mit Anwohnern, Rathaus und Bauamt. Mit Karolina Blaszyk.</span>
-</a></li>
-</ul>
-</div>
-</section>
-<section aria-labelledby="titre-tous" class="tous">
-<div class="conteneur">
-<div class="entete-section">
-<h2 class="titre-section" id="titre-tous">Alle Projekte</h2>
-<div aria-label="Projekte filtern" class="filtres" role="group">
-<button aria-pressed="true" data-filtre="tout" type="button">Alle</button>
-<button aria-pressed="false" data-filtre="jeu" type="button">Spiele</button>
-<button aria-pressed="false" data-filtre="3d" type="button">Echtzeit-3D</button>
-<button aria-pressed="false" data-filtre="outil" type="button">Web-Tools</button>
-</div>
-</div>
-<ul class="grille">
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/sabotage-proto/">
-<span class="carte-img"><img alt="Eine Straße in Montmartre im August 1941 im Prototyp von Sabotage: Kopfsteinpflaster, Platane, Litfaßsäule" height="800" loading="lazy" src="../img/sabotage-proto.jpg" width="800"/><span class="badge">In Arbeit</span><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Prototyp · three.js</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Sabotage, spielbarer Prototyp</span>
-<span class="carte-desc">Die Vertical Slice (1939, 1941, 1942), im Browser getestet, um Mechaniken und Rhythmus vor Unreal abzustimmen.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/petite-ville/">
-<span class="carte-img"><img alt="Der Platz von Chatterville am Mittag, in 3D" height="1350" loading="lazy" src="../img/chatterville-midi.jpg" style="object-position: center 55%" width="1080"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Spiel · three.js, Supabase</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Chatterville</span>
-<span class="carte-desc">Englisch lernen, indem man mit den Bewohnern einer kleinen 3D-Stadt spricht.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/maquis/">
-<span class="carte-img"><img alt="Eine Hütte des Maquis unter verschneiten Tannen im Vercors bei Nacht, davor raucht ein Lagerfeuer" height="800" loading="lazy" src="../img/maquis.jpg" width="800"/><span class="badge">In Arbeit</span><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Spiel · three.js, Blender, IGN-LiDAR</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Maquis</span>
-<span class="carte-desc">Vercors, November 1943, im Schnee. Allein oder mit bis zu acht Spielern markiert man nachts die Wiese und birgt gemeinsam die abgeworfenen Container (Stämme zu zweit, Pakete von Hand zu Hand, eine einzige Lampe, einer lauscht auf die Motoren), dann wird gefällt, gebaut und die Straße vermint. Im echten Gelände von Darbounouse, mit den echten BBC-Botschaften.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/crue/">
-<span class="carte-img"><img alt="Ein Floß aus Paletten, blauen Fässern, einer roten Tür und einem Kühlschrank, jedes Teil mit einer Schlammlinie" height="800" loading="lazy" src="../img/crue.jpg" width="800"/><span class="badge">In Arbeit</span><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Spiel · three.js, Rapier, Blender</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Crue <span class="doux">(Hochwasser)</span></span>
-<span class="carte-desc">Nach dem Hochwasser ein Floß aus dem bauen, was das Wasser mitgerissen hat, dann den Fluss hinunterfahren und die Menschen am Ufer aufnehmen.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/tes-ou/">
-<span class="carte-img"><img alt="Ein Kontrolleur in Uniform mit einem Grammophontrichter als Kopf beugt sich zu einem Kind vor einer großen Jahrmarktsmaschine" height="800" loading="lazy" src="../img/tes-ou.jpg" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Multiplayer-Spiel · three.js, Blender</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">T'es où ? <span class="doux">(Wo bist du?)</span></span>
-<span class="carte-desc">Im Nebel verloren, finden sich Freunde nach Gehör und reparieren eine Maschine, ohne dass der Kontrolleur sie hört. 1 bis 6 Spieler, mit Kopfhörern.</span>
-</a></li>
-<li data-cat="jeu outil"><a class="carte" href="https://hadrienbasch.com/mediator/">
-<span class="carte-img"><img alt="Startbildschirm von Médiator: bunte Effektpedale für Ranglistenmodus, Tagesaufgabe und Training" height="800" loading="lazy" src="../img/mediator.jpg" width="800"/><span class="badge">In Arbeit</span><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Gitarre · hört übers Mikrofon zu</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Médiator</span>
-<span class="carte-desc">Neue Riffs auf einer echten Gitarre spielen: Das Mikrofon hört zu, vergibt bis zu 100 Punkte und ein Level.</span>
-</a></li>
-<li data-cat="jeu"><a class="carte" href="https://hadrienbasch.com/strates/">
-<span class="carte-img"><img alt="Startbildschirm von Strates: wo und wann, und ein Erdschnitt mit Museumsobjekten" height="800" loading="lazy" src="../img/strates.jpg" style="object-position: left top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Tägliches Spiel · Multiplayer</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Strates</span>
-<span class="carte-desc">Fünf Museumsobjekte kommen aus der Erde: Wo und wann wurden sie hergestellt?</span>
-</a></li>
-<li data-cat="3d"><a class="carte" href="https://hadrienbasch.com/rangement-express/">
-<span class="carte-img"><img alt="Ein Feuerwehrfahrzeug in 3D nachgebaut" height="800" loading="lazy" src="../img/rangement-express.jpg" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Simulator · three.js</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Rangement Express</span>
-<span class="carte-desc">Ein Beladesimulator für Rettungsfahrzeuge, um zu lernen, wo jedes Gerät verstaut ist.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/la_juste_part/pendant-ce-temps/">
-<span class="carte-img"><img alt="Pendant ce temps: das Spiel als Kassenbon, der Strand des Milliardärs und die Fabrik des Mindestlöhners" height="732" loading="lazy" src="../img/pendant-ce-temps.jpg" style="object-position: left top" width="799"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Engagiertes Spiel · La Juste Part</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Pendant ce temps <span class="doux">(Währenddessen)</span></span>
-<span class="carte-desc">24 Stunden in 40 Sekunden: Der reichste Mensch Frankreichs wird im Schlaf reicher, du bekommst Mindestlohn.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/la_juste_part/depenser/">
-<span class="carte-img"><img alt="Ein riesiger Geldstapel, dutzende Hubschrauber und ein Meer voller Jachten" height="800" loading="lazy" src="../img/qui-arrivera-a-depenser.jpg" style="object-position: center top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Challenge · three.js · La Juste Part</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Qui arrivera à dépenser ? <span class="doux">(Wer schafft es, das auszugeben?)</span></span>
-<span class="carte-desc">Du spielst einen Milliardär und versuchst, das Jahr ärmer zu beenden, als du es begonnen hast.</span>
-</a></li>
-<li data-cat="outil"><a class="carte" href="https://hadrienbasch.com/coupdepouce/">
-<span class="carte-img"><img alt="Die Startseite von Coup de pouce" height="562" loading="lazy" src="../img/coup-de-pouce.jpg" style="object-position: left top" width="900"/><span class="jouable"><span aria-hidden="true">↗</span> Im Browser nutzbar</span></span>
-<span class="carte-meta"><span>Kostenloses Tool · Design und Code</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Coup de pouce <span class="doux">(Eine helfende Hand)</span></span>
-<span class="carte-desc">Einen Behördenbrief verstehen, Betrug erkennen, einen Brief schreiben. Alles bleibt auf dem Telefon.</span>
-</a></li>
-<li data-cat="outil"><a class="carte" href="https://hadrienbasch.com/ma-commune/saint-laurent-en-royans/">
-<span class="carte-img"><img alt="Ma commune en clair: Gemeinderatsbeschlüsse zusammengefasst" height="800" loading="lazy" src="../img/ma-commune.jpg" style="object-position: left top" width="800"/><span class="jouable"><span aria-hidden="true">↗</span> Im Browser nutzbar</span></span>
-<span class="carte-meta"><span>Bürger-Tool · Design und Code</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Ma commune en clair <span class="doux">(Meine Gemeinde, verständlich)</span></span>
-<span class="carte-desc">Gemeinderatsprotokolle in einfacher Sprache, jeder Beschluss mit seiner Quelle verknüpft.</span>
-</a></li>
-<li data-cat="jeu"><a class="carte" href="https://hadrienbasch.com/devine-la-recette/">
-<span class="carte-img"><img alt="Eine Bistrotafel, auf der die Zutaten eines Rezepts nacheinander erscheinen" height="800" loading="lazy" src="../img/devine-la-recette.jpg" style="object-position: center top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Browserspiel</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Devine la recette <span class="doux">(Errate das Rezept)</span></span>
-<span class="carte-desc">Das Gericht anhand seiner Zutaten erraten, in fünf Levels.</span>
 </a></li>
 </ul>
 </div>
@@ -451,14 +437,18 @@
 </div>
 </footer>
 <script>
-// project grid filters
+// project grid filters et rubriques
 (function(){
-  const boutons = document.querySelectorAll('.filtres button'), cartes = document.querySelectorAll('.grille li');
-  boutons.forEach(b => b.addEventListener('click', () => {
-    const f = b.dataset.filtre;
-    boutons.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  const boutons = document.querySelectorAll('.filtres button'), cartes = document.querySelectorAll('.tous .grille > li');
+  const filtrer = f => {
+    boutons.forEach(x => x.setAttribute('aria-pressed', x.dataset.filtre === f ? 'true' : 'false'));
     cartes.forEach(c => { c.hidden = f !== 'tout' && !c.dataset.cat.split(' ').includes(f); });
-  }));
+  };
+  boutons.forEach(b => b.addEventListener('click', () => filtrer(b.dataset.filtre)));
+  const compte = { jeu: [...cartes].filter(c => c.dataset.cat.split(' ').includes('jeu')).length, outil: [...cartes].filter(c => c.dataset.cat.split(' ').includes('outil')).length,
+    films: document.querySelectorAll('.films-grille > li').length, unreal: document.querySelectorAll('#unreal .grille-4 > li').length };
+  document.querySelectorAll('[data-compte]').forEach(e => { e.textContent = compte[e.dataset.compte] || ''; });
+  document.querySelectorAll('.rubrique[data-filtre]').forEach(r => r.addEventListener('click', () => filtrer(r.dataset.filtre)));
 })();
 </script>
 <script defer="" src="../jeux.js?v=5"></script>

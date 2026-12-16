@@ -199,4 +199,8 @@ D = {
 "The Wild Brain Project, a 3D brain": "The Wild Brain Project, mózg w 3D",
 "Ranhvalur, platform game": "Ranhvalur, gra platformowa",
 "MPL Presqu'îles, game": "MPL Presqu'îles, gra",
+'Sections': 'Działy',
+'Cinematics and 3D environments': 'Filmy i otoczenia 3D',
+'Useful in everyday life': 'Przydatne na co dzień',
+"A Resistance fighters' hut at night in the Vercors snow, a lit window, barrels and crates in front": 'Szałas partyzantów nocą w śniegu Vercors, oświetlone okno, przed nim beczki i skrzynie',
 }

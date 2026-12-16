@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="../style.css?v=24" rel="stylesheet"/>
+<link href="../style.css?v=25" rel="stylesheet"/>
 <link rel="alternate" hreflang="fr" href="https://hadrienbasch.com/">
 <link rel="alternate" hreflang="en" href="https://hadrienbasch.com/en/">
 <link rel="alternate" hreflang="de" href="https://hadrienbasch.com/de/">
@@ -50,16 +50,14 @@
 <li><b>Epic Authorized</b> Unreal Instructor</li>
 <li><b>Gobelins</b> Oyun tasarımı yüksek lisansı</li>
 </ul>
-<div class="actions">
-<a class="bouton" href="#projets">Projeleri gör</a>
-<a class="bouton clair" href="#films">Filmleri gör</a>
 </div>
 </div>
-</div>
-<figure class="hero-visuel conteneur">
-<a href="../en/sabotage/"><img alt="Sabotage: işgal altındaki Paris'in güneşli bir sokağında propaganda afişi okuyan bir kadın" fetchpriority="high" height="1067" src="../img/sabotage-rue.jpg" width="1600"/></a>
-<figcaption><span>Sabotage</span><span>Unreal Engine 5 · ortam, ışık, karakter</span></figcaption>
-</figure>
+<nav aria-label="Bölümler" class="rubriques conteneur">
+<a class="rubrique" data-filtre="jeu" href="#jeux"><img alt="" height="800" src="../img/sabotage-proto.jpg" width="800"/><span class="rub-texte"><span class="rub-titre">Oyunlar</span><span class="rub-desc">Tarayıcıda oynanabilir</span></span><span class="rub-nb" data-compte="jeu"></span></a>
+<a class="rubrique" href="#films"><img alt="" height="360" src="https://i.ytimg.com/vi/dxxrtKJYgIA/hqdefault.jpg" width="480"/><span class="rub-texte"><span class="rub-titre">Filmler</span><span class="rub-desc">Belgesel ve mimari</span></span><span class="rub-nb" data-compte="films"></span></a>
+<a class="rubrique" href="#unreal"><img alt="" height="360" src="https://i.ytimg.com/vi/YjHkbz25NEc/hqdefault.jpg" width="480"/><span class="rub-texte"><span class="rub-titre">Unreal Engine</span><span class="rub-desc">Sinematikler ve 3D ortamlar</span></span><span class="rub-nb" data-compte="unreal"></span></a>
+<a class="rubrique" data-filtre="outil" href="#jeux"><img alt="" height="800" src="../img/coup-de-pouce.jpg" width="800"/><span class="rub-texte"><span class="rub-titre">Web araçları</span><span class="rub-desc">Gündelik hayatta işe yarar</span></span><span class="rub-nb" data-compte="outil"></span></a>
+</nav>
 </section>
 <section aria-labelledby="refs" class="references">
 <div class="conteneur"><div class="refs-ligne">
@@ -119,6 +117,87 @@
 <p class="jouable-ligne"><span aria-hidden="true">▶</span> Tarayıcıda, bilgisayarda ve telefonda oynanabilir</p>
 </div>
 </article>
+</div>
+</section>
+<section aria-labelledby="titre-tous" class="tous" id="jeux">
+<div class="conteneur">
+<div class="entete-section">
+<h2 class="titre-section" id="titre-tous">Tüm projeler</h2>
+<div aria-label="Projeleri filtrele" class="filtres" role="group">
+<button aria-pressed="true" data-filtre="tout" type="button">Tümü</button>
+<button aria-pressed="false" data-filtre="jeu" type="button">Oyunlar</button>
+<button aria-pressed="false" data-filtre="3d" type="button">Gerçek zamanlı 3D</button>
+<button aria-pressed="false" data-filtre="outil" type="button">Web araçları</button>
+</div>
+</div>
+<ul class="grille">
+<li data-cat="jeu"><a class="carte" href="https://hadrienbasch.com/strates/">
+<span class="carte-img"><img alt="Strates ana ekranı: nerede ve ne zaman, ve müze eserleriyle bir toprak kesiti" height="800" loading="lazy" src="../img/strates.jpg" style="object-position: left top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
+<span class="carte-meta"><span>Günlük oyun · çok oyunculu</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Strates</span>
+<span class="carte-desc">Topraktan beş müze eseri çıkıyor: nerede ve ne zaman yapıldıklarını tahmin edin.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/la_juste_part/pendant-ce-temps/">
+<span class="carte-img"><img alt="Pendant ce temps: kasa fişi şeklinde oyun, milyarderin plajı ve asgari ücretlinin fabrikası" height="732" loading="lazy" src="../img/pendant-ce-temps.jpg" style="object-position: left top" width="799"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
+<span class="carte-meta"><span>Aktivist oyun · La Juste Part</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Pendant ce temps <span class="doux">(Bu arada)</span></span>
+<span class="carte-desc">40 saniyede 24 saat: Fransa'nın en zengini uyurken zenginleşiyor, sen asgari ücret alıyorsun.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/la_juste_part/depenser/">
+<span class="carte-img"><img alt="Dev bir para yığını, düzinelerce helikopter ve yatlarla kaplı bir deniz" height="800" loading="lazy" src="../img/qui-arrivera-a-depenser.jpg" style="object-position: center top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
+<span class="carte-meta"><span>Meydan okuma · three.js · La Juste Part</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Qui arrivera à dépenser ? <span class="doux">(Kim harcayabilecek?)</span></span>
+<span class="carte-desc">Bir milyarderi oynuyor ve yılı başladığından daha fakir bitirmeye çalışıyorsun.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/sabotage-proto/">
+<span class="carte-img"><img alt="Sabotage prototipinde Ağustos 1941'de bir Montmartre sokağı: arnavut kaldırımı, çınar, ilan sütunu" height="800" loading="lazy" src="../img/sabotage-proto.jpg" width="800"/><span class="badge">Devam ediyor</span><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
+<span class="carte-meta"><span>Prototip · three.js</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Sabotage, oynanabilir prototip</span>
+<span class="carte-desc">Vertical slice (1939, 1941, 1942), Unreal öncesinde mekanikleri ve ritmi ayarlamak için tarayıcıda test edildi.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/petite-ville/">
+<span class="carte-img"><img alt="Öğle vakti Chatterville meydanı, 3D" height="1350" loading="lazy" src="../img/chatterville-midi.jpg" style="object-position: center 55%" width="1080"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
+<span class="carte-meta"><span>Oyun · three.js, Supabase</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Chatterville</span>
+<span class="carte-desc">Küçük bir 3D kasabanın sakinleriyle konuşarak İngilizce öğrenmek.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/maquis/">
+<span class="carte-img"><img alt="Gece Vercors karında bir direnişçi kulübesi, ışıklı bir pencere, önünde variller ve sandıklar" height="800" loading="lazy" src="../img/maquis.jpg?v=2" width="800"/><span class="badge">Devam ediyor</span><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
+<span class="carte-meta"><span>Oyun · three.js, Blender, IGN LiDAR</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Maquis</span>
+<span class="carte-desc">Vercors, Kasım 1943, kar altında. Tek başına ya da sekiz oyuncuya kadar, gece çayırı işaretler, uçakların bıraktığı konteynerleri birlikte toplarsınız (kütükler iki kişiyle, paketler elden ele, tek bir lamba, motorları dinleyen tek bir kişi), sonra ağaç keser, inşa eder ve yola tuzak kurarsınız. Darbounouse'un gerçek arazisinde, BBC'nin gerçek mesajlarıyla.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/crue/">
+<span class="carte-img"><img alt="Paletler, mavi variller, kırmızı bir kapı ve bir buzdolabından yapılmış, her parçasında çamur izi olan bir sal" height="800" loading="lazy" src="../img/crue.jpg" width="800"/><span class="badge">Devam ediyor</span><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
+<span class="carte-meta"><span>Oyun · three.js, Rapier, Blender</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Crue <span class="doux">(Sel)</span></span>
+<span class="carte-desc">Selden sonra suyun sürüklediklerinden bir sal yapın, sonra nehirden aşağı inip kıyılarda bekleyenleri alın.</span>
+</a></li>
+<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/tes-ou/">
+<span class="carte-img"><img alt="Başı gramofon borusu olan üniformalı bir kontrolör, büyük bir lunapark makinesinin önünde bir çocuğa eğiliyor" height="800" loading="lazy" src="../img/tes-ou.jpg" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
+<span class="carte-meta"><span>Çok oyunculu oyun · three.js, Blender</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">T'es où ? <span class="doux">(Neredesin?)</span></span>
+<span class="carte-desc">Siste kaybolan arkadaşlar birbirlerini sesle bulur ve Kontrolör'e duyurmadan bir makineyi tamir eder. 1-6 oyuncu, kulaklıkla.</span>
+</a></li>
+<li data-cat="3d"><a class="carte" href="https://hadrienbasch.com/rangement-express/">
+<span class="carte-img"><img alt="3D olarak yeniden yapılmış bir itfaiye aracı" height="800" loading="lazy" src="../img/rangement-express.jpg" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
+<span class="carte-meta"><span>Simülatör · three.js</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Rangement Express</span>
+<span class="carte-desc">Acil durum araçları için bir yükleme simülatörü; her ekipmanın nerede durduğunu öğrenmek için.</span>
+</a></li>
+<li data-cat="outil"><a class="carte" href="https://hadrienbasch.com/coupdepouce/">
+<span class="carte-img"><img alt="Coup de pouce ana sayfası" height="562" loading="lazy" src="../img/coup-de-pouce.jpg" style="object-position: left top" width="900"/><span class="jouable"><span aria-hidden="true">↗</span> Tarayıcıda çalışır</span></span>
+<span class="carte-meta"><span>Ücretsiz araç · tasarım ve kod</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Coup de pouce <span class="doux">(Bir yardım eli)</span></span>
+<span class="carte-desc">Resmî bir yazıyı anlamak, dolandırıcılığı fark etmek, mektup yazmak. Her şey telefonda kalır.</span>
+</a></li>
+<li data-cat="outil"><a class="carte" href="https://hadrienbasch.com/ma-commune/saint-laurent-en-royans/">
+<span class="carte-img"><img alt="Ma commune en clair: belediye meclisi kararlarının özeti" height="800" loading="lazy" src="../img/ma-commune.jpg" style="object-position: left top" width="800"/><span class="jouable"><span aria-hidden="true">↗</span> Tarayıcıda çalışır</span></span>
+<span class="carte-meta"><span>Yurttaşlık aracı · tasarım ve kod</span><span aria-hidden="true" class="fleche">↗</span></span>
+<span class="carte-titre">Ma commune en clair <span class="doux">(Belediyem, sade dille)</span></span>
+<span class="carte-desc">Belediye meclisi tutanakları sade bir dille yeniden yazıldı, her karar kaynağına bağlı.</span>
+</a></li>
+</ul>
 </div>
 </section>
 <section aria-labelledby="titre-films" class="films" id="films">
@@ -185,99 +264,6 @@
 <span class="carte-meta"><span>2015 · Le Teil, Ardèche</span><span aria-hidden="true" class="fleche">↗</span></span>
 <span class="carte-titre">Place Garibaldi</span>
 <span class="carte-desc">Kléber mahallesinin ortasındaki boş bir arsa, sakinler, belediye ve teknik servisler arasındaki planlama atölyeleriyle bir meydana dönüşür. Karolina Blaszyk ile.</span>
-</a></li>
-</ul>
-</div>
-</section>
-<section aria-labelledby="titre-tous" class="tous">
-<div class="conteneur">
-<div class="entete-section">
-<h2 class="titre-section" id="titre-tous">Tüm projeler</h2>
-<div aria-label="Projeleri filtrele" class="filtres" role="group">
-<button aria-pressed="true" data-filtre="tout" type="button">Tümü</button>
-<button aria-pressed="false" data-filtre="jeu" type="button">Oyunlar</button>
-<button aria-pressed="false" data-filtre="3d" type="button">Gerçek zamanlı 3D</button>
-<button aria-pressed="false" data-filtre="outil" type="button">Web araçları</button>
-</div>
-</div>
-<ul class="grille">
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/sabotage-proto/">
-<span class="carte-img"><img alt="Sabotage prototipinde Ağustos 1941'de bir Montmartre sokağı: arnavut kaldırımı, çınar, ilan sütunu" height="800" loading="lazy" src="../img/sabotage-proto.jpg" width="800"/><span class="badge">Devam ediyor</span><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Prototip · three.js</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Sabotage, oynanabilir prototip</span>
-<span class="carte-desc">Vertical slice (1939, 1941, 1942), Unreal öncesinde mekanikleri ve ritmi ayarlamak için tarayıcıda test edildi.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/petite-ville/">
-<span class="carte-img"><img alt="Öğle vakti Chatterville meydanı, 3D" height="1350" loading="lazy" src="../img/chatterville-midi.jpg" style="object-position: center 55%" width="1080"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Oyun · three.js, Supabase</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Chatterville</span>
-<span class="carte-desc">Küçük bir 3D kasabanın sakinleriyle konuşarak İngilizce öğrenmek.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/maquis/">
-<span class="carte-img"><img alt="Gece Vercors'ta karlı köknarların altında bir direnişçi kulübesi, önünde tüten bir kamp ateşi" height="800" loading="lazy" src="../img/maquis.jpg" width="800"/><span class="badge">Devam ediyor</span><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Oyun · three.js, Blender, IGN LiDAR</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Maquis</span>
-<span class="carte-desc">Vercors, Kasım 1943, kar altında. Tek başına ya da sekiz oyuncuya kadar, gece çayırı işaretler, uçakların bıraktığı konteynerleri birlikte toplarsınız (kütükler iki kişiyle, paketler elden ele, tek bir lamba, motorları dinleyen tek bir kişi), sonra ağaç keser, inşa eder ve yola tuzak kurarsınız. Darbounouse'un gerçek arazisinde, BBC'nin gerçek mesajlarıyla.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/crue/">
-<span class="carte-img"><img alt="Paletler, mavi variller, kırmızı bir kapı ve bir buzdolabından yapılmış, her parçasında çamur izi olan bir sal" height="800" loading="lazy" src="../img/crue.jpg" width="800"/><span class="badge">Devam ediyor</span><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Oyun · three.js, Rapier, Blender</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Crue <span class="doux">(Sel)</span></span>
-<span class="carte-desc">Selden sonra suyun sürüklediklerinden bir sal yapın, sonra nehirden aşağı inip kıyılarda bekleyenleri alın.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/tes-ou/">
-<span class="carte-img"><img alt="Başı gramofon borusu olan üniformalı bir kontrolör, büyük bir lunapark makinesinin önünde bir çocuğa eğiliyor" height="800" loading="lazy" src="../img/tes-ou.jpg" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Çok oyunculu oyun · three.js, Blender</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">T'es où ? <span class="doux">(Neredesin?)</span></span>
-<span class="carte-desc">Siste kaybolan arkadaşlar birbirlerini sesle bulur ve Kontrolör'e duyurmadan bir makineyi tamir eder. 1-6 oyuncu, kulaklıkla.</span>
-</a></li>
-<li data-cat="jeu outil"><a class="carte" href="https://hadrienbasch.com/mediator/">
-<span class="carte-img"><img alt="Médiator ana ekranı: dereceli mod, günün meydan okuması ve antrenman için renkli efekt pedalları" height="800" loading="lazy" src="../img/mediator.jpg" width="800"/><span class="badge">Devam ediyor</span><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Gitar · mikrofondan dinler</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Médiator</span>
-<span class="carte-desc">Gerçek bir gitarda yeni riff'ler çalın: mikrofon dinler, 100 üzerinden puan verir ve seviyenizi belirler.</span>
-</a></li>
-<li data-cat="jeu"><a class="carte" href="https://hadrienbasch.com/strates/">
-<span class="carte-img"><img alt="Strates ana ekranı: nerede ve ne zaman, ve müze eserleriyle bir toprak kesiti" height="800" loading="lazy" src="../img/strates.jpg" style="object-position: left top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Günlük oyun · çok oyunculu</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Strates</span>
-<span class="carte-desc">Topraktan beş müze eseri çıkıyor: nerede ve ne zaman yapıldıklarını tahmin edin.</span>
-</a></li>
-<li data-cat="3d"><a class="carte" href="https://hadrienbasch.com/rangement-express/">
-<span class="carte-img"><img alt="3D olarak yeniden yapılmış bir itfaiye aracı" height="800" loading="lazy" src="../img/rangement-express.jpg" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Simülatör · three.js</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Rangement Express</span>
-<span class="carte-desc">Acil durum araçları için bir yükleme simülatörü; her ekipmanın nerede durduğunu öğrenmek için.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/la_juste_part/pendant-ce-temps/">
-<span class="carte-img"><img alt="Pendant ce temps: kasa fişi şeklinde oyun, milyarderin plajı ve asgari ücretlinin fabrikası" height="732" loading="lazy" src="../img/pendant-ce-temps.jpg" style="object-position: left top" width="799"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Aktivist oyun · La Juste Part</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Pendant ce temps <span class="doux">(Bu arada)</span></span>
-<span class="carte-desc">40 saniyede 24 saat: Fransa'nın en zengini uyurken zenginleşiyor, sen asgari ücret alıyorsun.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/la_juste_part/depenser/">
-<span class="carte-img"><img alt="Dev bir para yığını, düzinelerce helikopter ve yatlarla kaplı bir deniz" height="800" loading="lazy" src="../img/qui-arrivera-a-depenser.jpg" style="object-position: center top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Meydan okuma · three.js · La Juste Part</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Qui arrivera à dépenser ? <span class="doux">(Kim harcayabilecek?)</span></span>
-<span class="carte-desc">Bir milyarderi oynuyor ve yılı başladığından daha fakir bitirmeye çalışıyorsun.</span>
-</a></li>
-<li data-cat="outil"><a class="carte" href="https://hadrienbasch.com/coupdepouce/">
-<span class="carte-img"><img alt="Coup de pouce ana sayfası" height="562" loading="lazy" src="../img/coup-de-pouce.jpg" style="object-position: left top" width="900"/><span class="jouable"><span aria-hidden="true">↗</span> Tarayıcıda çalışır</span></span>
-<span class="carte-meta"><span>Ücretsiz araç · tasarım ve kod</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Coup de pouce <span class="doux">(Bir yardım eli)</span></span>
-<span class="carte-desc">Resmî bir yazıyı anlamak, dolandırıcılığı fark etmek, mektup yazmak. Her şey telefonda kalır.</span>
-</a></li>
-<li data-cat="outil"><a class="carte" href="https://hadrienbasch.com/ma-commune/saint-laurent-en-royans/">
-<span class="carte-img"><img alt="Ma commune en clair: belediye meclisi kararlarının özeti" height="800" loading="lazy" src="../img/ma-commune.jpg" style="object-position: left top" width="800"/><span class="jouable"><span aria-hidden="true">↗</span> Tarayıcıda çalışır</span></span>
-<span class="carte-meta"><span>Yurttaşlık aracı · tasarım ve kod</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Ma commune en clair <span class="doux">(Belediyem, sade dille)</span></span>
-<span class="carte-desc">Belediye meclisi tutanakları sade bir dille yeniden yazıldı, her karar kaynağına bağlı.</span>
-</a></li>
-<li data-cat="jeu"><a class="carte" href="https://hadrienbasch.com/devine-la-recette/">
-<span class="carte-img"><img alt="Bir tarifin malzemelerinin tek tek belirdiği bir bistro kara tahtası" height="800" loading="lazy" src="../img/devine-la-recette.jpg" style="object-position: center top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Tarayıcı oyunu</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Devine la recette <span class="doux">(Tarifi tahmin et)</span></span>
-<span class="carte-desc">Malzemelerinden yemeği bulun, beş seviyede.</span>
 </a></li>
 </ul>
 </div>
@@ -451,14 +437,18 @@
 </div>
 </footer>
 <script>
-// project grid filters
+// project grid filters et rubriques
 (function(){
-  const boutons = document.querySelectorAll('.filtres button'), cartes = document.querySelectorAll('.grille li');
-  boutons.forEach(b => b.addEventListener('click', () => {
-    const f = b.dataset.filtre;
-    boutons.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  const boutons = document.querySelectorAll('.filtres button'), cartes = document.querySelectorAll('.tous .grille > li');
+  const filtrer = f => {
+    boutons.forEach(x => x.setAttribute('aria-pressed', x.dataset.filtre === f ? 'true' : 'false'));
     cartes.forEach(c => { c.hidden = f !== 'tout' && !c.dataset.cat.split(' ').includes(f); });
-  }));
+  };
+  boutons.forEach(b => b.addEventListener('click', () => filtrer(b.dataset.filtre)));
+  const compte = { jeu: [...cartes].filter(c => c.dataset.cat.split(' ').includes('jeu')).length, outil: [...cartes].filter(c => c.dataset.cat.split(' ').includes('outil')).length,
+    films: document.querySelectorAll('.films-grille > li').length, unreal: document.querySelectorAll('#unreal .grille-4 > li').length };
+  document.querySelectorAll('[data-compte]').forEach(e => { e.textContent = compte[e.dataset.compte] || ''; });
+  document.querySelectorAll('.rubrique[data-filtre]').forEach(r => r.addEventListener('click', () => filtrer(r.dataset.filtre)));
 })();
 </script>
 <script defer="" src="../jeux.js?v=5"></script>
