@@ -461,3 +461,7 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .theme .lune { display: none; }
 html[data-palette]:not([data-palette="nuit"]) .theme .soleil { display: none; }
 html[data-palette]:not([data-palette="nuit"]) .theme .lune { display: block; }
+/* épisodes d'une série (Place au chantier) */
+.jours { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.jour { font-size: 13px; padding: 4px 9px; border: 1px solid var(--ligne); border-radius: 3px; color: var(--doux); text-decoration: none; }
+.jour:hover { color: var(--encre); border-color: var(--encre); }
