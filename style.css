@@ -465,3 +465,7 @@ html[data-palette]:not([data-palette="nuit"]) .theme .lune { display: block; }
 .jours { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .jour { font-size: 13px; padding: 4px 9px; border: 1px solid var(--ligne); border-radius: 3px; color: var(--doux); text-decoration: none; }
 .jour:hover { color: var(--encre); border-color: var(--encre); }
+/* bouton lecture des films : petit, sombre, dans le coin, pour laisser voir l'image */
+.lecture { left: 12px; top: auto; bottom: 12px; width: 40px; height: 40px; margin: 0; background: rgba(10,12,16,.55); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.lecture::after { left: 15px; top: 12px; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #fff; }
+.carte:hover .lecture { transform: none; background: var(--accent); border-color: var(--accent); }
