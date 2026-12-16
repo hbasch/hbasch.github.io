@@ -440,3 +440,11 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 /* tuile Outils web : capture floutée pour que le titre se lise */
 .rub-flou img { filter: blur(3px) saturate(1.2) brightness(.6); transform: scale(1.08); }
 .rub-flou:hover img { transform: scale(1.12); }
+/* rubriques sur téléphone : titre seul, plus compact */
+@media (max-width: 560px) {
+  .rubriques { gap: 10px; }
+  .rubrique { min-height: 112px; padding: 12px; align-items: flex-end; }
+  .rub-desc { display: none; }
+  .rub-titre { font-size: 21px; line-height: 1.1; }
+  .rub-nb { min-width: 28px; height: 28px; font-size: 13px; }
+}
