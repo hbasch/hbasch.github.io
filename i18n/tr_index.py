@@ -70,7 +70,7 @@ T = [
 ('alt="Image du film collectif Plus rien à lire"','alt="Still from the collective film Plus rien à lire"'),
 ('<span>2019 · Marseille, école Révolution</span>','<span>2019 · Marseille, Révolution primary school</span>'),
 ('<span class="carte-titre">Plus rien à lire</span>','<span class="carte-titre">Plus rien à lire <span class="doux">(Nothing left to read)</span></span>'),
-('<span class="carte-desc">Un monde où les livres sont interdits du jour au lendemain : adaptation libre de Fahrenheit 451, écrite, tournée, montée et mise en musique avec 25 élèves de Saint-Mauront, 3D comprise.</span>','<span class="carte-desc">A world where books are banned overnight: a free adaptation of Fahrenheit 451, written, shot, edited and scored with 25 schoolchildren from Saint-Mauront, 3D included.</span>'),
+('<span class="carte-desc">Un monde où les livres sont interdits du jour au lendemain : adaptation libre de Fahrenheit 451, écrite, tournée, montée et mise en musique avec 25 élèves de Saint-Mauront, 3D comprise. Réalisé avec Karolina Blaszyk.</span>','<span class="carte-desc">A world where books are banned overnight: a free adaptation of Fahrenheit 451, written, shot, edited and scored with 25 schoolchildren from Saint-Mauront, 3D included. Made with Karolina Blaszyk.</span>'),
 ('alt="Image du film La halle Turbine, tourné à Caen"','alt="Still from La halle Turbine, shot in Caen"'),
 ('<span class="carte-desc">Film tourné à Caen avec le Collectif Etc.</span>','<span class="carte-desc">Shot in Caen with Collectif Etc.</span>'),
 ('alt="Image du film Les tables de La Plaine, Marseille"','alt="Still from Les tables de La Plaine, Marseille"'),

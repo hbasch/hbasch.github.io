@@ -65,7 +65,7 @@ D = {
 "A charred-wood landscape observatory, a stop on the GR2013 trail above the Étang de Berre.": "Yanık ahşaptan bir manzara gözlemevi, Étang de Berre'nin üstündeki GR2013 patikasında bir mola noktası.",
 "2019 · Marseille, Révolution primary school": "2019 · Marsilya, Révolution ilkokulu",
 "(Nothing left to read)": "(Okunacak bir şey kalmadı)",
-"A world where books are banned overnight: a free adaptation of Fahrenheit 451, written, shot, edited and scored with 25 schoolchildren from Saint-Mauront, 3D included.": "Kitapların bir gecede yasaklandığı bir dünya: Fahrenheit 451'in serbest uyarlaması; Saint-Mauront'tan 25 öğrenciyle yazıldı, çekildi, kurgulandı ve müziği yapıldı, 3D dahil.",
+"A world where books are banned overnight: a free adaptation of Fahrenheit 451, written, shot, edited and scored with 25 schoolchildren from Saint-Mauront, 3D included. Made with Karolina Blaszyk.": "Kitapların bir gecede yasaklandığı bir dünya: Fahrenheit 451'in serbest uyarlaması; Saint-Mauront'tan 25 öğrenciyle yazıldı, çekildi, kurgulandı ve müziği yapıldı, 3D dahil. Karolina Blaszyk ile.",
 "2017 · Caen · 4 min": "2017 · Caen · 4 dk",
 "Shot in Caen with Collectif Etc.": "Caen'da Collectif Etc ile çekildi.",
 "2015 · Marseille · 1 min 30": "2015 · Marsilya · 1 dk 30 sn",
