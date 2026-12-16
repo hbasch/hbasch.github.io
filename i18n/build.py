@@ -6,7 +6,7 @@ from tr_sub import SAB, CHAT, CONTACT
 
 ROOT = _o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))) + '/'
 LANGS = [('fr', 'Français', ''), ('en', 'English', 'en/'), ('de', 'Deutsch', 'de/'), ('tr', 'Türkçe', 'tr/'), ('pl', 'Polski', 'pl/'), ('yi', 'ייִדיש', 'yi/')]
-VER = 'v=25'
+VER = 'v=26'
 
 def norm(s):
     return s.replace(' ', ' ').replace(' ', ' ')

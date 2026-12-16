@@ -364,7 +364,7 @@ html[lang="yi"] .sur, html[lang="yi"] .etiquette-section, html[lang="yi"] .num {
 .rubriques { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: clamp(28px, 4vw, 48px); }
 .rubrique { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; min-height: clamp(150px, 17vw, 230px); padding: 16px; border-radius: 12px; overflow: hidden; color: #fff; text-decoration: none; background: #111; isolation: isolate; }
 .rubrique img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s ease; }
-.rubrique::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,.15) 65%); }
+.rubrique::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.35) 60%, rgba(0,0,0,.1)); }
 .rubrique:hover img { transform: scale(1.06); }
 .rub-texte { display: flex; flex-direction: column; gap: 2px; }
 .rub-titre { font: 500 clamp(22px, 2.2vw, 30px)/1.1 var(--serif); }
