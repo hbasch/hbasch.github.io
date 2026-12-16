@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 <script>try{var p=new URLSearchParams(location.search).get('palette')||localStorage.getItem('palette');if(p){document.documentElement.dataset.palette=p;localStorage.setItem('palette',p)}}catch(e){}</script>
 <link rel="alternate" hreflang="fr" href="https://hadrienbasch.com/">
 <link rel="alternate" hreflang="en" href="https://hadrienbasch.com/en/">
@@ -57,10 +57,10 @@
 </div>
 </div>
 <nav class="rubriques conteneur" aria-label="Rubriques">
-<a class="rubrique" href="#jeux" data-filtre="jeu"><img src="img/maquis.jpg?v=2" alt="" width="800" height="800"><span class="rub-texte"><span class="rub-titre">Jeux</span><span class="rub-desc">Jouables dans le navigateur</span></span><span class="rub-nb" data-compte="jeu"></span></a>
+<a class="rubrique" href="#jeux" data-filtre="jeu"><img src="img/rien-de-grave.jpg" alt="" width="800" height="634" style="object-position:center 20%"><span class="rub-texte"><span class="rub-titre">Jeux</span><span class="rub-desc">Jouables dans le navigateur</span></span><span class="rub-nb" data-compte="jeu"></span></a>
 <a class="rubrique" href="#films"><img src="img/de-grands-travaux.jpg?v=2" alt="" width="831" height="467"><span class="rub-texte"><span class="rub-titre">Films</span><span class="rub-desc">Documentaire et architecture</span></span><span class="rub-nb" data-compte="films"></span></a>
 <a class="rubrique" href="#unreal"><img src="https://i.ytimg.com/vi/3x4G_eQDFvI/hqdefault.jpg" alt="" width="480" height="360"><span class="rub-texte"><span class="rub-titre">Unreal Engine</span><span class="rub-desc">Cinématiques et environnements 3D</span></span><span class="rub-nb" data-compte="unreal"></span></a>
-<a class="rubrique" href="#jeux" data-filtre="outil"><img src="img/ma-commune.jpg" alt="" width="800" height="800"><span class="rub-texte"><span class="rub-titre">Outils web</span><span class="rub-desc">Utiles au quotidien</span></span><span class="rub-nb" data-compte="outil"></span></a>
+<a class="rubrique rub-flou" href="#jeux" data-filtre="outil"><img src="img/coup-de-pouce.jpg" alt="" width="900" height="562"><span class="rub-texte"><span class="rub-titre">Outils web</span></span><span class="rub-nb" data-compte="outil"></span></a>
 </nav>
 </section>
 
@@ -165,13 +165,13 @@
 <span class="carte-desc">La vertical slice (1939, 1941, 1942) testée dans le navigateur pour régler mécaniques et rythme avant Unreal.</span>
 </a></li>
 <li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/petite-ville/">
-<span class="carte-img"><img src="img/chatterville-midi.jpg" alt="La place de Chatterville à midi, en 3D" width="1080" height="1350" loading="lazy" style="object-position: center 55%"><span class="jouable"><span aria-hidden="true">▶</span> Jouable dans le navigateur</span></span>
+<span class="carte-img"><img src="img/chatterville-nuit.jpg" alt="La place de Chatterville la nuit, en 3D, éclairée par les réverbères" width="1080" height="1350" loading="lazy" style="object-position: center 55%"><span class="jouable"><span aria-hidden="true">▶</span> Jouable dans le navigateur</span></span>
 <span class="carte-meta"><span>Jeu · three.js, Supabase</span><span class="fleche" aria-hidden="true">↗</span></span>
 <span class="carte-titre">Chatterville</span>
 <span class="carte-desc">Apprendre l'anglais en parlant aux habitants d'une petite ville en 3D.</span>
 </a></li>
 <li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/maquis/">
-<span class="carte-img"><img src="img/maquis.jpg?v=2" alt="Une cabane de maquisards la nuit dans la neige du Vercors, une fenêtre éclairée, des tonneaux et des caisses devant" width="800" height="800" loading="lazy"><span class="badge">En cours</span><span class="jouable"><span aria-hidden="true">▶</span> Jouable dans le navigateur</span></span>
+<span class="carte-img"><img src="img/maquis.jpg?v=2" alt="Une cabane de maquisards la nuit dans la neige du Vercors, une fenêtre éclairée, des tonneaux et des caisses devant" width="800" height="800" loading="lazy"><span class="badge">En cours</span></span>
 <span class="carte-meta"><span>Jeu · three.js, Blender, LiDAR IGN</span><span class="fleche" aria-hidden="true">↗</span></span>
 <span class="carte-titre">Maquis</span>
 <span class="carte-desc">Vercors, novembre 1943, sous la neige. Seul ou jusqu'à huit, on balise le pré la nuit, on rentre à plusieurs les conteneurs que les avions larguent (grumes à deux, colis de main en main, une seule lampe, un seul qui écoute les moteurs), puis on abat, on bâtit et on piège la route. Sur le vrai relief de Darbounouse, avec les vrais messages de la BBC.</span>
@@ -180,7 +180,7 @@
 <span class="carte-img"><img src="img/crue.jpg" alt="Un radeau fait de palettes, de bidons bleus, d'une porte rouge et d'un frigo, chaque objet marqué d'une ligne de boue" width="800" height="800" loading="lazy"><span class="badge">En cours</span><span class="jouable"><span aria-hidden="true">▶</span> Jouable dans le navigateur</span></span>
 <span class="carte-meta"><span>Jeu · three.js, Rapier, Blender</span><span class="fleche" aria-hidden="true">↗</span></span>
 <span class="carte-titre">Crue</span>
-<span class="carte-desc">Après la crue, construire un radeau avec ce que l'eau a emporté, puis descendre la rivière et recueillir ceux qui attendent sur les berges.</span>
+<span class="carte-desc">Après la crue, construire un radeau avec ce que l'eau a emporté, puis descendre la rivière et recueillir ceux qui attendent sur les berges. Inspiré de Baptiste Morizot.</span>
 </a></li>
 <li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/tes-ou/">
 <span class="carte-img"><img src="img/tes-ou.jpg" alt="Un contrôleur en uniforme, un pavillon de gramophone à la place de la tête, se penche vers un enfant devant une grande machine de fête foraine" width="800" height="800" loading="lazy"><span class="jouable"><span aria-hidden="true">▶</span> Jouable dans le navigateur</span></span>
