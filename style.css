@@ -373,3 +373,67 @@ html[lang="yi"] .sur, html[lang="yi"] .etiquette-section, html[lang="yi"] .num {
 .rub-nb:empty { display: none; }
 @media (max-width: 860px) { .rubriques { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .rubrique { min-height: 130px; padding: 12px; } .rub-desc { font-size: 13px; } }
+
+/* =====================================================================
+   Refonte des couleurs et du style (déc. 2026)
+   Palettes : nuit (défaut), affiche, beton, foret, signal.
+   Aperçu : ajouter ?palette=affiche à l'adresse.
+   ===================================================================== */
+:root, [data-palette="nuit"] {
+  --fond: #12161c; --fond-2: #1a1f27; --carte: #1b2129; --encre: #ece6da; --texte: #d3cdc1; --doux: #99948b;
+  --ligne: #2b323c; --accent: #e8a33d; --accent-texte: #12161c; --bloc: #0b0e12; --bloc-texte: #ece6da; --bloc-doux: #8d887f;
+  color-scheme: dark;
+}
+[data-palette="affiche"] {
+  --fond: #efe7d6; --fond-2: #e5dbc4; --carte: #f7f1e4; --encre: #1e1b16; --texte: #2e2a22; --doux: #6b6253;
+  --ligne: #d4c8af; --accent: #c8391f; --accent-texte: #fff; --bloc: #213027; --bloc-texte: #efe7d6; --bloc-doux: #a9b3a5;
+  color-scheme: light;
+}
+[data-palette="beton"] {
+  --fond: #e6e5e1; --fond-2: #dcdad5; --carte: #f2f1ee; --encre: #121212; --texte: #262626; --doux: #5f5f5c;
+  --ligne: #c9c7c1; --accent: #2f4bd8; --accent-texte: #fff; --bloc: #121212; --bloc-texte: #e6e5e1; --bloc-doux: #9a9a96;
+  color-scheme: light;
+}
+[data-palette="foret"] {
+  --fond: #f1efe8; --fond-2: #e5e2d6; --carte: #faf8f2; --encre: #17241d; --texte: #24332a; --doux: #5c6a60;
+  --ligne: #d2d0c2; --accent: #b86e12; --accent-texte: #fff; --bloc: #17241d; --bloc-texte: #f1efe8; --bloc-doux: #a3ae9f;
+  color-scheme: light;
+}
+[data-palette="signal"] {
+  --fond: #ffffff; --fond-2: #f3f3f3; --carte: #ffffff; --encre: #0a0a0a; --texte: #161616; --doux: #5a5a5a;
+  --ligne: #e0e0e0; --accent: #ff4a1c; --accent-texte: #fff; --bloc: #0a0a0a; --bloc-texte: #ffffff; --bloc-doux: #9a9a9a;
+  color-scheme: light;
+}
+/* surfaces et textes qui étaient codés en dur */
+.entete { background: color-mix(in srgb, var(--fond) 88%, transparent); }
+.etude-texte .desc, .apropos-texte p, .points p { color: var(--texte); }
+.savoirs > div, .formulaire input, .formulaire textarea, .langues ul, .etude-img.clair { background: var(--carte); }
+.langues li a:hover { background: var(--fond-2); }
+.bouton { background: var(--encre); color: var(--fond); border-color: var(--encre); }
+.bouton:hover, .bouton.inverse:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-texte); }
+.bouton.clair:hover { background: var(--encre); color: var(--fond); }
+.appel, .pied.sombre { background: var(--bloc); color: var(--bloc-texte); }
+.appel h2 .doux { color: var(--bloc-doux); }
+.appel .mail { color: var(--bloc-texte); }
+.appel .bouton.inverse { background: var(--bloc-texte); color: var(--bloc); border-color: var(--bloc-texte); }
+.bouton.contour { color: var(--bloc-texte); border-color: color-mix(in srgb, var(--bloc-texte) 40%, transparent); }
+.bouton.contour:hover { color: var(--bloc-texte); border-color: var(--bloc-texte); background: color-mix(in srgb, var(--bloc-texte) 8%, transparent); }
+.pied.sombre, .pied.sombre a { color: var(--bloc-doux); }
+.pied.sombre { border-top-color: color-mix(in srgb, var(--bloc-texte) 12%, transparent); }
+.badge, .jx-modes button[aria-pressed="true"] { color: var(--accent-texte); }
+.laureat { color: var(--accent); border-color: var(--accent); }
+.jouable span { color: var(--accent); }
+.hero .sur, .etiquette-section { color: var(--accent); }
+
+/* moins « gabarit » : angles francs, pas de pilules, pas de capitales espacées */
+.bouton, .filtres button, .langues summary { border-radius: 3px; }
+.carte-img, .etude-img, .rubrique, .savoirs > div, .films-grille .carte-img, .langues ul { border-radius: 4px; }
+.badge, .jouable, .laureat, .rub-nb { border-radius: 2px; }
+.hero .sur, .etiquette-section, .entete-section .compte { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.savoirs .num, .carte-meta .fleche { display: none; }
+.selection .num { letter-spacing: 0; }
+.titre-section { letter-spacing: -.005em; }
+.hero h1 .doux, .titre-section .doux { color: var(--doux); }
+/* grain très léger, comme une pellicule */
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 200; opacity: .05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"); }
