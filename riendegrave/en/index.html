@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nothing Serious · Hadrien Basch</title>
+<meta name="description" content="A free interactive story in the browser. You are Claire, a postwoman in a small French town, from the 2027 election to the next one. Every red stamp points to a real, sourced fact.">
+<meta property="og:title" content="Nothing Serious">
+<meta property="og:description" content="A free interactive story in the browser. You are Claire, a postwoman in a small French town, from the 2027 election to the next one. Every red stamp points to a real, sourced fact.">
+<meta property="og:image" content="https://hadrienbasch.com/riendegrave/img/partage.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://hadrienbasch.com/riendegrave/">
+<link rel="alternate" hreflang="en" href="https://hadrienbasch.com/riendegrave/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#141826;--nuit2:#1f2537;--papier:#fbf7ec;--encre:#17171a;--jaune:#f2c62c;--rouge:#c8323a;--gris:#a9b0c2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nuit);color:var(--papier);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.haut{display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto;padding:14px 20px;font-size:15px}
+.haut a{text-decoration:none;opacity:.85}.haut a:hover{opacity:1}
+.langue{border:1.5px solid rgba(255,255,255,.5);border-radius:4px;padding:6px 12px;font-weight:700}
+.hero{position:relative;max-width:1180px;margin:0 auto;padding:0 20px}
+.hero img{width:100%;height:auto;display:block;border-radius:4px;aspect-ratio:1280/560;object-fit:cover}
+.hero .texte{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:28px 0 8px;align-items:end}
+@media (max-width:760px){.hero .texte{grid-template-columns:1fr;gap:12px}}
+.tag{font:15px "Special Elite",monospace;color:var(--gris);letter-spacing:.02em;margin:0}
+h1{font:700 clamp(52px,9vw,96px)/.95 Caveat,cursive;margin:6px 0 0;color:var(--papier)}
+.lead{font-size:19px;margin:0 0 14px}
+.boutons{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.boutons a{text-decoration:none;font-weight:700;padding:13px 22px;border-radius:4px;border:2px solid var(--jaune);min-height:48px;display:inline-flex;align-items:center}
+.boutons a.un{background:var(--jaune);color:var(--encre)}
+.boutons a:focus-visible,.jouer:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.device{font-size:15px;color:var(--gris);margin:0}
+</style>
+</head>
+<body>
+<nav class="haut"><a href="../../en/">← All projects</a><a class="langue" href="../" lang="fr">Français</a></nav>
+<header class="hero">
+  <img src="../img/rue.jpg" alt="The street of Valberne in line drawing: yellow houses, a bakery, the postwoman on her bike" width="1280" height="560">
+  <div class="texte">
+    <div><p class="tag">Speculative fiction · free, no ads</p><h1>Nothing Serious</h1></div>
+    <div>
+      <p class="lead">May 2027: the far right wins France's presidential election. You are Claire, a postwoman in a small town. For eight years, you carry the letters that change your street.</p>
+      <div class="boutons"><a class="un" href="../jeu/index-en.html">Play in English</a><a href="../jeu/">Jouer en français</a></div>
+      <p class="device">Designed for a computer. It also works on a phone.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.versions{max-width:1180px;margin:44px auto 0;padding:0 20px}
+h2{font:700 44px/1 Caveat,cursive;margin:0 0 6px}
+.versions > p{max-width:62ch;color:var(--gris);margin:0 0 18px}
+.grille{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.pays{background:var(--nuit2);border-radius:4px;padding:16px 16px 18px;display:flex;flex-direction:column;gap:4px}
+.pays.ok{background:var(--papier);color:var(--encre)}
+.pays h3{font:700 30px/1 Caveat,cursive;margin:0}
+.pays .parti{font:14px "Special Elite",monospace;margin:0;opacity:.75}
+.pays p{margin:0;font-size:15px}
+.etat{font:13px "Special Elite",monospace;color:var(--gris);border:1.5px solid currentColor;align-self:flex-start;padding:1px 8px;border-radius:2px;margin-bottom:6px!important}
+.pays.ok .etat{color:var(--rouge);transform:rotate(-2deg)}
+.jouer{margin-top:auto;padding-top:10px;font-weight:700;text-decoration:none;color:var(--encre)}
+.jouer:hover{text-decoration:underline}
+</style>
+<section class="versions">
+  <h2>One version per country</h2>
+  <p>Same game, same street, same postwoman. What changes: the party in power, its proposals, and each country's real facts.</p>
+  <ul class="grille">
+<li class="pays ok">
+  <p class="etat">Playable</p>
+  <h3>International</h3>
+  <p class="parti">English</p>
+  <p>The French version translated into English, set in France.</p>
+  <a class="jouer" href="../jeu/index-en.html">Play →</a>
+</li>
+<li class="pays ok">
+  <p class="etat">Playable</p>
+  <h3>France</h3>
+  <p class="parti">Rassemblement national</p>
+  <p>The original version, in French: the 2027 election, eight years of rounds, dozens of sourced facts.</p>
+  <a class="jouer" href="../jeu/">Jouer →</a>
+</li>
+<li class="pays">
+  <p class="etat">In progress</p>
+  <h3>Spain</h3>
+  <p class="parti">Vox, with the PP</p>
+  <p>The PP won the general election of 29 November 2026 and is negotiating with Vox, which demands “remigration”.</p>
+  
+</li>
+<li class="pays">
+  <p class="etat">In progress</p>
+  <h3>United Kingdom</h3>
+  <p class="parti">Reform UK</p>
+  <p>Home Office letters, and Jersey postmen who burned denunciation letters under the Occupation.</p>
+  
+</li>
+<li class="pays">
+  <p class="etat">In progress</p>
+  <h3>Italy</h3>
+  <p class="parti">Fratelli d'Italia</p>
+  <p>A version where almost everything is already stamped “Already happened”, up to the 2027 election.</p>
+  
+</li>
+  </ul>
+</section>
+
+<style>
+.comment{max-width:1180px;margin:44px auto 0;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media (max-width:760px){.comment{grid-template-columns:1fr}}
+.comment ul{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.tampon{display:inline-block;font:13px "Special Elite",monospace;text-transform:uppercase;padding:2px 8px;border:2px solid;margin-right:6px;transform:rotate(-2deg)}
+.tampon.real{color:#ff6b73}.tampon.prog{color:var(--jaune)}
+.comment p{color:var(--gris);font-size:15px}
+.comment img{width:100%;height:auto;border-radius:4px}
+footer{max-width:1180px;margin:44px auto 0;padding:18px 20px 40px;border-top:1px solid rgba(255,255,255,.15);font-size:15px;color:var(--gris);display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<section class="comment">
+  <div>
+    <h2>How it is made</h2>
+    <ul><li><span class="tampon real">Already happened</span> a real fact, in France or elsewhere, with its source</li><li><span class="tampon prog">In the programme</span> a measure announced by the party, with its source</li></ul>
+    <p>Anything without a stamp is invented, always based on real facts. No invented words are attributed to a real person.</p>
+  </div>
+  <img src="../img/rue-an8.jpg" alt="" width="1280" height="400" loading="lazy">
+</section>
+<footer><span>Writing and development: Hadrien Basch. Drawings: Olivia Speed. Music: Gabriel Laurent.</span><a href="https://hadrienbasch.itch.io/rien-de-grave-valberne">Also on itch.io ↗</a></footer>
+</body>
+</html>
