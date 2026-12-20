@@ -16,7 +16,8 @@ T = {
   cards=[
     ('France', 'Rassemblement national', 'Jouable', 'jeu/', "La version d'origine : l'élection de 2027, huit ans de tournée, des dizaines de faits sourcés.", 'Jouer'),
     ('International', 'English', 'Jouable', 'jeu/index-en.html', "La version française traduite en anglais, pour la partager hors de France.", 'Play'),
-    ('Espagne', 'Vox, avec le PP', 'En préparation', None, "Le PP a gagné les législatives du 29 novembre 2026 et négocie avec Vox, qui réclame la « remigration ».", None),
+    ('Espagne', 'Vox, avec le PP', 'Jouable · en espagnol', 'jeu/index-es-vox.html', "Le jeu imagine la suite des élections de novembre 2026 : Feijóo investi avec les voix de Vox, Vox au gouvernement. « Prioridad nacional » et « remigración », avec leurs sources.", 'Jugar'),
+    ('Allemagne', 'AfD', 'Jouable · en allemand', 'jeu/index-de-afd.html', "Décembre 2026 : en Saxe-Anhalt, l'AfD dirige pour la première fois un Land. La suite, jusqu'en 2035, avec les sources allemandes.", 'Spielen'),
     ('Royaume-Uni', 'Reform UK', 'En préparation', None, "Les lettres du Home Office, et des postiers qui brûlaient les dénonciations à Jersey sous l'Occupation.", None),
     ('Italie', "Fratelli d'Italia", 'En préparation', None, "Une version où presque tout est déjà tamponné « Déjà arrivé », jusqu'aux législatives de 2027.", None),
   ],
@@ -40,7 +41,8 @@ T = {
   cards=[
     ('International', 'English', 'Playable', '../jeu/index-en.html', "The French version translated into English, set in France.", 'Play'),
     ('France', 'Rassemblement national', 'Playable', '../jeu/', "The original version, in French: the 2027 election, eight years of rounds, dozens of sourced facts.", 'Jouer'),
-    ('Spain', 'Vox, with the PP', 'In progress', None, "The PP won the general election of 29 November 2026 and is negotiating with Vox, which demands “remigration”.", None),
+    ('Spain', 'Vox, with the PP', 'Playable · in Spanish', '../jeu/index-es-vox.html', "The game imagines what follows the November 2026 election: Feijóo in office with Vox's votes, Vox in government. “National priority” and “remigration”, with sources.", 'Jugar'),
+    ('Germany', 'AfD', 'Playable · in German', '../jeu/index-de-afd.html', "December 2026: in Saxony-Anhalt, the AfD leads a state government for the first time. What follows, up to 2035, with German sources.", 'Spielen'),
     ('United Kingdom', 'Reform UK', 'In progress', None, "Home Office letters, and Jersey postmen who burned denunciation letters under the Occupation.", None),
     ('Italy', "Fratelli d'Italia", 'In progress', None, "A version where almost everything is already stamped “Already happened”, up to the 2027 election.", None),
   ],

@@ -315,6 +315,10 @@ ol.years span { color: var(--ink); }
 #clkLine li { cursor: pointer; pointer-events: auto; }
 #clkLine li:hover, #clkLine li:focus-visible { color: #b3261e; outline: none; }
 .about { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+#plays { margin: 0.4rem 0 0; font: 400 0.82rem var(--f-type); letter-spacing: .04em; opacity: .8; }
+#sharePop { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; width: 100%; }
+#sharePop a, #sharePop button { font: 700 0.85rem var(--f-body); color: inherit; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.4); border-radius: 0.25rem; padding: 0.45rem 0.7rem; text-decoration: none; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; }
+#end #sharePop a, #end #sharePop button { border-color: currentColor; }
 .end-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 #mute { font: 700 0.86rem var(--f-body); background: rgba(10,14,26,.78); color: var(--ink); border: 1px solid rgba(244,238,227,.2); border-radius: 0.3rem; padding: 0.4rem 0.65rem; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .hot .ring::after { animation: none; opacity: 0; } .paper { animation: none; } #card { transition: none; } }
@@ -389,8 +393,9 @@ ol.years span { color: var(--ink); }
       <p><span class="mini real">Ya ha pasado</span> un hecho real, con su fuente</p>
       <p><span class="mini prog">En el programa del RN</span> una medida anunciada, con su fuente</p>
     </div>
-    <div class="start-row"><button id="start" class="big" type="button" disabled>Cargando&#8230;</button><button id="resume" class="ghost" type="button" hidden>Reanudar</button><button id="tFull" class="ghost" type="button" hidden>Pantalla completa</button></div>
+    <div class="start-row"><button id="start" class="big" type="button" disabled>Cargando&#8230;</button><button id="resume" class="ghost" type="button" hidden>Reanudar</button><button id="tFull" class="ghost" type="button" hidden>Pantalla completa</button><button id="tShare" class="ghost" type="button" hidden></button></div>
     <p class="device">Pensado para ordenador. Tambi&#233;n funciona en el m&#243;vil.</p>
+    <p id="plays" hidden></p>
     <p class="warn">Lo que no lleva sello es inventado, siempre a partir de hechos reales. Contiene escenas de detenciones y la muerte de un joven a manos de la polic&#237;a.</p>
   </div>
 </section>
@@ -532,14 +537,14 @@ ol.years span { color: var(--ink); }
       <li>Ver lo que vot&#243; cada diputado en la Asamblea Nacional. <small>Datan; web de la Asamblea Nacional.</small> <a href="https://datan.fr" target="_blank" rel="noopener">Datan</a> &#183; <a href="https://www.assemblee-nationale.fr/dyn/vos-deputes" target="_blank" rel="noopener">Encontrar a su diputado</a></li>
     </ul>
     <p>Claire, L&#233;o, Moussa, Bernadette, Michel, Samia y la ciudad de Valberne son inventados. No se atribuye ninguna frase inventada a una persona real. Lo que no lleva sello es ficci&#243;n de anticipaci&#243;n, siempre inspirada en hechos reales.</p>
-    <p class="credits"><strong>Nada grave</strong>, un proyecto de Hadrien Basch. Un relato interactivo independiente, gratuito, sin publicidad ni recogida de datos. Desarrollo: Hadrien Basch. Dibujos: Olivia Speed. M&#250;sica: Gabriel Laurent. Traducci&#243;n al espa&#241;ol: Claude. Motor: three.js (licencia MIT). Tipograf&#237;as: Atkinson Hyperlegible, Caveat, Special Elite (licencia SIL OFL). Fuentes consultadas en octubre de 2026.</p>
-    <div class="end-btns"><button id="endBack" class="big" type="button" hidden>Volver al juego</button><button id="again" class="ghost" type="button">Volver a jugar</button></div>
+    <p class="credits"><strong>Nada grave</strong>, un proyecto de Hadrien Basch. Un relato interactivo independiente, gratuito, sin publicidad ni recogida de datos personales; un contador an&#243;nimo cuenta las partidas empezadas. Desarrollo: Hadrien Basch. Dibujos: Olivia Speed. M&#250;sica: Gabriel Laurent. Motor: three.js (licencia MIT). Tipograf&#237;as: Atkinson Hyperlegible, Caveat, Special Elite (licencia SIL OFL). Fuentes consultadas en octubre de 2026.</p>
+    <div class="end-btns"><button id="endBack" class="big" type="button" hidden>Volver al juego</button><button id="again" class="ghost" type="button">Volver a jugar</button><button id="endShare" class="ghost" type="button" hidden></button></div>
     <div id="endYears"><p class="tag">Revivir un a&#241;o, y tomar otras decisiones</p><div class="years"></div></div>
   </div>
 </section>
 
 
-<script type="module" src="game-es.js"></script>
+<script type="module" src="game-es.js?v=1797776536"></script>
 
 </body>
 </html>

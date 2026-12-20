@@ -315,6 +315,10 @@ ol.years span { color: var(--ink); }
 #clkLine li { cursor: pointer; pointer-events: auto; }
 #clkLine li:hover, #clkLine li:focus-visible { color: #b3261e; outline: none; }
 .about { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+#plays { margin: 0.4rem 0 0; font: 400 0.82rem var(--f-type); letter-spacing: .04em; opacity: .8; }
+#sharePop { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; width: 100%; }
+#sharePop a, #sharePop button { font: 700 0.85rem var(--f-body); color: inherit; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.4); border-radius: 0.25rem; padding: 0.45rem 0.7rem; text-decoration: none; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; }
+#end #sharePop a, #end #sharePop button { border-color: currentColor; }
 .end-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 #mute { font: 700 0.86rem var(--f-body); background: rgba(10,14,26,.78); color: var(--ink); border: 1px solid rgba(244,238,227,.2); border-radius: 0.3rem; padding: 0.4rem 0.65rem; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .hot .ring::after { animation: none; opacity: 0; } .paper { animation: none; } #card { transition: none; } }
@@ -389,8 +393,9 @@ ol.years span { color: var(--ink); }
       <p><span class="mini real">Schon passiert</span> ein realer Fakt, mit Quelle</p>
       <p><span class="mini prog">Im Programm des RN</span> eine angek&#252;ndigte Ma&#223;nahme, mit Quelle</p>
     </div>
-    <div class="start-row"><button id="start" class="big" type="button" disabled>Wird geladen&#8230;</button><button id="resume" class="ghost" type="button" hidden>Weiterspielen</button><button id="tFull" class="ghost" type="button" hidden>Vollbild</button></div>
+    <div class="start-row"><button id="start" class="big" type="button" disabled>Wird geladen&#8230;</button><button id="resume" class="ghost" type="button" hidden>Weiterspielen</button><button id="tFull" class="ghost" type="button" hidden>Vollbild</button><button id="tShare" class="ghost" type="button" hidden></button></div>
     <p class="device">F&#252;r den Computer gedacht. Funktioniert auch auf dem Handy.</p>
+    <p id="plays" hidden></p>
     <p class="warn">Was keinen Stempel tr&#228;gt, ist erfunden, immer auf der Grundlage realer Fakten. Enth&#228;lt Szenen von Festnahmen und den Tod eines jungen Mannes durch die Polizei.</p>
   </div>
 </section>
@@ -532,14 +537,14 @@ ol.years span { color: var(--ink); }
       <li>Sehen, wie jeder Abgeordnete in der Nationalversammlung abgestimmt hat. <small>Datan; Website der Nationalversammlung.</small> <a href="https://datan.fr" target="_blank" rel="noopener">Datan</a> &#183; <a href="https://www.assemblee-nationale.fr/dyn/vos-deputes" target="_blank" rel="noopener">Seinen Abgeordneten finden</a></li>
     </ul>
     <p>Claire, L&#233;o, Moussa, Bernadette, Michel, Samia und die Stadt Valberne sind erfunden. Keiner realen Person werden erfundene Worte in den Mund gelegt. Was keinen Stempel tr&#228;gt, ist Zukunftsfiktion, immer von realen Fakten inspiriert.</p>
-    <p class="credits"><strong>Nichts Schlimmes</strong>, ein Projekt von Hadrien Basch. Eine unabh&#228;ngige interaktive Erz&#228;hlung, kostenlos, ohne Werbung und ohne Datensammlung. Entwicklung: Hadrien Basch. Zeichnungen: Olivia Speed. Musik: Gabriel Laurent. Deutsche &#220;bersetzung: Claude. Engine: three.js (MIT-Lizenz). Schriften: Atkinson Hyperlegible, Caveat, Special Elite (SIL-OFL-Lizenz). Quellen abgerufen im Oktober 2026.</p>
-    <div class="end-btns"><button id="endBack" class="big" type="button" hidden>Zur&#252;ck zum Spiel</button><button id="again" class="ghost" type="button">Nochmal spielen</button></div>
+    <p class="credits"><strong>Nichts Schlimmes</strong>, ein Projekt von Hadrien Basch. Eine unabh&#228;ngige interaktive Erz&#228;hlung, kostenlos, ohne Werbung und ohne Sammlung pers&#246;nlicher Daten; ein anonymer Z&#228;hler z&#228;hlt die gestarteten Spiele. Entwicklung: Hadrien Basch. Zeichnungen: Olivia Speed. Musik: Gabriel Laurent. Engine: three.js (MIT-Lizenz). Schriften: Atkinson Hyperlegible, Caveat, Special Elite (SIL-OFL-Lizenz). Quellen abgerufen im Oktober 2026.</p>
+    <div class="end-btns"><button id="endBack" class="big" type="button" hidden>Zur&#252;ck zum Spiel</button><button id="again" class="ghost" type="button">Nochmal spielen</button><button id="endShare" class="ghost" type="button" hidden></button></div>
     <div id="endYears"><p class="tag">Ein Jahr noch einmal erleben, und andere Entscheidungen treffen</p><div class="years"></div></div>
   </div>
 </section>
 
 
-<script type="module" src="game-de.js"></script>
+<script type="module" src="game-de.js?v=1797776536"></script>
 
 </body>
 </html>
