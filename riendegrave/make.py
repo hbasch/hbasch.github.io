@@ -9,7 +9,7 @@ T = {
   desc="Récit interactif gratuit dans le navigateur. Tu es Claire, factrice dans une petite ville, de l'élection de 2027 à la suivante. Chaque tampon rouge renvoie à un fait réel et sourcé.",
   tag="Fiction d'anticipation · 20 min · gratuit, sans pub",
   lead="Mai 2027 : l'extrême droite gagne la présidentielle. Tu es Claire, factrice dans une petite ville. Pendant huit ans, tu portes les lettres qui changent la vie de ta rue.",
-  play='Jouer en français', play_href='jeu/', play2='Play in English', play2_href='jeu/index-en.html',
+  play='Jouer en français', play_href='jeu/', play2='Play in English', play2_href='jeu/index-en.html', also='Aussi en',
   device="Pensé pour un ordinateur. Ça marche aussi sur téléphone.",
   alt="La rue de Valberne dessinée au trait : maisons jaunes, boulangerie, la factrice à vélo",
   h_versions='Une version par pays', p_versions="Le même jeu, la même rue, la même factrice. Ce qui change : le parti au pouvoir, ses propositions, et les faits réels de chaque pays.",
@@ -33,7 +33,7 @@ T = {
   desc="A free interactive story in the browser. You are Claire, a postwoman in a small French town, from the 2027 election to the next one. Every red stamp points to a real, sourced fact.",
   tag="Speculative fiction · 20 min · free, no ads",
   lead="May 2027: the far right wins France's presidential election. You are Claire, a postwoman in a small town. For eight years, you carry the letters that change your street.",
-  play='Play in English', play_href='../jeu/index-en.html', play2='Jouer en français', play2_href='../jeu/',
+  play='Play in English', play_href='../jeu/index-en.html', play2='Jouer en français', play2_href='../jeu/', also='Also in',
   device="Designed for a computer. It also works on a phone.",
   alt="The street of Valberne in line drawing: yellow houses, a bakery, the postwoman on her bike",
   h_versions='One version per country', p_versions="Same game, same street, same postwoman. What changes: the party in power, its proposals, and each country's real facts.",
@@ -101,6 +101,7 @@ h1{{font:700 clamp(52px,9vw,96px)/.95 Caveat,cursive;margin:6px 0 0;color:var(--
 .boutons a{{text-decoration:none;font-weight:700;padding:13px 22px;border-radius:4px;border:2px solid var(--jaune);min-height:48px;display:inline-flex;align-items:center}}
 .boutons a.un{{background:var(--jaune);color:var(--encre)}}
 .boutons a:focus-visible,.jouer:focus-visible{{outline:3px solid #fff;outline-offset:3px}}
+  .autres{{margin:0 0 10px;font-size:15px;color:var(--gris)}}.autres a{{color:var(--papier);font-weight:700}}
 .device{{font-size:15px;color:var(--gris);margin:0}}
 </style>
 </head>
@@ -113,6 +114,7 @@ h1{{font:700 clamp(52px,9vw,96px)/.95 Caveat,cursive;margin:6px 0 0;color:var(--
     <div>
       <p class="lead">{t['lead']}</p>
       <div class="boutons"><a class="un" href="{t['play_href']}">{t['play']}</a><a href="{t['play2_href']}">{t['play2']}</a></div>
+      <p class="autres">{t['also']} <a href="{b}jeu/index-es.html" lang="es">Español</a> · <a href="{b}jeu/index-de.html" lang="de">Deutsch</a></p>
       <p class="device">{t['device']}</p>
     </div>
   </div>

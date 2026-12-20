@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="description" content="Rien de grave : un jeu narratif court. Tu es Claire, factrice. Huit ans de tourn&#233;e dans une petite rue fran&#231;aise, apr&#232;s une &#233;lection.">
 <title>Rien de grave</title>
 </head>
@@ -33,6 +33,7 @@
 [hidden] { display: none !important; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--f-body); overflow: hidden; -webkit-font-smoothing: antialiased; }
+html, body, button, a, #cap, #letter { touch-action: manipulation; } /* pas de zoom au double tap (Brave, Chrome Android) */
 #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 body.film #c { filter: saturate(.72) contrast(1.08) sepia(.1); }
 .veil { position: fixed; inset: 0; pointer-events: none; opacity: .7;
@@ -190,6 +191,7 @@ button:focus-visible { outline: 3px solid var(--post); outline-offset: 2px; }
 #title .lead { font-size: 1.2rem; }
 #title .device { font-size: 1rem; font-weight: 700; color: var(--paper); background: rgba(255,255,255,.08); border-left: 3px solid #f2c62c; padding: 0.35rem 0.7rem; border-radius: 0.15rem; width: fit-content; }
 #title .lang { position: absolute; top: calc(0.9rem + env(safe-area-inset-top, 0px)); right: calc(1rem + env(safe-area-inset-right, 0px)); z-index: 2; font: 700 0.95rem var(--f-body); color: var(--paper); text-decoration: none; border: 1.5px solid rgba(255,255,255,.55); border-radius: 0.25rem; padding: 0.4rem 0.8rem; background: rgba(8,11,20,.55); }
+#title .langs { position: absolute; top: calc(0.9rem + env(safe-area-inset-top, 0px)); right: calc(1rem + env(safe-area-inset-right, 0px)); z-index: 2; display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; } #title .langs .lang { position: static; }
 #title .lang:hover, #title .lang:focus-visible { background: #f2c62c; color: #14161c; }
 @media (max-width: 760px) { #title .screen-in { padding-top: 3.8rem; } #title .lang { font-size: 0.85rem; padding: 0.3rem 0.65rem; } }
 #title .credits { font: 400 clamp(1.25rem, 4.2vw, 1.7rem)/1.3 var(--f-type); letter-spacing: .02em; color: var(--muted); }
@@ -377,7 +379,7 @@ ol.years span { color: var(--ink); }
 </div>
 
 <section id="title" class="screen">
-  <a class="lang" href="index-en.html" lang="en" hreflang="en">English</a>
+  <nav class="langs" aria-label="Langues &#183; Languages"><a class="lang" href="index-en.html" lang="en" hreflang="en">English</a><a class="lang" href="index-es.html" lang="es" hreflang="es">Espa&#241;ol</a><a class="lang" href="index-de.html" lang="de" hreflang="de">Deutsch</a></nav>
   <div class="screen-in">
     <p class="tag">Fiction d'anticipation &#183; 20 min &#183; un projet de Hadrien Basch</p>
     <h1>Rien de grave</h1>
