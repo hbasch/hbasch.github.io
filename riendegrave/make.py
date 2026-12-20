@@ -27,7 +27,7 @@ T = {
     ('Au programme', 'prog', "une mesure annoncée par le parti, avec sa source"),
   ],
   how_p="Ce qui n'a pas de tampon est inventé, toujours à partir de faits réels. Aucune parole inventée n'est attribuée à une personne réelle. Contient des scènes d'arrestation et la mort d'un jeune homme tué par la police.",
-  credits="Écriture et développement : Hadrien Basch. Dessins : Olivia Speed. Musique : Gabriel Laurent.",
+  credits="Développement : Hadrien Basch",
   itch="Aussi sur itch.io", back='← Tous les projets', back_href='../',
 ),
 'en': dict(
@@ -44,7 +44,7 @@ T = {
     ("In the programme", 'prog', "a measure announced by the party, with its source"),
   ],
   how_p="Anything without a stamp is invented, always based on real facts. No invented words are attributed to a real person. Contains scenes of arrest and the death of a young man killed by the police.",
-  credits="Writing and development: Hadrien Basch. Drawings: Olivia Speed. Music: Gabriel Laurent.",
+  credits="Development: Hadrien Basch",
   itch="Also on itch.io", back='← All projects', back_href='../../en/',
 ),
 }
@@ -69,7 +69,7 @@ def page(t):
 <meta name="description" content="{t['desc']}">
 <meta property="og:title" content="{t['title']}">
 <meta property="og:description" content="{t['desc']}">
-<meta property="og:image" content="https://hadrienbasch.com/riendegrave/img/partage.jpg">
+<meta property="og:image" content="https://hadrienbasch.com/riendegrave/img/partage.jpg?v=2">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="fr" href="https://hadrienbasch.com/riendegrave/">
@@ -89,7 +89,7 @@ a{{color:inherit}}
 .haut a{{text-decoration:none;opacity:.85}}.haut a:hover{{opacity:1}}
 .langue{{border:1.5px solid rgba(255,255,255,.5);border-radius:4px;padding:6px 12px;font-weight:700}}
 .hero{{position:relative;max-width:1180px;margin:0 auto;padding:0 20px}}
-.hero img{{width:100%;height:auto;display:block;border-radius:4px;aspect-ratio:1280/400;object-fit:cover}}
+.hero img{{width:100%;height:auto;display:block;border-radius:4px;aspect-ratio:2560/800;object-fit:cover}}
 .hero .texte{{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:20px 0 0;align-items:end}}
 @media (max-width:760px){{.hero .texte{{grid-template-columns:1fr;gap:12px}}}}
 .tag{{font:15px "Special Elite",monospace;color:var(--gris);letter-spacing:.02em;margin:0}}
@@ -106,7 +106,7 @@ h1{{font:700 clamp(52px,9vw,96px)/.95 Caveat,cursive;margin:6px 0 0;color:var(--
 <body>
 <nav class="haut"><a href="{t['back_href']}">{t['back']}</a><a class="langue" href="{t['other_href']}" lang="{t['other_lang']}">{t['other']}</a></nav>
 <header class="hero">
-  <img src="{b}img/rue.jpg" alt="{t['alt']}" width="1280" height="560">
+  <img src="{b}img/rue.jpg?v=2" alt="{t['alt']}" width="2560" height="800" fetchpriority="high">
   <div class="texte">
     <div><p class="tag">{t['tag']}</p><h1>{t['title']}</h1></div>
     <div>
@@ -158,7 +158,7 @@ footer{{max-width:1180px;margin:44px auto 0;padding:18px 20px 40px;border-top:1p
     <ul>{how}</ul>
     <p>{t['how_p']}</p>
   </div>
-  <img src="{b}img/rue-an8.jpg" alt="" width="1280" height="400" loading="lazy">
+  <img src="{b}img/rue-an8.jpg?v=2" alt="" width="2560" height="740" loading="lazy">
 </section>
 <footer><span>{t['credits']}</span><a href="https://hadrienbasch.itch.io/rien-de-grave-valberne">{t['itch']} ↗</a></footer>
 </body>
