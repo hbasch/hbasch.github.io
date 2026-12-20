@@ -4,14 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rien de grave · Hadrien Basch</title>
-<meta name="description" content="Récit interactif gratuit dans le navigateur. Tu es Claire, factrice dans une petite ville, de l'élection de 2027 à la suivante. Chaque tampon rouge renvoie à un fait réel et sourcé.">
+<meta name="description" content="Récit interactif gratuit dans le navigateur, en versions France, Royaume-Uni, Espagne, Allemagne et Italie. Tu es factrice, huit ans après la victoire de l’extrême droite. Chaque tampon rouge renvoie à un fait réel et sourcé.">
 <meta property="og:title" content="Rien de grave">
-<meta property="og:description" content="Récit interactif gratuit dans le navigateur. Tu es Claire, factrice dans une petite ville, de l'élection de 2027 à la suivante. Chaque tampon rouge renvoie à un fait réel et sourcé.">
+<meta property="og:description" content="Récit interactif gratuit dans le navigateur, en versions France, Royaume-Uni, Espagne, Allemagne et Italie. Tu es factrice, huit ans après la victoire de l’extrême droite. Chaque tampon rouge renvoie à un fait réel et sourcé.">
 <meta property="og:image" content="https://hadrienbasch.com/riendegrave/img/partage.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="fr" href="https://hadrienbasch.com/riendegrave/">
 <link rel="alternate" hreflang="en" href="https://hadrienbasch.com/riendegrave/en/">
+<link rel="alternate" hreflang="it" href="https://hadrienbasch.com/riendegrave/jeu/index-it-fdi.html">
+<link rel="alternate" hreflang="es" href="https://hadrienbasch.com/riendegrave/jeu/index-es-vox.html">
+<link rel="alternate" hreflang="de" href="https://hadrienbasch.com/riendegrave/jeu/index-de-afd.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
@@ -24,8 +27,8 @@ a{color:inherit}
 .haut a{text-decoration:none;opacity:.85}.haut a:hover{opacity:1}
 .langue{border:1.5px solid rgba(255,255,255,.5);border-radius:4px;padding:6px 12px;font-weight:700}
 .hero{position:relative;max-width:1180px;margin:0 auto;padding:0 20px}
-.hero img{width:100%;height:auto;display:block;border-radius:4px;aspect-ratio:1280/560;object-fit:cover}
-.hero .texte{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:28px 0 8px;align-items:end}
+.hero img{width:100%;height:auto;display:block;border-radius:4px;aspect-ratio:1280/400;object-fit:cover}
+.hero .texte{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:20px 0 0;align-items:end}
 @media (max-width:760px){.hero .texte{grid-template-columns:1fr;gap:12px}}
 .tag{font:15px "Special Elite",monospace;color:var(--gris);letter-spacing:.02em;margin:0}
 h1{font:700 clamp(52px,9vw,96px)/.95 Caveat,cursive;margin:6px 0 0;color:var(--papier)}
@@ -45,16 +48,59 @@ h1{font:700 clamp(52px,9vw,96px)/.95 Caveat,cursive;margin:6px 0 0;color:var(--p
   <div class="texte">
     <div><p class="tag">Fiction d'anticipation · 20 min · gratuit, sans pub</p><h1>Rien de grave</h1></div>
     <div>
-      <p class="lead">Mai 2027 : l'extrême droite gagne la présidentielle. Tu es Claire, factrice dans une petite ville. Pendant huit ans, tu portes les lettres qui changent la vie de ta rue.</p>
-      <div class="boutons"><a class="un" href="jeu/">Jouer en français</a><a href="jeu/index-en.html">Play in English</a></div>
-      <p class="autres">Aussi en <a href="jeu/index-es.html" lang="es">Español</a> · <a href="jeu/index-de.html" lang="de">Deutsch</a></p>
+      <p class="lead">L’extrême droite arrive au pouvoir. Tu es factrice dans une petite ville : pendant huit ans, tu portes les lettres qui changent la vie de ta rue.</p>
       <p class="device">Pensé pour un ordinateur. Ça marche aussi sur téléphone.</p>
     </div>
   </div>
 </header>
 
+<section class="versions" id="pays">
+  <h2>Choisis ton pays</h2>
+  <p>Le même jeu, la même rue, la même factrice. Ce qui change : le parti au pouvoir et les faits réels du pays. Chaque version est écrite dans sa langue.</p>
+  <ul class="grille">
+<li class="pays ok" lang="fr">
+  <p class="etat">Français</p>
+  <h3>France</h3>
+  <p class="parti">Rassemblement national</p>
+  <p>Mai 2027 : l’extrême droite gagne la présidentielle. Huit ans de tournée dans une rue française, avec des faits français sourcés.</p>
+  <a class="jouer" href="jeu/">Jouer →</a>
+</li>
+<li class="pays ok" lang="en">
+  <p class="etat">English</p>
+  <h3>United Kingdom</h3>
+  <p class="parti">Reform UK</p>
+  <p>May 2027: Reform UK wins a snap general election. Eight years of Royal Mail rounds on an English street, with British sources.</p>
+  <a class="jouer" href="jeu/index-uk-reform.html">Play →</a>
+</li>
+<li class="pays ok" lang="es">
+  <p class="etat">Español</p>
+  <h3>España</h3>
+  <p class="parti">Vox, con el PP</p>
+  <p>Tras las elecciones, Vox entra en el Gobierno con el PP. Ocho años de reparto en una calle española, con fuentes españolas.</p>
+  <a class="jouer" href="jeu/index-es-vox.html">Jugar →</a>
+</li>
+<li class="pays ok" lang="de">
+  <p class="etat">Deutsch</p>
+  <h3>Deutschland</h3>
+  <p class="parti">AfD</p>
+  <p>Sachsen-Anhalt, 2026: Die AfD regiert zum ersten Mal ein Bundesland. Acht Jahre Zustellung in einer Straße, mit deutschen Quellen.</p>
+  <a class="jouer" href="jeu/index-de-afd.html">Spielen →</a>
+</li>
+<li class="pays ok" lang="it">
+  <p class="etat">Italiano</p>
+  <h3>Italia</h3>
+  <p class="parti">Fratelli d’Italia</p>
+  <p>Settembre 2027: Fratelli d’Italia vince con la maggioranza assoluta. Otto anni di consegne in una via italiana, con fonti italiane.</p>
+  <a class="jouer" href="jeu/index-it-fdi.html">Gioca →</a>
+</li>
+  </ul>
+  <p class="autres">La version française existe aussi en traduction : <a href="jeu/index-en.html" lang="en">English</a> · <a href="jeu/index-es.html" lang="es">Español</a> · <a href="jeu/index-de.html" lang="de">Deutsch</a></p>
+</section>
+
+
 <style>
-.versions{max-width:1180px;margin:44px auto 0;padding:0 20px}
+.versions{max-width:1180px;margin:18px auto 0;padding:0 20px}
+.versions .autres{margin:14px 0 0}
 h2{font:700 44px/1 Caveat,cursive;margin:0 0 6px}
 .versions > p{max-width:62ch;color:var(--gris);margin:0 0 18px}
 .grille{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
@@ -68,54 +114,7 @@ h2{font:700 44px/1 Caveat,cursive;margin:0 0 6px}
 .jouer{margin-top:auto;padding-top:10px;font-weight:700;text-decoration:none;color:var(--encre)}
 .jouer:hover{text-decoration:underline}
 </style>
-<section class="versions">
-  <h2>Une version par pays</h2>
-  <p>Le même jeu, la même rue, la même factrice. Ce qui change : le parti au pouvoir, ses propositions, et les faits réels de chaque pays.</p>
-  <ul class="grille">
-<li class="pays ok">
-  <p class="etat">Jouable</p>
-  <h3>France</h3>
-  <p class="parti">Rassemblement national</p>
-  <p>La version d'origine : l'élection de 2027, huit ans de tournée, des dizaines de faits sourcés.</p>
-  <a class="jouer" href="jeu/">Jouer →</a>
-</li>
-<li class="pays ok">
-  <p class="etat">Jouable</p>
-  <h3>International</h3>
-  <p class="parti">English</p>
-  <p>La version française traduite en anglais, pour la partager hors de France.</p>
-  <a class="jouer" href="jeu/index-en.html">Play →</a>
-</li>
-<li class="pays ok">
-  <p class="etat">Jouable · en espagnol</p>
-  <h3>Espagne</h3>
-  <p class="parti">Vox, avec le PP</p>
-  <p>Le jeu imagine la suite des élections de novembre 2026 : Feijóo investi avec les voix de Vox, Vox au gouvernement. « Prioridad nacional » et « remigración », avec leurs sources.</p>
-  <a class="jouer" href="jeu/index-es-vox.html">Jugar →</a>
-</li>
-<li class="pays ok">
-  <p class="etat">Jouable · en allemand</p>
-  <h3>Allemagne</h3>
-  <p class="parti">AfD</p>
-  <p>Décembre 2026 : en Saxe-Anhalt, l'AfD dirige pour la première fois un Land. La suite, jusqu'en 2035, avec les sources allemandes.</p>
-  <a class="jouer" href="jeu/index-de-afd.html">Spielen →</a>
-</li>
-<li class="pays">
-  <p class="etat">En préparation</p>
-  <h3>Royaume-Uni</h3>
-  <p class="parti">Reform UK</p>
-  <p>Les lettres du Home Office, et des postiers qui brûlaient les dénonciations à Jersey sous l'Occupation.</p>
-  
-</li>
-<li class="pays">
-  <p class="etat">En préparation</p>
-  <h3>Italie</h3>
-  <p class="parti">Fratelli d'Italia</p>
-  <p>Une version où presque tout est déjà tamponné « Déjà arrivé », jusqu'aux législatives de 2027.</p>
-  
-</li>
-  </ul>
-</section>
+
 
 <style>
 .comment{max-width:1180px;margin:44px auto 0;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}

@@ -3,24 +3,25 @@
 import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
+CARDS = [
+  # (pays, parti, langue de la version, lien, accroche dans la langue de la version, bouton, code langue)
+  ('France', 'Rassemblement national', 'Français', 'jeu/', "Mai 2027 : l’extrême droite gagne la présidentielle. Huit ans de tournée dans une rue française, avec des faits français sourcés.", 'Jouer', 'fr'),
+  ('United Kingdom', 'Reform UK', 'English', 'jeu/index-uk-reform.html', "May 2027: Reform UK wins a snap general election. Eight years of Royal Mail rounds on an English street, with British sources.", 'Play', 'en'),
+  ('España', 'Vox, con el PP', 'Español', 'jeu/index-es-vox.html', "Tras las elecciones, Vox entra en el Gobierno con el PP. Ocho años de reparto en una calle española, con fuentes españolas.", 'Jugar', 'es'),
+  ('Deutschland', 'AfD', 'Deutsch', 'jeu/index-de-afd.html', "Sachsen-Anhalt, 2026: Die AfD regiert zum ersten Mal ein Bundesland. Acht Jahre Zustellung in einer Straße, mit deutschen Quellen.", 'Spielen', 'de'),
+  ('Italia', 'Fratelli d’Italia', 'Italiano', 'jeu/index-it-fdi.html', "Settembre 2027: Fratelli d’Italia vince con la maggioranza assoluta. Otto anni di consegne in una via italiana, con fonti italiane.", 'Gioca', 'it'),
+]
+
 T = {
 'fr': dict(
   lang='fr', base='', title='Rien de grave', other_href='en/', other='English', other_lang='en',
-  desc="Récit interactif gratuit dans le navigateur. Tu es Claire, factrice dans une petite ville, de l'élection de 2027 à la suivante. Chaque tampon rouge renvoie à un fait réel et sourcé.",
+  desc="Récit interactif gratuit dans le navigateur, en versions France, Royaume-Uni, Espagne, Allemagne et Italie. Tu es factrice, huit ans après la victoire de l’extrême droite. Chaque tampon rouge renvoie à un fait réel et sourcé.",
   tag="Fiction d'anticipation · 20 min · gratuit, sans pub",
-  lead="Mai 2027 : l'extrême droite gagne la présidentielle. Tu es Claire, factrice dans une petite ville. Pendant huit ans, tu portes les lettres qui changent la vie de ta rue.",
+  lead="L’extrême droite arrive au pouvoir. Tu es factrice dans une petite ville : pendant huit ans, tu portes les lettres qui changent la vie de ta rue.",
   play='Jouer en français', play_href='jeu/', play2='Play in English', play2_href='jeu/index-en.html', also='Aussi en',
   device="Pensé pour un ordinateur. Ça marche aussi sur téléphone.",
   alt="La rue de Valberne dessinée au trait : maisons jaunes, boulangerie, la factrice à vélo",
-  h_versions='Une version par pays', p_versions="Le même jeu, la même rue, la même factrice. Ce qui change : le parti au pouvoir, ses propositions, et les faits réels de chaque pays.",
-  cards=[
-    ('France', 'Rassemblement national', 'Jouable', 'jeu/', "La version d'origine : l'élection de 2027, huit ans de tournée, des dizaines de faits sourcés.", 'Jouer'),
-    ('International', 'English', 'Jouable', 'jeu/index-en.html', "La version française traduite en anglais, pour la partager hors de France.", 'Play'),
-    ('Espagne', 'Vox, avec le PP', 'Jouable · en espagnol', 'jeu/index-es-vox.html', "Le jeu imagine la suite des élections de novembre 2026 : Feijóo investi avec les voix de Vox, Vox au gouvernement. « Prioridad nacional » et « remigración », avec leurs sources.", 'Jugar'),
-    ('Allemagne', 'AfD', 'Jouable · en allemand', 'jeu/index-de-afd.html', "Décembre 2026 : en Saxe-Anhalt, l'AfD dirige pour la première fois un Land. La suite, jusqu'en 2035, avec les sources allemandes.", 'Spielen'),
-    ('Royaume-Uni', 'Reform UK', 'En préparation', None, "Les lettres du Home Office, et des postiers qui brûlaient les dénonciations à Jersey sous l'Occupation.", None),
-    ('Italie', "Fratelli d'Italia", 'En préparation', None, "Une version où presque tout est déjà tamponné « Déjà arrivé », jusqu'aux législatives de 2027.", None),
-  ],
+  h_versions='Choisis ton pays', p_versions="Le même jeu, la même rue, la même factrice. Ce qui change : le parti au pouvoir et les faits réels du pays. Chaque version est écrite dans sa langue.", trad='La version française existe aussi en traduction :',
   h_how='Comment c\'est fait', how=[
     ('Déjà arrivé', 'real', "un fait réel, en France ou ailleurs, avec sa source"),
     ('Au programme', 'prog', "une mesure annoncée par le parti, avec sa source"),
@@ -31,21 +32,13 @@ T = {
 ),
 'en': dict(
   lang='en', base='../', title='Nothing Serious', other_href='../', other='Français', other_lang='fr',
-  desc="A free interactive story in the browser. You are Claire, a postwoman in a small French town, from the 2027 election to the next one. Every red stamp points to a real, sourced fact.",
+  desc="A free interactive story in the browser, in versions for France, the UK, Spain, Germany and Italy. You are a postwoman, for eight years after the far right wins. Every red stamp points to a real, sourced fact.",
   tag="Speculative fiction · 20 min · free, no ads",
-  lead="May 2027: the far right wins France's presidential election. You are Claire, a postwoman in a small town. For eight years, you carry the letters that change your street.",
+  lead="The far right comes to power. You are a postwoman in a small town: for eight years, you carry the letters that change your street.",
   play='Play in English', play_href='../jeu/index-en.html', play2='Jouer en français', play2_href='../jeu/', also='Also in',
   device="Designed for a computer. It also works on a phone.",
   alt="The street of Valberne in line drawing: yellow houses, a bakery, the postwoman on her bike",
-  h_versions='One version per country', p_versions="Same game, same street, same postwoman. What changes: the party in power, its proposals, and each country's real facts.",
-  cards=[
-    ('International', 'English', 'Playable', '../jeu/index-en.html', "The French version translated into English, set in France.", 'Play'),
-    ('France', 'Rassemblement national', 'Playable', '../jeu/', "The original version, in French: the 2027 election, eight years of rounds, dozens of sourced facts.", 'Jouer'),
-    ('Spain', 'Vox, with the PP', 'Playable · in Spanish', '../jeu/index-es-vox.html', "The game imagines what follows the November 2026 election: Feijóo in office with Vox's votes, Vox in government. “National priority” and “remigration”, with sources.", 'Jugar'),
-    ('Germany', 'AfD', 'Playable · in German', '../jeu/index-de-afd.html', "December 2026: in Saxony-Anhalt, the AfD leads a state government for the first time. What follows, up to 2035, with German sources.", 'Spielen'),
-    ('United Kingdom', 'Reform UK', 'In progress', None, "Home Office letters, and Jersey postmen who burned denunciation letters under the Occupation.", None),
-    ('Italy', "Fratelli d'Italia", 'In progress', None, "A version where almost everything is already stamped “Already happened”, up to the 2027 election.", None),
-  ],
+  h_versions='Choose your country', p_versions="Same game, same street, same postwoman. What changes: the party in power and the country's real facts. Each version is written in its own language.", trad='The French version is also available in translation:',
   h_how='How it is made', how=[
     ('Already happened', 'real', "a real fact, in France or elsewhere, with its source"),
     ("In the programme", 'prog', "a measure announced by the party, with its source"),
@@ -59,13 +52,13 @@ T = {
 def page(t):
     b = t['base']
     cards = ''.join(f'''
-<li class="pays{' ok' if href else ''}">
-  <p class="etat">{etat}</p>
+<li class="pays ok" lang="{lg}">
+  <p class="etat">{langue}</p>
   <h3>{nom}</h3>
   <p class="parti">{parti}</p>
   <p>{txt}</p>
-  {f'<a class="jouer" href="{href}">{btn} →</a>' if href else ''}
-</li>''' for nom, parti, etat, href, txt, btn in t['cards'])
+  <a class="jouer" href="{b}{href}">{btn} →</a>
+</li>''' for nom, parti, langue, href, txt, btn, lg in CARDS)
     how = ''.join(f'<li><span class="tampon {k}">{n}</span> {d}</li>' for n, k, d in t['how'])
     return f'''<!DOCTYPE html>
 <html lang="{t['lang']}">
@@ -81,6 +74,9 @@ def page(t):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="fr" href="https://hadrienbasch.com/riendegrave/">
 <link rel="alternate" hreflang="en" href="https://hadrienbasch.com/riendegrave/en/">
+<link rel="alternate" hreflang="it" href="https://hadrienbasch.com/riendegrave/jeu/index-it-fdi.html">
+<link rel="alternate" hreflang="es" href="https://hadrienbasch.com/riendegrave/jeu/index-es-vox.html">
+<link rel="alternate" hreflang="de" href="https://hadrienbasch.com/riendegrave/jeu/index-de-afd.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
@@ -93,8 +89,8 @@ a{{color:inherit}}
 .haut a{{text-decoration:none;opacity:.85}}.haut a:hover{{opacity:1}}
 .langue{{border:1.5px solid rgba(255,255,255,.5);border-radius:4px;padding:6px 12px;font-weight:700}}
 .hero{{position:relative;max-width:1180px;margin:0 auto;padding:0 20px}}
-.hero img{{width:100%;height:auto;display:block;border-radius:4px;aspect-ratio:1280/560;object-fit:cover}}
-.hero .texte{{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:28px 0 8px;align-items:end}}
+.hero img{{width:100%;height:auto;display:block;border-radius:4px;aspect-ratio:1280/400;object-fit:cover}}
+.hero .texte{{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:20px 0 0;align-items:end}}
 @media (max-width:760px){{.hero .texte{{grid-template-columns:1fr;gap:12px}}}}
 .tag{{font:15px "Special Elite",monospace;color:var(--gris);letter-spacing:.02em;margin:0}}
 h1{{font:700 clamp(52px,9vw,96px)/.95 Caveat,cursive;margin:6px 0 0;color:var(--papier)}}
@@ -115,15 +111,22 @@ h1{{font:700 clamp(52px,9vw,96px)/.95 Caveat,cursive;margin:6px 0 0;color:var(--
     <div><p class="tag">{t['tag']}</p><h1>{t['title']}</h1></div>
     <div>
       <p class="lead">{t['lead']}</p>
-      <div class="boutons"><a class="un" href="{t['play_href']}">{t['play']}</a><a href="{t['play2_href']}">{t['play2']}</a></div>
-      <p class="autres">{t['also']} <a href="{b}jeu/index-es.html" lang="es">Español</a> · <a href="{b}jeu/index-de.html" lang="de">Deutsch</a></p>
       <p class="device">{t['device']}</p>
     </div>
   </div>
 </header>
 
+<section class="versions" id="pays">
+  <h2>{t['h_versions']}</h2>
+  <p>{t['p_versions']}</p>
+  <ul class="grille">{cards}
+  </ul>
+  <p class="autres">{t['trad']} <a href="{b}jeu/index-en.html" lang="en">English</a> · <a href="{b}jeu/index-es.html" lang="es">Español</a> · <a href="{b}jeu/index-de.html" lang="de">Deutsch</a></p>
+</section>
+
+
 <style>
-.versions{{max-width:1180px;margin:44px auto 0;padding:0 20px}}
+.versions{{max-width:1180px;margin:18px auto 0;padding:0 20px}}\n.versions .autres{{margin:14px 0 0}}
 h2{{font:700 44px/1 Caveat,cursive;margin:0 0 6px}}
 .versions > p{{max-width:62ch;color:var(--gris);margin:0 0 18px}}
 .grille{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}}
@@ -137,12 +140,7 @@ h2{{font:700 44px/1 Caveat,cursive;margin:0 0 6px}}
 .jouer{{margin-top:auto;padding-top:10px;font-weight:700;text-decoration:none;color:var(--encre)}}
 .jouer:hover{{text-decoration:underline}}
 </style>
-<section class="versions">
-  <h2>{t['h_versions']}</h2>
-  <p>{t['p_versions']}</p>
-  <ul class="grille">{cards}
-  </ul>
-</section>
+
 
 <style>
 .comment{{max-width:1180px;margin:44px auto 0;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}}

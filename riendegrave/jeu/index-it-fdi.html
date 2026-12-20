@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="description" content="Rien de grave : un jeu narratif court. Tu es Claire, factrice. Huit ans de tourn&#233;e dans une petite rue fran&#231;aise, apr&#232;s une &#233;lection.">
+<title>Niente di grave &#183; Italia</title>
+</head>
+<body>
+<style>
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/caveat-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caveat-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Special Elite'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/special-elite-latin-400-normal.woff2') format('woff2'); }
+
+/* Layout: a full-screen 3D street diorama; the story floats over it as paper (letters, scenes) and one caption strip. Single dark look by choice. */
+:root {
+  color-scheme: dark;
+  --night: #0d1424;
+  --ink: #f4eee3;
+  --muted: #b8b1a5;
+  --paper: #efe6d1;
+  --paper-ink: #2b2723;
+  --stamp: #c42a2f;
+  --fic: #2d3a5c;
+  --post: #f3c23a;
+  --cit: #a9c8ff;
+  --f-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-type: "Special Elite", "Courier New", ui-monospace, monospace;
+  --f-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--f-body); overflow: hidden; -webkit-font-smoothing: antialiased; }
+html, body, button, a, #cap, #letter { touch-action: manipulation; } /* pas de zoom au double tap (Brave, Chrome Android) */
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+body.film #c { filter: saturate(.72) contrast(1.08) sepia(.1); }
+.veil { position: fixed; inset: 0; pointer-events: none; opacity: .7;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(5,8,16,.5) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body.gouache .veil { opacity: 1; }
+#hots { position: fixed; inset: 0; pointer-events: none; }
+#sac { position: absolute; left: calc(0.75rem + env(safe-area-inset-left, 0px)); top: 6rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; pointer-events: none; max-width: min(26rem, calc(100vw - 1.5rem)); z-index: 1; }
+#sac .hot { position: static; translate: none; transform: none !important; padding: 0.1rem; max-width: 100%; }
+#sac .hot .lbl { white-space: normal; } #sac .hot .kind { display: none; }
+.pin { position: absolute; left: 0; top: 0; translate: -50% -50%; pointer-events: auto; width: 1.7rem; height: 1.7rem; border: 0; padding: 0; border-radius: 50%; background: var(--post); color: #1b1b1b; font: 700 0.9rem/1 var(--f-body); display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 0 3px rgba(13,20,36,.6); isolation: isolate; }
+.pin::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgb(243,194,58); z-index: -1; animation: pulse 1.6s infinite; pointer-events: none; }
+.pin[hidden] { display: none; } .pin.near { scale: 1.3; }
+.hot { position: absolute; left: 0; top: 0; pointer-events: auto; border: 0; background: none; color: var(--ink);
+  font: 700 0.95rem/1.2 var(--f-body); display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem; cursor: pointer; translate: -1.1rem -50%; }
+.hot .ring { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--post); flex: none; position: relative; display: grid; place-items: center; font-size: 0.75rem; color: #1b1b1b; }
+.hot .ring::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgb(243,194,58); z-index: -1; animation: pulse 1.6s infinite; will-change: transform, opacity; pointer-events: none; }
+.hot.cit .ring { background: var(--cit); }
+.hot.done { opacity: .72; } .hot.done .ring::after { animation: none; opacity: 0; } .hot.done .ring { background: #d9d2c4; color: #1b1b1b; font-size: 0.85rem; } .hot.done .kind { color: #d9d2c4; }
+.hot .lbl { background: rgba(13,20,36,.85); padding: 0.3rem 0.6rem; border-radius: 0.3rem; white-space: nowrap; }
+#hots.compact .hot .kind { display: none; } #hots.compact .hot { font-size: 0.85rem; padding: 0.25rem; } #hots.compact .hot .lbl { padding: 0.25rem 0.55rem; }
+.hot .kind { display: block; font: 400 0.76rem/1.15 var(--f-type); letter-spacing: .08em; text-transform: uppercase; color: var(--post); }
+.hot.cit .kind { color: var(--cit); }
+.hot[data-edge="r"] .t::after { content: " \2192 "; }
+.hot[data-edge="l"] .t::before { content: "\2190  "; }
+.hot:focus-visible { outline: 3px solid var(--post); outline-offset: 2px; border-radius: 0.4rem; }
+.hot.near .ring { transform: scale(1.35); } .hot.near .lbl { outline: 2px solid var(--post); }
+.hot .key { display: none; margin-left: 0.4rem; font: 700 0.7rem/1 var(--f-type); color: var(--post); } .hot.near .key { display: inline; }
+#pad { position: fixed; left: 0; right: 0; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; padding: 0 0.9rem; pointer-events: none; z-index: 6; }
+#pad[hidden] { display: none; }
+body:has(#end:not([hidden])) #pad, body:has(#menu:not([hidden])) #pad, body:has(#letter:not([hidden])) #pad { display: none; }
+#pad button { pointer-events: auto; width: 3.8rem; height: 3.8rem; border-radius: 50%; border: 2px solid rgba(251,248,241,.5); background: rgba(13,20,36,.72); color: #fbf8f1; font-size: 1.6rem; line-height: 1;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+#pad button.on { background: var(--post); color: #1b1b1b; transform: scale(0.94); }
+#capLegend .keys { color: #3d382f; } @media (pointer: coarse) { #capLegend .keys { display: none; } }
+/* t\e9 l\e9 phone debout (tall) : la rue au milieu, le texte en bas ; t\e9 l\e9 phone couch\e9  (short) : le texte \e0  droite, la rue \e0  gauche */
+body[data-layout="tall"] #cap { width: calc(100% - 1.5rem); bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); max-height: min(30vh, 225px); overflow-y: auto; padding: 0.8rem 0.95rem 0.75rem 1.15rem; }
+body[data-layout="tall"] #capText { font-size: 1.02rem; line-height: 1.42; }
+body[data-layout="short"] #cap { left: auto; right: calc(0.6rem + env(safe-area-inset-right, 0px)); translate: none; width: min(40%, 24rem); bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px)); max-height: calc(100% - 3.6rem); overflow-y: auto; padding: 0.7rem 0.9rem 0.65rem 1.1rem; }
+body[data-layout="short"] #capText { font-size: 0.98rem; line-height: 1.4; }
+body[data-layout="short"] #capLegend { font-size: 0.78rem; }
+body[data-layout="short"] #lMore, body[data-layout="tall"] #lMore { left: auto; right: 0.8rem; translate: none; font-size: 0.85rem; }
+body[data-layout="tall"] #clkCount, body[data-layout="tall"] #clkLine { display: none; } /* t\e9 l\e9 phone : la date et l'heure seulement, pour laisser la place \e0  la rue */
+body[data-layout="tall"] #clock { padding: 0.35rem 0.6rem; } body[data-layout="tall"] #bar { flex-wrap: nowrap; align-items: center; } body[data-layout="tall"] #clkDay { font-size: 0.74rem; } body[data-layout="tall"] #clkTime { font-size: 1.05rem; }
+body[data-layout="short"] #clkCount { display: none; }
+body[data-layout="short"] #clock { padding: 0.3rem 0.55rem 0.35rem; }
+body[data-layout="short"] #clkTime { font-size: 1.1rem; }
+body[data-layout="short"] #clkLine { display: none; }
+body[data-layout="short"] #pad, body[data-layout="tall"] #pad { padding: 0 0.6rem; }
+body[data-layout="short"] #pad { right: 43%; }
+body[data-layout="short"] #pad button, body[data-layout="tall"] #pad button { width: 3.4rem; height: 3.4rem; font-size: 1.4rem; }
+@keyframes pulse { 0% { transform: scale(1); opacity: .6; } 70% { transform: scale(2.4); opacity: 0; } 100% { transform: scale(2.4); opacity: 0; } }
+
+#cap { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: min(38rem, calc(100% - 2rem)); box-sizing: border-box;
+  background: var(--paper); color: var(--paper-ink); border-radius: 0.2rem; padding: 0.95rem 1.15rem 0.9rem 1.35rem; display: grid; gap: 0.35rem; cursor: pointer;
+  box-shadow: 0 0.8rem 2.2rem rgba(0,0,0,.5), inset 4px 0 0 var(--post); animation: arrive .35s ease-out; }
+#capWho { margin: 0; font: 400 0.86rem/1 var(--f-type); letter-spacing: .1em; text-transform: uppercase; color: #8a5a12; }
+#capWho:empty { display: none; }
+#capText { margin: 0; font-size: 1.12rem; line-height: 1.45; text-wrap: pretty; }
+#capLegend { margin: 0.2rem 0 0; font-size: 0.92rem; color: #6b6458; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+#capLegend .p { color: #c79416; } #capLegend .q { color: #4d7cc4; }
+#capNext { justify-self: end; margin-top: 0.15rem; font: 700 0.92rem var(--f-body); color: var(--paper); background: var(--paper-ink); border: 0; border-radius: 0.25rem; padding: 0.45rem 0.9rem; cursor: pointer; }
+/* le bouton reste visible m\ea me si le texte d\e9 borde (t\e9 l\e9 phone) ; une petite fl\e8 che qui bouge dit qu'on touche pour continuer */
+#capNext { position: sticky; bottom: 0; box-shadow: 0 0 0 0.35rem var(--paper); }
+#capNext::after { content: '\25b8 '; display: inline-block; margin-left: 0.4rem; animation: nudge 1.1s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { #capNext::after { animation: none; } }
+button:focus-visible { outline: 3px solid var(--post); outline-offset: 2px; }
+
+#card { z-index: 14; position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 0.9rem; padding-inline: 1rem;
+  background: radial-gradient(ellipse at 50% 50%, rgba(13,20,36,.82) 0%, rgba(5,8,16,.96) 75%); transition: opacity 0.9s ease; }
+#card.off { opacity: 0; pointer-events: none; }
+#cardSub { margin: 0; font: 400 0.95rem var(--f-type); letter-spacing: .14em; text-transform: uppercase; color: #ff8a7f; border: 2px solid currentColor; padding: 0.35rem 0.7rem; rotate: -2deg; }
+#cardTitle { margin: 0; font: 700 clamp(3rem, 10vw, 6rem)/1 var(--f-hand); color: var(--ink); text-wrap: balance; text-shadow: 0 0.3rem 2rem rgba(0,0,0,.6); }
+
+#letter { z-index: 12; position: fixed; inset: 0; display: flex; flex-direction: column; padding: 1rem; box-sizing: border-box; overscroll-behavior: contain; background: rgba(8,11,20,.55); overflow-y: auto; animation: dim .6s ease-out; }
+@keyframes dim { from { background: rgba(8,11,20,0); } }
+.paper { position: relative; margin: auto; flex: none; width: min(30rem, 100%); box-sizing: border-box; background: var(--paper); color: var(--paper-ink); padding: 1.5rem 1.4rem 1.2rem;
+  border-radius: 0.15rem; box-shadow: 0 1.5rem 3rem rgba(0,0,0,.45); rotate: -0.6deg; animation: arrive .7s cubic-bezier(.2,.8,.3,1) .15s backwards; }
+/* ecran large : le texte a gauche, les tampons (les explications) a droite, tout visible sans scroller */
+@media (min-width: 820px) and (min-aspect-ratio: 4/3) {
+  .paper.duo { width: min(62rem, 100%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto auto auto; column-gap: 2.2rem; }
+  .paper.duo > :not(#lStamps) { grid-column: 1; }
+  .paper.duo #lBody { margin-bottom: 0.4rem; }
+  .paper.duo #lClose { justify-self: start; align-self: end; }
+  .paper.duo #lStamps { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+  /* 3 tampons ou plus : ils prennent deux tiers de la largeur, sur deux colonnes */
+  .paper.duo.many { width: min(72rem, 100%); grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .paper.duo.many #lStamps { grid-column: 1; grid-row: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; justify-items: stretch; margin: 0.3rem 0 1rem; }
+}
+/* fenetres basses (itch en petit, telephone a l'horizontale) : lettre plus compacte */
+@media (max-height: 640px) {
+  #letter { padding: 0.5rem; }
+  .paper { padding: 1rem 1.2rem 0.9rem; }
+  #lKind { margin-bottom: 0.3rem; }
+  #lFrom { font-size: 0.92rem; margin-bottom: 0.6rem; padding-bottom: 0.45rem; }
+  #lBody, .paper.scene #lBody { font-size: 0.93rem; line-height: 1.42; margin-bottom: 0.8rem; }
+  #lStamps { gap: 0.5rem; }
+  .stamp { font-size: 0.86rem; line-height: 1.32; padding: 0.4rem 0.6rem; }
+  .stamp b { font-size: 0.92rem; }
+  .stamp .links { font-size: 0.82rem; margin-top: 0.2rem; }
+  #lClose { margin-top: 0.6rem; padding: 0.5rem 0.9rem; }
+  .paper.duo { width: min(66rem, 100%); column-gap: 1.6rem; }
+}
+#lMore { white-space: nowrap; position: fixed; z-index: 13; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); translate: -50% 0; font: 700 0.95rem var(--f-body); background: var(--post); color: var(--night); border: 0; border-radius: 2rem; padding: 0.6rem 1.1rem; cursor: pointer; box-shadow: 0 0.4rem 1.2rem rgba(0,0,0,.5); animation: arrive .4s ease-out; }
+.paper { box-shadow: 0 1.5rem 3rem rgba(0,0,0,.45), inset 6px 0 0 var(--post); }
+.paper.scene { rotate: 0deg; box-shadow: 0 1.5rem 3rem rgba(0,0,0,.45), inset 6px 0 0 #6f9be0; }
+@keyframes arrive { from { transform: translateY(2rem); opacity: 0; } }
+#lKind { margin: 0 0 0.5rem; font: 700 0.82rem var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: #8a6a14; }
+.paper.scene #lKind { color: #2c5aa6; }
+#lFrom { margin: 0 0 1rem; font: 700 1.02rem/1.35 var(--f-type); letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid rgba(43,39,35,.3); padding-bottom: 0.6rem; }
+
+#lBody { font: 400 1.1rem/1.55 var(--f-body); white-space: pre-line; margin: 0 0 1.2rem; text-wrap: pretty; }
+
+#lStamps { display: grid; gap: 0.8rem; justify-items: start; }
+.stamp .links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin-top: 0.35rem; font-size: 0.9rem; font-weight: 400; }
+.stamp .links a { color: inherit; }
+.stamp { display: inline-block; position: relative; isolation: isolate; padding: 0.6rem 0.85rem; font: 700 0.98rem/1.4 var(--f-body); max-width: 100%; box-sizing: border-box; }
+.stamp:nth-child(even)::before { rotate: 1deg; }
+.stamp::before { content: ''; position: absolute; inset: 0; z-index: -1; border: 3px solid currentColor; rotate: -1.2deg; background: rgba(245,238,222,.96); } /* le cadre penche comme un coup de tampon ; le texte reste droit pour \ea tre lu */
+.stamp b { display: block; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase; }
+.stamp.real { color: var(--stamp); }
+.stamp.fic { color: var(--fic); } .stamp.fic::before { border-style: dashed; }
+.stamp.prog, .stamp.prop { color: #7a3d00; } .stamp.prog::before, .stamp.prop::before { border-style: double; border-width: 5px; }
+.stamp.prop { color: #5a4a12; }
+#lSrc { margin: 0.9rem 0 0; font-size: 0.85rem; }
+#lSrc a { color: inherit; }
+/* les moments ou le joueur decide */
+#lAsk { margin: 0.9rem 0 0.2rem; font: 700 0.98rem/1.35 var(--f-body); color: #b3261e; }
+
+#lChoices { display: grid; gap: 0.5rem; margin-top: 0.5rem; outline: none; }
+#lChoices button { text-align: left; font: 700 1rem/1.3 var(--f-body); background: var(--paper-ink); color: var(--paper); border: 0; border-radius: 0.35rem; padding: 0.75rem 1rem; cursor: pointer; }
+#lChoices button small { display: block; font-weight: 400; font-size: 0.9rem; opacity: .8; margin-top: 0.15rem; }
+
+#lChoices button:hover { outline: 3px solid var(--post); }
+#lTimer { height: 0.45rem; margin-top: 0.6rem; background: rgba(128,128,128,.3); border-radius: 1rem; overflow: hidden; }
+#lTimer i { display: block; height: 100%; width: 100%; background: #e5483d; transform-origin: left; }
+
+#lClose { margin-top: 1.1rem; font: 700 1rem var(--f-body); background: var(--paper-ink); color: var(--paper); border: 0; border-radius: 0.3rem; padding: 0.6rem 1rem; cursor: pointer; }
+/* le bouton Continuer reste visible en bas de l'\e9 cran tant qu'on n'a pas fini de lire (t\e9 l\e9 phone : la lettre est plus haute que l'\e9 cran) */
+#lClose { position: sticky; bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px)); z-index: 3; box-shadow: 0 0 0 0.45rem var(--paper); }
+
+
+#end { z-index: 16; }
+.screen { position: fixed; inset: 0; overflow-y: auto; background: radial-gradient(ellipse at 50% 30%, #1c2742 0%, var(--night) 70%); }
+.screen-in { width: min(40rem, 100%); margin: 0 auto; padding-inline: 1.25rem; padding-block: max(3rem, 9vh) 3rem; display: grid; gap: 1.1rem; box-sizing: border-box; }
+#title { background: linear-gradient(90deg, rgba(8,11,20,.95) 0%, rgba(8,11,20,.86) 36%, rgba(8,11,20,.25) 68%, rgba(8,11,20,0) 100%); display: grid; align-items: center; }
+#title .screen-in { margin: 0; padding-inline: clamp(1.25rem, 6vw, 5rem); padding-block: 2rem; width: min(40rem, 100%); gap: 0.9rem; }
+@media (max-width: 760px) { #title { background: linear-gradient(180deg, rgba(8,11,20,.55) 0%, rgba(8,11,20,.92) 45%); align-items: end; } }
+#title h1 { margin: 0; font: 700 clamp(3.6rem, 12vw, 5.8rem)/0.9 var(--f-hand); text-shadow: 0 0.3rem 2rem rgba(0,0,0,.5); }
+#title p { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+#title .warn { font-size: 0.98rem; color: var(--muted); max-width: 34rem; }
+#title .lead { font-size: 1.2rem; }
+#title .device { font-size: 1rem; font-weight: 700; color: var(--paper); background: rgba(255,255,255,.08); border-left: 3px solid #f2c62c; padding: 0.35rem 0.7rem; border-radius: 0.15rem; width: fit-content; }
+#title .lang { position: absolute; top: calc(0.9rem + env(safe-area-inset-top, 0px)); right: calc(1rem + env(safe-area-inset-right, 0px)); z-index: 2; font: 700 0.95rem var(--f-body); color: var(--paper); text-decoration: none; border: 1.5px solid rgba(255,255,255,.55); border-radius: 0.25rem; padding: 0.4rem 0.8rem; background: rgba(8,11,20,.55); }
+#title .langs { position: absolute; top: calc(0.9rem + env(safe-area-inset-top, 0px)); right: calc(1rem + env(safe-area-inset-right, 0px)); z-index: 2; display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; } #title .langs .lang { position: static; }
+#title .lang:hover, #title .lang:focus-visible { background: #f2c62c; color: #14161c; }
+@media (max-width: 760px) { #title .screen-in { padding-top: 3.8rem; } #title .lang { font-size: 0.85rem; padding: 0.3rem 0.65rem; } }
+#title .credits { font: 400 clamp(1.25rem, 4.2vw, 1.7rem)/1.3 var(--f-type); letter-spacing: .02em; color: var(--muted); }
+#title .credits strong { font: 700 clamp(1.6rem, 5.6vw, 2.3rem)/1.15 var(--f-hand); color: #f2c62c; letter-spacing: 0; margin-left: 0.35rem; }
+.start-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+/* le bouton Commencer reste toujours visible, meme si l'ecran titre deborde (petites fenetres, telephones) */
+#title .start-row { position: sticky; bottom: 0; z-index: 1; padding-block: 0.6rem calc(0.6rem + env(safe-area-inset-bottom, 0px)); margin-block: -0.6rem; background: linear-gradient(180deg, rgba(8,11,20,0) 0, rgba(8,11,20,.95) 1.1rem); }
+/* ordinateur et itch (1280 x 720) : tout l'ecran titre tient sans scroller */
+@media (min-width: 900px) {
+  #title { background: linear-gradient(90deg, rgba(8,11,20,.95) 0%, rgba(8,11,20,.88) 48%, rgba(8,11,20,.25) 76%, rgba(8,11,20,0) 100%); }
+  #title .screen-in { width: min(50rem, 100%); padding-block: 1.4rem; gap: 0.75rem; }
+  #title p { font-size: 1.08rem; line-height: 1.45; }
+  #title .lead { font-size: 1.3rem; max-width: 34rem; }
+  #title .screen-in { gap: 1.1rem; }
+  #title .legend { gap: 0.35rem 1.1rem; }
+  #title .legend p { font-size: 0.98rem; }
+  #title .warn { font-size: 0.95rem; }
+  #title .start-row { background: none; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  #title h1 { font-size: clamp(3rem, 10.5vh, 5.8rem); }
+  #title .screen-in { gap: 0.6rem; padding-block: 1rem; }
+  #title .years span { font-size: 0.85rem; }
+}
+@media (min-width: 900px) and (max-height: 600px) {
+  #title .screen-in { gap: 0.45rem; padding-block: 0.7rem; }
+  #title h1 { font-size: clamp(2.6rem, 10vh, 4rem); }
+  #title p { font-size: 0.95rem; line-height: 1.38; }
+  #title .lead { font-size: 1rem; }
+  #title .legend { flex-direction: row; }
+  #title .legend p { font-size: 0.8rem; }
+  #title .years { gap: 0.4rem; padding-top: 0.7rem; }
+  #title .years li::before { top: -1.08rem; }
+  #title .big { padding: 0.7rem 1.3rem; }
+}
+ol.years { list-style: none; margin: 0.2rem 0; padding: 0 0 0 1.1rem; display: grid; gap: 0.45rem; border-left: 2px dashed rgba(244,238,227,.35); }
+ol.years li { position: relative; display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
+ol.years li::before { content: ""; position: absolute; left: -1.5rem; top: 0.45rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--post); }
+ol.years b { font: 400 0.85rem var(--f-type); letter-spacing: .06em; text-transform: uppercase; min-width: 8.5rem; color: var(--post); }
+ol.years span { color: var(--ink); }
+@media (min-width: 900px) {
+  ol.years { grid-template-columns: repeat(8, 1fr); padding: 0.9rem 0 0; border-left: 0; border-top: 2px dashed rgba(244,238,227,.35); gap: 0.6rem; }
+  ol.years li { flex-direction: column; gap: 0.15rem; }
+  ol.years li::before { left: 0; top: -1.28rem; }
+  ol.years b { min-width: 0; }
+  ol.years span { font-size: 0.92rem; }
+}
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+.legend p { margin: 0; font-size: 0.95rem; color: var(--muted); display: flex; gap: 0.6rem; align-items: center; }
+.mini { font: 700 0.72rem var(--f-body); letter-spacing: .1em; text-transform: uppercase; border: 2px solid currentColor; padding: 0.15rem 0.45rem; rotate: -2deg; background: rgba(239,230,209,.94); white-space: nowrap; }
+.mini.real { color: var(--stamp); }
+.mini.fic { color: var(--fic); border-style: dashed; }
+.mini.prog { color: #7a3d00; border-style: double; border-width: 4px; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.meta li { font: 400 0.78rem var(--f-type); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); border: 1px solid rgba(244,238,227,.3); border-radius: 2rem; padding: 0.3rem 0.7rem; }
+.big { justify-self: start; font: 700 1.1rem var(--f-body); background: var(--post); color: var(--night); border: 0; border-radius: 0.35rem; padding: 0.9rem 1.5rem; cursor: pointer; text-decoration: none; display: inline-block; box-shadow: 0 0.4rem 1.2rem rgba(243,194,58,.25); }
+.ghost { justify-self: start; font: 700 1rem var(--f-body); background: none; color: var(--ink); border: 1px solid rgba(244,238,227,.4); border-radius: 0.35rem; padding: 0.7rem 1.1rem; cursor: pointer; }
+.tag { font: 400 0.86rem var(--f-type); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+
+#end h2 { margin: 0; font: 700 clamp(2.6rem, 8vw, 3.8rem)/1 var(--f-hand); text-wrap: balance; }
+#end h3 { margin: 0.8rem 0 0; justify-self: start; font: 700 0.8rem var(--f-body); letter-spacing: .12em; text-transform: uppercase; border: 2px solid currentColor; padding: 0.3rem 0.6rem; rotate: -1.5deg; }
+.sec-intro { margin: -0.2rem 0 0.5rem; font-size: 0.92rem; opacity: 0.85; }
+#end h3.real { color: #ff7a72; }
+#end h3.fic { color: #a9bce6; border-style: dashed; }
+#end h3.prog { color: #f0b46a; border-style: double; border-width: 4px; }
+#end h3.more { color: var(--post); }
+#end h3.prog + ul li { border-left: 3px double #f0b46a; }
+#end h3.more + ul li { border-left: 3px solid var(--post); }
+#end ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; }
+#end li { line-height: 1.5; padding: 0.7rem 0.9rem; background: rgba(244,238,227,.05); border-radius: 0.35rem; border-left: 3px solid #ff7a72; }
+#end h3.fic + ul li { border-left: 3px dashed #a9bce6; }
+#end li a { color: var(--ink); text-underline-offset: 0.15em; }
+#end li small { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 0.15rem; }
+#end p { margin: 0; line-height: 1.55; }
+#end .vote { background: rgba(243,194,58,.12); border: 1px solid rgba(243,194,58,.4); border-radius: 0.5rem; padding: 1.1rem; display: grid; gap: 0.7rem; }
+#mineBox { display: grid; gap: 0.8rem; } #end .mine-end { font-weight: 700; }
+#end .credits { font-size: 0.85rem; color: var(--muted); }
+
+#bar { position: fixed; top: calc(0.6rem + env(safe-area-inset-top, 0px)); left: 0.75rem; right: 0.75rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem; pointer-events: none; }
+#bar > * { pointer-events: auto; }
+#clock { pointer-events: none !important; background: var(--paper); color: var(--paper-ink); border-radius: 0.2rem; padding: 0.5rem 0.75rem 0.55rem; box-shadow: 0 0.4rem 1.2rem rgba(0,0,0,.4); display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: 0.7rem; row-gap: 0.1rem; }
+#clkCount, #clkLine { grid-column: 1 / -1; }
+#clock p { margin: 0; }
+#clkDay { font: 400 0.86rem var(--f-type); letter-spacing: .06em; text-transform: uppercase; }
+#clkTime { font: 700 1.25rem/1 var(--f-body); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+#clkTime i { font-style: normal; font-weight: 400; font-size: 0.9rem; margin-inline: 0.12em; opacity: .7; }
+#clkCount { font: 400 0.82rem/1.3 var(--f-body); color: rgba(43,39,35,.75); }
+#clkCount b { font-weight: 700; color: #b3261e; }
+#clkLine { list-style: none; margin: 0.3rem 0 0; padding: 0; display: flex; gap: 0.45rem; }
+#clkLine li { font-size: 0; line-height: 0; color: rgba(43,39,35,.3); position: relative; width: 0.75rem; height: 0.75rem; } /* huit points cliquables : les ann\e9 es (le d\e9 tail est dans l'infobulle et dans le menu) */
+#clkLine li::before { content: ""; position: absolute; inset: 0.12rem; border-radius: 50%; background: currentColor; }
+#clkLine li.done { color: rgba(43,39,35,.7); }
+#clkLine li.now { color: #b3261e; font-weight: 700; }
+#clkLine li.now::before { inset: 0; }
+@media (max-width: 600px) { #clock { min-width: 0; padding: 0.4rem 0.6rem; } #clkTime { font-size: 1.2rem; } #clkLine li { font-size: 0; padding-top: 0.4rem; } #clkLine { margin-top: 0.25rem; padding-top: 0.25rem; } }
+#proto { margin: 0; font: 400 0.72rem var(--f-type); letter-spacing: .1em; text-transform: uppercase; color: var(--paper-ink); background: var(--paper); padding: 0.3rem 0.6rem; border-radius: 0.15rem; box-shadow: 0 0.3rem 1rem rgba(0,0,0,.35); pointer-events: none !important; }
+#styles { display: flex; gap: 0.25rem; align-items: center; background: rgba(10,14,26,.78); border: 1px solid rgba(244,238,227,.18); border-radius: 0.35rem; padding: 0.2rem; }
+#styles span { font: 400 0.7rem var(--f-type); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-inline: 0.4rem; }
+#styles button { font: 700 0.8rem var(--f-body); color: var(--ink); background: none; border: 0; border-radius: 0.25rem; padding: 0.35rem 0.55rem; cursor: pointer; }
+#styles button[aria-pressed="true"] { background: var(--ink); color: var(--night); }
+.tools { display: flex; gap: 0.4rem; }
+#fsBtn { display: grid; place-items: center; background: rgba(10,14,26,.78); color: var(--ink); border: 1px solid rgba(244,238,227,.2); border-radius: 0.3rem; padding: 0.35rem 0.5rem; cursor: pointer; }
+#fsBtn[hidden] { display: none; }
+#menuBtn { font: 700 0.8rem var(--f-body); background: var(--paper); color: var(--paper-ink); border: 0; border-radius: 0.3rem; padding: 0.4rem 0.75rem; cursor: pointer; box-shadow: 0 0.3rem 1rem rgba(0,0,0,.35); }
+#menu { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 1rem; background: rgba(5,8,16,.78); backdrop-filter: blur(3px); }
+.menu-in { max-height: calc(100dvh - 2rem); overflow-y: auto; width: min(26rem, 100%); background: #141c30; border: 1px solid rgba(244,238,227,.15); border-radius: 0.6rem; padding: 1.5rem 1.4rem; display: grid; gap: 0.9rem; box-shadow: 0 1.5rem 3rem rgba(0,0,0,.5); }
+.menu-in h2 { margin: 0; font: 700 2.8rem/1 var(--f-hand); }
+.menu-btns { display: grid; gap: 0.5rem; }
+.menu-btns button { justify-self: stretch; text-align: left; }
+/* aller et venir entre les annees */
+.years { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: 0.4rem; }
+.years button { font: 400 0.8rem/1.2 var(--f-body); padding: 0.45rem 0.4rem; text-align: center; border-radius: 0.35rem; cursor: pointer; background: transparent; color: inherit; border: 1px solid rgba(244,238,227,.35); }
+.years button b { display: block; font: 700 0.9rem/1.2 var(--f-body); color: inherit; text-transform: none; letter-spacing: 0; }
+.years button:hover, .years button:focus-visible { border-color: #f3c23a; color: #f3c23a; }
+.years button.now { background: #f3c23a; color: #141c30; border-color: #f3c23a; }
+.years-ask { margin: 0; font-size: 0.92rem; line-height: 1.45; }
+.years-ask[hidden] { display: none; }
+.years-ask span { display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
+#endYears { margin: 1.2rem 0 0; }
+#endYears .tag { margin-bottom: 0.5rem; }
+#clkLine li { cursor: pointer; pointer-events: auto; }
+#clkLine li:hover, #clkLine li:focus-visible { color: #b3261e; outline: none; }
+.about { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+#plays { margin: 0.4rem 0 0; font: 400 0.82rem var(--f-type); letter-spacing: .04em; opacity: .8; }
+#sharePop { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; width: 100%; }
+#sharePop a, #sharePop button { font: 700 0.85rem var(--f-body); color: inherit; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.4); border-radius: 0.25rem; padding: 0.45rem 0.7rem; text-decoration: none; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; }
+#end #sharePop a, #end #sharePop button { border-color: currentColor; }
+.end-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+#mute { font: 700 0.86rem var(--f-body); background: rgba(10,14,26,.78); color: var(--ink); border: 1px solid rgba(244,238,227,.2); border-radius: 0.3rem; padding: 0.4rem 0.65rem; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .hot .ring::after { animation: none; opacity: 0; } .paper { animation: none; } #card { transition: none; } }
+</style>
+
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="veil"></div>
+<div id="hots"><div id="sac"></div></div>
+<div id="pad" hidden><button id="padL" type="button" aria-label="Vai a sinistra">&#9664;</button><button id="padR" type="button" aria-label="Vai a destra">&#9654;</button></div>
+
+<div id="cap" hidden role="status" aria-live="polite">
+  <p id="capWho"></p>
+  <p id="capText"></p>
+  <p id="capLegend" hidden><span class="keys">&#8592; &#8594; per pedalare &#183; &#8629; per fermarti davanti a un bollino</span></p>
+  <button id="capNext" type="button">Continua</button>
+</div>
+
+<div id="card" class="off" aria-live="polite"><p id="cardSub"></p><h2 id="cardTitle"></h2></div>
+
+<div id="letter" hidden role="dialog" aria-modal="true" aria-labelledby="lFrom">
+  <div class="paper" id="paper">
+    <p id="lKind"></p>
+    <p id="lFrom"></p>
+    <p id="lBody"></p>
+    <div id="lStamps"></div>
+    <p id="lAsk" hidden></p>
+    <div id="lChoices" hidden></div>
+    <div id="lTimer" hidden><i></i></div>
+    <button id="lClose" type="button">Continua</button>
+  </div>
+  <button id="lMore" type="button" hidden>&#8595; Il seguito</button>
+</div>
+
+<div id="bar" hidden>
+  <div id="clock">
+    <p id="clkDay">Domenica 26 settembre 2027</p>
+    <p id="clkTime"><span id="clkH">19</span><i>h</i><span id="clkM">58</span></p>
+    <p id="clkCount"></p>
+    <ol id="clkLine" aria-label="Cronologia"><li>Elezioni<br>2027</li><li>Anno 1<br>2028</li><li>Anno 2<br>2029</li><li>Anno 4<br>2031</li><li>Anno 6<br>2033</li><li>Anno 7<br>2034</li><li>Anno 8<br>2035</li></ol>
+  </div>
+  <div class="tools"><button id="mute" type="button" hidden aria-pressed="false">Togli l&#8217;audio</button><button id="fsBtn" type="button" hidden aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="menuBtn" type="button" aria-haspopup="dialog">Menu</button></div>
+</div>
+
+<div id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+  <div class="menu-in">
+    <p class="tag">Pausa</p>
+    <h2 id="menuTitle">Niente di grave</h2>
+    <div class="menu-btns">
+      <button id="mResume" class="big" type="button">Riprendi</button>
+      <button id="mSound" class="ghost" type="button">Suono: attivo</button>
+      <button id="mMus" class="ghost" type="button">Musica: automatica</button>
+      <button id="mFull" class="ghost" type="button">Schermo intero</button>
+      <button id="mMaq" class="ghost" type="button">Vista: strada</button>
+      <button id="mFacts" class="ghost" type="button">I fatti e le fonti</button>
+      <button id="mRestart" class="ghost" type="button">Ricomincia dall&#8217;inizio</button>
+    </div>
+    <p class="tag">Vai a un anno</p>
+    <div id="mYears" class="years"></div>
+    <p id="mYearsAsk" class="years-ask" hidden></p>
+    <p class="about">Fantapolitica. Chiara, Valberne e i suoi abitanti sono inventati. I timbri rossi &#171;Gi&#224; successo&#187; rimandano a fatti reali e documentati, i timbri &#171;Nel programma di FdI&#187; a misure annunciate. Ci&#242; che non ha timbro &#232; inventato, sempre a partire da fatti reali. Nessuna frase inventata &#232; attribuita a una persona reale.</p>
+  </div>
+</div>
+
+<section id="title" class="screen">
+  <nav class="langs" aria-label="Langues &#183; Languages"><a class="lang" href="index.html" lang="fr" hreflang="fr">Fran&#231;ais</a><a class="lang" href="index-en.html" lang="en" hreflang="en">English</a><a class="lang" href="index-es.html" lang="es" hreflang="es">Espa&#241;ol</a><a class="lang" href="index-de.html" lang="de" hreflang="de">Deutsch</a></nav>
+  <div class="screen-in">
+    <p class="tag">Fantapolitica &#183; versione Italia &#183; 20 min &#183; un progetto di Hadrien Basch</p>
+    <h1>Niente di grave</h1>
+    <p class="credits">Sviluppo <strong>Hadrien Basch</strong><br>Disegni <strong>Olivia Speed</strong><br>Musica <strong>Gabriel Laurent</strong></p>
+    <p class="lead">Settembre 2027: alle elezioni politiche, la coalizione guidata da Fratelli d&#8217;Italia conquista la maggioranza assoluta. Giorgia Meloni resta presidente del Consiglio.<br>Sei Chiara, portalettere in una piccola citt&#224; italiana. Seguirai la tua strada per <strong>otto anni</strong>, fino alle elezioni successive.</p>
+    <div class="legend">
+      <p><span class="mini real">Gi&#224; successo</span> un fatto reale, con la sua fonte</p>
+      <p><span class="mini prog">Nel programma di FdI</span> una misura annunciata, con la sua fonte</p>
+    </div>
+    <div class="start-row"><button id="start" class="big" type="button" disabled>Caricamento&#8230;</button><button id="resume" class="ghost" type="button" hidden>Riprendi</button><button id="tFull" class="ghost" type="button" hidden>Schermo intero</button><button id="tShare" class="ghost" type="button" hidden></button></div>
+    <p class="device">Pensato per il computer. Funziona anche sul telefono.</p>
+    <p id="plays" hidden></p>
+    <p class="warn">Ci&#242; che non ha timbro &#232; inventato, sempre a partire da fatti reali. Contiene scene di arresti e la morte di un ragazzo ucciso dalla polizia.</p>
+  </div>
+</section>
+
+<section id="end" class="screen" hidden>
+  <div class="screen-in">
+    <p class="tag">Fine &#183; Valberne non esiste. Ci&#242; che porta un timbro rosso, s&#236;.</p>
+    <h2>Tutto ci&#242; che portava un timbro rosso &#232; gi&#224; successo.</h2>
+    <div class="vote">
+      <p><strong>Niente di tutto questo &#232; scritto in anticipo.</strong> Un&#8217;elezione si decide per pochi punti, e spesso a decidere sono quelli che non votano.</p>
+      <a class="big" href="https://dait.interno.gov.it/elezioni" target="_blank" rel="noopener">Come si vota e dove (Ministero dell&#8217;Interno)</a>
+    </div>
+    <div id="mineBox" hidden>
+      <h3 class="more">Quello che hai fatto, cosa ha cambiato</h3>
+      <ul id="mine"></ul>
+      <p class="mine-end">Potevi aiutare la gente della tua strada. Non potevi fermare quello che succedeva al Paese: si &#232; deciso una domenica di settembre, nella cabina elettorale.</p>
+    </div>
+    <h3 class="real">Gi&#224; successo in Italia</h3>
+    <ul>
+      <li>Il tempo massimo di trattenimento nei CPR portato fino a 18 mesi. <small>Governo Meloni, settembre 2023.</small> <a href="https://www.ilpost.it/2023/09/18/cdm-18-settembre-immigrazione/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Migranti intercettati in mare mandati in centri in Albania, fuori dal territorio italiano. <small>Ottobre 2024.</small> <a href="https://abcnews.go.com/International/wireStory/italy-formally-opens-centers-albania-process-male-migrants-114712678" target="_blank" rel="noopener">Fonte</a></li>
+      <li>La procura di Padova impugna gli atti di nascita di 33 figli di coppie di donne e chiede di cancellare la madre che non ha partorito. <small>Giugno 2023.</small> <a href="https://www.open.online/2023/06/19/padova-procura-illegittimo-atto-nascita-due-madri/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Il decreto sicurezza: 14 nuovi reati, il blocco stradale fatto col proprio corpo diventa reato, punita anche la resistenza passiva; armi private senza licenza per gli agenti fuori servizio. <small>Legge 80/2025, giugno 2025.</small> <a href="https://www.open.online/2025/06/04/decreto-sicurezza-voto-finale-senato-cosa-prevede/" target="_blank" rel="noopener">Fonte</a> &#183; <a href="https://www.lindipendente.online/2026/02/17/da-oggi-i-poliziotti-possono-girare-con-armi-private-e-cariche-anche-fuori-servizio/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>La RAI annulla il monologo di Antonio Scurati sul 25 aprile. <small>Aprile 2024.</small> <a href="https://www.ilpost.it/2024/04/20/scurati-intervento-che-sara/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>La Commissione europea porta l&#8217;Italia davanti alla Corte di giustizia per i requisiti di residenza dell&#8217;assegno unico; nel 2026 il governo li toglie per i cittadini UE. <small>2024&#8211;2026.</small> <a href="https://www.ilpost.it/2024/07/26/commissione-europea-italia-assegno-unico/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Lodi: un regolamento comunale esclude di fatto i figli degli stranieri dalla mensa; il tribunale lo dichiara discriminatorio. <small>Sindaca Lega, 2018.</small> <a href="https://www.ilpost.it/2020/12/30/sentenza-mensa-lodi/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Monfalcone: la sindaca toglie Il Manifesto e Avvenire dalla biblioteca comunale e fissa un tetto di bambini stranieri per classe. <small>Sindaca Lega, dal 2018.</small> <a href="https://lespresso.it/c/politica/2023/11/6/anna-cisint-la-sindaca-di-monfalcone-in-guerra-santa-contro-lislam-e-lastro-nascente-della-lega/46399" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Mimmo Lucano, ex sindaco di Riace, condannato a 13 anni e 2 mesi in primo grado; in appello resta un anno e sei mesi con pena sospesa. <small>2021 e 2023.</small> <a href="https://www.ilpost.it/2023/10/11/lucano-appello-ridotta-pena/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Al referendum sulla riforma della giustizia voluta dal governo vince il No con il 53,7 %. Un voto pu&#242; ancora cambiare le cose. <small>23 marzo 2026.</small> <a href="https://www.ilpost.it/2026/03/23/referendum-costituzionale-giustizia-chi-ha-vinto-no/" target="_blank" rel="noopener">Fonte</a></li>
+    </ul>
+    <h3 class="real">Sotto il fascismo</h3>
+    <ul>
+      <li>La legge Acerbo d&#224; due terzi dei seggi alla lista che supera il 25 %. <small>1923.</small> <a href="https://it.wikipedia.org/wiki/Legge_Acerbo" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Giacomo Matteotti denuncia alla Camera violenze e brogli; dieci giorni dopo &#232; ucciso da squadristi. <small>1924.</small> <a href="https://it.wikipedia.org/wiki/Delitto_Matteotti" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Le leggi &#171;fascistissime&#187; sciolgono partiti e sindacati non fascisti; migliaia di oppositori al confino, senza processo. <small>1926.</small> <a href="https://it.wikipedia.org/wiki/Leggi_fascistissime" target="_blank" rel="noopener">Fonte</a> &#183; <a href="https://it.wikipedia.org/wiki/Confino_di_polizia" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Le leggi razziali escludono gli ebrei da scuole e impieghi e revocano la cittadinanza concessa dopo il 1919 agli ebrei stranieri. <small>1938.</small> <a href="https://it.wikipedia.org/wiki/Leggi_razziali_fasciste" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Rastrellamento del ghetto di Roma: 1.259 persone arrestate, pi&#249; di mille deportate ad Auschwitz. <small>16 ottobre 1943.</small> <a href="https://it.wikipedia.org/wiki/Rastrellamento_del_ghetto_di_Roma" target="_blank" rel="noopener">Fonte</a></li>
+    </ul>
+    <h3 class="prog">Nel programma di FdI e del governo</h3>
+    <ul>
+      <li>Il &#171;blocco navale&#187; contro le partenze dei migranti. <small>Programma FdI, elezioni 2022.</small> <a href="https://www.money.it/Programma-governo-Meloni-proposte-Fratelli-Italia-elezioni-2022" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Il &#171;premierato&#187;: elezione diretta del presidente del Consiglio, con una maggioranza garantita in Parlamento. <small>Primo s&#236; del Senato, giugno 2024.</small> <a href="https://www.avvenire.it/politica/premierato-primo-via-libera-del-senato-ecco-cosa-prevede_78065" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Divieto del velo integrale nei luoghi pubblici, multe da 300 a 3.000 euro. <small>Proposta di legge FdI, ottobre 2025.</small> <a href="https://www.open.online/2025/10/08/velo-integrale-vietato-luoghi-pubblici-proposta-fdi-cosa-prevede/" target="_blank" rel="noopener">Fonte</a></li>
+    </ul>
+<h3 class="real">Nelle democrazie illiberali d&#8217;Europa</h3>
+    <p class="sec-intro">Paesi in cui le regole democratiche restano sulla carta, ma dove il potere controlla poco a poco la giustizia, la stampa e le elezioni.</p>
+    <ul>
+      <li>Il primo quotidiano d&#8217;opposizione chiuso dall&#8217;oggi al domani. <small>Ungheria, N&#233;pszabads&#225;g, ottobre 2016.</small> <a href="https://www.hrw.org/news/2016/10/10/hungarys-biggest-oppositional-daily-shut-down" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Un settimanale filogovernativo pubblica i nomi di circa 200 &#171;mercenari di Soros&#187;: giornalisti, docenti universitari, membri di ONG. <small>Ungheria, Figyel&#337;, aprile 2018.</small> <a href="https://www.euronews.com/2018/04/12/alarm-in-hungary-over-intimidatory-list-of-soros-mercenaries-" target="_blank" rel="noopener">Fonte</a></li>
+      <li>La legge &#171;Stop Soros&#187; punisce con un anno di carcere chi aiuta i richiedenti asilo; la Corte di giustizia dell&#8217;Unione europea la condanna nel 2021. <small>Ungheria, giugno 2018.</small> <a href="https://www.amnesty.org/fr/latest/news/2021/11/hungary-court-of-justice-of-the-eu-rejects-anti-migrant-stop-soros-law/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Le madri di quattro figli esentate dalle tasse a vita; un prestito alle coppie sposate cancellato al terzo figlio. <small>Ungheria, 2019.</small> <a href="https://www.lalibre.be/international/2019/02/14/pourquoi-la-hongrie-met-en-place-des-mesures-natalistes-KGAI3BDHWBAIHJM7PC6W3D5ELE/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Insegnanti licenziati per un&#8217;azione di disobbedienza civile, dopo un decreto che limita il loro diritto di sciopero. <small>Ungheria, liceo K&#246;lcsey di Budapest, settembre 2022.</small> <a href="https://telex.hu/english/2022/10/03/protesters-demand-reinstatement-of-fired-teachers-in-budapest" target="_blank" rel="noopener">Fonte</a></li>
+      <li>I Pride vietati &#171;per proteggere i bambini&#187;; riconoscimento facciale e multe fino a 490 &#8364; per chi partecipa. <small>Ungheria, marzo 2025.</small> <a href="https://www.amnesty.fr/discriminations/actualites/interdiction-marches-fiertes-hongrie" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Un Tribunale costituzionale controllato dal partito al potere rende l&#8217;aborto quasi impossibile. <small>Polonia, 22 ottobre 2020.</small> <a href="https://www.amnesty.fr/droits-sexuels/actualites/la-pologne-sattaque-au-droit-a-lavortement" target="_blank" rel="noopener">Fonte</a></li>
+      <li>La radiotelevisione pubblica soppressa e sostituita da un&#8217;altra, il cui consiglio &#232; nominato dal Parlamento e dal ministero. <small>Slovacchia, Robert Fico, giugno 2024.</small> <a href="https://www.jurist.org/news/2024/06/slovakia-parliament-approves-controversial-law-to-restructure-public-broadcaster" target="_blank" rel="noopener">Fonte</a></li>
+    </ul>
+    <h3 class="real">Gi&#224; successo altrove</h3>
+    <ul>
+      <li>78 % di s&#236; a una Costituzione che azzera il conto dei mandati del presidente. <small>Russia, Vladimir Putin, 1&#176; luglio 2020.</small> <a href="https://www.universalis.fr/evenement/1er-2-juillet-2020-vote-populaire-sur-la-revision-de-la-constitution/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Un manuale di storia unico per tutti i liceali, che presenta l&#8217;invasione dell&#8217;Ucraina come una guerra giusta. <small>Russia, settembre 2023.</small> <a href="https://www.sorbonne-universite.fr/actualites/en-russie-un-nouveau-manuel-dhistoire-au-service-de-lideologie-du-pouvoir" target="_blank" rel="noopener">Fonte</a></li>
+      <li>L&#8217;unico candidato contrario alla guerra escluso dalle presidenziali. <small>Russia, Boris Nadezhdin, febbraio 2024.</small> <a href="https://www.dhnet.be/actu/monde/2024/02/08/presidentielle-russe-le-seul-candidat-anti-poutine-annonce-que-sa-candidature-a-ete-rejetee-64CLXDYUXZHV5GUUGZZED7TGBE/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Uscita dall&#8217;accordo di Parigi sul clima, firmata il giorno dell&#8217;insediamento. <small>Stati Uniti, Donald Trump, 20 gennaio 2025.</small> <a href="https://climate.law.columbia.edu/content/trump-administration-orders-withdrawal-paris-agreement" target="_blank" rel="noopener">Fonte</a></li>
+      <li>La polizia delle Poste si unisce alla caccia ai migranti senza documenti; la polizia dell&#8217;immigrazione chiede i dati della corrispondenza. <small>Stati Uniti, aprile 2025.</small> <a href="https://www.spokesman.com/stories/2025/apr/29/usps-law-enforcement-assists-trump-mass-deportatio/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>252 venezuelani espulsi senza processo verso il carcere CECOT; le famiglie non sanno dove sono. Human Rights Watch parla di sparizioni forzate. <small>Stati Uniti e El Salvador, marzo&#8211;aprile 2025.</small> <a href="https://www.hrw.org/fr/news/2025/11/12/etats-unis/salvador-des-venezueliens-expulses-vers-le-salvador-y-ont-ete-tortures" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Un padre di famiglia espulso in un mega-carcere di El Salvador; il governo stesso parla di un &#171;errore amministrativo&#187;. <small>Stati Uniti, Kilmar Abrego Garcia, marzo 2025.</small> <a href="https://www.truthdig.com/articles/deportation-of-el-salvador-national-to-mega-prison-deemed-administrative-error/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Una dottoranda fermata per strada da agenti in borghese, visto revocato, trasferita a 2.400 km, per un articolo d&#8217;opinione. <small>Stati Uniti, marzo 2025.</small> <a href="https://www.brut.media/fr/articles/international/etats-unis-canada/une-etudiante-arretee-en-plein-jour-et-transportee-a-2400-kilometres-de-la" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Agenti dell&#8217;immigrazione mascherati e in borghese arrestano persone per strada. <small>Stati Uniti, 2025.</small> <a href="https://www.kunc.org/npr-news/2025-07-09/masked-immigration-agents-are-spurring-fear-and-confusion-across-the-u-s" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Blitz notturno su un palazzo, agenti calati da un elicottero: 37 arresti, madri e bambini trattenuti nei furgoni. <small>Stati Uniti, Chicago, 30 settembre 2025.</small> <a href="https://www.nhpr.org/2025-10-24/chicago-south-shore-building-residents-recount-humiliating-ice-raid" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Una donna uccisa al volante della sua auto da un agente della polizia dell&#8217;immigrazione; il governo invoca la legittima difesa. <small>Stati Uniti, Minneapolis, 7 gennaio 2026.</small> <a href="https://universityobserver.ie/renee-nicole-good-woman-shot-and-killed-by-ice-agent-in-minneapolis/" target="_blank" rel="noopener">Fonte</a></li>
+      <li>&#171;Maus&#187;, fumetto sulla Shoah, tolto dal programma scolastico di una contea. <small>Stati Uniti, Tennessee, gennaio 2022.</small> <a href="https://www.livreshebdo.fr/article/lalbum-maus-interdit-dans-un-college-du-tennessee" target="_blank" rel="noopener">Fonte</a></li>
+      <li>I migranti senza documenti esclusi dalle cure: la loro mortalit&#224; aumenta di circa il 15 %. L&#8217;accesso &#232; ripristinato nel 2018. <small>Spagna, 2012&#8211;2015.</small> <a href="https://theolivepress.es/spain-news/2018/05/20/spain-sees-increase-in-migrant-mortality" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Dopo la Brexit mancano circa 100.000 camionisti; distributori a secco e l&#8217;esercito consegna la benzina. <small>Regno Unito, ottobre 2021.</small> <a href="https://fr.le360.ma/monde/penurie-de-carburants-au-royaume-uni-larmee-deployee-des-lundi-246712/" target="_blank" rel="noopener">Fonte</a></li>
+    </ul>
+    <h3 class="real">Sotto le dittature di estrema destra</h3>
+    <ul>
+      <li>Le confederazioni sindacali sciolte per decreto. <small>Regime di Vichy, Francia, 9 novembre 1940.</small> <a href="https://fr.wikipedia.org/wiki/R%C3%A9gime_de_Vichy" target="_blank" rel="noopener">Per saperne di pi&#249;</a></li>
+      <li>Maggiore et&#224; sessuale fissata a 21 anni per i rapporti omosessuali, contro 13 per gli altri; in vigore fino al 1982, almeno 10.000 condanne dopo la guerra. <small>Regime di Vichy, Francia, legge del 6 agosto 1942.</small> <a href="https://www.assemblee-nationale.fr/dyn/media/16/organes/commissions-permanentes-legislatives/lois/eat-2024/eat-ppl-1915-reparation-des-personnes-condamnees-pour-homosexualite" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Circa 15.000 persone private della cittadinanza francese, di cui pi&#249; di 7.000 ebrei. <small>Regime di Vichy, Francia, 1940&#8211;1944.</small> <a href="https://laviedesidees.fr/La-decheance-de-nationalite-sous-Petain.html" target="_blank" rel="noopener">Fonte</a></li>
+      <li>13.152 ebrei arrestati dalla polizia francese; un numero sconosciuto si salva perch&#233; qualcuno li ha avvertiti. <small>Rastrellamento del Vel&#8217; d&#8217;Hiv, Parigi, luglio 1942.</small> <a href="https://en.wikipedia.org/wiki/Vel%27_d%27Hiv_Roundup" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Pi&#249; di 3.000 oppositori uccisi o &#171;desaparecidos&#187;, spesso militanti di sinistra o sindacalisti. <small>Cile, dittatura di Pinochet, 1973&#8211;1990.</small> <a href="https://fr.wikipedia.org/wiki/Dictature_militaire_d%27Augusto_Pinochet" target="_blank" rel="noopener">Per saperne di pi&#249;</a></li>
+      <li>Tra 13.000 e 30.000 desaparecidos, oppositori gettati in mare dagli aerei, circa 500 neonati rubati. <small>Argentina, dittatura militare, 1976&#8211;1983.</small> <a href="https://en.wikipedia.org/wiki/Dirty_War" target="_blank" rel="noopener">Fonte</a></li>
+      <li>L&#8217;unico oppositore autorizzato ottiene il 23 % in un&#8217;elezione truccata, poi viene assassinato dalla polizia politica. <small>Portogallo, Humberto Delgado, 1958 e 1965.</small> <a href="https://fr.wikipedia.org/wiki/Humberto_Delgado" target="_blank" rel="noopener">Fonte</a></li>
+      <li>Vietato criticare il regime, le sue leggi e la sua versione della storia sulla stampa. <small>Spagna di Franco, legge sulla stampa del 1938.</small> <a href="https://www.briefhistory.co.uk/1939/scw-post-war-censorship" target="_blank" rel="noopener">Fonte</a></li>
+    </ul>
+    <h3 class="fic">Inventato per il gioco</h3>
+    <ul>
+      <li>Le elezioni del 2027 e tutto ci&#242; che segue: l&#8217;assegno unico riservato agli italiani, il cinema ribattezzato, il Pride vietato, il tasto &#171;segnala&#187; di Poste Italiane e il suo premio, la multa di Samia, Lina cancellata dall&#8217;atto di nascita, la legislatura prolungata, le elezioni rinviate, la revisione delle cittadinanze, le liste escluse. <small>La finzione di ci&#242; che queste misure produrrebbero in una via.</small></li>
+      <li>Sciogliere i sindacati, far sparire gli oppositori, un&#8217;elezione con una lista sola. <small>Nessun programma lo propone. &#200; ci&#242; che altri Paesi hanno conosciuto quando pi&#249; niente lo impediva, Italia compresa.</small></li>
+    </ul>
+    <h3 class="more">Per saperne di pi&#249;</h3>
+    <ul>
+      <li>Verificare le dichiarazioni dei politici. <small>Pagella Politica.</small> <a href="https://pagellapolitica.it" target="_blank" rel="noopener">Apri</a></li>
+      <li>Vedere come vota ogni parlamentare. <small>Openpolis.</small> <a href="https://parlamento19.openpolis.it" target="_blank" rel="noopener">Apri</a></li>
+    </ul>
+    <p>Chiara, Leo, Moussa, Benedetta, Michele, Samia e la citt&#224; di Valberne sono inventati. Nessuna frase inventata &#232; attribuita a una persona reale. Ci&#242; che non porta timbro &#232; fantapolitica, sempre ispirata a fatti reali.</p>
+    <p class="credits"><strong>Niente di grave</strong>, un progetto di Hadrien Basch. Versione Italia. Un racconto interattivo indipendente, gratuito, senza pubblicit&#224; n&#233; raccolta di dati personali; un contatore anonimo conta le partite iniziate. Sviluppo: Hadrien Basch. Disegni: Olivia Speed. Musica: Gabriel Laurent. Motore: three.js (licenza MIT). Caratteri: Atkinson Hyperlegible, Caveat, Special Elite (licenza SIL OFL). Fonti consultate a dicembre 2026.</p>
+    <div class="end-btns"><button id="endBack" class="big" type="button" hidden>Torna al gioco</button><button id="again" class="ghost" type="button">Rigioca</button><button id="endShare" class="ghost" type="button" hidden></button></div>
+    <div id="endYears"><p class="tag">Rivivi un anno, e fai altre scelte</p><div class="years"></div></div>
+  </div>
+</section>
+
+
+<script type="module" src="game-it-fdi.js?v=1797780069"></script>
+
+</body>
+</html>
