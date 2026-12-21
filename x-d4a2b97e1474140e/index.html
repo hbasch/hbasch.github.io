@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARC Raiders — Weapon Stencil Visualizer</title>
+  <script src="assets_data.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-deep: #0b0718;
+      --bg-panel: #130d26;
+      --bg-card: #1a1233;
+      --border: #2c2152;
+      --text: #f3efe4;
+      --muted: #9e96ba;
+      --accent-yellow: #f4c01b;
+      --accent-orange: #ff5b26;
+      --accent-pink: #ff2da5;
+      --accent-cyan: #2bd5ff;
+      --accent-green: #38e07b;
+      --accent-red: #ff3148;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 65% 30%, #1c133d 0%, var(--bg-deep) 60%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Signature ARC Raiders rainbow stripe */
+    .arc-stripe {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg,
+        #ff3148 0% 20%,
+        #f4c01b 20% 40%,
+        #38e07b 40% 60%,
+        #2bd5ff 60% 80%,
+        #8a4fff 80% 100%);
+      flex-shrink: 0;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      background: rgba(11, 7, 24, 0.9);
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      display: flex;
+      gap: 3px;
+      transform: skewX(-18deg);
+    }
+    .brand-mark span {
+      display: block;
+      width: 6px;
+      height: 26px;
+      border-radius: 1px;
+    }
+    .brand-mark span:nth-child(1) { background: #2bd5ff; }
+    .brand-mark span:nth-child(2) { background: #38e07b; }
+    .brand-mark span:nth-child(3) { background: #f4c01b; }
+    .brand-mark span:nth-child(4) { background: #ff3148; }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-title h1 {
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .brand-title small {
+      color: var(--accent-yellow);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .view-tabs {
+      display: flex;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .tab-btn.active {
+      background: var(--accent-yellow);
+      color: #140f00;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: #55428f; background: #231945; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f4c01b, #ff8a1f);
+      color: #140d00;
+      border-color: transparent;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      min-height: 0;
+    }
+
+    /* Main stage */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      padding: 20px 24px;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .stage-card {
+      position: relative;
+      flex: 1;
+      min-height: 430px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(62, 41, 128, 0.35), transparent 68%),
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+        #0f0a21;
+      background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 24px;
+    }
+
+    .stage-card.dragover {
+      border-color: var(--accent-yellow);
+      box-shadow: inset 0 0 0 2px var(--accent-yellow);
+    }
+
+    .stage-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(11, 7, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      z-index: 5;
+    }
+    .stage-badge strong { color: var(--accent-yellow); }
+
+    .stage-toolbar {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+    .pill-btn {
+      background: rgba(11, 7, 24, 0.88);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn:hover { color: var(--text); }
+    .pill-btn.active {
+      background: rgba(244, 192, 27, 0.16);
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    .view-panel { display: none; width: 100%; height: 100%; align-items: center; justify-content: center; flex-direction: column; }
+    .view-panel.active { display: flex; }
+
+    #weapon3dHost {
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      position: relative;
+      cursor: grab;
+    }
+    #weapon3dHost:active { cursor: grabbing; }
+    #weapon3dHost canvas { display: block; width: 100% !important; height: 100% !important; outline: none; }
+    .hint-3d {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 7, 24, 0.78);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    #weaponCanvas {
+      max-width: 100%;
+      max-height: 440px;
+      width: auto;
+      height: auto;
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.65));
+      cursor: ew-resize;
+    }
+
+    #tileCanvas {
+      max-width: min(100%, 540px);
+      max-height: 480px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.55);
+    }
+
+    /* Spec Sheet View */
+    .spec-sheet {
+      width: 100%;
+      max-width: 780px;
+      background: #ffffff;
+      color: #111;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(0,0,0,0.6);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .spec-left {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .spec-left h2 {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .spec-left .sub {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #333;
+      margin-top: 3px;
+    }
+    .spec-left ul {
+      font-size: 11px;
+      line-height: 1.45;
+      padding-left: 16px;
+      color: #2c2c2c;
+    }
+    .spec-left li { margin-bottom: 5px; }
+    .spec-mini-preview {
+      border-top: 1px solid #e5e5e5;
+      padding-top: 10px;
+    }
+    .spec-mini-preview small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    #specGunMini {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .spec-right {
+      padding: 18px 22px 18px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .spec-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      font-weight: 700;
+      color: #444;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    #specSquareCanvas {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 1.5px solid #222;
+      display: block;
+    }
+    .spec-footer {
+      grid-column: 1 / -1;
+      background: #0d081c;
+      color: #f3efe4;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    /* Bottom pattern strip under stage */
+    .bottom-strip {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      align-items: center;
+    }
+    .swatch-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #swatchCanvas {
+      width: 72px;
+      height: 72px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #000;
+      flex-shrink: 0;
+    }
+    .swatch-info h3 { font-size: 13px; margin-bottom: 3px; }
+    .swatch-info p { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .status-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+    }
+    .status-chip.ok { border-color: rgba(56,224,123,0.4); color: var(--accent-green); background: rgba(56,224,123,0.08); }
+    .status-chip.warn { border-color: rgba(244,192,27,0.45); color: var(--accent-yellow); background: rgba(244,192,27,0.08); }
+
+    /* Sidebar Controls */
+    aside {
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-yellow);
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .control-label span.val { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 3px;
+      background: #2e2354;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-yellow);
+      cursor: pointer;
+      border: 2px solid #140f00;
+    }
+
+    select {
+      width: 100%;
+      background: #100b21;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .seg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .seg-btn {
+      background: #100b21;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .seg-btn.active {
+      background: rgba(244, 192, 27, 0.16);
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    .file-drop {
+      border: 1.5px dashed #453578;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .file-drop:hover { border-color: var(--accent-yellow); color: var(--text); }
+    .file-drop input { display: none; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .toggle-row input { accent-color: var(--accent-yellow); width: 15px; height: 15px; cursor: pointer; }
+
+    .hint-text {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { border-left: none; border-top: 1px solid var(--border); }
+      .bottom-strip { grid-template-columns: 1fr; }
+      .status-row { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="arc-stripe"></div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-mark"><span></span><span></span><span></span><span></span></div>
+      <div class="brand-title">
+        <h1>ARC Raiders</h1>
+        <small>Weapon Stencil Visualizer</small>
+      </div>
+    </div>
+
+    <div class="view-tabs">
+      <button class="tab-btn active" data-view="3d">3D Interactive</button>
+      <button class="tab-btn" data-view="weapon">2D HD Photo</button>
+      <button class="tab-btn" data-view="tile">Seamless Tile</button>
+      <button class="tab-btn" data-view="spec">Spec Sheet</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn" id="resetBtn">Reset</button>
+      <button class="btn" id="exportGunBtn">Export Gun PNG</button>
+      <button class="btn btn-primary" id="exportTileBtn">Export 2048×2048 PNG</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="stage-wrap">
+      <div class="stage-card" id="dropStage">
+        <div class="stage-badge" id="stageBadge"><strong>3D STUDIO</strong> — Drag to Rotate · Scroll to Zoom</div>
+
+        <div class="stage-toolbar" id="toolbar3d">
+          <button class="pill-btn active" data-cam="hero">3/4</button>
+          <button class="pill-btn" data-cam="side">Side</button>
+          <button class="pill-btn" data-cam="front">Front</button>
+          <button class="pill-btn" data-cam="top">Top</button>
+          <button class="pill-btn active" id="autoRotateToggle">Auto-Rotate</button>
+          <button class="pill-btn active" id="paintedOnlyPill3d">Painted</button>
+          <button class="pill-btn" id="fullGunPill3d">Full Gun</button>
+        </div>
+
+        <div class="stage-toolbar" id="weaponToolbar" style="display:none;">
+          <button class="pill-btn" id="compareToggle">Before / After</button>
+          <button class="pill-btn active" id="paintedOnlyPill">Painted Parts</button>
+          <button class="pill-btn" id="fullGunPill">Full Gun</button>
+        </div>
+
+        <div class="stage-toolbar" id="tileToolbar" style="display:none;">
+          <button class="pill-btn" data-grid="1">1×1</button>
+          <button class="pill-btn active" data-grid="2">2×2</button>
+          <button class="pill-btn" data-grid="3">3×3</button>
+          <button class="pill-btn" data-grid="4">4×4</button>
+          <button class="pill-btn" id="seamLineToggle">Seam Guides</button>
+        </div>
+
+        <!-- View 0: Interactive 3D Rifle -->
+        <div class="view-panel active" id="view-3d">
+          <div id="weapon3dHost">
+            <div class="hint-3d">Drag to orbit 360° · Scroll to zoom · Right-click to pan</div>
+          </div>
+        </div>
+
+        <!-- View 1: Weapon Preview (2D HD Photo) -->
+        <div class="view-panel" id="view-weapon">
+          <canvas id="weaponCanvas" width="1440" height="520"></canvas>
+        </div>
+
+        <!-- View 2: Seamless Tile Grid -->
+        <div class="view-panel" id="view-tile">
+          <canvas id="tileCanvas" width="768" height="768"></canvas>
+        </div>
+
+        <!-- View 3: Contest Spec Sheet -->
+        <div class="view-panel" id="view-spec">
+          <div class="spec-sheet">
+            <div class="spec-left">
+              <div>
+                <h2>ARC RAIDERS<br/>COMMUNITY CONTEST</h2>
+                <div class="sub">Design Your Own Weapon Stencil — Spec Sheet</div>
+              </div>
+              <ul>
+                <li><strong>One square image:</strong> 2048 × 2048 px, PNG format.</li>
+                <li><strong>Must tile seamlessly</strong> with no visible seams or edges when repeated.</li>
+                <li><strong>Flat 2D artwork only.</strong> No baked lighting, shadows, or fake wear — the game handles surface detail.</li>
+                <li><strong>Think about scale</strong> so the pattern reads cleanly on both small pistols and large rifles.</li>
+              </ul>
+              <div class="spec-mini-preview">
+                <small>Live preview on weapon:</small>
+                <canvas id="specGunMini" width="720" height="250"></canvas>
+              </div>
+            </div>
+            <div class="spec-right">
+              <div class="spec-meta">
+                <span>YOUR DESIGN IN THIS SQUARE</span>
+                <span>2048 × 2048 PX</span>
+              </div>
+              <canvas id="specSquareCanvas" width="512" height="512"></canvas>
+            </div>
+            <div class="spec-footer">
+              <span>ENLIST.RESIST · ARCRAIDERS.COM</span>
+              <span>CONTEST PREVIEW</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-strip">
+        <div class="swatch-box">
+          <canvas id="swatchCanvas" width="144" height="144"></canvas>
+          <div class="swatch-info">
+            <h3 id="patternName">Colorful Abstract Grunge (Uploaded)</h3>
+            <p id="patternDims">Source: 702 × 994 px · Portrait</p>
+          </div>
+        </div>
+        <div class="status-row">
+          <span class="status-chip warn" id="aspectChip">Non-square source → Cropped/Fitted to 1:1</span>
+          <span class="status-chip ok" id="seamChip">Mirrored Seamless ON</span>
+          <span class="status-chip ok">Export: 2048×2048 PNG</span>
+        </div>
+      </div>
+    </main>
+
+    <aside>
+      <div class="panel-section">
+        <div class="panel-title">Pattern Source</div>
+        <label class="file-drop">
+          <input type="file" id="fileInput" accept="image/*" />
+          Drop a new image here or <strong>click to browse</strong>
+        </label>
+        <button class="btn" id="restoreDefaultBtn" style="width:100%; justify-content:center;">Use Uploaded Colorful Image</button>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-title">Square & Tiling Mode</div>
+        <div class="control-row">
+          <div class="control-label"><span>Square Fit</span></div>
+          <select id="fitMode">
+            <option value="cover" selected>Crop Center to Square (Recommended)</option>
+            <option value="stretch">Stretch to Square</option>
+            <option value="contain">Fit Whole Image (Fill BG)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Seamless Method</span></div>
+          <div class="seg-grid">
+            <button class="seg-btn active" data-tilemode="mirror">Mirrored Tile</button>
+            <button class="seg-btn" data-tilemode="repeat">Direct Repeat</button>
+          </div>
+        </div>
+        <div class="hint-text">Mirrored tiling reflects edges into a seamless 2×2 tile so no hard seams appear on weapons.</div>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-title">Transform on Gun</div>
+        <div class="control-row">
+          <div class="control-label"><span>Scale</span><span class="val" id="scaleVal">1.35×</span></div>
+          <input type="range" id="scaleSlider" min="0.25" max="4" step="0.05" value="1.35" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Rotation</span><span class="val" id="rotVal">0°</span></div>
+          <input type="range" id="rotSlider" min="-180" max="180" step="1" value="0" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Offset X</span><span class="val" id="offXVal">0%</span></div>
+          <input type="range" id="offXSlider" min="-100" max="100" step="1" value="0" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Offset Y</span><span class="val" id="offYVal">0%</span></div>
+          <input type="range" id="offYSlider" min="-100" max="100" step="1" value="0" />
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-title">In-Game Material Preview</div>
+        <div class="control-row">
+          <div class="control-label"><span>Blend Mode</span></div>
+          <select id="blendMode">
+            <option value="source-over">Flat 2D (Unlit)</option>
+            <option value="multiply" selected>Realistic Shading (Multiply)</option>
+            <option value="hard-light">Punchy Metal (Hard Light)</option>
+            <option value="overlay">Weathered (Overlay)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Shading Strength</span><span class="val" id="shadeVal">80%</span></div>
+          <input type="range" id="shadeSlider" min="0" max="100" step="1" value="80" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Contrast</span><span class="val" id="contrastVal">105%</span></div>
+          <input type="range" id="contrastSlider" min="60" max="160" step="1" value="105" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Saturation</span><span class="val" id="satVal">112%</span></div>
+          <input type="range" id="satSlider" min="0" max="180" step="1" value="112" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>3D Roughness</span><span class="val" id="roughVal">0.42</span></div>
+          <input type="range" id="roughSlider" min="0.05" max="1" step="0.01" value="0.42" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>3D Metalness</span><span class="val" id="metalVal">0.28</span></div>
+          <input type="range" id="metalSlider" min="0" max="1" step="0.01" value="0.28" />
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const state = {
+      view: '3d',
+      applyMode: 'painted', // 'painted' | 'full'
+      fitMode: 'cover',
+      tileMode: 'mirror',   // 'mirror' | 'repeat'
+      scale: 1.35,
+      rotation: 0,
+      offsetX: 0,
+      offsetY: 0,
+      blendMode: 'multiply',
+      shading: 0.80,
+      contrast: 105,
+      saturation: 112,
+      roughness: 0.42,
+      metalness: 0.28,
+      gridCount: 2,
+      seamGuides: false,
+      compare: false,
+      compareSplit: 0.5,
+      patternName: 'Colorful Abstract Grunge (Uploaded)',
+      isDraggingSplit: false
+    };
+    window.viewer3d = null;
+
+    const images = {
+      gunBase: new Image(),
+      gunFullMask: new Image(),
+      gunPaintMask: new Image(),
+      gunShading: new Image(),
+      pattern: new Image()
+    };
+
+    let loadedCount = 0;
+    const totalToLoad = 5;
+
+    // Offscreen reusable canvases (HD resolution for razor-sharp stencil rendering)
+    const squareTileCanvas = document.createElement('canvas');
+    squareTileCanvas.width = 1024;
+    squareTileCanvas.height = 1024;
+
+    // Calibrate canvas size for crisp native studio HD gun (1276x419)
+    const workCanvas = document.createElement('canvas');
+    workCanvas.width = 1276;
+    workCanvas.height = 419;
+
+    const patLayer = document.createElement('canvas');
+    patLayer.width = 1276;
+    patLayer.height = 419;
+
+    const shadeLayer = document.createElement('canvas');
+    shadeLayer.width = 1276;
+    shadeLayer.height = 419;
+
+    function loadAssets() {
+      const a = window.ARC_ASSETS;
+      if (!a) {
+        alert('Missing assets_data.js next to index.html');
+        return;
+      }
+      const map = [
+        ['gunBase', a.gunBase],
+        ['gunFullMask', a.gunFullMask],
+        ['gunPaintMask', a.gunPaintMask],
+        ['gunShading', a.gunShading],
+        ['pattern', a.defaultPattern]
+      ];
+      map.forEach(([key, src]) => {
+        images[key].onload = () => {
+          loadedCount++;
+          if (key === 'pattern') updatePatternMeta();
+          if (loadedCount >= totalToLoad) renderAll();
+        };
+        images[key].src = src;
+      });
+    }
+
+    function updatePatternMeta() {
+      const p = images.pattern;
+      const w = p.naturalWidth || p.width;
+      const h = p.naturalHeight || p.height;
+      const isSq = Math.abs(w - h) <= 2;
+      document.getElementById('patternName').textContent = state.patternName;
+      document.getElementById('patternDims').textContent = `Source: ${w} × ${h} px · ${isSq ? 'Square (1:1)' : (w > h ? 'Landscape' : 'Portrait')}`;
+      const chip = document.getElementById('aspectChip');
+      if (isSq) {
+        chip.className = 'status-chip ok';
+        chip.textContent = 'Square 1:1 Source';
+      } else {
+        chip.className = 'status-chip warn';
+        chip.textContent = `Non-square (${w}×${h}) → Auto-squared`;
+      }
+    }
+
+    // Build a single square tile (2048px when exporting, 1024px for crisp live preview)
+    function buildSquareTile(targetSize) {
+      const c = targetSize === 1024 ? squareTileCanvas : document.createElement('canvas');
+      c.width = targetSize;
+      c.height = targetSize;
+      const ctx = c.getContext('2d');
+      ctx.save();
+      ctx.clearRect(0, 0, targetSize, targetSize);
+      ctx.fillStyle = '#090909';
+      ctx.fillRect(0, 0, targetSize, targetSize);
+
+      const drawSource = (dx, dy, dw, dh, flipX, flipY) => {
+        ctx.save();
+        ctx.translate(dx + (flipX ? dw : 0), dy + (flipY ? dh : 0));
+        ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1);
+        const img = images.pattern;
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+
+        if (state.fitMode === 'stretch') {
+          ctx.drawImage(img, 0, 0, dw, dh);
+        } else if (state.fitMode === 'contain') {
+          const r = Math.min(dw / iw, dh / ih);
+          const rw = iw * r, rh = ih * r;
+          ctx.drawImage(img, (dw - rw) / 2, (dh - rh) / 2, rw, rh);
+        } else {
+          // cover
+          const r = Math.max(dw / iw, dh / ih);
+          const sw = dw / r, sh = dh / r;
+          const sx = (iw - sw) / 2, sy = (ih - sh) / 2;
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
+        }
+        ctx.restore();
+      };
+
+      ctx.filter = `contrast(${state.contrast}%) saturate(${state.saturation}%)`;
+
+      if (state.tileMode === 'mirror') {
+        const half = targetSize / 2;
+        drawSource(0, 0, half, half, false, false);
+        drawSource(half, 0, half, half, true, false);
+        drawSource(0, half, half, half, false, true);
+        drawSource(half, half, half, half, true, true);
+      } else {
+        drawSource(0, 0, targetSize, targetSize, false, false);
+      }
+
+      ctx.restore();
+      return c;
+    }
+
+    function renderWeaponToCanvas(canvas, showCompare) {
+      const ctx = canvas.getContext('2d');
+      const cw = canvas.width;
+      const ch = canvas.height;
+      ctx.clearRect(0, 0, cw, ch);
+
+      const gw = images.gunBase.naturalWidth || 1440;
+      const gh = images.gunBase.naturalHeight || 500;
+      if (workCanvas.width !== gw || workCanvas.height !== gh) {
+        workCanvas.width = gw; workCanvas.height = gh;
+        patLayer.width = gw; patLayer.height = gh;
+        shadeLayer.width = gw; shadeLayer.height = gh;
+      }
+      const wctx = workCanvas.getContext('2d');
+
+      // 1. Base gun (unpainted stock, yellow grip, wire guard, steel barrel, crevices)
+      wctx.clearRect(0, 0, gw, gh);
+      wctx.imageSmoothingEnabled = true;
+      wctx.imageSmoothingQuality = 'high';
+      wctx.drawImage(images.gunBase, 0, 0, gw, gh);
+
+      // 2. Masked pattern layer rendered at full HD gun resolution
+      const pctx = patLayer.getContext('2d');
+      pctx.clearRect(0, 0, gw, gh);
+      pctx.imageSmoothingEnabled = true;
+      pctx.imageSmoothingQuality = 'high';
+
+      const tileCanvas = squareTileCanvas;
+      const patternObj = pctx.createPattern(tileCanvas, 'repeat');
+      pctx.save();
+      const baseScale = 0.48 * state.scale; // calibrated for 1440px gun & 1024px HD tile
+      pctx.translate(gw / 2 + (state.offsetX / 100) * gw, gh / 2 + (state.offsetY / 100) * gh);
+      pctx.rotate((state.rotation * Math.PI) / 180);
+      pctx.scale(baseScale, baseScale);
+      pctx.fillStyle = patternObj;
+      const span = 4800 / Math.max(0.2, baseScale);
+      pctx.fillRect(-span / 2, -span / 2, span, span);
+      pctx.restore();
+
+      // Apply shading inside the pattern layer so the metal contour shows through!
+      if (state.shading > 0 && state.blendMode !== 'source-over') {
+        const sctx = shadeLayer.getContext('2d');
+        sctx.clearRect(0, 0, gw, gh);
+        sctx.globalCompositeOperation = 'source-over';
+        sctx.globalAlpha = 1;
+        sctx.drawImage(patLayer, 0, 0);
+        sctx.globalCompositeOperation = state.blendMode;
+        sctx.globalAlpha = state.shading;
+        sctx.drawImage(images.gunShading, 0, 0, gw, gh);
+        sctx.globalAlpha = 1;
+        sctx.globalCompositeOperation = 'source-over';
+        pctx.clearRect(0, 0, gw, gh);
+        pctx.drawImage(shadeLayer, 0, 0);
+      }
+
+      // Clip pattern layer to chosen gun mask
+      pctx.globalCompositeOperation = 'destination-in';
+      pctx.drawImage(state.applyMode === 'painted' ? images.gunPaintMask : images.gunFullMask, 0, 0, gw, gh);
+      pctx.globalCompositeOperation = 'source-over';
+
+      // Composite stencil onto base gun
+      wctx.drawImage(patLayer, 0, 0);
+
+      // Draw crisp scaled gun onto target canvas
+      const pad = Math.min(cw, ch) * 0.04;
+      const fit = Math.min((cw - pad * 2) / gw, (ch - pad * 2) / gh);
+      const dw = gw * fit;
+      const dh = gh * fit;
+      const dx = (cw - dw) / 2;
+      const dy = (ch - dh) / 2;
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      if (showCompare && state.compare) {
+        const splitX = Math.round(cw * state.compareSplit);
+        // Left: Original green camo gun
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, splitX, ch);
+        ctx.clip();
+        ctx.drawImage(images.gunBase, dx, dy, dw, dh);
+        ctx.restore();
+
+        // Right: Custom stencil gun
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(splitX, 0, cw - splitX, ch);
+        ctx.clip();
+        ctx.drawImage(workCanvas, dx, dy, dw, dh);
+        ctx.restore();
+
+        // Divider line & labels
+        ctx.save();
+        ctx.strokeStyle = '#f4c01b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(splitX, 18);
+        ctx.lineTo(splitX, ch - 18);
+        ctx.stroke();
+
+        ctx.font = 'bold 12px Segoe UI, sans-serif';
+        ctx.fillStyle = 'rgba(11,7,24,0.85)';
+        ctx.fillRect(splitX - 78, 22, 68, 22);
+        ctx.fillRect(splitX + 10, 22, 68, 22);
+        ctx.fillStyle = '#f3efe4';
+        ctx.fillText('BEFORE', splitX - 68, 37);
+        ctx.fillStyle = '#f4c01b';
+        ctx.fillText('AFTER', splitX + 24, 37);
+        ctx.restore();
+      } else {
+        ctx.drawImage(workCanvas, dx, dy, dw, dh);
+      }
+    }
+
+    function renderTileGrid() {
+      const c = document.getElementById('tileCanvas');
+      const ctx = c.getContext('2d');
+      const n = state.gridCount;
+      const cell = c.width / n;
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      for (let r = 0; r < n; r++) {
+        for (let col = 0; col < n; col++) {
+          ctx.drawImage(squareTileCanvas, col * cell, r * cell, cell, cell);
+        }
+      }
+
+      if (state.seamGuides && n > 1) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(244, 192, 27, 0.85)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 6]);
+        for (let i = 1; i < n; i++) {
+          ctx.beginPath();
+          ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, c.height); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, i * cell); ctx.lineTo(c.width, i * cell); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    function renderSpecSheet() {
+      const sq = document.getElementById('specSquareCanvas');
+      const sctx = sq.getContext('2d');
+      sctx.clearRect(0, 0, sq.width, sq.height);
+      sctx.drawImage(squareTileCanvas, 0, 0, sq.width, sq.height);
+      renderWeaponToCanvas(document.getElementById('specGunMini'), false);
+    }
+
+    function renderSwatch() {
+      const sw = document.getElementById('swatchCanvas');
+      const ctx = sw.getContext('2d');
+      ctx.clearRect(0, 0, sw.width, sw.height);
+      ctx.drawImage(squareTileCanvas, 0, 0, sw.width, sw.height);
+    }
+
+    function renderAll() {
+      if (loadedCount < totalToLoad) return;
+      buildSquareTile(1024);
+      renderWeaponToCanvas(document.getElementById('weaponCanvas'), true);
+      renderTileGrid();
+      renderSpecSheet();
+      renderSwatch();
+
+      if (window.viewer3d) {
+        window.viewer3d.updateTexture();
+        window.viewer3d.setTextureTransform(state.scale, state.rotation, state.offsetX, state.offsetY);
+        window.viewer3d.setMaterialProps(state.roughness, state.metalness);
+        window.viewer3d.setApplyMode(state.applyMode);
+      }
+
+      const seamChip = document.getElementById('seamChip');
+      if (state.tileMode === 'mirror') {
+        seamChip.className = 'status-chip ok';
+        seamChip.textContent = 'Mirrored Seamless ON';
+      } else {
+        seamChip.className = 'status-chip warn';
+        seamChip.textContent = 'Direct Repeat (Check Seams)';
+      }
+    }
+
+    function downloadCanvas(canvas, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // Bind UI controls
+    function switchView(view) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      state.view = view;
+      document.getElementById('view-' + state.view).classList.add('active');
+      document.getElementById('toolbar3d').style.display = state.view === '3d' ? 'flex' : 'none';
+      document.getElementById('weaponToolbar').style.display = state.view === 'weapon' ? 'flex' : 'none';
+      document.getElementById('tileToolbar').style.display = state.view === 'tile' ? 'flex' : 'none';
+      const badge = document.getElementById('stageBadge');
+      if (state.view === '3d') badge.innerHTML = '<strong>3D STUDIO</strong> — Drag to Rotate · Scroll to Zoom';
+      if (state.view === 'weapon') badge.innerHTML = '<strong>FIG. 1</strong> — 2D HD Studio Photo';
+      if (state.view === 'tile') badge.innerHTML = '<strong>SEAM CHECK</strong> — Repeating Pattern Grid';
+      if (state.view === 'spec') badge.innerHTML = '<strong>CONTEST SHEET</strong> — 2048 × 2048 Preview';
+      renderAll();
+      if (state.view === '3d' && window.viewer3d) {
+        setTimeout(() => window.viewer3d.onResize(), 40);
+      }
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    // 3D camera presets & auto-rotate
+    document.querySelectorAll('#toolbar3d [data-cam]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#toolbar3d [data-cam]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (window.viewer3d) window.viewer3d.setCameraPreset(btn.dataset.cam);
+      });
+    });
+    document.getElementById('autoRotateToggle').addEventListener('click', (e) => {
+      const next = !e.currentTarget.classList.contains('active');
+      e.currentTarget.classList.toggle('active', next);
+      if (window.viewer3d) window.viewer3d.setAutoRotate(next);
+    });
+
+    // Apply mode pills (synced between 2D and 3D toolbars)
+    function setApplyMode(mode) {
+      state.applyMode = mode;
+      document.getElementById('paintedOnlyPill').classList.toggle('active', mode === 'painted');
+      document.getElementById('fullGunPill').classList.toggle('active', mode === 'full');
+      document.getElementById('paintedOnlyPill3d').classList.toggle('active', mode === 'painted');
+      document.getElementById('fullGunPill3d').classList.toggle('active', mode === 'full');
+      renderAll();
+    }
+    document.getElementById('paintedOnlyPill').addEventListener('click', () => setApplyMode('painted'));
+    document.getElementById('fullGunPill').addEventListener('click', () => setApplyMode('full'));
+    document.getElementById('paintedOnlyPill3d').addEventListener('click', () => setApplyMode('painted'));
+    document.getElementById('fullGunPill3d').addEventListener('click', () => setApplyMode('full'));
+
+    // Before/After compare toggle + drag
+    document.getElementById('compareToggle').addEventListener('click', (e) => {
+      state.compare = !state.compare;
+      e.currentTarget.classList.toggle('active', state.compare);
+      renderAll();
+    });
+
+    const wCanvas = document.getElementById('weaponCanvas');
+    function updateSplit(clientX) {
+      if (!state.compare) return;
+      const rect = wCanvas.getBoundingClientRect();
+      state.compareSplit = Math.max(0.05, Math.min(0.95, (clientX - rect.left) / rect.width));
+      renderWeaponToCanvas(wCanvas, true);
+    }
+    wCanvas.addEventListener('pointerdown', (e) => { state.isDraggingSplit = true; updateSplit(e.clientX); });
+    window.addEventListener('pointermove', (e) => { if (state.isDraggingSplit) updateSplit(e.clientX); });
+    window.addEventListener('pointerup', () => { state.isDraggingSplit = false; });
+
+    // Tile grid toolbar
+    document.querySelectorAll('#tileToolbar [data-grid]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tileToolbar [data-grid]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.gridCount = parseInt(btn.dataset.grid, 10);
+        renderTileGrid();
+      });
+    });
+    document.getElementById('seamLineToggle').addEventListener('click', (e) => {
+      state.seamGuides = !state.seamGuides;
+      e.currentTarget.classList.toggle('active', state.seamGuides);
+      renderTileGrid();
+    });
+
+    // Seamless mode toggle
+    document.querySelectorAll('[data-tilemode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-tilemode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.tileMode = btn.dataset.tilemode;
+        renderAll();
+      });
+    });
+
+    // Sliders & selects
+    document.getElementById('fitMode').addEventListener('change', (e) => { state.fitMode = e.target.value; renderAll(); });
+    document.getElementById('blendMode').addEventListener('change', (e) => { state.blendMode = e.target.value; renderAll(); });
+
+    const bindSlider = (id, key, labelId, fmt) => {
+      const el = document.getElementById(id);
+      const lbl = document.getElementById(labelId);
+      el.addEventListener('input', () => {
+        const v = parseFloat(el.value);
+        state[key] = key === 'shading' ? v / 100 : v;
+        lbl.textContent = fmt(v);
+        renderAll();
+      });
+    };
+    bindSlider('scaleSlider', 'scale', 'scaleVal', v => `${v.toFixed(2)}×`);
+    bindSlider('rotSlider', 'rotation', 'rotVal', v => `${v}°`);
+    bindSlider('offXSlider', 'offsetX', 'offXVal', v => `${v}%`);
+    bindSlider('offYSlider', 'offsetY', 'offYVal', v => `${v}%`);
+    bindSlider('shadeSlider', 'shading', 'shadeVal', v => `${v}%`);
+    bindSlider('contrastSlider', 'contrast', 'contrastVal', v => `${v}%`);
+    bindSlider('satSlider', 'saturation', 'satVal', v => `${v}%`);
+    bindSlider('roughSlider', 'roughness', 'roughVal', v => v.toFixed(2));
+    bindSlider('metalSlider', 'metalness', 'metalVal', v => v.toFixed(2));
+
+    // File upload & drag/drop
+    function loadUserFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          images.pattern = img;
+          state.patternName = file.name;
+          updatePatternMeta();
+          renderAll();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('fileInput').addEventListener('change', (e) => loadUserFile(e.target.files[0]));
+    const dropStage = document.getElementById('dropStage');
+    dropStage.addEventListener('dragover', (e) => { e.preventDefault(); dropStage.classList.add('dragover'); });
+    dropStage.addEventListener('dragleave', () => dropStage.classList.remove('dragover'));
+    dropStage.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropStage.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) loadUserFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById('restoreDefaultBtn').addEventListener('click', () => {
+      const img = new Image();
+      img.onload = () => {
+        images.pattern = img;
+        state.patternName = 'Colorful Abstract Grunge (Uploaded)';
+        updatePatternMeta();
+        renderAll();
+      };
+      img.src = window.ARC_ASSETS.defaultPattern;
+    });
+
+    // Reset button
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      Object.assign(state, {
+        fitMode: 'cover', tileMode: 'mirror', scale: 1.35, rotation: 0,
+        offsetX: 0, offsetY: 0, blendMode: 'multiply', shading: 0.80,
+        contrast: 105, saturation: 112, compare: false, compareSplit: 0.5
+      });
+      document.getElementById('fitMode').value = 'cover';
+      document.getElementById('blendMode').value = 'multiply';
+      document.getElementById('scaleSlider').value = 1.35; document.getElementById('scaleVal').textContent = '1.35×';
+      document.getElementById('rotSlider').value = 0; document.getElementById('rotVal').textContent = '0°';
+      document.getElementById('offXSlider').value = 0; document.getElementById('offXVal').textContent = '0%';
+      document.getElementById('offYSlider').value = 0; document.getElementById('offYVal').textContent = '0%';
+      document.getElementById('shadeSlider').value = 80; document.getElementById('shadeVal').textContent = '80%';
+      document.getElementById('contrastSlider').value = 105; document.getElementById('contrastVal').textContent = '105%';
+      document.getElementById('satSlider').value = 112; document.getElementById('satVal').textContent = '112%';
+      document.getElementById('compareToggle').classList.remove('active');
+      document.querySelectorAll('[data-tilemode]').forEach(b => b.classList.toggle('active', b.dataset.tilemode === 'mirror'));
+      setApplyMode('painted');
+    });
+
+    // Export 2048x2048 seamless tile PNG
+    document.getElementById('exportTileBtn').addEventListener('click', () => {
+      const hiRes = buildSquareTile(2048);
+      downloadCanvas(hiRes, 'arc-raiders-weapon-stencil-2048x2048.png');
+    });
+
+    // Export weapon preview PNG (3D screenshot when in 3D view, else HD 2D photo)
+    document.getElementById('exportGunBtn').addEventListener('click', () => {
+      if (state.view === '3d' && window.viewer3d) {
+        window.viewer3d.exportScreenshot('arc-raiders-3d-preview.png');
+        return;
+      }
+      const out = document.createElement('canvas');
+      out.width = 1440;
+      out.height = 500;
+      const prevCompare = state.compare;
+      state.compare = false;
+      renderWeaponToCanvas(out, false);
+      state.compare = prevCompare;
+      downloadCanvas(out, 'arc-raiders-gun-preview.png');
+    });
+
+    loadAssets();
+  </script>
+
+  <script type="module">
+    if (window.location.protocol === 'file:') {
+      // On file:// browsers block ES module imports; default smoothly to 2D HD Photo
+      const host = document.getElementById('weapon3dHost');
+      host.innerHTML = '<div style="text-align:center;color:#9e96ba;padding:32px;font-size:13px;line-height:1.6;"><strong style="color:#f4c01b;font-size:15px;">3D mode requires HTTP / online hosting</strong><br/>Browser security blocks Three.js modules over <code>file://</code>.<br/>Use the <strong>2D HD Photo</strong> tab locally, or host this folder online (Vercel / Netlify / GitHub Pages).</div>';
+      switchView('weapon');
+    } else {
+      try {
+        const { ArcRifleViewer3D } = await import('./weapon3d.js');
+        const host = document.getElementById('weapon3dHost');
+        window.viewer3d = new ArcRifleViewer3D(host, squareTileCanvas);
+        window.viewer3d.setTextureTransform(state.scale, state.rotation, state.offsetX, state.offsetY);
+        window.viewer3d.setMaterialProps(state.roughness, state.metalness);
+        window.viewer3d.setApplyMode(state.applyMode);
+        window.viewer3d.updateTexture();
+      } catch (err) {
+        console.error('3D viewer init error:', err);
+        document.getElementById('weapon3dHost').innerHTML = '<div style="text-align:center;color:#ff7b7b;padding:32px;">Could not load 3D viewer. Check internet connection for Three.js CDN.</div>';
+      }
+    }
+  </script>
+</body>
+</html>
