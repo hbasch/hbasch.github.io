@@ -214,4 +214,6 @@ D = {
 "Day 4": "Tag 4",
 "Day 5": "Tag 5",
 "Day 6": "Tag 6",
+"hadrienbasch.com and itch.io, free": "hadrienbasch.com und itch.io, kostenlos",
+"Play ↗": "Spielen ↗",
 }

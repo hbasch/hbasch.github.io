@@ -6,7 +6,7 @@ from tr_sub import SAB, CHAT, CONTACT
 
 ROOT = _o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))) + '/'
 LANGS = [('fr', 'Français', ''), ('en', 'English', 'en/'), ('de', 'Deutsch', 'de/'), ('tr', 'Türkçe', 'tr/'), ('pl', 'Polski', 'pl/'), ('yi', 'ייִדיש', 'yi/')]
-VER = 'v=32'
+VER = 'v=33'
 
 def norm(s):
     return s.replace(' ', ' ').replace(' ', ' ')
@@ -39,7 +39,8 @@ def switcher(cur, depth, page):
     sun = '<svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>'
     moon = '<svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>'
     return (f'<details class="langues"><summary aria-label="{lab}">{cur.upper()}</summary>'
-            f'<ul>{"".join(items)}</ul></details><button class="theme" type="button" aria-label="{th}" title="{th}">{sun}{moon}</button>\n')
+            f'<ul>{"".join(items)}</ul></details><button class="theme" type="button" aria-label="{th}" title="{th}">{sun}{moon}</button>'
+            f'<a class="lien-li" href="https://www.linkedin.com/in/hadrien-basch-390b62192/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.6 4.78 6V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg></a>\n')
 
 def add_switch(s, cur, depth, page):
     sw = switcher(cur, depth, page)
@@ -61,20 +62,20 @@ def bump(s):
 
 # ---------- FR pages: add switcher + alternates ----------
 fr = open(ROOT + 'index.html').read()
-fr = re.sub(r'<details class="langues">.*?</details>(<button class="theme".*?</button>)?\n', '', fr, flags=re.S)
+fr = re.sub(r'<details class="langues">.*?</details>(<button class="theme".*?</button>)?(<a class="lien-li".*?</a>)?\n', '', fr, flags=re.S)
 fr = re.sub(r'<link rel="alternate" hreflang[^>]*>\n', '', fr)
 fr = head_extra(add_switch(fr, 'fr', 0, 'home'), 0)
 open(ROOT + 'index.html', 'w').write(bump(fr))
 for p, page in [('sabotage/index.html', 'sabotage'), ('chatterville/index.html', 'chatterville'), ('contact.html', 'contact')]:
     s = open(ROOT + p).read()
-    s = re.sub(r'<details class="langues">.*?</details>(<button class="theme".*?</button>)?\n', '', s, flags=re.S)
+    s = re.sub(r'<details class="langues">.*?</details>(<button class="theme".*?</button>)?(<a class="lien-li".*?</a>)?\n', '', s, flags=re.S)
     depth = 1 if '/' in p else 0
     s = add_switch(s, 'fr', depth, page)
     open(ROOT + p, 'w').write(bump(s))
 
 # ---------- EN home ----------
 src = open(ROOT + 'index.html').read()
-src = re.sub(r'<details class="langues">.*?</details>(<button class="theme".*?</button>)?\n', '', src, flags=re.S)
+src = re.sub(r'<details class="langues">.*?</details>(<button class="theme".*?</button>)?(<a class="lien-li".*?</a>)?\n', '', src, flags=re.S)
 src = re.sub(r'<link rel="alternate" hreflang[^>]*>\n', '', src)
 en = apply(src, T, 'index')
 for a, b in [('href="style.css', 'href="../style.css'), ('src="img/', 'src="../img/'), ('href="img/', 'href="../img/'),
@@ -90,7 +91,7 @@ open(ROOT + 'en/index.html', 'w').write(bump(en_out))
 # ---------- EN sub pages ----------
 def sub(path, pairs, page):
     s = open(ROOT + path).read()
-    s = re.sub(r'<details class="langues">.*?</details>(<button class="theme".*?</button>)?\n', '', s, flags=re.S)
+    s = re.sub(r'<details class="langues">.*?</details>(<button class="theme".*?</button>)?(<a class="lien-li".*?</a>)?\n', '', s, flags=re.S)
     s = apply(s, pairs, path)
     if path == 'contact.html':
         for a, b in [('href="style.css', 'href="../style.css'), ('href="./"', 'href="./"')]:
