@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Trois verrous pour une pochette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
+<style>
+:root { --fond:#dde3e1; --encre:#15181c; --doux:#4b5358; --ligne:#b4bdbb; --bleu:#2547b8; --carte:#f3f5f3; }
+*, *::before, *::after { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--fond); color:var(--encre); font:17px/1.5 'Source Sans 3',system-ui,sans-serif; }
+h1, h2 { font-family:'Source Serif 4',Georgia,serif; font-weight:600; line-height:1.15; margin:0; text-wrap:balance; }
+h1 { font-size:clamp(23px,3.4vw,34px); } h2 { font-size:22px; }
+p { margin:0; }
+button { font:600 16px/1.2 inherit; font-family:inherit; color:inherit; min-height:44px; padding:10px 16px; border:1px solid var(--encre); border-radius:8px; background:transparent; cursor:pointer; }
+button:hover { background:var(--carte); }
+button:disabled { opacity:.45; cursor:default; }
+button[aria-pressed=true], .plein { background:var(--encre); color:#fff; }
+.plein:hover { background:var(--bleu); border-color:var(--bleu); }
+:focus-visible { outline:3px solid var(--bleu); outline-offset:2px; }
+.jeu { min-height:100svh; display:grid; grid-template-rows:auto minmax(260px,1fr) auto; max-width:1240px; margin:auto; padding:18px 20px; gap:12px; }
+header { display:flex; flex-wrap:wrap; gap:12px 28px; align-items:end; justify-content:space-between; }
+header p { color:var(--doux); max-width:52ch; margin-top:4px; }
+.choix { display:flex; gap:8px; }
+.choix button { text-align:left; } .choix small { display:block; font-weight:400; font-size:14px; }
+.fait small::after { content:' ✓'; }
+.scene { position:relative; min-width:0; min-height:0; }
+#toile { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; } #toile:active { cursor:grabbing; }
+[data-mode=vis] #toile { touch-action:auto; cursor:default; }
+#charge { position:absolute; inset:0; display:grid; place-items:center; }
+#cadran { display:none; position:absolute; right:0; bottom:0; width:min(190px,42vw); aspect-ratio:1; touch-action:none; cursor:grab; }
+[data-mode=vis] #cadran { display:block; } .fini #cadran { visibility:hidden; }
+#plan { position:absolute; left:0; right:0; bottom:0; width:100%; height:110px; border-radius:8px; pointer-events:none; }
+.bas { display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; justify-content:space-between; border-top:1px solid var(--ligne); padding-top:14px; }
+.texte { flex:1 1 340px; } .texte p { max-width:60ch; } #etat { font-weight:600; font-variant-numeric:tabular-nums; margin-top:4px; }
+.act { display:flex; flex-wrap:wrap; gap:8px; }
+.laby { display:none; gap:8px; } [data-mode=laby] .laby { display:flex; }
+section { max-width:680px; margin:0 auto; padding:28px 20px 56px; display:grid; gap:14px; }
+fieldset { border:0; padding:0; margin:0; display:grid; gap:4px; } legend { padding:0; font-weight:600; }
+label { display:flex; gap:10px; align-items:center; min-height:44px; } input[type=radio] { width:20px; height:20px; accent-color:var(--bleu); }
+textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px solid var(--doux); border-radius:8px; background:var(--carte); color:inherit; }
+.note { color:var(--doux); font-size:15px; }
+@media (max-width:700px) {
+  body { font-size:16px; } .jeu { padding:12px 14px; gap:8px; } header p { font-size:15px; }
+  .choix { width:100%; } .choix button { flex:1; padding:8px; font-size:15px; } .choix small { font-size:13px; }
+  .act { width:100%; } .act > button { flex:1; } .laby { width:100%; } .laby button { flex:1; padding:8px; font-size:15px; }
+}
+</style>
+</head>
+<body data-mode="vis">
+<main>
+<div class="jeu">
+  <header>
+    <div><h1>Tu as envie de vérifier ton téléphone</h1><p>Il est dans une pochette fermée par un verrou. Ouvre-la, ou laisse tomber.</p></div>
+    <div class="choix" role="group" aria-label="Choisir un verrou">
+      <button data-v="vis" aria-pressed="true">Longue vis<small>le temps</small></button>
+      <button data-v="laby" aria-pressed="false">Labyrinthe<small>la patience</small></button>
+      <button data-v="sceau" aria-pressed="false">Sceau<small>l’engagement</small></button>
+    </div>
+  </header>
+  <div class="scene">
+    <canvas id="toile" role="img" aria-label="Pochette fermée par une barre et son verrou, en 3D"></canvas>
+    <canvas id="plan" hidden></canvas>
+    <svg id="cadran" viewBox="-100 -100 200 200" role="img" aria-label="Molette à tourner vers la gauche, ou flèche gauche du clavier">
+      <circle r="96" fill="#fff" opacity=".45"/>
+      <g id="roue"><circle r="70" fill="#2547b8" stroke="#2547b8" stroke-width="16" stroke-dasharray="18.3 18.35"/><circle r="66" fill="#2547b8"/><circle cy="-44" r="13" fill="#fff"/></g>
+      <path d="M36 -86 A93 93 0 0 0 -36 -86 M-36 -86 l5 -12 M-36 -86 l12 4" fill="none" stroke="#15181c" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <div id="charge">Chargement de la 3D…</div>
+  </div>
+  <div class="bas">
+    <div class="texte"><h2 id="nom">La longue vis</h2><p id="regle"></p><p id="etat"></p></div>
+    <div class="laby" role="group" aria-label="Labyrinthe">
+      <button data-n="facile" aria-pressed="true">Facile</button><button data-n="difficile" aria-pressed="false">Difficile</button><button id="voir" aria-expanded="false">Voir le chemin</button>
+    </div>
+    <div class="act"><button id="lacher" class="plein">Je laisse tomber</button><button id="refaire">Recommencer</button></div>
+  </div>
+</div>
+<section id="avis" hidden>
+  <h2>Ton avis</h2>
+  <fieldset><legend>Lequel te freinerait le plus, dans la vraie vie ?</legend>
+    <label><input type="radio" name="choix" value="Longue vis">La longue vis</label>
+    <label><input type="radio" name="choix" value="Labyrinthe">Le labyrinthe</label>
+    <label><input type="radio" name="choix" value="Sceau">Le sceau à casser</label>
+    <label><input type="radio" name="choix" value="Aucun">Aucun</label>
+  </fieldset>
+  <label for="mot" style="min-height:0">Une remarque ?</label><textarea id="mot"></textarea>
+  <div><button id="copier" class="plein">Copier mon avis</button></div>
+  <p id="copie" role="status"></p>
+  <p class="note">Rien n’est enregistré ni envoyé : ton avis reste dans ton navigateur jusqu’à ce que tu le colles quelque part. Ces verrous sont des prototypes en 3D, aucun n’est encore fabriqué.</p>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
