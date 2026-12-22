@@ -30,8 +30,9 @@ header p { color:var(--doux); max-width:52ch; margin-top:4px; }
 .choix button { text-align:left; } .choix small { display:block; font-weight:400; font-size:14px; }
 .fait small::after { content:' ✓'; }
 .scene { position:relative; min-width:0; min-height:0; }
-#toile { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; } #toile:active { cursor:grabbing; }
-[data-mode=vis] #toile { touch-action:auto; cursor:default; }
+#toile { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; } 
+.table #toile { border-radius:12px; }
+.vues { position:absolute; left:10px; top:10px; display:flex; gap:6px; } .vues button { background:rgb(243 245 243 / .88); font-size:15px; padding:8px 14px; border-color:transparent; } .vues button:hover { background:#fff; }
 #charge { position:absolute; inset:0; display:grid; place-items:center; }
 #cadran { display:none; position:absolute; right:0; bottom:0; width:min(190px,42vw); aspect-ratio:1; touch-action:none; cursor:grab; }
 [data-mode=vis] #cadran { display:block; } .fini #cadran { visibility:hidden; }
@@ -56,7 +57,7 @@ textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px s
 <main>
 <div class="jeu">
   <header>
-    <div><h1>Tu as envie de vérifier ton téléphone</h1><p>Il est dans une pochette fermée par un verrou. Ouvre-la, ou laisse tomber.</p></div>
+    <div><h1>Tu as envie de vérifier ton téléphone</h1><p>Il est dans une pochette fermée par un verrou. Ouvre-la, ou laisse tomber. Glisse à côté du verrou pour tourner autour.</p></div>
     <div class="choix" role="group" aria-label="Choisir un verrou">
       <button data-v="vis" aria-pressed="true">Longue vis<small>le temps</small></button>
       <button data-v="laby" aria-pressed="false">Labyrinthe<small>la patience</small></button>
@@ -71,6 +72,7 @@ textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px s
       <g id="roue"><circle r="70" fill="#2547b8" stroke="#2547b8" stroke-width="16" stroke-dasharray="18.3 18.35"/><circle r="66" fill="#2547b8"/><circle cy="-44" r="13" fill="#fff"/></g>
       <path d="M36 -86 A93 93 0 0 0 -36 -86 M-36 -86 l5 -12 M-36 -86 l12 4" fill="none" stroke="#15181c" stroke-width="4" stroke-linecap="round"/>
     </svg>
+    <div class="vues"><button id="vue">Vue simple</button><button id="moins" aria-label="Dézoomer">−</button><button id="plus" aria-label="Zoomer">+</button></div>
     <div id="charge">Chargement de la 3D…</div>
   </div>
   <div class="bas">
@@ -95,6 +97,6 @@ textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px s
   <p class="note">Rien n’est enregistré ni envoyé : ton avis reste dans ton navigateur jusqu’à ce que tu le colles quelque part. Ces verrous sont des prototypes en 3D, aucun n’est encore fabriqué.</p>
 </section>
 </main>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
