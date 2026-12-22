@@ -1,64 +1,88 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
-/**
- * Generates clean world-space box-projected UVs on a BufferGeometry so a tiled
- * stencil texture wraps consistently with zero stretching across all sides.
- */
-function applyBoxUVs(geometry, scale = 0.28) {
-  geometry.computeVertexNormals();
-  const pos = geometry.attributes.position;
-  const norm = geometry.attributes.normal;
-  const uvs = new Float32Array(pos.count * 2);
-
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-    const nx = Math.abs(norm.getX(i));
-    const ny = Math.abs(norm.getY(i));
-    const nz = Math.abs(norm.getZ(i));
-
-    let u, v;
-    if (ny >= nx && ny >= nz) {
-      u = x * scale;
-      v = z * scale;
-    } else if (nx >= ny && nx >= nz) {
-      u = z * scale;
-      v = y * scale;
-    } else {
-      u = x * scale;
-      v = y * scale;
+/** Box projection chosen per triangle, so no triangle is stretched across two axes. */
+function projectUVs(geometry, scale = 0.28) {
+  const g = geometry.index ? geometry.toNonIndexed() : geometry;
+  const p = g.attributes.position;
+  const uv = new Float32Array(p.count * 2);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let i = 0; i < p.count; i += 3) {
+    a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2);
+    b.sub(a); c.sub(a); b.cross(c);
+    const nx = Math.abs(b.x), ny = Math.abs(b.y), nz = Math.abs(b.z);
+    for (let k = i; k < i + 3; k++) {
+      const x = p.getX(k), y = p.getY(k), z = p.getZ(k);
+      const side = nz >= nx && nz >= ny, top = !side && ny >= nx;
+      uv[k * 2] = (side || top ? x : z) * scale;
+      uv[k * 2 + 1] = (top ? z : y) * scale;
     }
-    uvs[i * 2] = u;
-    uvs[i * 2 + 1] = v;
   }
-  geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
-  return geometry;
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  return g;
 }
 
-function makeBeveledBox(w, h, d, r = 0.03) {
-  const s = new THREE.Shape();
-  const hw = w / 2 - r;
-  const hh = h / 2 - r;
-  s.moveTo(-hw, -hh - r);
-  s.lineTo(hw, -hh - r);
-  s.quadraticCurveTo(hw + r, -hh - r, hw + r, -hh);
-  s.lineTo(hw + r, hh);
-  s.quadraticCurveTo(hw + r, hh + r, hw, hh + r);
-  s.lineTo(-hw, hh + r);
-  s.quadraticCurveTo(-hw - r, hh + r, -hw - r, hh);
-  s.lineTo(-hw - r, -hh);
-  s.quadraticCurveTo(-hw - r, -hh - r, -hw, -hh - r);
+/** Traces a polygon with rounded corners onto a Shape or Path. */
+function trace(path, pts, r) {
+  const n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const c = new THREE.Vector2(...pts[i]);
+    const toP = new THREE.Vector2(...pts[(i + n - 1) % n]).sub(c);
+    const toN = new THREE.Vector2(...pts[(i + 1) % n]).sub(c);
+    const s = c.clone().add(toP.setLength(Math.min(r, toP.length() * 0.45)));
+    const e = c.clone().add(toN.setLength(Math.min(r, toN.length() * 0.45)));
+    if (i === 0) path.moveTo(s.x, s.y); else path.lineTo(s.x, s.y);
+    path.quadraticCurveTo(c.x, c.y, e.x, e.y);
+  }
+  path.closePath();
+  return path;
+}
 
-  const geo = new THREE.ExtrudeGeometry(s, {
-    depth: d,
-    bevelEnabled: true,
-    bevelThickness: Math.min(r * 0.45, 0.025),
-    bevelSize: Math.min(r * 0.45, 0.025),
-    bevelSegments: 2
-  });
-  geo.center();
-  return applyBoxUVs(geo);
+/** Bevelled plate from a side profile, centred on z = 0. */
+function plate(pts, depth, { r = 0.05, bevel = 0.02, holes = [] } = {}) {
+  const shape = trace(new THREE.Shape(), pts, r);
+  for (const h of holes) shape.holes.push(trace(new THREE.Path(), h.pts, h.r));
+  return new THREE.ExtrudeGeometry(shape, {
+    depth, curveSegments: 10, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel,
+    bevelOffset: -bevel, bevelSegments: 4
+  }).translate(0, 0, -depth / 2);
+}
+
+/** Turned part; points are [radius, position along the axis]. */
+function lathe(pts, seg = 56) {
+  return new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
+}
+
+/** Fine paint grain, so highlights are not perfectly clean. */
+function grainTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const x = c.getContext('2d'), d = x.createImageData(256, 256);
+  for (let i = 0; i < d.data.length; i += 4) {
+    d.data[i] = d.data[i + 1] = d.data[i + 2] = 205 + Math.random() * 50;
+    d.data[i + 3] = 255;
+  }
+  x.putImageData(d, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(5, 5);
+  return t;
+}
+
+function tagTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 128;
+  const x = c.getContext('2d');
+  x.fillStyle = '#15181d'; x.fillRect(0, 0, 512, 128);
+  x.fillStyle = '#e4e0d4'; x.textBaseline = 'middle';
+  x.font = '700 66px sans-serif'; x.fillText('VESPER', 28, 68);
+  x.fillStyle = '#2fa7a0'; x.fillRect(400, 30, 82, 68);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
 }
 
 export class ArcRifleViewer3D {
@@ -94,7 +118,7 @@ export class ArcRifleViewer3D {
     // Camera
     const aspect = (container.clientWidth || 900) / Math.max(1, container.clientHeight || 480);
     this.camera = new THREE.PerspectiveCamera(34, aspect, 0.1, 100);
-    this.camera.position.set(2.4, 1.3, 8.8);
+    this.camera.position.set(2.9, 1.7, 10.2);
 
     // Controls
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -102,7 +126,7 @@ export class ArcRifleViewer3D {
     this.controls.dampingFactor = 0.06;
     this.controls.minDistance = 3.2;
     this.controls.maxDistance = 16;
-    this.controls.target.set(0.15, -0.05, 0);
+    this.controls.target.set(0.25, 0.1, 0);
     this.controls.autoRotate = this.autoRotate;
     this.controls.autoRotateSpeed = 1.15;
 
@@ -126,6 +150,12 @@ export class ArcRifleViewer3D {
     grid.position.y = -2.06;
     this.scene.add(grid);
 
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.ShadowMaterial({ opacity: 0.4 }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -2.05;
+    floor.receiveShadow = true;
+    this.scene.add(floor);
+
     // Dynamic stencil CanvasTexture
     this.stencilTexture = new THREE.CanvasTexture(this.tileCanvas);
     this.stencilTexture.colorSpace = THREE.SRGBColorSpace;
@@ -141,17 +171,19 @@ export class ArcRifleViewer3D {
       metalness: 0.28
     });
 
-    this.yellowMat = new THREE.MeshStandardMaterial({
-      color: 0xd9a72c,
-      roughness: 0.48,
-      metalness: 0.22
-    });
+    this.paintedMat.roughnessMap = this.paintedMat.bumpMap = grainTexture();
+    this.paintedMat.bumpScale = 0.25;
 
-    this.brassWireMat = new THREE.MeshStandardMaterial({
-      color: 0xc29c45,
-      roughness: 0.36,
-      metalness: 0.72
+    const std = (color, roughness, metalness) =>
+      new THREE.MeshStandardMaterial({ color, roughness, metalness });
+    this.coreMat = std(0x2a2e35, 0.62, 0.15);
+    this.rubberMat = std(0x191b1f, 0.88, 0.0);
+    this.tealMat = std(0x1f8f89, 0.4, 0.25);
+    this.boneMat = std(0xb9b4a6, 0.55, 0.05);
+    this.lensMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0d2a3a, roughness: 0.05, metalness: 0.6, clearcoat: 1
     });
+    this.tagMat = new THREE.MeshStandardMaterial({ map: tagTexture(), roughness: 0.5, metalness: 0.3 });
 
     this.gunmetalMat = new THREE.MeshStandardMaterial({
       color: 0x3a3e46,
@@ -163,12 +195,6 @@ export class ArcRifleViewer3D {
       color: 0x1f2228,
       roughness: 0.44,
       metalness: 0.82
-    });
-
-    this.cableMat = new THREE.MeshStandardMaterial({
-      color: 0x262a33,
-      roughness: 0.78,
-      metalness: 0.08
     });
 
     this.rifleGroup = this.buildRifle();
@@ -190,7 +216,10 @@ export class ArcRifleViewer3D {
     const key = new THREE.DirectionalLight(0xfff6e5, 2.2);
     key.position.set(5, 7, 6);
     key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.bias = -0.0004;
+    key.shadow.normalBias = 0.015;
+    Object.assign(key.shadow.camera, { left: -6, right: 6, top: 5, bottom: -5, near: 1, far: 22 });
     this.scene.add(key);
 
     // Signature ARC cyan rim light
@@ -213,277 +242,148 @@ export class ArcRifleViewer3D {
     return mesh;
   }
 
+  /**
+   * Bakes the placement into the geometry, then projects the pattern from the
+   * final position. The stencil therefore runs unbroken from one part to the next.
+   */
+  part(geo, mat, painted = false, pos = [0, 0, 0], rot = [0, 0, 0], crease = 0.6) {
+    const m = new THREE.Matrix4().compose(
+      new THREE.Vector3(...pos),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)),
+      new THREE.Vector3(1, 1, 1)
+    );
+    const g = projectUVs(toCreasedNormals(geo.applyMatrix4(m), crease));
+    const mesh = this.reg(new THREE.Mesh(g, mat), painted);
+    this.build.add(mesh);
+    return mesh;
+  }
+
+  /** Original design: "Vesper", a bullpup rifle made of paintable shells over a dark core. */
   buildRifle() {
-    const g = new THREE.Group();
+    const g = (this.build = new THREE.Group());
+    const P = this.paintedMat, core = this.coreMat, steel = this.gunmetalMat,
+      dark = this.darkSteelMat, teal = this.tealMat, rubber = this.rubberMat, bone = this.boneMat;
+    const HP = Math.PI / 2;
 
-    // ── 1. Main Industrial Receiver (Painted) ─────────────────────────
-    const mainRec = this.reg(new THREE.Mesh(makeBeveledBox(4.35, 0.88, 0.56, 0.045), this.paintedMat), true);
-    mainRec.position.set(-0.22, 0.24, 0);
-    g.add(mainRec);
+    // 1. Core frame: one silhouette with grip, trigger guard and butt
+    this.part(plate([
+      [-4.25, 0.52], [-3.95, 0.75], [1.7, 0.75], [2.72, 0.46], [2.72, -0.1], [2.2, -0.4],
+      [1.22, -0.47], [0.86, -1.06], [0.66, -1.17], [-0.2, -1.17], [-0.36, -1.62], [-0.98, -1.62],
+      [-0.66, -0.62], [-1.1, -0.52], [-3.0, -0.56], [-3.42, -0.98], [-4.25, -1.12]
+    ], 0.4, { r: 0.09, bevel: 0.045, holes: [
+      { pts: [[0.98, -0.5], [0.72, -1.0], [-0.1, -1.0], [0.0, -0.5]], r: 0.09 }
+    ] }), core);
 
-    // Rear tall stepped receiver housing (Painted)
-    const rearRec = this.reg(new THREE.Mesh(makeBeveledBox(1.82, 1.12, 0.60, 0.045), this.paintedMat), true);
-    rearRec.position.set(-2.95, 0.22, 0);
-    g.add(rearRec);
+    // 2. Painted side shells
+    const slot = (x, y, w, h, lean = 0) => ({
+      pts: [[x, y], [x + w, y], [x + w + lean, y + h], [x + lean, y + h]], r: Math.min(w, h) * 0.42
+    });
+    const rear = [[-4.1, 0.46], [-3.84, 0.66], [-0.96, 0.66], [-0.58, 0.28], [-0.78, -0.42],
+      [-2.92, -0.46], [-3.34, -0.87], [-4.1, -1.0]];
+    const front = [[-0.76, 0.66], [1.62, 0.66], [2.56, 0.38], [2.56, -0.04], [2.12, -0.3],
+      [-0.56, -0.38], [-0.4, 0.28]];
+    for (const s of [-1, 1]) {
+      const z = s * 0.29;
+      this.part(plate(rear, 0.1, { r: 0.07, bevel: 0.032, holes: [
+        slot(-2.62, 0.12, 1.2, 0.32), slot(-3.86, -0.62, 0.12, 0.62, 0.0), slot(-3.62, -0.5, 0.12, 0.5, 0.0)
+      ] }), P, true, [0, 0, z]);
+      this.part(plate(front, 0.1, { r: 0.07, bevel: 0.032, holes: [
+        slot(0.42, -0.14, 0.17, 0.5, 0.2), slot(0.84, -0.13, 0.17, 0.49, 0.2),
+        slot(1.26, -0.12, 0.17, 0.48, 0.2), slot(1.68, -0.1, 0.17, 0.42, 0.17)
+      ] }), P, true, [0, 0, z]);
 
-    // Rear lower side block / cheek plate (Painted)
-    const rearCheek = this.reg(new THREE.Mesh(makeBeveledBox(1.22, 0.66, 0.70, 0.03), this.paintedMat), true);
-    rearCheek.position.set(-3.08, 0.02, 0);
-    g.add(rearCheek);
+      // Bolt behind the ejection port, with charging tab
+      this.part(new RoundedBoxGeometry(1.24, 0.3, 0.05, 3, 0.02), steel, false, [-2.02, 0.28, s * 0.258]);
+      this.part(new RoundedBoxGeometry(0.16, 0.13, 0.26, 3, 0.04), teal, false, [-1.62, 0.28, s * 0.37]);
+      for (let i = 0; i < 5; i++)
+        this.part(new THREE.BoxGeometry(0.025, 0.24, 0.03), dark, false, [-2.5 + i * 0.09, 0.28, s * 0.285]);
 
-    // Rear bottom step box (Painted)
-    const rearStep = this.reg(new THREE.Mesh(makeBeveledBox(0.65, 0.42, 0.58, 0.02), this.paintedMat), true);
-    rearStep.position.set(-3.55, -0.44, 0);
-    g.add(rearStep);
+      // Raised painted cheek panel
+      this.part(plate([[-3.6, 0.5], [-2.85, 0.5], [-2.98, 0.14], [-3.6, 0.14]], 0.04,
+        { r: 0.05, bevel: 0.018 }), P, true, [0, 0, s * 0.372]);
 
-    // Front receiver extension / transition collar (Painted)
-    const frontCollar = this.reg(new THREE.Mesh(makeBeveledBox(0.95, 0.80, 0.52, 0.03), this.paintedMat), true);
-    frontCollar.position.set(1.62, 0.22, 0);
-    g.add(frontCollar);
+      // Grip side pads with ribs
+      this.part(plate([[-0.55, -0.68], [-0.12, -0.68], [-0.42, -1.5], [-0.84, -1.5]], 0.05,
+        { r: 0.07, bevel: 0.025 }), rubber, false, [0, 0, s * 0.255]);
+      for (let i = 0; i < 8; i++)
+        this.part(new RoundedBoxGeometry(0.34, 0.032, 0.03, 2, 0.012), rubber, false,
+          [-0.37 - i * 0.034, -0.78 - i * 0.088, s * 0.312]);
 
-    // Lower magwell angled lip above grip (Painted)
-    const magLipShape = new THREE.Shape();
-    magLipShape.moveTo(-0.55, 0.12);
-    magLipShape.lineTo(0.55, 0.12);
-    magLipShape.lineTo(0.32, -0.18);
-    magLipShape.lineTo(-0.32, -0.18);
-    magLipShape.closePath();
-    const magLipGeo = applyBoxUVs(new THREE.ExtrudeGeometry(magLipShape, {
-      depth: 0.44, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2
-    }));
-    magLipGeo.center();
-    const magLip = this.reg(new THREE.Mesh(magLipGeo, this.paintedMat), true);
-    magLip.position.set(-0.95, -0.28, 0);
-    g.add(magLip);
-
-    // ── 2. Dual Horizontal Skeletal Front Shroud Rails (Painted) ─────
-    const upperShape = new THREE.Shape();
-    upperShape.moveTo(0, 0);
-    upperShape.lineTo(0.85, 0);
-    upperShape.lineTo(1.22, 0.18);
-    upperShape.lineTo(3.55, 0.18);
-    upperShape.lineTo(3.58, 0.01);
-    upperShape.lineTo(1.26, 0.01);
-    upperShape.lineTo(0.82, -0.15);
-    upperShape.lineTo(0, -0.15);
-    upperShape.closePath();
-    const upperRailGeo = applyBoxUVs(new THREE.ExtrudeGeometry(upperShape, {
-      depth: 0.40, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.018, bevelSegments: 2
-    }));
-    upperRailGeo.center();
-    const upperRail = this.reg(new THREE.Mesh(upperRailGeo, this.paintedMat), true);
-    upperRail.position.set(2.86, 0.68, 0);
-    g.add(upperRail);
-
-    const lowerShape = new THREE.Shape();
-    lowerShape.moveTo(0, 0.14);
-    lowerShape.lineTo(0.88, 0.14);
-    lowerShape.lineTo(1.22, -0.02);
-    lowerShape.lineTo(3.52, -0.02);
-    lowerShape.lineTo(3.52, -0.18);
-    lowerShape.lineTo(1.16, -0.18);
-    lowerShape.lineTo(0.80, -0.02);
-    lowerShape.lineTo(0, -0.02);
-    lowerShape.closePath();
-    const lowerRailGeo = applyBoxUVs(new THREE.ExtrudeGeometry(lowerShape, {
-      depth: 0.40, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.018, bevelSegments: 2
-    }));
-    lowerRailGeo.center();
-    const lowerRail = this.reg(new THREE.Mesh(lowerRailGeo, this.paintedMat), true);
-    lowerRail.position.set(2.84, -0.22, 0);
-    g.add(lowerRail);
-
-    // ── 3. Top Optic / Iron Sight Housing (Painted) ───────────────────
-    const sightBase = this.reg(new THREE.Mesh(makeBeveledBox(0.96, 0.24, 0.36, 0.02), this.paintedMat), true);
-    sightBase.position.set(0.85, 0.80, 0);
-    g.add(sightBase);
-
-    const sightShape = new THREE.Shape();
-    sightShape.moveTo(-0.34, 0);
-    sightShape.lineTo(0.28, 0);
-    sightShape.lineTo(0.05, 0.30);
-    sightShape.lineTo(-0.22, 0.38);
-    sightShape.lineTo(-0.28, 0.28);
-    sightShape.closePath();
-    const sightGeo = applyBoxUVs(new THREE.ExtrudeGeometry(sightShape, {
-      depth: 0.26, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2
-    }));
-    sightGeo.center();
-    const sightHood = this.reg(new THREE.Mesh(sightGeo, this.paintedMat), true);
-    sightHood.position.set(0.82, 1.02, 0);
-    g.add(sightHood);
-
-    // Sight adjustment screw (steel)
-    const sightKnob = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.34, 18), this.gunmetalMat));
-    sightKnob.rotation.x = Math.PI / 2;
-    sightKnob.position.set(0.88, 0.92, 0);
-    g.add(sightKnob);
-
-    // ── 4. Bolt Slot, Charging Rod & Details (Dark Steel) ─────────────
-    for (const side of [-1, 1]) {
-      const boltRod = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1.55, 16), this.gunmetalMat));
-      boltRod.rotation.z = Math.PI / 2;
-      boltRod.position.set(-1.32, 0.32, side * 0.31);
-      g.add(boltRod);
-
-      const boltPiston = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.42, 18), this.darkSteelMat));
-      boltPiston.rotation.z = Math.PI / 2;
-      boltPiston.position.set(-1.90, 0.32, side * 0.31);
-      g.add(boltPiston);
-
-      const rearSlot = this.reg(new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.22, 0.08), this.darkSteelMat));
-      rearSlot.position.set(-3.16, 0.34, side * 0.35);
-      g.add(rearSlot);
-
-      const slotBar = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.68, 12), this.gunmetalMat));
-      slotBar.rotation.z = Math.PI / 2;
-      slotBar.position.set(-3.16, 0.38, side * 0.39);
-      g.add(slotBar);
-
-      // Decorative rivets
-      const rivetPositions = [
-        [-3.72, -0.35], [-3.72, 0.56], [-2.22, 0.04],
-        [-1.30, -0.26], [-0.62, -0.26], [1.05, 0.72]
-      ];
-      for (const [rx, ry] of rivetPositions) {
-        const rv = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.04, 12), this.gunmetalMat));
-        rv.rotation.x = Math.PI / 2;
-        rv.position.set(rx, ry, side * 0.31);
-        g.add(rv);
+      // Hex screws: head plus recessed socket
+      for (const [x, y] of [[-3.94, 0.36], [-3.94, -0.84], [-1.05, 0.48], [-1.0, -0.26],
+        [-0.36, 0.5], [-0.3, -0.22], [2.36, 0.26], [2.2, -0.12]]) {
+        this.part(new THREE.CylinderGeometry(0.058, 0.064, 0.035, 28), steel, false, [x, y, s * 0.382], [HP, 0, 0]);
+        this.part(new THREE.CylinderGeometry(0.03, 0.03, 0.012, 6), dark, false, [x, y, s * 0.401], [HP, 0, 0]);
       }
+
+      // Selector lever
+      this.part(new THREE.CylinderGeometry(0.1, 0.1, 0.06, 32), dark, false, [0.08, -0.18, s * 0.385], [HP, 0, 0]);
+      this.part(new RoundedBoxGeometry(0.25, 0.06, 0.05, 3, 0.02), teal, false, [0.0, -0.15, s * 0.425], [0, 0, -0.35]);
+
+      // Maker's plate
+      const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.18), this.tagMat);
+      tag.position.set(0.2, 0.49, s * 0.376);
+      if (s < 0) tag.rotation.y = Math.PI;
+      g.add(tag);
     }
 
-    // Clamp strap around mid-receiver
-    const strap = this.reg(new THREE.Mesh(makeBeveledBox(0.22, 0.96, 0.64, 0.02), this.darkSteelMat));
-    strap.position.set(0.32, 0.14, 0);
-    g.add(strap);
+    // 3. Painted spine and carry handle with see-through opening
+    this.part(plate([[-3.86, 0.76], [-3.7, 0.9], [1.62, 0.9], [1.78, 0.76]], 0.3,
+      { r: 0.03, bevel: 0.03 }), P, true);
+    this.part(plate([[-2.5, 0.88], [-2.0, 1.32], [0.95, 1.32], [1.62, 0.86]], 0.2, { r: 0.08, bevel: 0.035,
+      holes: [{ pts: [[-2.06, 0.94], [-1.82, 1.16], [0.86, 1.16], [1.18, 0.94]], r: 0.07 }] }), P, true);
+    this.part(new RoundedBoxGeometry(2.7, 0.07, 0.3, 3, 0.02), dark, false, [-0.5, 1.38, 0]);
+    for (let i = 0; i < 19; i++)
+      this.part(new RoundedBoxGeometry(0.075, 0.06, 0.32, 2, 0.012), dark, false, [-1.76 + i * 0.14, 1.435, 0]);
 
-    // ── 5. Exposed Steel Barrel & Support Bracket ─────────────────────
-    const barrelRear = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 1.35, 24), this.gunmetalMat));
-    barrelRear.rotation.z = Math.PI / 2;
-    barrelRear.position.set(2.55, 0.25, 0);
-    g.add(barrelRear);
-
-    const barrelMid = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 1.30, 24), this.darkSteelMat));
-    barrelMid.rotation.z = Math.PI / 2;
-    barrelMid.position.set(3.55, 0.25, 0);
-    g.add(barrelMid);
-
-    const barrelCollar = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.28, 24), this.brassWireMat));
-    barrelCollar.rotation.z = Math.PI / 2;
-    barrelCollar.position.set(3.92, 0.25, 0);
-    g.add(barrelCollar);
-
-    const barrelTip = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.85, 24), this.gunmetalMat));
-    barrelTip.rotation.z = Math.PI / 2;
-    barrelTip.position.set(4.48, 0.25, 0);
-    g.add(barrelTip);
-
-    // Vertical front barrel support bracket
-    const bracket = this.reg(new THREE.Mesh(makeBeveledBox(0.16, 0.78, 0.28, 0.02), this.gunmetalMat));
-    bracket.position.set(3.60, 0.16, 0);
-    g.add(bracket);
-
-    // Front thin wire alignment pins
-    for (const wx of [4.08, 4.18]) {
-      const pin = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.62, 10), this.darkSteelMat));
-      pin.position.set(wx, 0.50, 0.14);
-      pin.rotation.z = 0.06;
-      g.add(pin);
+    // 4. Compact optic
+    this.part(new RoundedBoxGeometry(0.72, 0.12, 0.34, 3, 0.03), steel, false, [-0.5, 1.51, 0]);
+    this.part(lathe([[0.17, -0.62], [0.215, -0.6], [0.225, -0.36], [0.17, -0.28], [0.17, 0.2], [0.235, 0.34],
+      [0.245, 0.62], [0.215, 0.64], [0.205, 0.5], [0.15, 0.3], [0.15, -0.5], [0.17, -0.62]]), dark, false,
+      [-0.5, 1.78, 0], [0, 0, -HP]);
+    this.part(lathe([[0.236, -0.03], [0.25, -0.02], [0.25, 0.02], [0.236, 0.03]]), teal, false, [0.06, 1.78, 0], [0, 0, -HP]);
+    this.part(new THREE.CylinderGeometry(0.085, 0.085, 0.12, 24), steel, false, [-0.52, 1.99, 0]);
+    this.part(new THREE.CylinderGeometry(0.085, 0.085, 0.12, 24), steel, false, [-0.52, 1.78, 0.21], [HP, 0, 0]);
+    for (const [x, r] of [[0.0, 0.19], [-1.0, 0.15]]) {
+      const lens = new THREE.Mesh(new THREE.CircleGeometry(r, 48), this.lensMat);
+      lens.position.set(x, 1.78, 0);
+      lens.rotation.y = x < -0.5 ? -HP : HP;
+      g.add(lens);
     }
 
-    // ── 6. Mustard-Yellow Curved Hook Buttstock ───────────────────────
-    const stockCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-4.26, -0.46, 0),
-      new THREE.Vector3(-4.26, 0.18, 0),
-      new THREE.Vector3(-4.26, 0.88, 0),
-      new THREE.Vector3(-4.04, 1.12, 0),
-      new THREE.Vector3(-3.68, 1.15, 0)
-    ]);
-    const stockTube = this.reg(new THREE.Mesh(new THREE.TubeGeometry(stockCurve, 32, 0.115, 18, false), this.yellowMat));
-    g.add(stockTube);
-
-    const stockEndCap = this.reg(new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 14), this.yellowMat));
-    stockEndCap.position.set(-3.68, 1.15, 0);
-    g.add(stockEndCap);
-
-    const stockBaseCap = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.135, 0.10, 20), this.yellowMat));
-    stockBaseCap.position.set(-4.26, -0.46, 0);
-    g.add(stockBaseCap);
-
-    // Buffer rod linking stock to receiver
-    const bufferRod = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.52, 16), this.darkSteelMat));
-    bufferRod.rotation.z = Math.PI / 2;
-    bufferRod.position.set(-3.98, 0.24, 0);
-    g.add(bufferRod);
-
-    const bufferKnob = this.reg(new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.16, 20), this.gunmetalMat));
-    bufferKnob.rotation.x = Math.PI / 2;
-    bufferKnob.position.set(-4.02, 0.24, 0);
-    g.add(bufferKnob);
-
-    // ── 7. Mustard-Yellow Side Battery Box & Cables ───────────────────
-    const battBox = this.reg(new THREE.Mesh(makeBeveledBox(0.76, 0.44, 0.30, 0.04), this.yellowMat));
-    battBox.position.set(0.32, 0.42, 0.42);
-    g.add(battBox);
-
-    const battCable1 = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.04, 0.52, 0.42),
-      new THREE.Vector3(-0.34, 0.64, 0.36),
-      new THREE.Vector3(-0.78, 0.66, 0.22),
-      new THREE.Vector3(-1.02, 0.72, 0.08)
-    ]);
-    g.add(this.reg(new THREE.Mesh(new THREE.TubeGeometry(battCable1, 24, 0.026, 10, false), this.cableMat)));
-
-    const battCable2 = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.02, 0.60, 0.42),
-      new THREE.Vector3(0.14, 0.84, 0.36),
-      new THREE.Vector3(0.46, 0.84, 0.22)
-    ]);
-    g.add(this.reg(new THREE.Mesh(new THREE.TubeGeometry(battCable2, 20, 0.026, 10, false), this.cableMat)));
-
-    // ── 8. Ribbed Mustard-Yellow Pistol Grip & Trigger ────────────────
-    const gripShape = new THREE.Shape();
-    gripShape.moveTo(-0.26, 0.68);
-    gripShape.lineTo(0.28, 0.68);
-    gripShape.lineTo(0.20, -0.02);
-    gripShape.lineTo(0.08, -0.78);
-    gripShape.lineTo(-0.46, -0.78);
-    gripShape.lineTo(-0.36, -0.05);
-    gripShape.closePath();
-    const gripGeo = applyBoxUVs(new THREE.ExtrudeGeometry(gripShape, {
-      depth: 0.34, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.035, bevelSegments: 3
-    }));
-    gripGeo.center();
-    const grip = this.reg(new THREE.Mesh(gripGeo, this.yellowMat));
-    grip.position.set(-1.02, -0.96, 0);
-    g.add(grip);
-
-    // Subtle horizontal grip ribs
-    for (let r = 0; r < 9; r++) {
-      const rib = this.reg(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.028, 0.43), this.yellowMat));
-      rib.position.set(-1.02 - r * 0.018, -0.62 - r * 0.088, 0);
-      g.add(rib);
+    // 5. Barrel, painted octagonal shroud, muzzle device
+    const bar = (pts, mat, painted = false, crease = 0.6, seg = 56) =>
+      this.part(lathe(pts, seg), mat, painted, [0, 0.18, 0], [0, 0, -HP], crease);
+    bar([[0, 2.6], [0.12, 2.6], [0.12, 3.75], [0.095, 3.8], [0.095, 4.4], [0, 4.4]], steel);
+    bar([[0.17, 2.68], [0.27, 2.7], [0.27, 3.52], [0.21, 3.64], [0.15, 3.64], [0.15, 2.68], [0.17, 2.68]], P, true, 0.3, 8);
+    for (let i = 0; i < 8; i++) {
+      const a = (i + 0.5) * Math.PI / 4;
+      this.part(new RoundedBoxGeometry(0.5, 0.02, 0.07, 3, 0.009), dark, false,
+        [3.1, 0.18 + Math.cos(a) * 0.249, Math.sin(a) * 0.249], [a, 0, 0]);
     }
+    bar([[0.1, 3.84], [0.135, 3.86], [0.135, 3.94], [0.1, 3.96]], teal);
+    bar([[0.06, 4.3], [0.15, 4.3], [0.17, 4.34], [0.17, 4.42], [0.12, 4.44], [0.12, 4.5], [0.17, 4.52], [0.17, 4.6],
+      [0.12, 4.62], [0.12, 4.68], [0.17, 4.7], [0.17, 4.84], [0.145, 4.88], [0.07, 4.88], [0.06, 4.6], [0.06, 4.3]], dark);
 
-    // Yellow trigger tab
-    const trigger = this.reg(new THREE.Mesh(makeBeveledBox(0.16, 0.30, 0.14, 0.025), this.yellowMat));
-    trigger.position.set(-0.62, -0.56, 0);
-    g.add(trigger);
+    // 6. Magazine behind the grip, slightly raked, with painted floor plate
+    const mag = [0, 0, -0.14];
+    this.part(new RoundedBoxGeometry(0.92, 0.26, 0.5, 4, 0.05), core, false, [-1.98, -0.56, 0]);
+    this.part(new RoundedBoxGeometry(0.72, 1.15, 0.32, 4, 0.06), bone, false, [-2.05, -1.08, 0], mag);
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++)
+      this.part(new RoundedBoxGeometry(0.52, 0.05, 0.03, 2, 0.013), bone, false,
+        [-2.02 - i * 0.025, -0.86 - i * 0.18, s * 0.165], mag);
+    this.part(new RoundedBoxGeometry(0.82, 0.14, 0.4, 4, 0.045), P, true, [-2.13, -1.68, 0], mag);
 
-    // ── 9. Sweeping Brass Wire Trigger Guard Loop ─────────────────────
-    const guardCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-2.55, -0.22, 0),
-      new THREE.Vector3(-2.52, -0.56, 0),
-      new THREE.Vector3(-1.82, -0.60, 0),
-      new THREE.Vector3(-1.62, -1.55, 0),
-      new THREE.Vector3(-1.35, -1.78, 0),
-      new THREE.Vector3(0.48, -1.78, 0),
-      new THREE.Vector3(1.12, -0.98, 0),
-      new THREE.Vector3(1.52, -0.24, 0)
-    ]);
-    const guard = this.reg(new THREE.Mesh(new THREE.TubeGeometry(guardCurve, 64, 0.044, 14, false), this.brassWireMat));
-    g.add(guard);
+    // 7. Trigger, butt pad, hand stop, sling loops
+    this.part(plate([[0.3, -0.48], [0.46, -0.48], [0.4, -0.7], [0.45, -0.88], [0.36, -0.9], [0.28, -0.7]], 0.1,
+      { r: 0.03, bevel: 0.015 }), teal);
+    this.part(new RoundedBoxGeometry(0.2, 1.62, 0.48, 5, 0.08), rubber, false, [-4.34, -0.3, 0]);
+    for (let i = 0; i < 9; i++)
+      this.part(new RoundedBoxGeometry(0.05, 0.05, 0.42, 2, 0.02), dark, false, [-4.44, -0.94 + i * 0.16, 0]);
+    this.part(plate([[1.35, -0.4], [2.2, -0.36], [2.05, -0.5], [1.75, -0.6], [1.6, -0.82], [1.42, -0.82]], 0.26,
+      { r: 0.06, bevel: 0.03 }), rubber);
+    this.part(new THREE.TorusGeometry(0.1, 0.024, 14, 36), steel, false, [-3.72, -1.12, 0]);
+    this.part(new THREE.TorusGeometry(0.1, 0.024, 14, 36), steel, false, [2.62, -0.24, 0]);
 
     return g;
   }
@@ -527,8 +427,8 @@ export class ArcRifleViewer3D {
 
   setCameraPreset(preset) {
     const presets = {
-      hero:  { pos: [2.4, 1.3, 8.8],  target: [0.15, -0.05, 0] },
-      side:  { pos: [0.15, 0.05, 9.8], target: [0.15, -0.05, 0] },
+      hero:  { pos: [2.9, 1.7, 10.2], target: [0.25, 0.1, 0] },
+      side:  { pos: [0.25, 0.15, 10.4], target: [0.25, 0.1, 0] },
       front: { pos: [9.4, 0.6, 2.2],  target: [0.2, 0.0, 0] },
       top:   { pos: [0.15, 9.5, 1.4], target: [0.15, 0.0, 0] }
     };
