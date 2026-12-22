@@ -231,8 +231,8 @@ bj.hidden=false;bj.onclick=()=>{cible=1-cible;if(calme){nuit=cible;eclaire()}dit
 
 /* caméra */
 const VUES={films:[.7,4,-5.5,26,-.2,.32],jeux:[14.2,3.6,-5.5,26,-.42,.36],unreal:[-13.6,3,-5,28,.82,.5],sabotage:[-14.2,3.4,7.4,25],outils:[-2.6,1.6,8.4,13],maison:[3.9,1.9,5.4,15],rien:[14.8,3.4,9,28]};
-const c={x:0,y:1.6,z:0,d:112,a:.5,e:.6},v={...c};let sx=0,sy=0,tx=0,ty=0,az=0,px=-7.5,pz=-.5,mx=0,my=0,W=1,H=1;
-const taille=()=>{W=innerWidth;H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()};addEventListener('resize',taille);taille();
+const c={x:0,y:1.6,z:0,d:112,a:.5,e:.6},v={...c};let HV=0,sx=0,sy=0,tx=0,ty=0,az=0,px=-7.5,pz=-.5,mx=0,my=0,W=1,H=1;
+const taille=()=>{W=innerWidth;H=innerHeight;HV=0;cam.aspect=W/H;cam.updateProjectionMatrix()};addEventListener('resize',taille);taille();
 const vise=()=>{const asp=W/H;if(ouvert&&VUES[ouvert.id]){const q=VUES[ouvert.id];const pt=etroit();v.x=q[0];v.y=q[1];v.z=q[2];v.d=q[3]*(pt?1.75*Math.max(1,.62/asp):1.5);v.a=q[4]??.34;v.e=q[5]??.36;tx=pt?0:Math.min(620,W*.46)/2;ty=pt?H*.28:0}
  else{v.x=0;v.y=1.2;v.z=.4;v.d=Math.max(108,156/asp);if(asp<.8){v.d=70/Math.max(asp,.42);v.x=px;v.z=pz;v.a=.42;v.e=.66}else{v.a=.5+az;v.e=.62}tx=asp<.8?0:-W*.045;ty=asp<.8?-H*.045:-H*.035}};
 // étiquettes
@@ -249,7 +249,7 @@ const V=new T.Vector3();let avant=0,premier=true;
 const image3d=t=>{requestAnimationFrame(image3d);if(document.hidden||document.body.classList.contains('enliste'))return;const dt=Math.min(.3,(t-avant)/1000);avant=t;
  vise();const k=premier||calme?1:1-Math.exp(-dt*(tire&&!ouvert?16:4.2));premier=false;for(const n in c)c[n]+=(v[n]-c[n])*k;sx+=(tx-sx)*k;sy+=(ty-sy)*k;
  const a=c.a+(calme?0:mx*.05),e=c.e+(calme?0:my*.03);
- cam.position.set(c.x+Math.sin(a)*Math.cos(e)*c.d,c.y+Math.sin(e)*c.d,c.z+Math.cos(a)*Math.cos(e)*c.d);cam.lookAt(c.x,c.y,c.z);cam.setViewOffset(W,H,sx,sy,W,H);
+ cam.position.set(c.x+Math.sin(a)*Math.cos(e)*c.d,c.y+Math.sin(e)*c.d,c.z+Math.cos(a)*Math.cos(e)*c.d);cam.lookAt(c.x,c.y,c.z);const hv=ouvert&&etroit()?Math.round(H*.44):H;if(hv!==HV){HV=hv;cv.style.height=hv+'px';R.setSize(W,hv,false)}cam.setViewOffset(W,H,sx,sy,W,hv);
  if(nuit!==cible){nuit+=Math.sign(cible-nuit)*dt/1.1;if(Math.abs(cible-nuit)<.02||(cible-nuit)*(cible?1:-1)<0)nuit=cible;eclaire()}
  if(!calme){for(const q of roule){const u=((t/1000*q.v+q.o)%52);q.g.position.x=q.s*(u-26);q.g.visible=Math.abs(q.g.position.x)<19.4;const bord=Math.min(1,(19.4-Math.abs(q.g.position.x))/1.2);q.g.scale.setScalar(Math.max(.01,bord))}
  for(const f of fum){const u=(t/6500+f.o)%1;f.m.position.set(-9.4+u*1.6,6.9+u*3.4,-13.3+Math.sin(u*5+f.o*9)*.25);f.m.scale.setScalar(.5+u*1.9);f.m.material.opacity=Math.min(1,u*6)*(1-u)*.85}
