@@ -116,13 +116,13 @@ lieu('outils',-2.6,8.2,()=>{
  ajoute(new T.CylinderGeometry(1.25,1.25,2.3,6),M.blanc,0,1.29,0,true);
  ajoute(new T.CylinderGeometry(.15,1.85,1,6),M.orange,0,2.94,0,true);
  const p=P('outils');for(const[k,a]of[[0,0],[1,Math.PI/3]]){const g=image(p[k],1.05,1.35,Math.sin(a)*1.1,1.3,Math.cos(a)*1.1,a)}
- enseigne('OUTILS',1.5,.4,0,2.36,1.55);});
+ enseigne('OUTILS',1.7,.46,0,2.3,1.95);});
 lieu('maison',3.9,4.6,()=>{
  boite(3.4,2.5,3.2,0,.14,0);prisme([[-1.95,0],[1.95,0],[0,1.6]],3.5,0,2.64,-1.75);
  boite(.45,1.1,.45,.9,3.4,-.6);boite(.7,1.35,.08,-.8,.14,1.62,M.orange);fen(.6,1.3,1.62,.95,.95,0,true);cote(2,-.8,.8,1.35,1.71,.7,.9);
  enseigne('H. B.',1,.42,-.8,1.85,1.63,0,'#ffffff','#111')});
 arbreGroupe();
-function arbreGroupe(){for(const[x,z,s]of[[-5.6,2.6,1.15],[-3.4,3.4,.95],[-.6,2.2,1.05],[1,9.6,1.1],[4.6,9.8,.95],[6.6,7.4,1.15],[-5.7,10.8,1.1],[-8,-12.6,1],[7.4,-12.4,1.1],[-18.8,11.6,1.05],[-10.4,11.4,.9]])arbre(x,z,s);
+function arbreGroupe(){for(const[x,z,s]of[[-5.6,2.6,1.15],[-3.4,3.4,.95],[-.6,2.2,1.05],[1,9.6,1.1],[6.4,11,.95],[6.6,7.4,1.15],[-5.7,10.8,1.1],[-8,-12.6,1],[7.4,-12.4,1.1],[-18.8,11.6,1.05],[-10.4,11.4,.9]])arbre(x,z,s);
  for(const[x,z]of[[-5.9,5.8],[.4,6],[6.9,3],[2.6,11.8],[-8.2,-4.1],[7.1,-4.1],[-10,1.2],[-18.9,-4],[19,-4]])reverbere(x,z);
  for(const x of[-4.6,1.8]){boite(1.6,.1,.5,x,.5,10.9,M.bois,false);boite(.1,.4,.4,x-.6,.12,10.9,M.gris,false);boite(.1,.4,.4,x+.6,.12,10.9,M.gris,false)}}
 /* chantier : palissade « Rien de grave » et grue */
@@ -163,10 +163,10 @@ const h=new Date().getHours();cible=nuit=(h>=18||h<7)?1:0;eclaire();dit();
 bj.hidden=false;bj.onclick=()=>{cible=1-cible;if(calme){nuit=cible;eclaire()}dit()};
 
 /* caméra */
-const VUES={films:[.7,4,-5.5,26],jeux:[14.2,3.6,-5.5,25],unreal:[-13.6,3,-5,27],sabotage:[-14.2,3.4,7.4,25],outils:[-2.6,1.6,8.4,13],maison:[3.9,1.9,5.4,15],rien:[14.8,3.4,9,28]};
+const VUES={films:[.7,4,-5.5,26],jeux:[14.2,3.6,-5.5,26,-.42,.36],unreal:[-13.6,3,-5,28,.82,.5],sabotage:[-14.2,3.4,7.4,25],outils:[-2.6,1.6,8.4,13],maison:[3.9,1.9,5.4,15],rien:[14.8,3.4,9,28]};
 const c={x:0,y:1.6,z:0,d:112,a:.5,e:.6},v={...c};let sx=0,sy=0,tx=0,ty=0,az=0,mx=0,my=0,W=1,H=1;
 const taille=()=>{W=innerWidth;H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()};addEventListener('resize',taille);taille();
-const vise=()=>{const asp=W/H;if(ouvert&&VUES[ouvert.id]){const q=VUES[ouvert.id];const pt=etroit();v.x=q[0];v.y=q[1];v.z=q[2];v.d=q[3]*(pt?1.75*Math.max(1,.62/asp):1.5);v.a=.34;v.e=.36;tx=pt?0:Math.min(620,W*.46)/2;ty=pt?H*.28:0}
+const vise=()=>{const asp=W/H;if(ouvert&&VUES[ouvert.id]){const q=VUES[ouvert.id];const pt=etroit();v.x=q[0];v.y=q[1];v.z=q[2];v.d=q[3]*(pt?1.75*Math.max(1,.62/asp):1.5);v.a=q[4]??.34;v.e=q[5]??.36;tx=pt?0:Math.min(620,W*.46)/2;ty=pt?H*.28:0}
  else{v.x=0;v.y=1.2;v.z=.4;v.d=Math.max(108,156/asp);if(asp<.8)v.d=138/Math.max(asp,.4);v.a=(asp<.8?.42:.5)+az;v.e=.62;tx=asp<.8?0:-W*.045;ty=asp<.8?-H*.01:-H*.035}};
 // étiquettes
 const et=LIEUX.map(l=>{const b=document.createElement('button');b.type='button';b.className='et';b.textContent=l.nom;b.onclick=()=>{retour=b;location.hash=l.id};$('#etiquettes').append(b);const z=zones[l.id];const bb=new T.Box3().setFromObject(z);const p=new T.Vector3(z.position.x,l.id==='rien'?6.2:Math.min(bb.max.y,9)+.9,z.position.z);return{b,p,l}});
