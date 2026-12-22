@@ -23,7 +23,7 @@ button:disabled { opacity:.45; cursor:default; }
 button[aria-pressed=true], .plein { background:var(--encre); color:#fff; }
 .plein:hover { background:var(--bleu); border-color:var(--bleu); }
 :focus-visible { outline:3px solid var(--bleu); outline-offset:2px; }
-.jeu { min-height:100svh; display:grid; grid-template-rows:auto minmax(260px,1fr) auto; max-width:1240px; margin:auto; padding:18px 20px; gap:12px; }
+.jeu { min-height:100svh; display:grid; grid-template-rows:auto minmax(240px,1fr) auto auto; max-width:1240px; margin:auto; padding:18px 20px; gap:12px; }
 header { display:flex; flex-wrap:wrap; gap:12px 28px; align-items:end; justify-content:space-between; }
 header p { color:var(--doux); max-width:52ch; margin-top:4px; }
 .choix { display:flex; gap:8px; }
@@ -37,6 +37,10 @@ header p { color:var(--doux); max-width:52ch; margin-top:4px; }
 #cadran { display:none; position:absolute; right:0; bottom:0; width:min(190px,42vw); aspect-ratio:1; touch-action:none; cursor:grab; }
 [data-mode=vis] #cadran { display:block; } .fini #cadran { visibility:hidden; }
 #plan { position:absolute; left:0; right:0; bottom:0; width:100%; height:110px; border-radius:8px; pointer-events:none; }
+.designs { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:center; } .designs span { font-size:15px; font-weight:600; } .designs div { display:flex; gap:8px; }
+.designs button { width:52px; height:48px; padding:0; border:2px solid var(--fond); border-radius:6px; background:#8b867c center/cover; box-shadow:0 0 0 1px var(--ligne); }
+.designs button:hover { background-color:#8b867c; box-shadow:0 0 0 2px var(--doux); } .designs button[aria-pressed=true] { box-shadow:0 0 0 3px var(--encre); }
+.designs .brut { background-image:conic-gradient(#a29c90 25%,#767168 0 50%,#a29c90 0 75%,#767168 0); background-size:8px 8px; }
 .bas { display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; justify-content:space-between; border-top:1px solid var(--ligne); padding-top:14px; }
 .texte { flex:1 1 340px; } .texte p { max-width:60ch; } #etat { font-weight:600; font-variant-numeric:tabular-nums; margin-top:4px; }
 .act { display:flex; flex-wrap:wrap; gap:8px; }
@@ -49,6 +53,7 @@ textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px s
 @media (max-width:700px) {
   body { font-size:16px; } .jeu { padding:12px 14px; gap:8px; } header p { font-size:15px; }
   .choix { width:100%; } .choix button { flex:1; padding:8px; font-size:15px; } .choix small { font-size:13px; }
+  .designs div { width:100%; gap:7px; } .designs button { flex:1; width:auto; min-width:0; height:44px; }
   .act { width:100%; } .act > button { flex:1; } .laby { width:100%; } .laby button { flex:1; padding:8px; font-size:15px; }
 }
 </style>
@@ -75,6 +80,7 @@ textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px s
     <div class="vues"><button id="vue">Vue simple</button><button id="moins" aria-label="Dézoomer">−</button><button id="plus" aria-label="Zoomer">+</button></div>
     <div id="charge">Chargement de la 3D…</div>
   </div>
+  <div class="designs" role="group" aria-label="Design de la pochette"><span>Design de la pochette</span><div><button data-d="0" aria-pressed="true" aria-label="Tissu brut" class="brut"></button><button data-d="1" aria-pressed="false" aria-label="Design 1" style="background-image:url(designs/1m.webp)"></button><button data-d="2" aria-pressed="false" aria-label="Design 2" style="background-image:url(designs/2m.webp)"></button><button data-d="3" aria-pressed="false" aria-label="Design 3" style="background-image:url(designs/3m.webp)"></button><button data-d="4" aria-pressed="false" aria-label="Design 4" style="background-image:url(designs/4m.webp)"></button><button data-d="5" aria-pressed="false" aria-label="Design 5" style="background-image:url(designs/5m.webp)"></button><button data-d="6" aria-pressed="false" aria-label="Design 6" style="background-image:url(designs/6m.webp)"></button><button data-d="7" aria-pressed="false" aria-label="Design 7" style="background-image:url(designs/7m.webp)"></button></div></div>
   <div class="bas">
     <div class="texte"><h2 id="nom">La longue vis</h2><p id="regle"></p><p id="etat"></p></div>
     <div class="laby" role="group" aria-label="Labyrinthe">
@@ -97,6 +103,6 @@ textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px s
   <p class="note">Rien n’est enregistré ni envoyé : ton avis reste dans ton navigateur jusqu’à ce que tu le colles quelque part. Ces verrous sont des prototypes en 3D, aucun n’est encore fabriqué.</p>
 </section>
 </main>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
