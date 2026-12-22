@@ -136,6 +136,17 @@ lieu('rien',14.8,6.4,()=>{
  enseigne('RIEN DE GRAVE',4,.55,0,3.2,4.7);boite(4.1,.62,.1,0,2.89,4.62,M.blanc);
  boite(.5,10.5,.5,3,.14,-3.4,M.orange);grue=new T.Group();grue.position.set(3,10.8,-3.4);cur.add(grue);const g=cur;cur=grue;
  boite(9.4,.34,.34,-3.1,0,0,M.orange);boite(.7,.8,.7,0,-.5,0,M.blanc);boite(1,.8,.8,1.5,-.55,0,M.gris);boite(.04,4,.04,-6.2,-4,0,M.gris,false);boite(1.5,.16,.5,-6.2,-4.15,0,M.bois,false);cur=g});
+/* fusion : tout ce qui est fixe et du même matériau devient un seul objet, bien plus léger pour la carte graphique */
+const partages=new Set(Object.values(M));
+const fusion=racine=>{racine.updateMatrixWorld(true);const inv=racine.matrixWorld.clone().invert(),lots=new Map(),aOter=[];
+ const visite=o=>{for(const f of o.children){if(f===grue||(f!==racine&&f.userData.lieu))continue;if((f.isMesh||f.isLineSegments)&&partages.has(f.material)){const cle=f.material.uuid+(f.isLineSegments?'l':'')+(f.castShadow?'o':'')+(f.receiveShadow?'r':'');if(!lots.has(cle))lots.set(cle,[]);lots.get(cle).push(f);aOter.push(f)}visite(f)}};
+ visite(racine);const neufs=[];
+ for(const l of lots.values()){const gs=l.map(m=>{const g=(m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone());g.applyMatrix4(new T.Matrix4().multiplyMatrices(inv,m.matrixWorld));return g});
+  const geo=new T.BufferGeometry();for(const n of l[0].isLineSegments?['position']:['position','normal']){const tot=gs.reduce((a,g)=>a+g.attributes[n].array.length,0),t=new Float32Array(tot);let i=0;for(const g of gs){t.set(g.attributes[n].array,i);i+=g.attributes[n].array.length}geo.setAttribute(n,new T.BufferAttribute(t,3))}
+  const m=l[0].isLineSegments?new T.LineSegments(geo,l[0].material):new T.Mesh(geo,l[0].material);m.castShadow=l[0].castShadow;m.receiveShadow=l[0].receiveShadow;neufs.push(m)}
+ aOter.forEach(m=>m.removeFromParent());racine.add(...neufs)};
+Object.values(zones).forEach(fusion);fusion(G);if(grue){const g=grue;grue=null;fusion(g);grue=g}
+R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;let nb=0;
 /* gens */
 const gens=[[-7.6,-4.6,18,0],[8,-4.4,-16,0],[-7.4,12.2,14,0],[-3.4,6.2,0,0],[-1.2,7.6,0,0],[2,7.4,0,0],[-12.8,10.6,0,0],[-16.4,10.9,0,0],[.7,-3.7,0,0],[1.4,-3.9,0,0],[12.6,12.2,0,0],[17,12.1,0,0],[-.4,-1.6,12,1]].map(([x,z,l,k])=>({g:passant(x,z),x,z,l,k,o:hasard()*9}));
 /* lumière de nuit */
@@ -168,14 +179,14 @@ cv.addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5;if(tir
 cv.addEventListener('pointerup',e=>{if(tire&&parcouru<7){const l=sous(e);if(l)location.hash=l;else if(ouvert)location.hash=''}tire=null});
 cv.addEventListener('pointercancel',()=>tire=null);
 const V=new T.Vector3();let avant=0,premier=true;
-const image3d=t=>{requestAnimationFrame(image3d);if(document.hidden)return;const dt=Math.min(.05,(t-avant)/1000);avant=t;
+const image3d=t=>{requestAnimationFrame(image3d);if(document.hidden)return;const dt=Math.min(.3,(t-avant)/1000);avant=t;
  vise();const k=premier||calme?1:1-Math.exp(-dt*4.2);premier=false;for(const n in c)c[n]+=(v[n]-c[n])*k;sx+=(tx-sx)*k;sy+=(ty-sy)*k;
  const a=c.a+(calme?0:mx*.05),e=c.e+(calme?0:my*.03);
  cam.position.set(c.x+Math.sin(a)*Math.cos(e)*c.d,c.y+Math.sin(e)*c.d,c.z+Math.cos(a)*Math.cos(e)*c.d);cam.lookAt(c.x,c.y,c.z);cam.setViewOffset(W,H,sx,sy,W,H);
  if(nuit!==cible){nuit+=Math.sign(cible-nuit)*dt/1.1;if(Math.abs(cible-nuit)<.02||(cible-nuit)*(cible?1:-1)<0)nuit=cible;eclaire()}
  if(!calme){grue.rotation.y=.35+Math.sin(t/9000)*.55;gens.forEach(p=>{if(p.l){const q=(t/1000*.55+p.o)%(Math.abs(p.l)*2),d=q>Math.abs(p.l)?Math.abs(p.l)*2-q:q,s=Math.sign(p.l)*d;p.k?p.g.position.z=p.z+s*.9:p.g.position.x=p.x+s;p.g.position.y=Math.abs(Math.sin(t/140+p.o))*.05}})}
- zonesSurvol(dt);
- R.render(S,cam);
+ zonesSurvol(dt);if(nb++%3===0)R.shadowMap.needsUpdate=true;
+ R.render(S,cam);window.appels=R.info.render.calls;
  for(const o of et){V.copy(o.p).project(cam);o.b.style.transform=`translate(-50%,-100%) translate(${((V.x+1)/2*W).toFixed(1)}px,${((1-V.y)/2*H).toFixed(1)}px)`;o.b.classList.toggle('sur',survol===o.l.id)}
 };
 const zonesSurvol=dt=>{for(const id in zones){const z=zones[id],y=(survol===id&&!ouvert)?.45:0;z.position.y+=(y-z.position.y)*Math.min(1,dt*10)}};
