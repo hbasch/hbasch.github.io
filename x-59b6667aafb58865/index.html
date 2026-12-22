@@ -23,9 +23,9 @@ button:disabled { opacity:.45; cursor:default; }
 button[aria-pressed=true], .plein { background:var(--encre); color:#fff; }
 .plein:hover { background:var(--bleu); border-color:var(--bleu); }
 :focus-visible { outline:3px solid var(--bleu); outline-offset:2px; }
-.jeu { min-height:100svh; display:grid; grid-template-rows:auto minmax(240px,1fr) auto auto; max-width:1240px; margin:auto; padding:18px 20px; gap:12px; }
+.jeu { -webkit-user-select:none; user-select:none; min-height:100svh; display:grid; grid-template-rows:auto minmax(240px,1fr) auto auto; max-width:1240px; margin:auto; padding:18px 20px; gap:12px; }
 header { display:flex; flex-wrap:wrap; gap:12px 28px; align-items:end; justify-content:space-between; }
-header p { color:var(--doux); max-width:52ch; margin-top:4px; }
+header p { color:var(--doux); max-width:66ch; margin-top:4px; }
 .choix { display:flex; gap:8px; }
 .choix button { text-align:left; } .choix small { display:block; font-weight:400; font-size:14px; }
 .fait small::after { content:' ✓'; }
@@ -46,6 +46,8 @@ header p { color:var(--doux); max-width:52ch; margin-top:4px; }
 .act { display:flex; flex-wrap:wrap; gap:8px; }
 .laby { display:none; gap:8px; } [data-mode=laby] .laby { display:flex; }
 section { max-width:680px; margin:0 auto; padding:28px 20px 56px; display:grid; gap:14px; }
+#fiche { max-width:1240px; } .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:20px 48px; } h3 { font-size:17px; margin:0 0 6px; } ul { margin:0; padding-left:20px; display:grid; gap:8px; } dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 20px; } dt { color:var(--doux); } dd { margin:0; }
+#fiche .note { max-width:80ch; } .texte a { color:inherit; display:inline-block; padding:6px 0; } body:not(.table) #ranger { display:none; }
 fieldset { border:0; padding:0; margin:0; display:grid; gap:4px; } legend { padding:0; font-weight:600; }
 label { display:flex; gap:10px; align-items:center; min-height:44px; } input[type=radio] { width:20px; height:20px; accent-color:var(--bleu); }
 textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px solid var(--doux); border-radius:8px; background:var(--carte); color:inherit; }
@@ -53,6 +55,7 @@ textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px s
 @media (max-width:700px) {
   body { font-size:16px; } .jeu { padding:12px 14px; gap:8px; } header p { font-size:15px; }
   .choix { width:100%; } .choix button { flex:1; padding:8px; font-size:15px; } .choix small { font-size:13px; }
+  dl { grid-template-columns:1fr; gap:0; } dd { margin-bottom:10px; }
   .designs div { width:100%; gap:7px; } .designs button { flex:1; width:auto; min-width:0; height:44px; }
   .act { width:100%; } .act > button { flex:1; } .laby { width:100%; } .laby button { flex:1; padding:8px; font-size:15px; }
 }
@@ -62,7 +65,7 @@ textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px s
 <main>
 <div class="jeu">
   <header>
-    <div><h1>Tu as envie de vérifier ton téléphone</h1><p>Il est dans une pochette fermée par un verrou. Ouvre-la, ou laisse tomber. Glisse à côté du verrou pour tourner autour.</p></div>
+    <div><h1>Tu as envie de vérifier ton téléphone</h1><p>Il est dans une pochette fermée par un verrou. Ouvre-la, ou laisse tomber. Les objets de la table se déplacent. Glisse sur le bois pour tourner la vue.</p></div>
     <div class="choix" role="group" aria-label="Choisir un verrou">
       <button data-v="vis" aria-pressed="true">Longue vis<small>le temps</small></button>
       <button data-v="laby" aria-pressed="false">Labyrinthe<small>la patience</small></button>
@@ -77,18 +80,34 @@ textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px s
       <g id="roue"><circle r="70" fill="#2547b8" stroke="#2547b8" stroke-width="16" stroke-dasharray="18.3 18.35"/><circle r="66" fill="#2547b8"/><circle cy="-44" r="13" fill="#fff"/></g>
       <path d="M36 -86 A93 93 0 0 0 -36 -86 M-36 -86 l5 -12 M-36 -86 l12 4" fill="none" stroke="#15181c" stroke-width="4" stroke-linecap="round"/>
     </svg>
-    <div class="vues"><button id="vue">Vue simple</button><button id="moins" aria-label="Dézoomer">−</button><button id="plus" aria-label="Zoomer">+</button></div>
+    <div class="vues"><button id="vue">Vue simple</button><button id="moins" aria-label="Dézoomer">−</button><button id="plus" aria-label="Zoomer">+</button><button id="ranger">Ranger</button></div>
     <div id="charge">Chargement de la 3D…</div>
   </div>
   <div class="designs" role="group" aria-label="Design de la pochette"><span>Design de la pochette</span><div><button data-d="0" aria-pressed="true" aria-label="Tissu brut" class="brut"></button><button data-d="1" aria-pressed="false" aria-label="Design 1" style="background-image:url(designs/1m.webp)"></button><button data-d="2" aria-pressed="false" aria-label="Design 2" style="background-image:url(designs/2m.webp)"></button><button data-d="3" aria-pressed="false" aria-label="Design 3" style="background-image:url(designs/3m.webp)"></button><button data-d="4" aria-pressed="false" aria-label="Design 4" style="background-image:url(designs/4m.webp)"></button><button data-d="5" aria-pressed="false" aria-label="Design 5" style="background-image:url(designs/5m.webp)"></button><button data-d="6" aria-pressed="false" aria-label="Design 6" style="background-image:url(designs/6m.webp)"></button><button data-d="7" aria-pressed="false" aria-label="Design 7" style="background-image:url(designs/7m.webp)"></button></div></div>
   <div class="bas">
-    <div class="texte"><h2 id="nom">La longue vis</h2><p id="regle"></p><p id="etat"></p></div>
+    <div class="texte"><h2 id="nom">La longue vis</h2><p id="regle"></p><p id="etat"></p><a href="#fiche">Solidité et impression 3D</a></div>
     <div class="laby" role="group" aria-label="Labyrinthe">
       <button data-n="facile" aria-pressed="true">Facile</button><button data-n="difficile" aria-pressed="false">Difficile</button><button id="voir" aria-expanded="false">Voir le chemin</button>
     </div>
     <div class="act"><button id="lacher" class="plein">Je laisse tomber</button><button id="refaire">Recommencer</button></div>
   </div>
 </div>
+<section id="fiche">
+  <h2>Solidité et impression 3D : <span id="f-nom"></span></h2>
+  <div class="cols">
+    <div><h3>Résistance</h3><ul id="solide"></ul></div>
+    <div><h3>Impression</h3><dl>
+      <dt>Imprimante</dt><dd>Prévu pour une Bambu Lab P2S (plateau de 25,6 cm)</dd>
+      <dt>Plastique</dt><dd id="f-poids"></dd>
+      <dt>Coût du plastique</dt><dd id="f-prix"></dd>
+      <dt>Temps estimé</dt><dd>4 à 5 h</dd>
+      <dt>Pièces imprimées</dt><dd id="f-pieces"></dd>
+      <dt>À prévoir en plus</dt><dd id="f-plus"></dd>
+    </dl></div>
+  </div>
+  <p class="note">Ces chiffres viennent de calculs sur le modèle 3D. Rien n’a encore été imprimé. Le blocage du signal, le collage de la molette et l’usure restent à tester. PETG : plastique solide, un peu souple. PLA : plastique rigide, qui casse net. Prix calculé à 23 € le kilo, sans le tissu.</p>
+  <p class="note">Pochette fermée, aucun appel n’arrive, même urgent. En cas d’urgence, le tissu se coupe aux ciseaux.</p>
+</section>
 <section id="avis" hidden>
   <h2>Ton avis</h2>
   <fieldset><legend>Lequel te freinerait le plus, dans la vraie vie ?</legend>
@@ -103,6 +122,6 @@ textarea { width:100%; min-height:90px; font:inherit; padding:10px; border:1px s
   <p class="note">Rien n’est enregistré ni envoyé : ton avis reste dans ton navigateur jusqu’à ce que tu le colles quelque part. Ces verrous sont des prototypes en 3D, aucun n’est encore fabriqué.</p>
 </section>
 </main>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>
