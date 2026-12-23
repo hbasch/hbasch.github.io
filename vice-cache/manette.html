@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Vice caché, manette</title><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4a3530">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@500;600;700&display=swap"><link rel="stylesheet" href="./pad.css?v=1798032279">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@500;600;700&display=swap"><link rel="stylesheet" href="./pad.css?v=1798034281">
 <style>
 :root{--ink:#4a3530;--paper:#fbf1dc;--red:#d9412b}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}body{background:#5d7f86;color:#fff;font:500 18px/1.35 Barlow,Arial,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -20,7 +20,7 @@ form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600}input{font
 <div class="page" id="v" hidden><div id="vv"></div></div>
 <div id="rv" hidden><div><h1 id="ro"></h1><p id="rp"></p></div></div>
 <script type="module">
-import * as N from './net.js?v=1798032279';import {mount} from './pad.js?v=1798032279';import {NAMES} from './defs.js?v=1798032279';import {causes} from './txt.js?v=1798032279';
+import * as N from './net.js?v=1798034281';import {mount} from './pad.js?v=1798034281';import {NAMES} from './defs.js?v=1798034281';import {causes} from './txt.js?v=1798034281';
 const $=i=>document.getElementById(i);let C=null,id=0,bad=false,mode='coop',last='',tE=0,wake=null;const E=new Set(),pad=mount($('pad'),{onEdge:k=>{E.add(k);envoi()}});
 const vib=p=>{try{navigator.vibrate?.(p)}catch{}},montre=i=>{for(const k of['p0','p1','v'])$(k).hidden=k!=i;$('jeu').hidden=i!='jeu'};
 $('k').value=N.cleanCode(location.hash.slice(1));try{$('n').value=localStorage.getItem('vice-nom')||''}catch{}
@@ -35,7 +35,7 @@ const noms=l=>{if(Array.isArray(l))for(let i=0;i<6;i++)NAMES[i]=N.cleanName(l[i]
 let st='';function recu(m){
  if(m.t=='bienvenue'){id=m.id;return}
  if(m.t=='debut'){id=m.id;bad=!!m.bad;mode=m.mode;noms(m.names);$('qui').textContent=NAMES[id];$('rb').hidden=mode!='traitre';montre('jeu');vib(mode=='traitre'?[60,60,60]:60);$('ti').textContent=mode=='traitre'?'Ton rôle est secret':'';$('tx').textContent=mode=='traitre'?'Maintiens « Mon rôle » pour le voir, à l\'abri des regards.':'';return}
- if(m.t=='pad'){$('big').textContent=m.big;pad.labels(m.L);const T={fall:'Tombé !',chase:'Tu cours derrière'}[m.st];if(m.ph=='end'){$('ti').textContent='Regarde l\'écran';$('tx').textContent=''}else if(m.ti||T||m.ph=='run'){$('ti').textContent=T||m.ti||(m.po?'Ton poste : '+m.po:'');$('tx').textContent=T?'':m.ti?m.inf:m.mit?'En moufles : ni nœuds, ni volant':''}if(m.st!=st){if(m.st=='fall')vib([90,40,90]);st=m.st}if(m.ph!='end'&&!$('v').hidden)montre('jeu');return}
+ if(m.t=='pad'){$('big').textContent=m.big;pad.labels(m.L);const T={fall:'Tombé !',chase:'Tu cours derrière'}[m.st];if(m.ph=='end'){$('ti').textContent='Regarde l\'écran';$('tx').textContent=''}else if(m.ti||T||m.ph=='run'){$('ti').textContent=T||m.ti||(m.po?'Tu es '+m.po:'');$('tx').textContent=T?'':m.ti?m.inf:m.mit?'En moufles : ni nœuds, ni volant':''}if(m.st!=st){if(m.st=='fall')vib([90,40,90]);st=m.st}if(m.ph!='end'&&!$('v').hidden)montre('jeu');return}
  if(m.t=='vibre')return vib([40,30,120]);if(m.t=='encore')return montre('jeu');if(m.t=='salon'){montre('p1');$('st').textContent='Entre deux parties';$('sx').textContent='L\'hôte relance quand il veut.';return}if(m.t=='fini'){C?.close();C=null;montre('p0');$('e').textContent='L\'hôte a fermé la partie.';return}
  if(m.t=='exp'){noms(m.names);vib(60);const V=$('vv');V.innerHTML='<h1>Constat</h1>'+(m.cases.length?causes(m.cases):'<p>Rien n\'a lâché cette fois.</p>')+'<h2>À qui mettre les moufles ?</h2><div class="votes"></div>';const w=V.querySelector('.votes'),b=(n,v)=>{const x=document.createElement('button');x.textContent=n;x.onclick=()=>{C?.send({t:'vote',v});V.innerHTML='<h1>Vote envoyé</h1><p></p>';V.querySelector('p').textContent='Le résultat s\'affiche sur l\'écran.'};w.append(x)};(m.hum||[]).forEach(i=>i!=id&&b(NAMES[i],i));b('Personne',null);montre('v');return}
  if(m.t=='verdict'){const V=$('vv');V.innerHTML='<h1></h1><p>La suite sur l\'écran.</p>';V.firstChild.textContent=m.out==null?'Personne ne porte de moufles':m.out==id?'Tu enfiles les moufles':NAMES[m.out]+' enfile les moufles';montre('v');if(m.out==id)vib([200,80,200]);return}

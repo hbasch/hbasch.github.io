@@ -1,6 +1,6 @@
 // Réseau : un PC héberge (il calcule tout), les autres envoient leurs commandes et reçoivent l'état.
 // Connexion directe entre machines (WebRTC) ; un serveur public de rendez-vous, PeerJS, sert seulement à se trouver.
-export const VERSION = 2, SITE = 'https://hadrienbasch.com/vice-cache/', PREFIX = 'vice-cache-' + VERSION + '-';
+export const VERSION = 3, SITE = 'https://hadrienbasch.com/vice-cache/', PREFIX = 'vice-cache-' + VERSION + '-';
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ', local = /^(localhost|127\.)/.test(location.hostname), ps = local && new URLSearchParams(location.search).get('ps');
 export const newCode = () => Array.from(crypto.getRandomValues(new Uint32Array(4)), n => ABC[n % ABC.length]).join('');
 export const cleanCode = s => String(s || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
@@ -55,19 +55,19 @@ export function pack(G, focus) {
   for (const c of G.chars) { for (const v of c.p) f(v); f(c.a); u(ST.indexOf(c.st)); i((c.v || 0) * 12); i((c.lean || 0) * 100); u(Math.max(0, c.push || 0) * 25); u((c.duck ? 1 : 0) | (c.q ? 2 : 0)); if (c.q) q(c.q); }
   const L = [], n = G.pieces.length; for (const p of G.pieces) { const s = p.ns ??= { p: [1e9, 0, 0], q: [0, 0, 0, 1], t: 0 }; if (Math.abs(p.p[0] - s.p[0]) + Math.abs(p.p[1] - s.p[1]) + Math.abs(p.p[2] - s.p[2]) > .002 || Math.abs(p.q[0] - s.q[0]) + Math.abs(p.q[1] - s.q[1]) + Math.abs(p.q[2] - s.q[2]) + Math.abs(p.q[3] - s.q[3]) > .002) { s.p = [...p.p]; s.q = [...p.q]; s.t = now; } if (now - s.t < 500 || (p.id + seq) % n < 3) L.push(p); }
   u(Math.min(255, L.length)); for (const p of L.slice(0, 255)) { u(p.id); for (const v of p.p) f(v); q(p.q); f(p.spin || 0); }
-  const S = []; G.sheep.forEach((e, k) => { if (Math.abs(e.p[2] - focus[2]) < 70) S.push([e, k]); }); u(Math.min(60, S.length)); for (const [e, k] of S.slice(0, 60)) { u(k); for (const v of e.p) f(v); f(e.a); u(Math.min(255, (e.v || 0) * 20)); }
+  const S = []; G.sheep.forEach(e => { if (!e.off && (!e.o || e.mv) && Math.abs(e.p[2] - focus[2]) < 90) S.push(e); }); u(Math.min(60, S.length)); for (const e of S.slice(0, 60)) { u(e.k); for (const v of e.p) f(v); q(e.q); }
   return buf.slice(0, o);
 }
 export function unpack(b) {
   const D = new DataView(b); let o = 0; const f = () => { o += 4; return D.getFloat32(o - 4); }, u = () => D.getUint8(o++), i = () => D.getInt8(o++), q = () => { const r = []; for (let k = 0; k < 4; k++) { r.push(D.getInt16(o) / 32767); o += 2; } return r; }, v3 = () => [f(), f(), f()];
   if (u() != 1) return null; const seq = D.getUint32(o); o += 4; const s = { seq, T: f(), t: f(), d: f(), v: f(), steer: f(), air: f(), bees: f(), x: f(), chars: [], pieces: [], sheep: [] };
   for (let k = 0; k < 6; k++) { const c = { p: v3(), a: f(), st: ST[u()], v: i() / 12, lean: i() / 100, push: u() / 25 }, g = u(); c.duck = !!(g & 1); c.q = g & 2 ? q() : null; s.chars.push(c); }
-  for (let n = u(); n--;) s.pieces.push({ id: u(), p: v3(), q: q(), spin: f() }); for (let n = u(); n--;) s.sheep.push({ k: u(), p: v3(), a: f(), v: u() / 20 }); return s;
+  for (let n = u(); n--;) s.pieces.push({ id: u(), p: v3(), q: q(), spin: f() }); for (let n = u(); n--;) s.sheep.push({ k: u(), p: v3(), q: q() }); return s;
 }
 // ---------- état lent : envoyé seulement quand il change
 const r2 = v => Math.round(v * 100) / 100;
 export const slow = (G, NAMES) => ({
-  m: { phase: G.phase, mode: G.mode, round: G.round, best: G.best, run: G.run, nom: G.nom || '', lost: G.lost || 0, n0: G.n0 || 0, pil: G.pil ?? -1, rot: Math.max(0, Math.ceil(G.rotT || 0)), cmd: G.cmd, total: G.total || 0, brake: G.brake ? 1 : 0, posts: (G.posts || []).map(o => o.id), anc: G.anc?.id ?? 0, main: G.phase == 'build' ? [] : G.main?.l.map(o => o.id) || [], names: [...NAMES], hum: G.chars.map(c => c.bot ? 0 : 1) },
+  m: { phase: G.phase, mode: G.mode, round: G.round, best: G.best, run: G.run, lost: G.lost || 0, n0: G.n0 || 0, pil: G.pil ?? -1, rot: Math.max(0, Math.ceil(G.rotT || 0)), got: [...(G.got || [])], total: G.total || 0, brake: G.brake ? 1 : 0, posts: (G.posts || []).map(o => o.id), anc: G.anc?.id ?? 0, main: G.phase == 'build' ? [] : G.main?.l.map(o => o.id) || [], names: [...NAMES], hum: G.chars.map(c => c.bot ? 0 : 1) },
   p: G.pieces.map(o => [o.id, o.k, (o.on ? 1 : 0) | (o.gone ? 2 : 0) | (o.lit && o.fuel > 0 || o.act ? 4 : 0) | (o.out ? 8 : 0) | (o.fuel > 0 ? 16 : 0) | (o.fuse != null && o.fuse < 1.1 ? 32 : 0) | (o.sky ? 64 : 0), o.held ?? -1, Math.max(0, Math.ceil((o.fuel ?? 1) * 10))]),
   g: G.glue.map(g => [g.a.id, g.b.id, Math.ceil(g.hp * 10), r2(g.pt[0]), r2(g.pt[1]), r2(g.pt[2])]),
   c: G.chars.map(c => [c.seat ? c.seat.sit : -1, c.mit ? 1 : 0, c.work ? 1 : 0, c.fixing ? c.fixing.b.id : -1, c.post ? c.post.id : -1])

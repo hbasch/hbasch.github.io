@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><script>if(/^#[A-Za-z]{4}$/.test(location.hash)&&matchMedia('(pointer:coarse)').matches&&!/[?&]plein/.test(location.search))location.replace('manette.html'+location.search+location.hash)</script><title>Vice caché</title>
 <meta name="claude:search" content="Vice caché, jeu 3D coopératif avec physique dans le navigateur. Six personnes bricolent un engin avec les objets d'un vide-grenier (baignoire, roues, armoire, caddie, extincteur), le collent pièce par pièce puis dévalent la pente du village pour aller le plus loin possible. Un ou deux joueurs, les autres sont des bots.">
-<meta name="description" content="Six bricoleurs, un vide-grenier, une grande pente. Construisez un engin avec ce qui traîne et tenez bon.">
+<meta name="description" content="Six bricoleurs, un vide-grenier, une grande pente. Empilez, dévalez, vendez ce qui reste.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@500;600;700&display=swap">
@@ -17,7 +17,7 @@ button:hover{background:#fff8e6}button:active{transform:translateY(2px)}button:f
 kbd{font:700 15px Barlow,Arial,sans-serif;background:#fffaf0;color:var(--ink);border-radius:4px;padding:2px 8px;box-shadow:0 2px 0 rgba(42,28,20,.35);white-space:nowrap}
 p{margin:0 0 10px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><link rel="stylesheet" href="./pad.css?v=1798032279"></head><body>
+</style><link rel="stylesheet" href="./pad.css?v=1798034281"></head><body>
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(74,53,48,.8),0 0 18px rgba(74,53,48,.55)}#hud button{pointer-events:auto;text-shadow:none}
 #tl{position:absolute;left:22px;top:18px}#big{font-size:clamp(40px,5.4vw,72px)}#sub{font-size:19px;font-weight:600}
@@ -27,7 +27,7 @@ p{margin:0 0 10px}[hidden]{display:none!important}
 .pl{color:var(--ink);text-shadow:none;background:var(--paper);padding:12px 16px;border-radius:6px;box-shadow:0 3px 0 rgba(74,53,48,.3)}.pl b{font-size:21px}.pl i{font-style:normal;opacity:.95}.pl div{display:flex;gap:8px;align-items:center}
 #msg{-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 rgba(74,53,48,.55)}#big{-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 rgba(74,53,48,.5)}
 #big.hot{color:#ff7a5c}.pop{animation:pop .42s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{transform:translate(-50%,-50%) scale(.55) rotate(-3deg)}}
-#crew{display:flex;gap:6px;margin-top:10px}#crew i{font:700 15px/28px Barlow,Arial,sans-serif;width:30px;height:30px;text-align:center;border-radius:50%;background:var(--c);border:1px solid var(--paper);color:#fff;text-shadow:none;transition:transform .2s,opacity .2s}#crew .fall,#crew .chase{opacity:.45;transform:translateY(7px) rotate(24deg)}#crew .push{transform:translateX(-3px) scale(.9)}#crew .mit{border-radius:4px;border:2px dashed #fff}#posts{margin-top:8px;font-weight:600;font-size:16px;line-height:1.5}#posts b{font-weight:700}#rec{text-align:right;line-height:1.45}#eu .ok{font-weight:700}#eu .ko{opacity:.6}#nm{font-weight:600}#nm:empty{display:none}#net button:disabled{opacity:.45;cursor:default}
+#crew{display:flex;gap:6px;margin-top:10px}#crew i{font:700 15px/28px Barlow,Arial,sans-serif;width:30px;height:30px;text-align:center;border-radius:50%;background:var(--c);border:1px solid var(--paper);color:#fff;text-shadow:none;transition:transform .2s,opacity .2s}#crew .fall,#crew .chase{opacity:.45;transform:translateY(7px) rotate(24deg)}#crew .push{transform:translateX(-3px) scale(.9)}#crew .mit{border-radius:4px;border:2px dashed #fff}#posts{margin-top:8px;font-weight:600;font-size:16px;line-height:1.5}#posts b{font-weight:700}#rec{text-align:right;line-height:1.45}#eu .ok{font-weight:700}#eu .ko{opacity:.6}#big.perte{animation:perte .5s}@keyframes perte{from{color:#ff5a36;transform:scale(1.1)}}#big{transform-origin:left top}#modep b{color:var(--red)}#nm{font-weight:600}#nm:empty{display:none}#net button:disabled{opacity:.45;cursor:default}
 #road{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(460px,34vw)}#road u{display:block;height:6px;background:rgba(255,248,230,.45);border-radius:3px}#road s{display:block;height:6px;margin-top:-6px;background:#fff;border-radius:3px;width:0}#road em{position:absolute;top:-7px;width:4px;height:20px;background:var(--red);box-shadow:0 0 0 2px #fff;font-style:normal}
 #road span{display:block;text-align:center;font-weight:600;margin-top:6px;font-size:16px}
 </style>
@@ -75,12 +75,12 @@ p{margin:0 0 10px}[hidden]{display:none!important}
  <div id="n1" hidden><div class="salon"><div id="nq"></div><div><p>Code de la partie</p><div id="ncode" class="slab"></div><p id="nl"></p><button id="ncp">Copier le lien</button></div></div>
   <h3>Équipage</h3><div id="np"></div>
   <h3>Sur cet écran</h3><div class="row" id="nh"><button data-h="0">Personne, il sert d'écran</button><button data-h="1">1 joueur</button><button data-h="2">2 joueurs</button></div>
-  <h3>Mode</h3><div class="row"><button data-m="coop" aria-pressed="true">Les commandes du village</button><button data-m="traitre" aria-pressed="false">Avec un traître</button></div><p id="nm"></p>
+  <h3>Mode</h3><div class="row"><button data-m="coop" aria-pressed="true">Tous ensemble</button><button data-m="traitre" aria-pressed="false">Avec un traître</button></div><p id="nm"></p>
   <div class="row bas"><button class="go" id="ngo">Lancer la partie</button><button id="nx">Fermer la partie</button></div></div>
  <div id="n2" hidden><p id="nw"></p><div id="np2"></div><button id="ny">Quitter</button></div>
 </div></div>
 <div class="scr" id="role" hidden><div class="sheet" id="rs"><h2 id="ro"></h2><p id="rp"></p><button class="go" id="rb">Compris</button></div></div>
 <div class="scr" id="exp" hidden><div class="sheet"><h2 id="xt"></h2><p id="xp"></p><div id="xb"></div><div id="xc"></div></div></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","rapier":"./lib/rapier.es.js"}}</script>
-<script type="module" src="./main.js?v=1798032279"></script>
+<script type="module" src="./main.js?v=1798034281"></script>
 </body></html>
