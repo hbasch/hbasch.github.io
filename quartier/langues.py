@@ -37,3 +37,7 @@ META={
 'pl':('Hadrien Basch · Reżyser, artysta 3D czasu rzeczywistego i programista','Hadrien Basch, reżyser, artysta 3D czasu rzeczywistego i programista: filmy dokumentalne, gry, filmy w Unreal Engine i narzędzia webowe.'),
 'yi':('Hadrien Basch · פֿילממאַכער, 3D־קינסטלער און אַנטוויקלער','Hadrien Basch, פֿילממאַכער, 3D־קינסטלער און אַנטוויקלער: דאָקומענטאַר־פֿילמען, שפּילן, Unreal Engine־פֿילמען און וועב־געצײַג.'),
 }
+
+# promenade du personnage
+for _l,_x in {'fr': ('Se promener', 'Voir tout le quartier', 'Flèches du clavier ou clic au sol pour marcher', 'Entrer : %', 'Glisse pour regarder, touche le sol pour marcher'), 'en': ('Take a walk', 'See the whole neighbourhood', 'Arrow keys or click the ground to walk', 'Enter: %', 'Drag to look around, tap the ground to walk'), 'de': ('Spazieren gehen', 'Ganzes Viertel sehen', 'Pfeiltasten oder Klick auf den Boden zum Gehen', 'Eintreten: %', 'Ziehen zum Umsehen, Boden antippen zum Gehen'), 'tr': ('Yürüyüşe çık', 'Tüm mahalleyi gör', 'Yürümek için ok tuşları ya da yere tıkla', 'Gir: %', 'Bakmak için kaydır, yürümek için yere dokun'), 'pl': ('Idź na spacer', 'Zobacz całą dzielnicę', 'Strzałki lub kliknięcie na ziemi, żeby iść', 'Wejdź: %', 'Przesuń, żeby się rozejrzeć, dotknij ziemi, żeby iść'), 'yi': ('גיי שפּאַצירן', 'זע דעם גאַנצן געגנט', 'פֿײַלן אָדער אַ קליק אויף דער ערד צו גיין', 'גיי אַרײַן: %', 'ציִ צו קוקן אַרום, ריר אָן די ערד צו גיין')}.items():
+    U[_l].update(promener=_x[0],vue=_x[1],aide=_x[2],entrer=_x[3],geste=_x[4])

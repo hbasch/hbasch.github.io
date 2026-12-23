@@ -4,7 +4,7 @@ import json,os,html
 ICI=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(ICI)+'/'
 import sys; sys.path.insert(0,ICI); sys.dont_write_bytecode=True
 from langues import U,N,NOMS,META
-V='12'  # à augmenter à chaque changement de scene.js
+V='13'  # à augmenter à chaque changement de scene.js
 S=json.load(open(ICI+'/projets.json')); tpl=open(ICI+'/gabarit.html').read(); e=html.escape
 ch=lambda l:'' if l=='fr' else l+'/'
 alt=''.join(f'<link rel="alternate" hreflang="{l}" href="https://hadrienbasch.com/{ch(l)}">\n' for l in NOMS)+'<link rel="alternate" hreflang="x-default" href="https://hadrienbasch.com/">\n'
@@ -18,7 +18,7 @@ for lang,t in U.items():
         P.append(p)
     lieux=[dict(id=i,nom=t['noms'][k],titre=t['titres'][k],intro=t['intros'][k],p=[j for j,p in enumerate(P) if p['k']==i]) for k,i in enumerate(N)]
     cv='/cv/Hadrien-Basch-CV.pdf' if lang=='fr' else '/cv/Hadrien-Basch-Resume-EN.pdf'
-    D=json.dumps(dict(projets=P,lieux=lieux,t={k:t[k] for k in('nuit','jour','retour','lire','lirev','tous','ens')},cv=cv),ensure_ascii=False).replace('</','<\\/')
+    D=json.dumps(dict(projets=P,lieux=lieux,t={k:t[k] for k in('nuit','jour','retour','lire','lirev','tous','ens','promener','vue','aide','entrer')},cv=cv),ensure_ascii=False).replace('</','<\\/')
     lg=''.join(f'<li><a href="/{ch(l)}" lang="{l}" hreflang="{l}"{" aria-current=page" if l==lang else ""}>{n}</a></li>' for l,n in NOMS.items())
     sec=''.join(f'<h2>{e(l["titre"])}</h2><p>{e(l["intro"])}</p><ul>'+''.join(f'<li><b>{e(P[j]["t"])}</b> {e(P[j]["d"])} '+' '.join(f'<a href="{e(u)}">{e(x)}</a>' for x,u in P[j]['l'])+'</li>' for j in l['p'])+'</ul>' for l in lieux)+f'<p><a href="mailto:hadrienbasch@gmail.com">hadrienbasch@gmail.com</a> <a href="{cv}">CV</a></p>'
     h=tpl

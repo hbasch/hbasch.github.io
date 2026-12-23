@@ -1,0 +1,9 @@
+# Fabrication de la maquette 3D
+
+La maquette de l'accueil est modélisée en code, éclairée et calculée dans Blender (Cycles), puis affichée telle quelle dans le navigateur. Les ombres et la lumière du jour et de la nuit sont dans les images de `quartier/tex/`.
+
+1. `modele.js` : les formes des bâtiments (`pieces.js`, un dossier plus haut : personnages et voitures, partagés avec le site).
+2. `node export.mjs` : écrit `modele.json` et `modele.bin` (il faut un lien `three` vers le paquet npm three 0.170 et une copie de `pieces.js` dans ce dossier).
+3. `python blender.py vue 32 place:jour` : image d'essai (module Python `bpy` 5.x). `python blender.py cuire -` : calcul complet dans `cuit/`, long. `python blender.py cuire sol_fin,films_gros` : seulement ces morceaux.
+4. `python emballe.py ..` : écrit `maquette.json`, `maquette.bin.gz` et `tex/` pour le site.
+5. augmenter `V` dans `quartier/build.py`, puis `python3 quartier/build.py` depuis la racine.

@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hadrienbasch.com/__CHEMIN__">
 __ALTERNES__<meta property="og:title" content="__TITRE__">
 <meta property="og:description" content="__DESC__">
-<meta property="og:image" content="https://hadrienbasch.com/img/partage-couleur.jpg">
+<meta property="og:image" content="https://hadrienbasch.com/img/partage-maquette.jpg">
 <meta property="og:url" content="https://hadrienbasch.com/__CHEMIN__">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@ __ALTERNES__<meta property="og:title" content="__TITRE__">
 <style>
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
-body{--c:#111;--e:#fff;background:#a3d0e4;color:#111;font:500 16px/1.5 "Red Hat Display","Noto Sans Hebrew",Arial,sans-serif}
+body{--c:#111;--e:#fff;background:#95c2d5;color:#111;font:500 16px/1.5 "Red Hat Display","Noto Sans Hebrew",Arial,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 [hidden]{display:none!important}
@@ -28,6 +28,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 header{position:fixed;left:clamp(16px,3vw,40px);top:clamp(14px,2.4vw,32px);max-width:min(430px,calc(100vw - 32px));z-index:2;pointer-events:none;transition:opacity .3s}
 h1{font-size:clamp(34px,4.6vw,64px);font-weight:850;letter-spacing:-.035em;line-height:.95}
 header p{margin-top:10px;font-size:17px;line-height:1.4;font-weight:600;max-width:27em}
+body.nuit{background:#23395b}
 .nuit header{color:#fff}
 #menu{position:fixed;left:clamp(12px,3vw,40px);bottom:max(16px,env(safe-area-inset-bottom));z-index:2;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 230px)}
 #menu button,.bt,.et{border:0;background:#fff;color:#111;font-weight:700;min-height:44px;padding:0 15px}
@@ -48,6 +49,9 @@ header p{margin-top:10px;font-size:17px;line-height:1.4;font-weight:600;max-widt
 .rangs b{font-size:19px;font-weight:800;line-height:1.15}.rangs .m{margin:0;font-size:15px;line-height:1.35}
 .rangs .l{margin:0;justify-content:flex-end}
 @media (max-width:759px){.rangs li{grid-template-columns:84px minmax(0,1fr)}.rangs img{width:84px;height:48px}.rangs li>div{grid-column:2}.rangs .m,.rangs .l{grid-column:2;justify-content:flex-start}}
+#charge{position:fixed;left:0;bottom:0;width:100%;height:5px;background:#111;transform:scaleX(0);transform-origin:0 0;transition:transform .3s;z-index:4}.dessine #charge{opacity:0;transition:opacity .5s}.nuit #charge{background:#ffc56b}
+#aide{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px);z-index:2;border:0;min-height:44px;padding:9px 18px;background:rgba(255,255,255,.97);color:#111;font-weight:700;max-width:calc(100vw - 24px)}#aide.porte{background:var(--c);color:var(--e)}
+.marche #promener{background:#111;color:#fff}
 #geste{display:none}
 #etiquettes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .et{position:absolute;left:0;top:0;pointer-events:auto;min-height:34px;padding:0 11px;font-size:15px;white-space:nowrap}
@@ -84,15 +88,16 @@ h3{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-t
  header p{margin-top:12px}
  .et{min-height:36px;font-size:14px;padding:0 10px}
  #menu{display:none}
+ .bt{padding:0 12px;font-size:15px}body:not(.marche) #promener{display:none}
  .sans3d #menu{display:flex}
- #geste{display:block;position:fixed;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px);text-align:center;font-weight:700;pointer-events:none;z-index:2;transition:opacity .4s}
- .nuit #geste{color:#fff}.promene #geste,.dedans #geste{opacity:0}
+ #geste{display:block;position:fixed;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px);margin:0 auto;width:max-content;max-width:calc(100vw - 24px);background:rgba(255,255,255,.94);color:#111;padding:8px 12px;font-size:14px;text-align:center;font-weight:700;pointer-events:none;z-index:2;transition:opacity .4s}
+ .marche #geste,.promene #geste,.dedans #geste{opacity:0}
  #panneau.tout{top:0!important}
  #panneau{top:44%;width:100%;animation-name:monte}
  .dedans #menu,.dedans header,.dedans #barre{opacity:0;pointer-events:none}
 }
 @keyframes monte{from{transform:translateY(60px);opacity:0}}
-@media (min-width:760px){body:not(.dedans):not(.sans3d) #menu{display:none}.dedans #menu{max-width:50vw}.dedans #barre,.dedans header{display:none}}
+@media (min-width:760px){body:not(.dedans):not(.sans3d) #menu{display:none}.dedans #menu{max-width:50vw}.dedans #barre,.dedans header{display:none}.marche header p{display:none}.marche h1{font-size:22px;background:#fff;color:#111;padding:8px 14px;width:max-content;letter-spacing:-.02em}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -104,7 +109,9 @@ h3{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-t
 <noscript><style>html,body{overflow:auto}header{position:static}#c,#barre,#geste{display:none!important}</style><section style="background:#fff;padding:24px">__SECOURS__</section></noscript>
 <nav id="menu" aria-label="__LIEUX__"></nav>
 <main id="panneau" hidden></main>
-<div id="barre"><a class="bt" id="vers-liste" href="#liste">__LISTE__</a><details id="langue"><summary class="bt" aria-label="__LANGUE__">__COURT__</summary><ul>__LANGUES__</ul></details><button type="button" class="bt" id="heure" hidden></button></div>
+<div id="barre"><a class="bt" id="vers-liste" href="#liste">__LISTE__</a><details id="langue"><summary class="bt" aria-label="__LANGUE__">__COURT__</summary><ul>__LANGUES__</ul></details><button type="button" class="bt" id="promener" hidden></button><button type="button" class="bt" id="heure" hidden></button></div>
+<button type="button" id="aide" hidden></button>
+<div id="charge"></div>
 <script type="application/json" id="donnees">__D__</script>
 <script type="module">document.fonts.load('800 40px "Red Hat Display"').catch(()=>0).then(()=>import('/quartier/scene.js?v=__V__'))</script>
 </body>

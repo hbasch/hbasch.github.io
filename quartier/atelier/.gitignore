@@ -1,0 +1,7 @@
+cuit/
+modele.json
+modele.bin
+three
+node_modules/
+pieces.js
+__pycache__/
