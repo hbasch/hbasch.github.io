@@ -1,6 +1,7 @@
 // Matières, ciel, personnages : tout ce qui fait l'image, sans règle de jeu.
 import * as T from 'three';
 import { GLTFLoader } from './lib/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from './lib/jsm/libs/meshopt_decoder.module.js';
 import { clone as skClone } from './lib/jsm/utils/SkeletonUtils.js';
 import { EffectComposer } from './lib/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from './lib/jsm/postprocessing/RenderPass.js';
@@ -8,12 +9,13 @@ import { ShaderPass } from './lib/jsm/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from './lib/jsm/postprocessing/UnrealBloomPass.js';
 export const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const TL = new T.TextureLoader(), tx = {};
-export const tex = (n, s = 1, col = true) => { const k = n + s; if (tx[k]) return tx[k]; const t = tx[k] = TL.load(`./tex/${n}.webp?v=1798021671`); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(s, s); t.anisotropy = 8; if (col) t.colorSpace = T.SRGBColorSpace; return t; };
+export const tex = (n, s = 1, col = true) => { const k = n + s; if (tx[k]) return tx[k]; const t = tx[k] = TL.load(`./tex/${n}.webp?v=1798026270`); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(s, s); t.anisotropy = 8; if (col) t.colorSpace = T.SRGBColorSpace; return t; };
 // nom de matière dans Blender -> réglages
 const DEF = {
   bois: { t: 'bois', s: .9 }, matelas: { t: 'matelas', s: 1.05 }, email: { r: .3, e: .7 }, chrome: { r: .3, m: .7, e: 1.2 }, laiton: { r: .32, m: .6, e: 1 }, metal: { r: .55, m: .2 }, verre: { r: .25, e: .5 }, eau: { r: .2, e: .8 }, feuille: { two: 1 }, toile: { two: 1 }, lampe: { em: '#ffcf80' }, braise: { em: '#ff5a1c' }, oeil: { r: .35 }, peint: { r: .5 }, cuir: { r: .6 }
 };
 // Ombrage « peint » : deux paliers à transition douce, ombres teintées par le ciel. Appliqué à toutes les matières.
+T.ShaderChunk.color_fragment = T.ShaderChunk.color_fragment.replaceAll('*= vColor;', '*= max( vColor, 0. );'); // bords fins : jamais de couleur négative
 // le vent et les ombres de nuages partagent une seule horloge
 export const UT = { value: 0 };
 const CLOUD = `uniform float uT; float cH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float cN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(cH(i),cH(i+vec2(1,0)),f.x),mix(cH(i+vec2(0,1)),cH(i+vec2(1,1)),f.x),f.y);}
@@ -36,7 +38,7 @@ export function material(name, color) {
 }
 export const LIB = {}; let HUM;
 export async function load(onp) {
-  const L = new GLTFLoader(), files = ['props', 'world', 'extra', 'human'], g = await Promise.all(files.map(async (f, i) => { const r = await L.loadAsync(`./${f}.glb?v=1798021671`); onp?.(i); return r; }));
+  const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), files = ['props', 'world', 'extra', 'human'], g = await Promise.all(files.map(async (f, i) => { const r = await L.loadAsync(`./${f}.glb?v=1798026270`); onp?.(i); return r; }));
   for (const q of g) q.scene.traverse(o => { if (o.isMesh) { o.material = material(o.material.name); o.castShadow = o.receiveShadow = true; } });
   for (const q of g.slice(0, 3)) [...q.scene.children].forEach(o => { LIB[o.name] = o; }); HUM = g[3].scene; HUM.updateMatrixWorld(true);
 }
@@ -60,10 +62,11 @@ export function sky(scene, ren) {
   const P = new T.PMREMGenerator(ren), s2 = new T.Scene(), o2 = o.clone(); s2.add(o2, new T.Mesh(new T.CircleGeometry(49, 24).rotateX(-Math.PI / 2).translate(0, -4, 0), new T.MeshBasicMaterial({ color: '#8f7a55' }))); scene.environment = P.fromScene(s2, .02).texture; scene.environmentIntensity = .8; scene.add(o); return m;
 }
 // ---------- finition : halo léger, étalonnage, vignette
-export function post(ren, scene, cam, w, h) {
-  const rt = new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, samples: 4 }), c = new EffectComposer(ren, rt); c.setSize(w, h); c.addPass(new RenderPass(scene, cam)); const b = new UnrealBloomPass(new T.Vector2(w / 2, h / 2), .12, .6, 1.0); c.addPass(b);
+export function post(ren, scene, cam, w, h, lite) {
+  const rt = new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, samples: lite ? 2 : 4 }), c = new EffectComposer(ren, rt); c.setSize(w, h); c.addPass(new RenderPass(scene, cam)); if (!lite) { const b = new UnrealBloomPass(new T.Vector2(w / 2, h / 2), .12, .6, 1.0); c.addPass(b); }
   c.addPass(c.fin = new ShaderPass({ uniforms: { tDiffuse: { value: null }, a: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform sampler2D tDiffuse;uniform float a;
-   void main(){vec2 q=u-.5;float e=dot(q,q)*a;vec3 c=texture2D(tDiffuse,u).rgb; if(e>.004){for(int i=1;i<6;i++)c+=texture2D(tDiffuse,u-q*e*float(i)*.045).rgb;c/=6.;} c*=1.-.28*dot(u-.5,u-.5); vec3 h=.72+.28*(1.-exp(-(c-.72)/.28)); c=mix(c,h,step(.72,c)); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.1); c=pow(max(c,0.),vec3(1./2.2)); gl_FragColor=vec4(c,1.);}` })); return c;
+   vec3 lu(vec2 p){vec3 c=texture2D(tDiffuse,p).rgb;return (c.r<50.&&c.g<50.&&c.b<50.&&c.r>=0.&&c.g>=0.&&c.b>=0.)?c:vec3(.6);}
+   void main(){vec2 q=u-.5;float e=dot(q,q)*a;vec3 c=lu(u); if(e>.004){for(int i=1;i<6;i++)c+=lu(u-q*e*float(i)*.045);c/=6.;} c*=1.-.28*dot(u-.5,u-.5); vec3 h=.72+.28*(1.-exp(-(c-.72)/.28)); c=mix(c,h,step(.72,c)); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.1); c=pow(max(c,0.),vec3(1./2.2)); gl_FragColor=vec4(c,1.);}` })); return c;
 }
 // ---------- personnage : squelette piloté par les mains et les pieds
 const HAIRC = ['#3a2c28', '#7a5238', '#c79a5c', '#b9b0a4', '#2c2424', '#9c4f34'], SKINC = ['#e6b591', '#cf9872', '#96634a', '#efc7a6', '#6e4838', '#dca382'];

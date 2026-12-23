@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Vice caché</title>
+<html lang="fr"><head><meta charset="utf-8"><script>if(/^#[A-Za-z]{4}$/.test(location.hash)&&matchMedia('(pointer:coarse)').matches&&!/[?&]plein/.test(location.search))location.replace('manette.html'+location.search+location.hash)</script><title>Vice caché</title>
 <meta name="claude:search" content="Vice caché, jeu 3D coopératif avec physique dans le navigateur. Six personnes bricolent un engin avec les objets d'un vide-grenier (baignoire, roues, armoire, caddie, extincteur), le collent pièce par pièce puis dévalent la pente du village pour aller le plus loin possible. Un ou deux joueurs, les autres sont des bots.">
 <meta name="description" content="Six bricoleurs, un vide-grenier, une grande pente. Construisez un engin avec ce qui traîne et tenez bon.">
 <meta name="robots" content="noindex">
@@ -17,7 +17,7 @@ button:hover{background:#fff8e6}button:active{transform:translateY(2px)}button:f
 kbd{font:700 15px Barlow,Arial,sans-serif;background:#fffaf0;color:var(--ink);border-radius:4px;padding:2px 8px;box-shadow:0 2px 0 rgba(42,28,20,.35);white-space:nowrap}
 p{margin:0 0 10px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="./pad.css?v=1798026270"></head><body>
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(74,53,48,.8),0 0 18px rgba(74,53,48,.55)}#hud button{pointer-events:auto;text-shadow:none}
 #tl{position:absolute;left:22px;top:18px}#big{font-size:clamp(40px,5.4vw,72px)}#sub{font-size:19px;font-weight:600}
@@ -31,7 +31,7 @@ p{margin:0 0 10px}[hidden]{display:none!important}
 #road{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(460px,34vw)}#road u{display:block;height:6px;background:rgba(255,248,230,.45);border-radius:3px}#road s{display:block;height:6px;margin-top:-6px;background:#fff;border-radius:3px;width:0}#road em{position:absolute;top:-7px;width:4px;height:20px;background:var(--red);box-shadow:0 0 0 2px #fff;font-style:normal}
 #road span{display:block;text-align:center;font-weight:600;margin-top:6px;font-size:16px}
 </style>
-<div id="hud" hidden>
+<div id="hud" hidden><div id="touch"></div>
  <div id="tl"><div id="big" class="slab"></div><div id="sub"></div><div id="crew"></div></div>
  <div id="tr"><span id="rec"></span><button id="launch" class="go">Lancer l'engin (L)</button></div>
  <div id="msg" class="slab"></div><div class="pl" id="p0"></div><div class="pl" id="p1" hidden></div>
@@ -50,19 +50,37 @@ p{margin:0 0 10px}[hidden]{display:none!important}
  <p>Six bricoleurs, un vide-grenier, une grande pente. Collez ce que vous trouvez, montez dessus, et tenez bon.</p>
  <div class="row"><button data-m="coop" aria-pressed="true">Aller le plus loin</button><button data-m="traitre" aria-pressed="false">Avec un traître</button></div><p id="modep"></p>
  <div class="row"><button data-n="1" aria-pressed="true">1 joueur + 5 bots</button><button data-n="2" aria-pressed="false">2 joueurs + 4 bots</button></div>
- <div id="keys"></div><button class="go" id="start" disabled>Chargement…</button></div></div>
-<div class="scr" id="end" hidden><div class="card"><div id="ed" class="slab"></div><h2 id="et"></h2><div><p id="ep"></p><p id="eu"></p></div><div class="row" style="margin:6px 0 0"><button class="go" id="keep">Réparer et améliorer</button><button id="fresh">Tout refaire</button></div></div></div>
+ <div id="keys"></div><div class="row" style="margin:0"><button class="go" id="start" disabled>Chargement…</button><button id="online" disabled>En ligne, à plusieurs</button></div><p id="info" role="status"></p></div></div>
+<div class="scr" id="end" hidden><div class="card"><div id="ed" class="slab"></div><h2 id="et"></h2><div><p id="ep"></p><p id="eu"></p></div><div class="row" style="margin:6px 0 0"><button class="go" id="keep">Réparer et améliorer</button><button id="fresh">Tout refaire</button><span id="attente" hidden>L'hôte relance quand il veut.</span></div></div></div>
 <style>
 #exp,#role{place-items:center;background:rgba(74,53,48,.45)}.sheet{background:var(--paper);border-radius:6px;padding:clamp(20px,3vw,36px);width:min(860px,100%);margin:auto;box-shadow:0 10px 40px rgba(74,53,48,.45)}.sheet h2{font-size:clamp(30px,4vw,46px);color:var(--red);margin-bottom:12px}.sheet h3{font-size:20px;margin:14px 0 8px}
 #rs{width:min(560px,100%);font-size:19px}#rs.bad{background:var(--ink);color:var(--paper)}#rs.bad h2{color:#ffab8a}#rs p{margin-bottom:18px}
 .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}.cases button{text-align:left;padding:14px 16px;min-height:104px;background:#fffaf0;display:block;font-weight:500}.cases button>b{display:block;font-size:19px}.cases button:disabled{cursor:default;opacity:1}.cases em{font-style:normal;font-weight:700;color:var(--red)}
 #xc p{margin:0;padding:7px 0;border-top:1px solid #e3d3b4}#xc .row{margin-top:14px}
 #menu button:not(.go):not([aria-pressed=true]),.sheet button:not(.go),.card button:not(.go){background:#f0dfbd}.cases button:not(.go){background:#fff8e8!important}
+#net{place-items:center;background:rgba(74,53,48,.45)}#net input{font:700 19px Barlow,Arial,sans-serif;color:var(--ink);background:#fff8e8;border:2px solid #cdb88f;border-radius:4px;padding:10px 12px;min-height:46px}#nk{text-transform:uppercase;width:112px;letter-spacing:.12em}#net label{display:flex;gap:12px;align-items:center;font-weight:600}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:8px 0 20px}.salon{display:flex;gap:24px;align-items:center;flex-wrap:wrap}#nq svg{width:168px;height:168px;display:block;background:#fff;padding:8px;border-radius:4px}#ncode{font-size:clamp(52px,7vw,80px);letter-spacing:.06em;color:var(--red)}#nl{overflow-wrap:anywhere;margin:6px 0 10px;user-select:text}.salon p{margin-bottom:2px}
+#np,#np2{display:flex;flex-wrap:wrap;gap:8px}#np span,#np2 span{padding:7px 13px;border-radius:4px;background:#fff8e8;font-weight:600}#np .b,#np2 .b{opacity:.55;font-weight:500}#net button[aria-pressed=true]{background:var(--ink)!important;color:var(--paper)}#ne:empty,#info:empty{display:none}#ne,#info{font-weight:600;color:#b02f1d;margin-top:10px}
+.bas{position:sticky;bottom:calc(-1*clamp(20px,3vw,36px));margin:14px 0 -10px;padding:10px 0;background:var(--paper)}#net h3{margin:10px 0 6px}#touch{display:none}.tactile #touch{display:flex;z-index:2}.tactile #p0{bottom:auto;top:12px;left:50%;right:auto;transform:translateX(-50%);max-width:38vw;padding:6px 14px;gap:2px;font-size:15px}.tactile #p0 b{font-size:18px}.tactile .pad .btns button:disabled{opacity:0}.tactile #big{font-size:40px}.tactile #msg{font-size:28px;top:36%}.tactile #sub{font-size:15px}.tactile #crew i{width:24px;height:24px;font-size:13px;line-height:22px}.tactile #road{bottom:12px;width:26vw}.tactile #keys{display:none}.tactile #tr{font-size:15px}.tactile #crew{margin-top:4px}
+@media(max-width:700px){.deux{grid-template-columns:1fr;gap:4px}}
 #modep{font-size:17px!important;margin:-4px 0 14px}
 @media(max-height:800px){#menu h1{font-size:52px}#menu p{font-size:17px}#keys{gap:5px 14px;margin-bottom:14px;font-size:16px}#menu>div{padding:20px 26px}}
 </style>
+<div class="scr" id="net" hidden><div class="sheet">
+ <h2 id="nt">En ligne, à plusieurs</h2><p id="ne" role="status"></p>
+ <div id="n0"><p>Un PC crée la partie. Les autres la rejoignent avec un code, depuis un PC ou un téléphone. Les bots prennent les places libres, 6 personnages en tout.</p>
+  <label>Ton prénom <input id="nn" maxlength="12" autocomplete="given-name"></label>
+  <div class="deux"><div><h3>Créer</h3><button class="go" id="nc">Créer une partie</button></div><form id="nf"><h3>Rejoindre</h3><div class="row"><input id="nk" maxlength="4" size="5" placeholder="Code" aria-label="Code de la partie" autocapitalize="characters" autocomplete="off"><button class="go">Rejoindre</button></div></form></div>
+  <button id="nb">Retour</button></div>
+ <div id="n1" hidden><div class="salon"><div id="nq"></div><div><p>Code de la partie</p><div id="ncode" class="slab"></div><p id="nl"></p><button id="ncp">Copier le lien</button></div></div>
+  <h3>Équipage</h3><div id="np"></div>
+  <h3>Sur cet écran</h3><div class="row" id="nh"><button data-h="0">Personne, il sert d'écran</button><button data-h="1">1 joueur</button><button data-h="2">2 joueurs</button></div>
+  <h3>Mode</h3><div class="row"><button data-m="coop" aria-pressed="true">Aller le plus loin</button><button data-m="traitre" aria-pressed="false">Avec un traître</button></div>
+  <div class="row bas"><button class="go" id="ngo">Lancer la partie</button><button id="nx">Fermer la partie</button></div></div>
+ <div id="n2" hidden><p id="nw"></p><div id="np2"></div><button id="ny">Quitter</button></div>
+</div></div>
 <div class="scr" id="role" hidden><div class="sheet" id="rs"><h2 id="ro"></h2><p id="rp"></p><button class="go" id="rb">Compris</button></div></div>
 <div class="scr" id="exp" hidden><div class="sheet"><h2 id="xt"></h2><p id="xp"></p><div id="xb"></div><div id="xc"></div></div></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","rapier":"./lib/rapier.es.js"}}</script>
-<script type="module" src="./main.js?v=1798021671"></script>
+<script type="module" src="./main.js?v=1798026270"></script>
 </body></html>
