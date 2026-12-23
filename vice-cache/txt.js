@@ -1,5 +1,5 @@
 // Textes de l'expertise, partagés entre l'écran de jeu et les téléphones.
-import { DEF, NAMES } from './defs.js?v=1798026270';
+import { DEF, NAMES } from './defs.js?v=1798026444';
 export const CO = ['#8a4a38', '#b8502f', '#446770', '#5f3f54', '#5f6d42', '#a14c30'], cap = s => s[0].toUpperCase() + s.slice(1), who = i => `<b style="color:${CO[i]}">${NAMES[i]}</b>`;
 const FEM = /roue|baignoire|armoire|porte|planche|échelle|télé|fusée|aile|corne|machine|tondeuse|bonbonne|ruche|enclume/;
 export const caseTxt = b => `<b>${cap(DEF[b.k].nom)}</b><span>arraché${FEM.test(DEF[b.k].nom) ? 'e' : ''} à ${+b.s} m</span>`;

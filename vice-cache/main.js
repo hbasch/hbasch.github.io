@@ -1,11 +1,11 @@
 import * as T from 'three';
 import R from 'rapier';
-import * as A from './art.js?v=1798026270';
-import * as S from './sound.js?v=1798026270';
-import * as N from './net.js?v=1798026270';
-import { mount as mountPad } from './pad.js?v=1798026270';
-import { CO, cap, who, caseTxt, caseDet, saidTxt } from './txt.js?v=1798026270';
-import { newGame, DEF, NAMES, YARD, ROADW, roadX, roadY, groundY, OBST, RAMPS, LEN, Q, DT, UNLOCK, GOAL, ROUNDS, ZONES, GATES, HOLES } from './sim.js?v=1798026270';
+import * as A from './art.js?v=1798026444';
+import * as S from './sound.js?v=1798026444';
+import * as N from './net.js?v=1798026444';
+import { mount as mountPad } from './pad.js?v=1798026444';
+import { CO, cap, who, caseTxt, caseDet, saidTxt } from './txt.js?v=1798026444';
+import { newGame, DEF, NAMES, YARD, ROADW, roadX, roadY, groundY, OBST, RAMPS, LEN, Q, DT, UNLOCK, GOAL, ROUNDS, ZONES, GATES, HOLES } from './sim.js?v=1798026444';
 const TOUCH = matchMedia('(pointer:coarse)').matches, LITE = TOUCH || /Android|iPhone|iPad/.test(navigator.userAgent);
 const $ = i => document.getElementById(i), V = A.V, PI = Math.PI, clamp = T.MathUtils.clamp;
 const ren = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); document.body.prepend(ren.domElement); ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap;
@@ -226,7 +226,7 @@ function draw(dt, t) {
   stepP(dt); if (!window.__nr) comp.render();
 }
 let lt = 0, acc = 0, dtS = 0; function tick(ms, bg) {
-  const dt = Math.min(.1, (ms - lt) / 1000 || 0); lt = ms; if (slowT > 0) { slowT -= dt; dtS = dt * .32; } else dtS = dt; if (!window.__stop && ms > 6000 && !document.hidden) { lag = dt > .026 ? lag + 1 : Math.max(0, lag - .5); if (lag > 70 && qual > .55) { qual *= .8; lag = 0; if (sun.shadow.mapSize.x > 2000) { sun.shadow.mapSize.set(1536, 1536); sun.shadow.map?.dispose(); sun.shadow.map = null; } size(); } } // baisse la netteté si la machine peine
+  if (!bg) vraie = performance.now(); const dt = clamp((ms - lt) / 1000 || 0, 0, .1); lt = Math.max(lt, ms); if (slowT > 0) { slowT -= dt; dtS = dt * .32; } else dtS = dt; if (!window.__stop && ms > 6000 && !document.hidden) { lag = dt > .026 ? lag + 1 : Math.max(0, lag - .5); if (lag > 70 && qual > .55) { qual *= .8; lag = 0; if (sun.shadow.mapSize.x > 2000) { sun.shadow.mapSize.set(1536, 1536); sun.shadow.map?.dispose(); sun.shadow.map = null; } size(); } } // baisse la netteté si la machine peine
   acc += $('role').hidden || net ? dtS : 0; if (!$('role').hidden) stepRole(dt); if (net?.C) { acc = 0; invite(dt); } let f = true; while (acc >= DT) { acc -= DT; const inp = []; if (playing && $('role').hidden) for (let i = 0; i < nH; i++) inp[loc[i]] = read(i); if (playing && net?.H) net.H.players.forEach(Q => { inp[Q.id] = { x: Q.x, z: Q.z, fh: Q.fh, a: 0, b: 0, c: 0, f: 0, ...Q.e }; Q.e = {}; }); if (f) { for (const k in P) P[k] = 0; f = false; } G.step(inp); if (net?.H && playing && G.events.length) net.H.players.forEach(Q => Q.kind == 'pc' ? Q.send({ t: 'e', l: G.events }) : G.events.some(e => e.id === Q.id && /chute|cogne/.test(e.type) || e.type == 'boum') && Q.send({ t: 'vibre' })); for (const e of G.events) FX[e.type]?.(e); G.events.length = 0; } if (net?.H && playing) diffuse(ms);
   if (playing && $('end').hidden) hud(); ambiance(); if (playing && G.phase == 'run') { const z = ZONES.findLastIndex(z => z[0] <= G.dist); if (z > zone) { zone = z; msg(ZONES[z][1], 2); } if (G.air > .55 && G.air < .57 && G.v > 9) slow(.8); for (const o of G.main.l) if (o.k == 'fusee' && o.lit && !o.bang) { o.bang = 1; FX.fusee(); } } if (msgT > 0 && (msgT -= dt) <= 0) $('msg').style.opacity = 0; if (endT > 0 && (endT -= dt) <= 0) ending(); window.__bg = bg; if (!bg) draw(dt, ms / 1000, dtS); if (!window.__stop && !bg) requestAnimationFrame(tick);
 }
@@ -260,7 +260,7 @@ async function rejoindre() {
 }
 function quitter(m) { const n = net; net = null; n?.C?.close(); n?.H?.close(); playing = false; ballots = null; loc = [0]; nH = 1; NAMES.splice(0, 6, ...DEFN); for (const i of ['hud', 'end', 'exp', 'role', 'net', 'n1', 'n2']) $(i).hidden = true; $('n0').hidden = false; $('nt').textContent = 'En ligne, à plusieurs'; $('menu').hidden = false; $('info').textContent = typeof m == 'string' ? m : ''; document.querySelectorAll('[data-n]').forEach(o => o.setAttribute('aria-pressed', o.dataset.n == 1)); keys(); endT = 0; boot(0); }
 // onglet de l'hôte en arrière-plan : le navigateur coupe l'affichage, une horloge à part garde la partie en vie
-let horloge = null; function veille() { if (horloge) return; try { horloge = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),16)'], { type: 'text/javascript' }))); horloge.onmessage = () => { if (document.hidden && net?.H) tick(performance.now(), true); }; } catch { } }
+let horloge = null, vraie = 0; function veille() { if (horloge) return; try { horloge = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),16)'], { type: 'text/javascript' }))); horloge.onmessage = () => { if (net?.H && performance.now() - vraie > 120) tick(performance.now(), true); }; } catch { } }
 
 // ---------- hôte : envoi de l'état
 let tF = 0, tS = 0, tM = 0; const b64 = b => { let s = ''; for (const x of new Uint8Array(b)) s += String.fromCharCode(x); return btoa(s); };

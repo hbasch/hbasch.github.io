@@ -9,7 +9,7 @@ import { ShaderPass } from './lib/jsm/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from './lib/jsm/postprocessing/UnrealBloomPass.js';
 export const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const TL = new T.TextureLoader(), tx = {};
-export const tex = (n, s = 1, col = true) => { const k = n + s; if (tx[k]) return tx[k]; const t = tx[k] = TL.load(`./tex/${n}.webp?v=1798026270`); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(s, s); t.anisotropy = 8; if (col) t.colorSpace = T.SRGBColorSpace; return t; };
+export const tex = (n, s = 1, col = true) => { const k = n + s; if (tx[k]) return tx[k]; const t = tx[k] = TL.load(`./tex/${n}.webp?v=1798026444`); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(s, s); t.anisotropy = 8; if (col) t.colorSpace = T.SRGBColorSpace; return t; };
 // nom de matière dans Blender -> réglages
 const DEF = {
   bois: { t: 'bois', s: .9 }, matelas: { t: 'matelas', s: 1.05 }, email: { r: .3, e: .7 }, chrome: { r: .3, m: .7, e: 1.2 }, laiton: { r: .32, m: .6, e: 1 }, metal: { r: .55, m: .2 }, verre: { r: .25, e: .5 }, eau: { r: .2, e: .8 }, feuille: { two: 1 }, toile: { two: 1 }, lampe: { em: '#ffcf80' }, braise: { em: '#ff5a1c' }, oeil: { r: .35 }, peint: { r: .5 }, cuir: { r: .6 }
@@ -38,7 +38,7 @@ export function material(name, color) {
 }
 export const LIB = {}; let HUM;
 export async function load(onp) {
-  const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), files = ['props', 'world', 'extra', 'human'], g = await Promise.all(files.map(async (f, i) => { const r = await L.loadAsync(`./${f}.glb?v=1798026270`); onp?.(i); return r; }));
+  const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), files = ['props', 'world', 'extra', 'human'], g = await Promise.all(files.map(async (f, i) => { const r = await L.loadAsync(`./${f}.glb?v=1798026444`); onp?.(i); return r; }));
   for (const q of g) q.scene.traverse(o => { if (o.isMesh) { o.material = material(o.material.name); o.castShadow = o.receiveShadow = true; } });
   for (const q of g.slice(0, 3)) [...q.scene.children].forEach(o => { LIB[o.name] = o; }); HUM = g[3].scene; HUM.updateMatrixWorld(true);
 }
