@@ -54,6 +54,7 @@ header p{margin-top:10px;font-size:17px;line-height:1.4;font-weight:600;max-widt
 .et::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:14px;background:var(--c)}
 .et.sur,.et:hover{background:#111;color:#fff}.et.sur::after,.et:hover::after{background:#111}
 .dedans #etiquettes{display:none}
+body:not(.dessine) #etiquettes{visibility:hidden}
 #panneau{position:fixed;right:0;top:0;bottom:0;width:min(620px,46vw);background:#fff;color:#111;overflow-y:auto;overscroll-behavior:contain;z-index:3;padding:0 clamp(18px,2.6vw,40px) 60px;animation:glisse .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes glisse{from{transform:translateX(60px);opacity:0}}
 .tete{position:sticky;top:0;background:#fff;padding:10px 0;z-index:2}

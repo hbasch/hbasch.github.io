@@ -281,7 +281,7 @@ const image3d=t=>{requestAnimationFrame(image3d);if(document.hidden||document.bo
  for(const q of vol){const u=t/1000*.16+q.o,b=Math.sin(t/110+q.o*30)*.6;q.g.position.set(Math.cos(u)*(13+q.r*1.4)-2,14+q.r*.6+Math.sin(u*2)*.8,Math.sin(u)*(9+q.r)-3);q.g.rotation.y=-u;q.g.visible=nuit<.5;q.a.rotation.z=b;q.b.rotation.z=-b}
  grue.rotation.y=.35+Math.sin(t/9000)*.55;gens.forEach(p=>{if(p.l){const q=(t/1000*.55+p.o)%(Math.abs(p.l)*2),d=q>Math.abs(p.l)?Math.abs(p.l)*2-q:q,s=Math.sign(p.l)*d;p.k?p.g.position.z=p.z+s*.9:p.g.position.x=p.x+s;p.g.position.y=Math.abs(Math.sin(t/140+p.o))*.05}})}
  zonesSurvol(dt);if(nb++%3===0)R.shadowMap.needsUpdate=true;
- R.render(S,cam);window.appels=R.info.render.calls;
+ R.render(S,cam);window.appels=R.info.render.calls;if(!window.dessine){window.dessine=1;document.body.classList.add('dessine')}
  for(const o of et){V.copy(o.p).project(cam);o.b.style.transform=`translate(-50%,-100%) translate(${((V.x+1)/2*W).toFixed(1)}px,${((1-V.y)/2*H).toFixed(1)}px)`;o.b.classList.toggle('sur',survol===o.l.id)}
 };
 const ordre=Object.keys(zones);let ne=0;const zonesSurvol=dt=>{ne+=dt;for(const id in zones){const z=zones[id],y=(survol===id&&!ouvert)?.45:0;const q=calme||ouvert?1:Math.min(1,Math.max(.001,(ne-.15-ordre.indexOf(id)*.13)/.7));z.scale.y=q>=1?1:Math.max(.001,1+2.2*Math.pow(q-1,3)+1.2*Math.pow(q-1,2));z.position.y+=(y-z.position.y)*Math.min(1,dt*10)}};
