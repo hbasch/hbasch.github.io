@@ -8,13 +8,18 @@ import { ShaderPass } from './lib/jsm/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from './lib/jsm/postprocessing/UnrealBloomPass.js';
 export const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const TL = new T.TextureLoader(), tx = {};
-export const tex = (n, s = 1, col = true) => { const k = n + s; if (tx[k]) return tx[k]; const t = tx[k] = TL.load(`./tex/${n}.webp?v=1798018248`); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(s, s); t.anisotropy = 8; if (col) t.colorSpace = T.SRGBColorSpace; return t; };
+export const tex = (n, s = 1, col = true) => { const k = n + s; if (tx[k]) return tx[k]; const t = tx[k] = TL.load(`./tex/${n}.webp?v=1798021536`); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(s, s); t.anisotropy = 8; if (col) t.colorSpace = T.SRGBColorSpace; return t; };
 // nom de matière dans Blender -> réglages
 const DEF = {
   bois: { t: 'bois', s: .9 }, matelas: { t: 'matelas', s: 1.05 }, email: { r: .3, e: .7 }, chrome: { r: .3, m: .7, e: 1.2 }, laiton: { r: .32, m: .6, e: 1 }, metal: { r: .55, m: .2 }, verre: { r: .25, e: .5 }, eau: { r: .2, e: .8 }, feuille: { two: 1 }, toile: { two: 1 }, lampe: { em: '#ffcf80' }, braise: { em: '#ff5a1c' }, oeil: { r: .35 }, peint: { r: .5 }, cuir: { r: .6 }
 };
 // Ombrage « peint » : deux paliers à transition douce, ombres teintées par le ciel. Appliqué à toutes les matières.
-T.ShaderChunk.lights_physical_pars_fragment = T.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', 'vec3 irradiance = smoothstep( .47, .60, dot( geometryNormal, directLight.direction ) * .5 + .5 ) * directLight.color;').replace('reflectedLight.directSpecular += irradiance *', 'reflectedLight.directSpecular += min( dotNL, .8 ) * directLight.color * .55 *');
+// le vent et les ombres de nuages partagent une seule horloge
+export const UT = { value: 0 };
+const CLOUD = `uniform float uT; float cH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float cN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(cH(i),cH(i+vec2(1,0)),f.x),mix(cH(i+vec2(0,1)),cH(i+vec2(1,1)),f.x),f.y);}
+float cloudK(){ vec3 w=transpose(mat3(viewMatrix))*(-vViewPosition)+cameraPosition; vec2 p=w.xz*.021+vec2(uT*.035,uT*.02); float n=cN(p)*.68+cN(p*2.7+3.)*.32; return mix(.42,1.,smoothstep(.36,.52,n+smoothstep(-26.,-6.,w.z)*.4)); }
+`;
+T.ShaderChunk.lights_physical_pars_fragment = CLOUD + T.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', 'vec3 irradiance = smoothstep( .47, .60, dot( geometryNormal, directLight.direction ) * .5 + .5 ) * cloudK() * directLight.color;').replace('reflectedLight.directSpecular += irradiance *', 'reflectedLight.directSpecular += min( dotNL, .8 ) * directLight.color * .55 *');
 const mats = {}, RIM = new Set(['habit', 'peau', 'poil', 'cuir', 'email', 'peint', 'chrome', 'laiton', 'caoutchouc']);
 export function material(name, color) {
   const k = name + (color || ''); if (mats[k]) return mats[k]; const d = DEF[name] || { r: .8 };
@@ -22,12 +27,16 @@ export function material(name, color) {
   if (d.t) m.map = tex(d.t, d.s);
   if (d.em) { m.emissive.set(d.em); m.emissiveIntensity = .9; }
   const add = d.two ? ' totalEmissiveRadiance += diffuseColor.rgb * .07;' : RIM.has(name) ? ' totalEmissiveRadiance += diffuseColor.rgb * vec3(1.,.82,.6) * pow(1. - saturate(dot(normalize(normal), normalize(vViewPosition))), 3.) * .32;' : '';
-  if (add) m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + add); };
+  const wind = name == 'feuille'; m.customProgramCacheKey = () => add + wind; m.onBeforeCompile = s => { s.uniforms.uT = UT; if (wind) s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', `vec3 transformed = position; vec3 wo = vec3(0.);
+#ifdef USE_INSTANCING
+ wo = instanceMatrix[3].xyz;
+#endif
+ float wy = max(position.y, 0.), wg = .6 + .6 * sin(uT * .5 + wo.x * .05 + wo.z * .06); transformed.xz += vec2(1., .5) * min(wy * .11, .11) * wg * (sin(uT * 1.9 + wo.x * .4 + wo.z * .3 + position.x * 1.5) + .45 * sin(uT * 4.3 + wo.z * 1.1 + position.z * 2.));`); if (add) s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + add); };
   return m;
 }
 export const LIB = {}; let HUM;
 export async function load(onp) {
-  const L = new GLTFLoader(), files = ['props', 'world', 'extra', 'human'], g = await Promise.all(files.map(async (f, i) => { const r = await L.loadAsync(`./${f}.glb?v=1798018248`); onp?.(i); return r; }));
+  const L = new GLTFLoader(), files = ['props', 'world', 'extra', 'human'], g = await Promise.all(files.map(async (f, i) => { const r = await L.loadAsync(`./${f}.glb?v=1798021536`); onp?.(i); return r; }));
   for (const q of g) q.scene.traverse(o => { if (o.isMesh) { o.material = material(o.material.name); o.castShadow = o.receiveShadow = true; } });
   for (const q of g.slice(0, 3)) [...q.scene.children].forEach(o => { LIB[o.name] = o; }); HUM = g[3].scene; HUM.updateMatrixWorld(true);
 }
@@ -38,22 +47,22 @@ export function scatter(scene, name, list, shadow = true) {
   for (const o of src) { const im = new T.InstancedMesh(o.geometry, o.material, list.length); list.forEach((p, i) => { D.position.set(p.x, p.y, p.z); D.rotation.set(p.rx || 0, p.ry || 0, p.rz || 0); D.scale.setScalar(p.s || 1); D.updateMatrix(); im.setMatrixAt(i, D.matrix); }); im.castShadow = shadow; im.receiveShadow = true; im.computeBoundingSphere(); scene.add(im); }
 }
 // ---------- ciel
-const SKYF = `varying vec3 d; uniform vec3 sun; uniform float t;
+const SKYF = `varying vec3 d; uniform vec3 sun, hor, mid, top, glow; uniform float t;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);} float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=.5;}return s;}
-void main(){ vec3 v=normalize(d); float y=max(v.y,0.); vec3 hor=vec3(.79,.655,.48),top=vec3(.159,.366,.479); vec3 c=mix(hor,vec3(.45,.56,.55),smoothstep(0.,.16,y)); c=mix(c,top,smoothstep(.1,.62,y)); float s=max(dot(v,sun),0.); c+=vec3(.5,.3,.12)*pow(s,8.)*.5;
- vec2 p=v.xz/(v.y+.25)*1.1; float q=fb(p*vec2(1.,1.7)+t*.006),k=smoothstep(.52,.60,q)*smoothstep(.05,.2,v.y); vec3 cl=mix(vec3(.62,.55,.56),vec3(.96,.86,.70),smoothstep(.55,.66,fb(p*vec2(1.,1.7)+sun.xz*.16+t*.006))); c=mix(c,cl,k*.8); gl_FragColor=vec4(c,1.);
+void main(){ vec3 v=normalize(d); float y=max(v.y,0.); vec3 c=mix(hor,mid,smoothstep(0.,.16,y)); c=mix(c,top,smoothstep(.1,.62,y)); float s=max(dot(v,normalize(sun*vec3(.5,.5,1.15))),0.); c+=glow*(pow(s,8.)*.5+pow(s,90.)*.55+smoothstep(.9988,.9992,s)*3.);
+ vec2 p=v.xz/(v.y+.25)*1.1; float q=fb(p*vec2(1.,1.7)+t*.006),k=smoothstep(.52,.60,q)*smoothstep(.05,.2,v.y); vec3 cl=mix(mix(vec3(.62,.55,.56),mid,.55),vec3(.98,.9,.78)*(.35+.65*hor/max(hor.r,.01)),smoothstep(.55,.66,fb(p*vec2(1.,1.7)+sun.xz*.16+t*.006))); c=mix(c,cl,k*.8); gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
 }`;
 export const SUN = V(-.70, .66, -.27).normalize();
 export function sky(scene, ren) {
-  const m = new T.ShaderMaterial({ uniforms: { sun: { value: SUN }, t: { value: 0 } }, vertexShader: 'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}', fragmentShader: SKYF, side: 1, depthWrite: false, fog: false }), o = new T.Mesh(new T.SphereGeometry(50, 40, 24), m); o.frustumCulled = false; o.renderOrder = -10;
+  const m = new T.ShaderMaterial({ uniforms: { sun: { value: SUN }, t: { value: 0 }, hor: { value: new T.Color().setRGB(.79, .655, .48) }, mid: { value: new T.Color().setRGB(.45, .56, .55) }, top: { value: new T.Color().setRGB(.159, .366, .479) }, glow: { value: new T.Color().setRGB(.5, .3, .12) } }, vertexShader: 'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}', fragmentShader: SKYF, side: 1, depthWrite: false, fog: false }), o = new T.Mesh(new T.SphereGeometry(50, 40, 24), m); o.frustumCulled = false; o.renderOrder = -10;
   const P = new T.PMREMGenerator(ren), s2 = new T.Scene(), o2 = o.clone(); s2.add(o2, new T.Mesh(new T.CircleGeometry(49, 24).rotateX(-Math.PI / 2).translate(0, -4, 0), new T.MeshBasicMaterial({ color: '#8f7a55' }))); scene.environment = P.fromScene(s2, .02).texture; scene.environmentIntensity = .8; scene.add(o); return m;
 }
 // ---------- finition : halo léger, étalonnage, vignette
 export function post(ren, scene, cam, w, h) {
   const rt = new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, samples: 4 }), c = new EffectComposer(ren, rt); c.setSize(w, h); c.addPass(new RenderPass(scene, cam)); const b = new UnrealBloomPass(new T.Vector2(w / 2, h / 2), .12, .6, 1.0); c.addPass(b);
-  c.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null }, a: { value: 1 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform sampler2D tDiffuse;
-   void main(){vec3 c=texture2D(tDiffuse,u).rgb; c*=1.-.28*dot(u-.5,u-.5); vec3 h=.72+.28*(1.-exp(-(c-.72)/.28)); c=mix(c,h,step(.72,c)); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.1); c=pow(max(c,0.),vec3(1./2.2)); gl_FragColor=vec4(c,1.);}` })); return c;
+  c.addPass(c.fin = new ShaderPass({ uniforms: { tDiffuse: { value: null }, a: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform sampler2D tDiffuse;uniform float a;
+   void main(){vec2 q=u-.5;float e=dot(q,q)*a;vec3 c=texture2D(tDiffuse,u).rgb; if(e>.004){for(int i=1;i<6;i++)c+=texture2D(tDiffuse,u-q*e*float(i)*.045).rgb;c/=6.;} c*=1.-.28*dot(u-.5,u-.5); vec3 h=.72+.28*(1.-exp(-(c-.72)/.28)); c=mix(c,h,step(.72,c)); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.1); c=pow(max(c,0.),vec3(1./2.2)); gl_FragColor=vec4(c,1.);}` })); return c;
 }
 // ---------- personnage : squelette piloté par les mains et les pieds
 const HAIRC = ['#3a2c28', '#7a5238', '#c79a5c', '#b9b0a4', '#2c2424', '#9c4f34'], SKINC = ['#e6b591', '#cf9872', '#96634a', '#efc7a6', '#6e4838', '#dca382'];
