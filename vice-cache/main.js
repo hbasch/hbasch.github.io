@@ -1,11 +1,11 @@
 import * as T from 'three';
 import R from 'rapier';
-import * as A from './art.js?v=1798032110';
-import * as S from './sound.js?v=1798032110';
-import * as N from './net.js?v=1798032110';
-import { mount as mountPad } from './pad.js?v=1798032110';
-import { CO, cap, who, causes, cmdTxt } from './txt.js?v=1798032110';
-import { newGame, DEF, NAMES, YARD, ROADW, roadX, roadY, groundY, OBST, RAMPS, LEN, Q, DT, UNLOCK, GOAL, ROUNDS, ZONES, GATES, HOLES, ROT } from './sim.js?v=1798032110';
+import * as A from './art.js?v=1798032279';
+import * as S from './sound.js?v=1798032279';
+import * as N from './net.js?v=1798032279';
+import { mount as mountPad } from './pad.js?v=1798032279';
+import { CO, cap, who, causes, cmdTxt } from './txt.js?v=1798032279';
+import { newGame, DEF, NAMES, YARD, ROADW, roadX, roadY, groundY, OBST, RAMPS, LEN, Q, DT, UNLOCK, GOAL, ROUNDS, ZONES, GATES, HOLES, ROT } from './sim.js?v=1798032279';
 const TOUCH = matchMedia('(pointer:coarse)').matches, LITE = TOUCH || /Android|iPhone|iPad/.test(navigator.userAgent);
 const $ = i => document.getElementById(i), V = A.V, PI = Math.PI, clamp = T.MathUtils.clamp;
 const ren = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); document.body.prepend(ren.domElement); ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap;

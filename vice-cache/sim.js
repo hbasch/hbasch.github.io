@@ -1,6 +1,6 @@
 // Vice caché : règles et physique, sans affichage. Tourne aussi dans Node.
 // Repère : x à droite, y en haut, la route descend vers -z. s = -z = mètres parcourus.
-import { DEF, NAMES } from './defs.js?v=1798032110';
+import { DEF, NAMES } from './defs.js?v=1798032279';
 export { DEF, NAMES };
 export const DT = 1 / 60;
 const hyp = Math.hypot, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
@@ -154,7 +154,7 @@ export function newGame(R, opt = {}) {
     const was = g == G.main, l = comp().filter(c => c.some(o => g.l.includes(o))).map(c => c.filter(o => g.l.includes(o))), N = l.map(c => mkGroup(c, v[c[0].id], w, T0, R0)); g.l.forEach(o => { if (o.gone) o.g = null; });
     // la course continue sur le morceau où il reste du monde
     if (was && N.length) setMain(N.map(n => [n, aboard(n) * 4 + (n.l.includes(root) ? 3 : 0) + n.l.filter(o => o.d.wheel || o.d.roll).length]).sort((a, b) => b[1] - a[1])[0][0]);
-    N.forEach(n => { if (n == G.main) return; const k = n.l.length; n.bd.applyImpulse({ x: rr(-1, 1) * 9 * Math.sqrt(k), y: 14 * Math.sqrt(k), z: rr(-4, 8) }, true); const o = n.l.reduce((a, b) => b.d.m > a.d.m ? b : a); if (was || k > 1) ev('casse', { p: o.p, k: o.k, n: k, gens: aboard(n), piano: n.l.some(o => o.k == 'piano') }); });
+    N.forEach(n => { if (n == G.main) return; const k = n.l.length; { const m = n.bd.mass(); n.bd.applyImpulse({ x: rr(-1, 1) * 1.6 * m, y: 2.6 * m, z: rr(-.4, .8) * m }, true); } const o = n.l.reduce((a, b) => b.d.m > a.d.m ? b : a); if (was || k > 1) ev('casse', { p: o.p, k: o.k, n: k, gens: aboard(n), piano: n.l.some(o => o.k == 'piano') }); });
 
   };
   const ride = inp => {
