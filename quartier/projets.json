@@ -1,0 +1,1704 @@
+[
+ {
+  "lieu": "sabotage",
+  "annee": "",
+  "image": "/img/sabotage-rue.jpg",
+  "liens": [
+   {
+    "texte": 0,
+    "url": "/sabotage/",
+    "url_autres_langues": "/en/sabotage/"
+   },
+   {
+    "texte": 1,
+    "url": "https://hadrienbasch.com/sabotage-proto/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Sabotage",
+    "infos": "Jeu narratif · Unreal Engine 5",
+    "description": "Paris occupé, Montmartre. On incarne Suzanne, serveuse dans le café-épicerie de son oncle, qui glisse peu à peu vers la Résistance. Un jeu à la première personne où l'on déduit à qui se fier à partir de ce que l'on observe.",
+    "mention": "Lauréat de l'aide à l'écriture du FAJV (CNC)"
+   },
+   "en": {
+    "titre": "Sabotage",
+    "infos": "Narrative game · Unreal Engine 5",
+    "description": "Occupied Paris, Montmartre. You play Suzanne, a waitress in her uncle's café-grocery, who slowly drifts into the Resistance. A first-person game where you work out whom to trust from what you observe.",
+    "mention": "Writing grant laureate, FAJV (CNC)"
+   },
+   "de": {
+    "titre": "Sabotage",
+    "infos": "Erzählspiel · Unreal Engine 5",
+    "description": "Das besetzte Paris, Montmartre. Man spielt Suzanne, Kellnerin im Café-Laden ihres Onkels, die nach und nach in die Résistance gerät. Ein Spiel in der Ich-Perspektive, in dem man aus dem Beobachteten ableitet, wem man trauen kann.",
+    "mention": "Drehbuchförderung des FAJV (CNC)"
+   },
+   "tr": {
+    "titre": "Sabotage",
+    "infos": "Anlatı oyunu · Unreal Engine 5",
+    "description": "İşgal altındaki Paris, Montmartre. Amcasının kafe-bakkalında garsonluk yapan ve yavaş yavaş Direniş'e kayan Suzanne'ı oynuyorsunuz. Gözlemlediklerinizden kime güvenebileceğinizi çıkardığınız birinci şahıs bir oyun.",
+    "mention": "FAJV (CNC) senaryo yazım desteği"
+   },
+   "pl": {
+    "titre": "Sabotage",
+    "infos": "Gra narracyjna · Unreal Engine 5",
+    "description": "Okupowany Paryż, Montmartre. Grasz jako Suzanne, kelnerka w kawiarni-sklepiku wuja, która powoli wchodzi w ruch oporu. Gra z perspektywy pierwszej osoby, w której na podstawie obserwacji decydujesz, komu zaufać.",
+    "mention": "Laureat stypendium na scenariusz FAJV (CNC)"
+   },
+   "yi": {
+    "titre": "Sabotage",
+    "infos": "דערציילונג־שפּיל · Unreal Engine 5",
+    "description": "דאָס אָקופּירטע פּאַריז, מאָנמאַרטר. מע שפּילט סוזאַן, אַ קעלנערין אין איר פֿעטערס קאַפֿע־קראָם, וואָס ווערט פּאַמעלעך אַרײַנגעצויגן אין דער רעזיסטאַנס. אַ שפּיל אין ערשטן פּערזאָן, וווּ מע דערגייט פֿון דעם וואָס מע זעט, וועמען מע קען געטרויען.",
+    "mention": "לאַורעאַט פֿון דער שרײַב־שטיצע פֿון FAJV (CNC)"
+   }
+  }
+ },
+ {
+  "lieu": "rien",
+  "annee": "",
+  "image": "/riendegrave/img/rue.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/riendegrave/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Rien de grave",
+    "infos": "Récit interactif · navigateur",
+    "description": "Une rue dessinée au trait, vue en 2028 puis en 2034. Un récit interactif court, à jouer directement dans le navigateur."
+   },
+   "en": {
+    "titre": "Rien de grave (Nothing serious)",
+    "infos": "Interactive story · browser",
+    "description": "A hand-drawn street, seen in 2028 and then in 2034. A short interactive story, played directly in the browser (in French)."
+   },
+   "de": {
+    "titre": "Rien de grave (Nichts Schlimmes)",
+    "infos": "Interaktive Geschichte · Browser",
+    "description": "Eine gezeichnete Straße, 2028 und dann 2034. Eine kurze interaktive Geschichte, direkt im Browser spielbar (auf Französisch)."
+   },
+   "tr": {
+    "titre": "Rien de grave (Ciddi bir şey yok)",
+    "infos": "Etkileşimli hikâye · tarayıcı",
+    "description": "Elle çizilmiş bir sokak, önce 2028'de sonra 2034'te. Doğrudan tarayıcıda oynanan kısa bir etkileşimli hikâye (Fransızca)."
+   },
+   "pl": {
+    "titre": "Rien de grave (Nic poważnego)",
+    "infos": "Interaktywna opowieść · przeglądarka",
+    "description": "Rysowana ulica w 2028, a potem w 2034 roku. Krótka interaktywna opowieść do zagrania wprost w przeglądarce (po francusku)."
+   },
+   "yi": {
+    "titre": "Rien de grave (גאָרנישט ערנסטס)",
+    "infos": "אינטעראַקטיווע דערציילונג · בלעטערער",
+    "description": "אַ געצייכנטע גאַס, אין 2028 און דערנאָך אין 2034. אַ קורצע אינטעראַקטיווע דערציילונג, צו שפּילן גלײַך אינעם בלעטערער (אויף פֿראַנצייזיש)."
+   }
+  }
+ },
+ {
+  "lieu": "jeux",
+  "annee": "",
+  "image": "/img/strates.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/strates/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Strates",
+    "infos": "Jeu quotidien · multijoueur",
+    "description": "Cinq objets de musée sortent de terre : dire où et quand ils ont été faits."
+   },
+   "en": {
+    "titre": "Strates",
+    "infos": "Daily game · multiplayer",
+    "description": "Five museum objects come out of the ground: guess where and when they were made."
+   },
+   "de": {
+    "titre": "Strates",
+    "infos": "Tägliches Spiel · Multiplayer",
+    "description": "Fünf Museumsobjekte kommen aus der Erde: Wo und wann wurden sie hergestellt?"
+   },
+   "tr": {
+    "titre": "Strates",
+    "infos": "Günlük oyun · çok oyunculu",
+    "description": "Topraktan beş müze eseri çıkıyor: nerede ve ne zaman yapıldıklarını tahmin edin."
+   },
+   "pl": {
+    "titre": "Strates",
+    "infos": "Codzienna gra · wieloosobowa",
+    "description": "Pięć muzealnych przedmiotów wychodzi z ziemi: zgadnij, gdzie i kiedy powstały."
+   },
+   "yi": {
+    "titre": "Strates",
+    "infos": "טעגלעכע שפּיל · עטלעכע שפּילער",
+    "description": "פֿינף מוזיי־חפֿצים קומען אַרויס פֿון דער ערד: טרעפֿט וווּ און ווען מע האָט זיי געמאַכט."
+   }
+  }
+ },
+ {
+  "lieu": "jeux",
+  "annee": "",
+  "image": "/img/pendant-ce-temps.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/la_juste_part/pendant-ce-temps/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Pendant ce temps",
+    "infos": "Jeu engagé · La Juste Part",
+    "description": "24 heures en 40 secondes : la 1re fortune de France s'enrichit en dormant, toi tu es payé au SMIC."
+   },
+   "en": {
+    "titre": "Pendant ce temps (Meanwhile)",
+    "infos": "Activist game · La Juste Part",
+    "description": "24 hours in 40 seconds: France's richest person gets richer while asleep, and you are paid minimum wage."
+   },
+   "de": {
+    "titre": "Pendant ce temps (Währenddessen)",
+    "infos": "Engagiertes Spiel · La Juste Part",
+    "description": "24 Stunden in 40 Sekunden: Der reichste Mensch Frankreichs wird im Schlaf reicher, du bekommst Mindestlohn."
+   },
+   "tr": {
+    "titre": "Pendant ce temps (Bu arada)",
+    "infos": "Aktivist oyun · La Juste Part",
+    "description": "40 saniyede 24 saat: Fransa'nın en zengini uyurken zenginleşiyor, sen asgari ücret alıyorsun."
+   },
+   "pl": {
+    "titre": "Pendant ce temps (W tym czasie)",
+    "infos": "Gra zaangażowana · La Juste Part",
+    "description": "24 godziny w 40 sekund: najbogatsza osoba we Francji bogaci się we śnie, a ty zarabiasz płacę minimalną."
+   },
+   "yi": {
+    "titre": "Pendant ce temps (דערווײַל)",
+    "infos": "אַקטיוויסטישע שפּיל · La Juste Part",
+    "description": "24 שעה אין 40 סעקונדעס: דער רײַכסטער מענטש אין פֿראַנקרײַך ווערט רײַכער בעת ער שלאָפֿט, און דו באַקומסט מינימום־שׂכירות."
+   }
+  }
+ },
+ {
+  "lieu": "jeux",
+  "annee": "",
+  "image": "/img/qui-arrivera-a-depenser.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/la_juste_part/depenser/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Qui arrivera à dépenser ?",
+    "infos": "Défi · three.js · La Juste Part",
+    "description": "Tu joues une grande fortune et tu essaies de finir l'année moins riche qu'au départ."
+   },
+   "en": {
+    "titre": "Qui arrivera à dépenser ? (Who can spend it?)",
+    "infos": "Challenge · three.js · La Juste Part",
+    "description": "You play a billionaire and try to end the year poorer than you started."
+   },
+   "de": {
+    "titre": "Qui arrivera à dépenser ? (Wer schafft es, das auszugeben?)",
+    "infos": "Challenge · three.js · La Juste Part",
+    "description": "Du spielst einen Milliardär und versuchst, das Jahr ärmer zu beenden, als du es begonnen hast."
+   },
+   "tr": {
+    "titre": "Qui arrivera à dépenser ? (Kim harcayabilecek?)",
+    "infos": "Meydan okuma · three.js · La Juste Part",
+    "description": "Bir milyarderi oynuyor ve yılı başladığından daha fakir bitirmeye çalışıyorsun."
+   },
+   "pl": {
+    "titre": "Qui arrivera à dépenser ? (Kto zdoła to wydać?)",
+    "infos": "Wyzwanie · three.js · La Juste Part",
+    "description": "Grasz miliarderem i próbujesz skończyć rok biedniejszy, niż go zacząłeś."
+   },
+   "yi": {
+    "titre": "Qui arrivera à dépenser ? (ווער וועט עס קענען אויסגעבן?)",
+    "infos": "אַרויסרוף · three.js · La Juste Part",
+    "description": "דו שפּילסט אַ ביליאָנער און פּרוּווסט פֿאַרענדיקן דאָס יאָר אָרעמער ווי דו האָסט אָנגעהויבן."
+   }
+  }
+ },
+ {
+  "lieu": "sabotage",
+  "annee": "",
+  "image": "/img/sabotage-proto.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/sabotage-proto/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Sabotage, prototype jouable",
+    "infos": "Prototype · three.js",
+    "description": "La vertical slice (1939, 1941, 1942) testée dans le navigateur pour régler mécaniques et rythme avant Unreal."
+   },
+   "en": {
+    "titre": "Sabotage, playable prototype",
+    "infos": "Prototype · three.js",
+    "description": "The vertical slice (1939, 1941, 1942), tested in the browser to tune mechanics and pacing before Unreal."
+   },
+   "de": {
+    "titre": "Sabotage, spielbarer Prototyp",
+    "infos": "Prototyp · three.js",
+    "description": "Die Vertical Slice (1939, 1941, 1942), im Browser getestet, um Mechaniken und Rhythmus vor Unreal abzustimmen."
+   },
+   "tr": {
+    "titre": "Sabotage, oynanabilir prototip",
+    "infos": "Prototip · three.js",
+    "description": "Vertical slice (1939, 1941, 1942), Unreal öncesinde mekanikleri ve ritmi ayarlamak için tarayıcıda test edildi."
+   },
+   "pl": {
+    "titre": "Sabotage, grywalny prototyp",
+    "infos": "Prototyp · three.js",
+    "description": "Vertical slice (1939, 1941, 1942) testowany w przeglądarce, by dopracować mechaniki i rytm przed Unreal."
+   },
+   "yi": {
+    "titre": "Sabotage, אַ פּראָטאָטיפּ צו שפּילן",
+    "infos": "פּראָטאָטיפּ · three.js",
+    "description": "די vertical slice (1939, 1941, 1942), אויסגעפּרוּווט אינעם בלעטערער כּדי צו שטימען די מעכאַניק און דעם ריטעם פֿאַר Unreal."
+   }
+  }
+ },
+ {
+  "lieu": "jeux",
+  "annee": "",
+  "image": "/img/chatterville-nuit.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/petite-ville/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Chatterville",
+    "infos": "Jeu · three.js, Supabase",
+    "description": "Apprendre l'anglais en parlant aux habitants d'une petite ville en 3D."
+   },
+   "en": {
+    "titre": "Chatterville",
+    "infos": "Game · three.js, Supabase",
+    "description": "Learn English by talking to the residents of a small 3D town."
+   },
+   "de": {
+    "titre": "Chatterville",
+    "infos": "Spiel · three.js, Supabase",
+    "description": "Englisch lernen, indem man mit den Bewohnern einer kleinen 3D-Stadt spricht."
+   },
+   "tr": {
+    "titre": "Chatterville",
+    "infos": "Oyun · three.js, Supabase",
+    "description": "Küçük bir 3D kasabanın sakinleriyle konuşarak İngilizce öğrenmek."
+   },
+   "pl": {
+    "titre": "Chatterville",
+    "infos": "Gra · three.js, Supabase",
+    "description": "Nauka angielskiego przez rozmowy z mieszkańcami małego miasteczka 3D."
+   },
+   "yi": {
+    "titre": "Chatterville",
+    "infos": "שפּיל · three.js, Supabase",
+    "description": "לערנען ענגליש דורך רעדן מיט די תּושבֿים פֿון אַ קליין 3D־שטעטל."
+   }
+  }
+ },
+ {
+  "lieu": "jeux",
+  "annee": "",
+  "image": "/img/maquis.jpg?v=2",
+  "liens": [],
+  "textes": {
+   "fr": {
+    "titre": "Maquis",
+    "infos": "Jeu · three.js, Blender, LiDAR IGN",
+    "description": "Vercors, novembre 1943, sous la neige. Seul ou jusqu'à huit, on balise le pré la nuit, on rentre à plusieurs les conteneurs que les avions larguent (grumes à deux, colis de main en main, une seule lampe, un seul qui écoute les moteurs), puis on abat, on bâtit et on piège la route. Sur le vrai relief de Darbounouse, avec les vrais messages de la BBC."
+   },
+   "en": {
+    "titre": "Maquis",
+    "infos": "Game · three.js, Blender, IGN LiDAR",
+    "description": "Vercors, November 1943, in the snow. Alone or up to eight players, you mark out the meadow at night and bring in the containers dropped by planes together (logs carried in pairs, parcels passed hand to hand, a single lamp, one person listening for engines), then fell trees, build and booby-trap the road. On the real terrain of Darbounouse, with the real BBC messages."
+   },
+   "de": {
+    "titre": "Maquis",
+    "infos": "Spiel · three.js, Blender, IGN-LiDAR",
+    "description": "Vercors, November 1943, im Schnee. Allein oder mit bis zu acht Spielern markiert man nachts die Wiese und birgt gemeinsam die abgeworfenen Container (Stämme zu zweit, Pakete von Hand zu Hand, eine einzige Lampe, einer lauscht auf die Motoren), dann wird gefällt, gebaut und die Straße vermint. Im echten Gelände von Darbounouse, mit den echten BBC-Botschaften."
+   },
+   "tr": {
+    "titre": "Maquis",
+    "infos": "Oyun · three.js, Blender, IGN LiDAR",
+    "description": "Vercors, Kasım 1943, kar altında. Tek başına ya da sekiz oyuncuya kadar, gece çayırı işaretler, uçakların bıraktığı konteynerleri birlikte toplarsınız (kütükler iki kişiyle, paketler elden ele, tek bir lamba, motorları dinleyen tek bir kişi), sonra ağaç keser, inşa eder ve yola tuzak kurarsınız. Darbounouse'un gerçek arazisinde, BBC'nin gerçek mesajlarıyla."
+   },
+   "pl": {
+    "titre": "Maquis",
+    "infos": "Gra · three.js, Blender, LiDAR IGN",
+    "description": "Vercors, listopad 1943, w śniegu. W pojedynkę lub w maksymalnie ośmiu graczy oznaczacie nocą łąkę i razem zbieracie kontenery zrzucone z samolotów (pnie we dwóch, paczki z rąk do rąk, jedna lampa, jedna osoba nasłuchuje silników), potem ścinacie drzewa, budujecie i minujecie drogę. Na prawdziwym terenie Darbounouse, z prawdziwymi komunikatami BBC."
+   },
+   "yi": {
+    "titre": "Maquis",
+    "infos": "שפּיל · three.js, Blender, IGN LiDAR",
+    "description": "ווערקאָר, נאָוועמבער 1943, אין שניי. אַליין אָדער ביז אַכט שפּילער, צייכנט מען בײַ נאַכט אָפּ די לאָנקע און ברענגט צוזאַמען אַרײַן די קאָנטיינערס וואָס די עראָפּלאַנען וואַרפֿן אַראָפּ (קלעצער צו צווייען, פּעקלעך פֿון האַנט צו האַנט, איין איינציקע לאָמפּ, איינער וואָס הערט זיך צו צו די מאָטאָרן), דערנאָך האַקט מען ביימער, בויט און לייגט פּאַסטקעס אויפֿן וועג. אויפֿן אמתן טערען פֿון Darbounouse, מיט די אמתע מעלדונגען פֿון BBC."
+   }
+  }
+ },
+ {
+  "lieu": "jeux",
+  "annee": "",
+  "image": "/img/crue.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/crue/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Crue",
+    "infos": "Jeu · three.js, Rapier, Blender",
+    "description": "Après la crue, construire un radeau avec ce que l'eau a emporté, puis descendre la rivière et recueillir ceux qui attendent sur les berges. Inspiré de Baptiste Morizot."
+   },
+   "en": {
+    "titre": "Crue (Flood)",
+    "infos": "Game · three.js, Rapier, Blender",
+    "description": "After the flood, build a raft from what the water carried away, then go down the river and pick up the people waiting on the banks. Inspired by Baptiste Morizot."
+   },
+   "de": {
+    "titre": "Crue (Hochwasser)",
+    "infos": "Spiel · three.js, Rapier, Blender",
+    "description": "Nach dem Hochwasser ein Floß aus dem bauen, was das Wasser mitgerissen hat, dann den Fluss hinunterfahren und die Menschen am Ufer aufnehmen. Inspiriert von Baptiste Morizot."
+   },
+   "tr": {
+    "titre": "Crue (Sel)",
+    "infos": "Oyun · three.js, Rapier, Blender",
+    "description": "Selden sonra suyun sürüklediklerinden bir sal yapın, sonra nehirden aşağı inip kıyılarda bekleyenleri alın. Baptiste Morizot'dan esinlenildi."
+   },
+   "pl": {
+    "titre": "Crue (Powódź)",
+    "infos": "Gra · three.js, Rapier, Blender",
+    "description": "Po powodzi zbuduj tratwę z tego, co porwała woda, a potem spłyń rzeką i zabierz ludzi czekających na brzegach. Inspirowane myślą Baptiste'a Morizota."
+   },
+   "yi": {
+    "titre": "Crue (מבול)",
+    "infos": "שפּיל · three.js, Rapier, Blender",
+    "description": "נאָכן מבול בויט מען אַ פּליט פֿון דעם וואָס דאָס וואַסער האָט אַוועקגעטראָגן, און מע פֿאָרט אַראָפּ דעם טײַך און נעמט אַרויף די מענטשן וואָס וואַרטן אויפֿן ברעג. אינספּירירט פֿון Baptiste Morizot."
+   }
+  }
+ },
+ {
+  "lieu": "jeux",
+  "annee": "",
+  "image": "/img/tes-ou.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/tes-ou/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "T'es où ?",
+    "infos": "Jeu multijoueur · three.js, Blender",
+    "description": "Perdus dans le brouillard, des amis se retrouvent à l'oreille et réparent une machine sans se faire entendre du Contrôleur. De 1 à 6 joueurs, avec un casque."
+   },
+   "en": {
+    "titre": "T'es où ? (Where are you?)",
+    "infos": "Multiplayer game · three.js, Blender",
+    "description": "Lost in the fog, friends find each other by ear and repair a machine without the Inspector hearing them. 1 to 6 players, with headphones."
+   },
+   "de": {
+    "titre": "T'es où ? (Wo bist du?)",
+    "infos": "Multiplayer-Spiel · three.js, Blender",
+    "description": "Im Nebel verloren, finden sich Freunde nach Gehör und reparieren eine Maschine, ohne dass der Kontrolleur sie hört. 1 bis 6 Spieler, mit Kopfhörern."
+   },
+   "tr": {
+    "titre": "T'es où ? (Neredesin?)",
+    "infos": "Çok oyunculu oyun · three.js, Blender",
+    "description": "Siste kaybolan arkadaşlar birbirlerini sesle bulur ve Kontrolör'e duyurmadan bir makineyi tamir eder. 1-6 oyuncu, kulaklıkla."
+   },
+   "pl": {
+    "titre": "T'es où ? (Gdzie jesteś?)",
+    "infos": "Gra wieloosobowa · three.js, Blender",
+    "description": "Zagubieni we mgle przyjaciele odnajdują się na słuch i naprawiają maszynę tak, by Kontroler ich nie usłyszał. Od 1 do 6 graczy, ze słuchawkami."
+   },
+   "yi": {
+    "titre": "T'es où ? (וווּ ביסטו?)",
+    "infos": "שפּיל פֿאַר עטלעכע שפּילער · three.js, Blender",
+    "description": "פֿאַרבלאָנדזשעט אין נעפּל, געפֿינען זיך פֿרײַנד לויטן געהער און פֿאַרריכטן אַ מאַשין, אָן דעם וואָס דער קאָנטראָלער זאָל זיי הערן. 1 ביז 6 שפּילער, מיט אויערהערער."
+   }
+  }
+ },
+ {
+  "lieu": "jeux",
+  "annee": "",
+  "image": "/img/rangement-express.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/rangement-express/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Rangement Express",
+    "infos": "Simulateur · three.js",
+    "description": "Simulateur de rangement d'engins de secours, pour apprendre où se trouve chaque matériel."
+   },
+   "en": {
+    "titre": "Rangement Express",
+    "infos": "Simulator · three.js",
+    "description": "A loading simulator for emergency vehicles, to learn where every piece of equipment is stored."
+   },
+   "de": {
+    "titre": "Rangement Express",
+    "infos": "Simulator · three.js",
+    "description": "Ein Beladesimulator für Rettungsfahrzeuge, um zu lernen, wo jedes Gerät verstaut ist."
+   },
+   "tr": {
+    "titre": "Rangement Express",
+    "infos": "Simülatör · three.js",
+    "description": "Acil durum araçları için bir yükleme simülatörü; her ekipmanın nerede durduğunu öğrenmek için."
+   },
+   "pl": {
+    "titre": "Rangement Express",
+    "infos": "Symulator · three.js",
+    "description": "Symulator załadunku pojazdów ratowniczych, by nauczyć się, gdzie leży każdy sprzęt."
+   },
+   "yi": {
+    "titre": "Rangement Express",
+    "infos": "סימולאַטאָר · three.js",
+    "description": "אַ לאָדונג־סימולאַטאָר פֿאַר רעטונג־אויטאָס, כּדי צו לערנען וווּ יעדער געצײַג ליגט."
+   }
+  }
+ },
+ {
+  "lieu": "outils",
+  "annee": "",
+  "image": "/img/coup-de-pouce.jpg",
+  "liens": [
+   {
+    "texte": 7,
+    "url": "https://hadrienbasch.com/coupdepouce/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Coup de pouce",
+    "infos": "Outil gratuit · design et code",
+    "description": "Comprendre un courrier administratif, repérer une arnaque, écrire une lettre. Tout reste sur le téléphone."
+   },
+   "en": {
+    "titre": "Coup de pouce (A helping hand)",
+    "infos": "Free tool · design and code",
+    "description": "Understand an official letter, spot a scam, write a letter. Everything stays on the phone."
+   },
+   "de": {
+    "titre": "Coup de pouce (Eine helfende Hand)",
+    "infos": "Kostenloses Tool · Design und Code",
+    "description": "Einen Behördenbrief verstehen, Betrug erkennen, einen Brief schreiben. Alles bleibt auf dem Telefon."
+   },
+   "tr": {
+    "titre": "Coup de pouce (Bir yardım eli)",
+    "infos": "Ücretsiz araç · tasarım ve kod",
+    "description": "Resmî bir yazıyı anlamak, dolandırıcılığı fark etmek, mektup yazmak. Her şey telefonda kalır."
+   },
+   "pl": {
+    "titre": "Coup de pouce (Pomocna dłoń)",
+    "infos": "Darmowe narzędzie · design i kod",
+    "description": "Zrozumieć urzędowe pismo, rozpoznać oszustwo, napisać list. Wszystko zostaje na telefonie."
+   },
+   "yi": {
+    "titre": "Coup de pouce (אַ העלפֿנדיקע האַנט)",
+    "infos": "אומזיסט געצײַג · דיזײַן און קאָד",
+    "description": "פֿאַרשטיין אַן אַמטלעכן בריוו, דערקענען אַ שווינדל, שרײַבן אַ בריוו. אַלץ בלײַבט אויפֿן טעלעפֿאָן."
+   }
+  }
+ },
+ {
+  "lieu": "outils",
+  "annee": "",
+  "image": "/img/ma-commune.jpg",
+  "liens": [
+   {
+    "texte": 7,
+    "url": "https://hadrienbasch.com/ma-commune/saint-laurent-en-royans/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Ma commune en clair",
+    "infos": "Outil civique · design et code",
+    "description": "Les procès-verbaux du conseil municipal réécrits en langage simple, chaque décision reliée à sa source."
+   },
+   "en": {
+    "titre": "Ma commune en clair (My town, plainly)",
+    "infos": "Civic tool · design and code",
+    "description": "Town council minutes rewritten in plain language, each decision linked to its source."
+   },
+   "de": {
+    "titre": "Ma commune en clair (Meine Gemeinde, verständlich)",
+    "infos": "Bürger-Tool · Design und Code",
+    "description": "Gemeinderatsprotokolle in einfacher Sprache, jeder Beschluss mit seiner Quelle verknüpft."
+   },
+   "tr": {
+    "titre": "Ma commune en clair (Belediyem, sade dille)",
+    "infos": "Yurttaşlık aracı · tasarım ve kod",
+    "description": "Belediye meclisi tutanakları sade bir dille yeniden yazıldı, her karar kaynağına bağlı."
+   },
+   "pl": {
+    "titre": "Ma commune en clair (Moja gmina po ludzku)",
+    "infos": "Narzędzie obywatelskie · design i kod",
+    "description": "Protokoły rady gminy przepisane prostym językiem, każda decyzja z odnośnikiem do źródła."
+   },
+   "yi": {
+    "titre": "Ma commune en clair (מײַן שטאָט, קלאָר און פּשוט)",
+    "infos": "בירגערלעך געצײַג · דיזײַן און קאָד",
+    "description": "די פּראָטאָקאָלן פֿון שטאָטראַט איבערגעשריבן אין פּשוטער שפּראַך, יעדער באַשלוס פֿאַרבונדן מיט זײַן מקור."
+   }
+  }
+ },
+ {
+  "lieu": "films",
+  "annee": "",
+  "image": "https://i.ytimg.com/vi/dxxrtKJYgIA/maxresdefault.jpg",
+  "youtube": "dxxrtKJYgIA",
+  "liens": [
+   {
+    "texte": 4,
+    "url": "https://www.youtube.com/watch?v=dxxrtKJYgIA"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Tout reste à construire",
+    "infos": "Documentaire · 45 min · Les Films du Bilboquet",
+    "description": "Je m'installe à la Belle de Mai, à Marseille, et je filme jour après jour le Collectif Etc, dix jeunes architectes qui réinventent l'urbanisme avec les habitants, et les limites de cette pratique."
+   },
+   "en": {
+    "titre": "Tout reste à construire (Everything is still to be built)",
+    "infos": "Documentary · 45 min · Les Films du Bilboquet",
+    "description": "I moved to the Belle de Mai district in Marseille and filmed Collectif Etc day after day: ten young architects reinventing urban planning with residents, and the limits of that practice."
+   },
+   "de": {
+    "titre": "Tout reste à construire (Alles ist noch zu bauen)",
+    "infos": "Dokumentarfilm · 45 Min. · Les Films du Bilboquet",
+    "description": "Ich ziehe ins Viertel Belle de Mai in Marseille und filme Tag für Tag das Collectif Etc: zehn junge Architekten, die mit den Anwohnern die Stadtplanung neu erfinden, und die Grenzen dieser Praxis."
+   },
+   "tr": {
+    "titre": "Tout reste à construire (Her şey hâlâ inşa edilecek)",
+    "infos": "Belgesel · 45 dk · Les Films du Bilboquet",
+    "description": "Marsilya'nın Belle de Mai mahallesine yerleşip Collectif Etc'yi gün gün çektim: kentsel planlamayı mahalle sakinleriyle yeniden icat eden on genç mimar ve bu pratiğin sınırları."
+   },
+   "pl": {
+    "titre": "Tout reste à construire (Wszystko jest jeszcze do zbudowania)",
+    "infos": "Dokument · 45 min · Les Films du Bilboquet",
+    "description": "Zamieszkałem w dzielnicy Belle de Mai w Marsylii i dzień po dniu filmowałem Collectif Etc: dziesięcioro młodych architektów, którzy razem z mieszkańcami wymyślają urbanistykę na nowo, oraz granice tej praktyki."
+   },
+   "yi": {
+    "titre": "Tout reste à construire (אַלץ איז נאָך צו בויען)",
+    "infos": "דאָקומענטאַר · 45 מינוט · Les Films du Bilboquet",
+    "description": "איך האָב זיך באַזעצט אין קוואַרטאַל Belle de Mai אין מאַרסעל און טאָג נאָך טאָג געפֿילמט דעם Collectif Etc: צען יונגע אַרכיטעקטן וואָס דערפֿינען ווידער שטאָט־פּלאַנירונג צוזאַמען מיט די תּושבֿים, און די גרענעצן פֿון אַזאַ פּראַקטיק."
+   }
+  }
+ },
+ {
+  "lieu": "films",
+  "annee": "2018",
+  "image": "https://i.ytimg.com/vi/eS3UXfWV_v8/maxresdefault.jpg",
+  "youtube": "eS3UXfWV_v8",
+  "liens": [
+   {
+    "texte": 4,
+    "url": "https://www.youtube.com/watch?v=eS3UXfWV_v8"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Lieux infinis, une aventure vénitienne",
+    "infos": "Biennale d'architecture de Venise",
+    "description": "Le Pavillon français de la Biennale, avec Encore Heureux. Coréalisation avec Ronan Letourneur, Karolina Blaszyk et Nicola Delon."
+   },
+   "en": {
+    "titre": "Lieux infinis, a Venetian adventure",
+    "infos": "Venice Architecture Biennale",
+    "description": "The French Pavilion at the Biennale, with Encore Heureux. Co-directed with Ronan Letourneur, Karolina Blaszyk and Nicola Delon."
+   },
+   "de": {
+    "titre": "Lieux infinis, ein venezianisches Abenteuer",
+    "infos": "Architekturbiennale Venedig",
+    "description": "Der Französische Pavillon der Biennale, mit Encore Heureux. Gemeinsame Regie mit Ronan Letourneur, Karolina Blaszyk und Nicola Delon."
+   },
+   "tr": {
+    "titre": "Lieux infinis, bir Venedik macerası",
+    "infos": "Venedik Mimarlık Bienali",
+    "description": "Bienal'deki Fransa Pavyonu, Encore Heureux ile. Ronan Letourneur, Karolina Blaszyk ve Nicola Delon ile ortak yönetmenlik."
+   },
+   "pl": {
+    "titre": "Lieux infinis, wenecka przygoda",
+    "infos": "Biennale Architektury w Wenecji",
+    "description": "Pawilon Francuski na Biennale, z Encore Heureux. Współreżyseria z Ronanem Letourneurem, Karoliną Błaszyk i Nicolą Delonem."
+   },
+   "yi": {
+    "titre": "Lieux infinis, אַ ווענעציאַנער אַוואַנטורע",
+    "infos": "ווענעציאַנער אַרכיטעקטור־ביענאַלע",
+    "description": "דער פֿראַנצייזישער פּאַוויליאָן אויף דער ביענאַלע, מיט Encore Heureux. רעזשיסירט צוזאַמען מיט Ronan Letourneur, Karolina Blaszyk און Nicola Delon."
+   }
+  }
+ },
+ {
+  "lieu": "films",
+  "annee": "2018",
+  "image": "/img/de-grands-travaux.jpg?v=2",
+  "youtube": "-8AHN21kjsg",
+  "liens": [
+   {
+    "texte": 4,
+    "url": "https://www.youtube.com/watch?v=-8AHN21kjsg"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "De grands travaux nous attendent",
+    "infos": "Lanas, Ardèche · 35 min",
+    "description": "Pendant le chantier participatif d'une place publique, les habitants écrivent et tournent avec nous une fiction où les enfants transforment leur village. Coréalisé avec Karolina Blaszyk et Jean Boiron Lajous, avec l'atelier Bivouac."
+   },
+   "en": {
+    "titre": "De grands travaux nous attendent (Great works await us)",
+    "infos": "Lanas, Ardèche · 35 min",
+    "description": "While building a public square together, residents wrote and shot a fiction with us in which the children transform their village. Co-directed with Karolina Blaszyk and Jean Boiron Lajous, with atelier Bivouac."
+   },
+   "de": {
+    "titre": "De grands travaux nous attendent (Große Arbeiten warten auf uns)",
+    "infos": "Lanas, Ardèche · 35 min",
+    "description": "Während der gemeinsamen Gestaltung eines Platzes schreiben und drehen die Bewohner mit uns eine Fiktion, in der die Kinder ihr Dorf verwandeln. Gemeinsame Regie mit Karolina Blaszyk und Jean Boiron Lajous, mit dem Atelier Bivouac."
+   },
+   "tr": {
+    "titre": "De grands travaux nous attendent (Bizi büyük işler bekliyor)",
+    "infos": "Lanas, Ardèche · 35 min",
+    "description": "Bir meydanı birlikte inşa ederken köy sakinleri bizimle, çocukların köylerini dönüştürdüğü bir kurgu yazıp çekti. Karolina Blaszyk ve Jean Boiron Lajous ile ortak yönetmenlik, atelier Bivouac ile."
+   },
+   "pl": {
+    "titre": "De grands travaux nous attendent (Czekają nas wielkie prace)",
+    "infos": "Lanas, Ardèche · 35 min",
+    "description": "Podczas wspólnej budowy placu mieszkańcy napisali i nakręcili z nami fabułę, w której dzieci przemieniają swoją wieś. Współreżyseria z Karoliną Błaszyk i Jeanem Boiron Lajous, z pracownią Bivouac."
+   },
+   "yi": {
+    "titre": "De grands travaux nous attendent (גרויסע אַרבעטן וואַרטן אויף אונדז)",
+    "infos": "Lanas, Ardèche · 35 min",
+    "description": "בעת זיי האָבן צוזאַמען געבויט אַ מאַרק־פּלאַץ, האָבן די תּושבֿים מיט אונדז אָנגעשריבן און געפֿילמט אַ דערדיכטונג, וווּ די קינדער פֿאַרוואַנדלען זייער דאָרף. רעזשיסירט צוזאַמען מיט Karolina Blaszyk און Jean Boiron Lajous, מיט אַטעליע Bivouac."
+   }
+  }
+ },
+ {
+  "lieu": "films",
+  "annee": "2016",
+  "image": "https://i.ytimg.com/vi/4JqGpn01SxY/hqdefault.jpg",
+  "zoom": 1.36,
+  "liens": [
+   {
+    "texte": 3,
+    "url": "https://www.youtube.com/watch_videos?video_ids=4JqGpn01SxY,mMoQaRTAJPc,x86cd2QsdPc,RZTwE3ockc0,N1OLeoQU9b8,og3hKg-LTtM"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Place au chantier",
+    "infos": "Montréal · 6 épisodes · 10 min",
+    "description": "Résidence du Collectif Etc à Griffintown, en juillet 2016 : un chantier de design urbain ouvert au public sur la promenade Smith, filmé jour après jour. Cliquer lance la série en playlist."
+   },
+   "en": {
+    "titre": "Place au chantier (Make way for the building site)",
+    "infos": "Montreal · 6 episodes · 10 min",
+    "description": "Collectif Etc's residency in Griffintown, July 2016: an urban design building site open to the public on the Smith promenade, filmed day by day. Click to play the series as a playlist."
+   },
+   "de": {
+    "titre": "Place au chantier (Platz für die Baustelle)",
+    "infos": "Montreal · 6 Folgen · 10 Min.",
+    "description": "Residenz des Collectif Etc in Griffintown, Juli 2016: eine öffentlich zugängliche Stadtgestaltungs-Baustelle auf der Promenade Smith, Tag für Tag gefilmt. Ein Klick spielt die Serie als Playlist ab."
+   },
+   "tr": {
+    "titre": "Place au chantier (Şantiyeye yer açın)",
+    "infos": "Montreal · 6 bölüm · 10 dk",
+    "description": "Collectif Etc'nin Griffintown'daki rezidansı, Temmuz 2016: Smith promenadında halka açık bir kentsel tasarım şantiyesi, gün gün filme alındı. Tıklayınca dizi oynatma listesi olarak başlar."
+   },
+   "pl": {
+    "titre": "Place au chantier (Miejsce dla budowy)",
+    "infos": "Montreal · 6 odcinków · 10 min",
+    "description": "Rezydencja Collectif Etc w Griffintown, lipiec 2016: otwarta dla publiczności budowa projektu urbanistycznego na promenadzie Smith, filmowana dzień po dniu. Kliknięcie odtwarza serię jako playlistę."
+   },
+   "yi": {
+    "titre": "Place au chantier (פּלאַץ פֿאַר דער בוי־אַרבעט)",
+    "infos": "מאָנטרעאַל · 6 עפּיזאָדן · 10 מינוט",
+    "description": "די רעזידענץ פֿון Collectif Etc אין Griffintown, יולי 2016: אַן עפֿנטלעכע שטאָט־פּלאַנירונג בוי־אַרבעט אויף דער Smith־פּראָמענאַדע, געפֿילמט טאָג נאָך טאָג. אַ קליק שפּילט די סעריע ווי אַ פּלייליסט."
+   }
+  }
+ },
+ {
+  "lieu": "films",
+  "annee": "2018",
+  "image": "https://i.vimeocdn.com/video/762902478-7b34a5e69494aea12529b0fea443447aa5caa463e942328cddeef2183bf173c1-d_1280?region=us",
+  "liens": [
+   {
+    "texte": 5,
+    "url": "https://vimeo.com/320465235"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Lekeplass",
+    "infos": "Tromsø, Norvège · 11 min",
+    "description": "Une jeune habitante trouve un baladeur cassettes dans la forêt au-dessus de la ville. Réalisé avec Karolina Blaszyk, pour le projet « Un atoll au Nord »."
+   },
+   "en": {
+    "titre": "Lekeplass",
+    "infos": "Tromsø, Norway · 11 min",
+    "description": "A young resident finds a cassette Walkman in the forest above the town. Made with Karolina Blaszyk for the project “Un atoll au Nord”."
+   },
+   "de": {
+    "titre": "Lekeplass",
+    "infos": "Tromsø, Norwegen · 11 Min.",
+    "description": "Eine junge Bewohnerin findet im Wald über der Stadt einen Walkman. Mit Karolina Blaszyk für das Projekt „Un atoll au Nord“."
+   },
+   "tr": {
+    "titre": "Lekeplass",
+    "infos": "Tromsø, Norveç · 11 dk",
+    "description": "Genç bir kasaba sakini, kasabanın üstündeki ormanda bir walkman bulur. Karolina Blaszyk ile “Un atoll au Nord” projesi için."
+   },
+   "pl": {
+    "titre": "Lekeplass",
+    "infos": "Tromsø, Norwegia · 11 min",
+    "description": "Młoda mieszkanka znajduje walkmana w lesie nad miastem. Zrealizowany z Karoliną Błaszyk w ramach projektu „Un atoll au Nord”."
+   },
+   "yi": {
+    "titre": "Lekeplass",
+    "infos": "טראָמסע, נאָרוועגיע · 11 מינוט",
+    "description": "אַ יונגע תּושבֿטע געפֿינט אַ קאַסעטן־וואָקמאַן אינעם וואַלד איבער דער שטאָט. געמאַכט מיט Karolina Blaszyk פֿאַרן פּראָיעקט „Un atoll au Nord“."
+   }
+  }
+ },
+ {
+  "lieu": "films",
+  "annee": "2019",
+  "image": "https://i.ytimg.com/vi/R3zpHF0QqX0/maxresdefault.jpg",
+  "youtube": "R3zpHF0QqX0",
+  "liens": [
+   {
+    "texte": 4,
+    "url": "https://www.youtube.com/watch?v=R3zpHF0QqX0"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Le Rocher",
+    "infos": "Plateau de l'Arbois, GR2013",
+    "description": "Un observatoire du paysage en bois brûlé, halte sur le sentier GR2013 au-dessus de l'étang de Berre."
+   },
+   "en": {
+    "titre": "Le Rocher (The Rock)",
+    "infos": "Arbois plateau, GR2013 trail",
+    "description": "A charred-wood landscape observatory, a stop on the GR2013 trail above the Étang de Berre."
+   },
+   "de": {
+    "titre": "Le Rocher (Der Fels)",
+    "infos": "Plateau de l'Arbois, Wanderweg GR2013",
+    "description": "Ein Landschaftsobservatorium aus verkohltem Holz, Rastpunkt am Wanderweg GR2013 über dem Étang de Berre."
+   },
+   "tr": {
+    "titre": "Le Rocher (Kaya)",
+    "infos": "Arbois platosu, GR2013 patikası",
+    "description": "Yanık ahşaptan bir manzara gözlemevi, Étang de Berre'nin üstündeki GR2013 patikasında bir mola noktası."
+   },
+   "pl": {
+    "titre": "Le Rocher (Skała)",
+    "infos": "Płaskowyż Arbois, szlak GR2013",
+    "description": "Obserwatorium krajobrazu z opalanego drewna, przystanek na szlaku GR2013 nad Étang de Berre."
+   },
+   "yi": {
+    "titre": "Le Rocher (דער פֿעלדז)",
+    "infos": "פּלאַטאָ פֿון אַרבואַ, שטעג GR2013",
+    "description": "אַן אָבסערוואַטאָריע פֿון פֿאַרברענטן האָלץ, אַ אָפּשטעל אויפֿן שטעג GR2013 איבער דעם Étang de Berre."
+   }
+  }
+ },
+ {
+  "lieu": "films",
+  "annee": "2019",
+  "image": "https://i.ytimg.com/vi/mFfCWZglpro/maxresdefault.jpg",
+  "youtube": "mFfCWZglpro",
+  "liens": [
+   {
+    "texte": 4,
+    "url": "https://www.youtube.com/watch?v=mFfCWZglpro"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Plus rien à lire",
+    "infos": "Marseille, école Révolution",
+    "description": "Un monde où les livres sont interdits du jour au lendemain : adaptation libre de Fahrenheit 451, écrite, tournée, montée et mise en musique avec 25 élèves de Saint-Mauront, 3D comprise. Réalisé avec Karolina Blaszyk."
+   },
+   "en": {
+    "titre": "Plus rien à lire (Nothing left to read)",
+    "infos": "Marseille, Révolution primary school",
+    "description": "A world where books are banned overnight: a free adaptation of Fahrenheit 451, written, shot, edited and scored with 25 schoolchildren from Saint-Mauront, 3D included. Made with Karolina Blaszyk."
+   },
+   "de": {
+    "titre": "Plus rien à lire (Nichts mehr zu lesen)",
+    "infos": "Marseille, Grundschule Révolution",
+    "description": "Eine Welt, in der Bücher über Nacht verboten werden: eine freie Adaption von Fahrenheit 451, geschrieben, gedreht, geschnitten und vertont mit 25 Schulkindern aus Saint-Mauront, 3D inklusive. Mit Karolina Blaszyk."
+   },
+   "tr": {
+    "titre": "Plus rien à lire (Okunacak bir şey kalmadı)",
+    "infos": "Marsilya, Révolution ilkokulu",
+    "description": "Kitapların bir gecede yasaklandığı bir dünya: Fahrenheit 451'in serbest uyarlaması; Saint-Mauront'tan 25 öğrenciyle yazıldı, çekildi, kurgulandı ve müziği yapıldı, 3D dahil. Karolina Blaszyk ile."
+   },
+   "pl": {
+    "titre": "Plus rien à lire (Nie ma już nic do czytania)",
+    "infos": "Marsylia, szkoła podstawowa Révolution",
+    "description": "Świat, w którym z dnia na dzień zakazano książek: swobodna adaptacja Fahrenheita 451, napisana, nakręcona, zmontowana i udźwiękowiona z 25 uczniami z Saint-Mauront, łącznie z 3D. Zrealizowany z Karoliną Błaszyk."
+   },
+   "yi": {
+    "titre": "Plus rien à lire (מער גאָרנישט צו לייענען)",
+    "infos": "מאַרסעל, פֿאָלקשול Révolution",
+    "description": "אַ וועלט וווּ ביכער ווערן איבער נאַכט פֿאַרבאָטן: אַ פֿרײַע באַאַרבעטונג פֿון Fahrenheit 451, אָנגעשריבן, געפֿילמט, מאָנטירט און מוזיקאַליש באַגלייט מיט 25 שילער פֿון Saint-Mauront, 3D אַרײַנגערעכנט. געמאַכט מיט Karolina Blaszyk."
+   }
+  }
+ },
+ {
+  "lieu": "films",
+  "annee": "2017",
+  "image": "https://i.ytimg.com/vi/3bfmO72oEkI/maxresdefault.jpg",
+  "youtube": "3bfmO72oEkI",
+  "liens": [
+   {
+    "texte": 4,
+    "url": "https://www.youtube.com/watch?v=3bfmO72oEkI"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "La halle Turbine",
+    "infos": "Caen · 4 min",
+    "description": "Film tourné à Caen avec le Collectif Etc."
+   },
+   "en": {
+    "titre": "La halle Turbine",
+    "infos": "Caen · 4 min",
+    "description": "Shot in Caen with Collectif Etc."
+   },
+   "de": {
+    "titre": "La halle Turbine",
+    "infos": "Caen · 4 Min.",
+    "description": "Gedreht in Caen mit dem Collectif Etc."
+   },
+   "tr": {
+    "titre": "La halle Turbine",
+    "infos": "Caen · 4 dk",
+    "description": "Caen'da Collectif Etc ile çekildi."
+   },
+   "pl": {
+    "titre": "La halle Turbine",
+    "infos": "Caen · 4 min",
+    "description": "Nakręcony w Caen z Collectif Etc."
+   },
+   "yi": {
+    "titre": "La halle Turbine",
+    "infos": "קאַן · 4 מינוט",
+    "description": "געפֿילמט אין קאַן מיטן Collectif Etc."
+   }
+  }
+ },
+ {
+  "lieu": "films",
+  "annee": "2015",
+  "image": "https://i.ytimg.com/vi/7_RCWih_iiM/maxresdefault.jpg",
+  "youtube": "7_RCWih_iiM",
+  "liens": [
+   {
+    "texte": 4,
+    "url": "https://www.youtube.com/watch?v=7_RCWih_iiM"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Les tables de La Plaine",
+    "infos": "Marseille · 1 min 30",
+    "description": "Une table et des bancs construits par les habitants de la place Jean-Jaurès, menacés par le projet de rénovation de la Mairie."
+   },
+   "en": {
+    "titre": "Les tables de La Plaine (The tables of La Plaine)",
+    "infos": "Marseille · 1 min 30",
+    "description": "A table and benches built by residents of Place Jean-Jaurès, threatened by the city's renovation plan."
+   },
+   "de": {
+    "titre": "Les tables de La Plaine (Die Tische von La Plaine)",
+    "infos": "Marseille · 1:30 Min.",
+    "description": "Ein Tisch und Bänke, von den Anwohnern der Place Jean-Jaurès gebaut und vom Umbauprojekt der Stadt bedroht."
+   },
+   "tr": {
+    "titre": "Les tables de La Plaine (La Plaine'in masaları)",
+    "infos": "Marsilya · 1 dk 30 sn",
+    "description": "Jean-Jaurès Meydanı sakinlerinin yaptığı, belediyenin yenileme projesiyle tehdit altındaki bir masa ve banklar."
+   },
+   "pl": {
+    "titre": "Les tables de La Plaine (Stoły z La Plaine)",
+    "infos": "Marsylia · 1 min 30 s",
+    "description": "Stół i ławki zbudowane przez mieszkańców placu Jean-Jaurès, zagrożone przez miejski projekt renowacji."
+   },
+   "yi": {
+    "titre": "Les tables de La Plaine (די טישן פֿון La Plaine)",
+    "infos": "מאַרסעל · 1:30 מינוט",
+    "description": "אַ טיש און בענקלעך וואָס די תּושבֿים פֿונעם פּלאַץ Jean-Jaurès האָבן געבויט, און וואָס דער שטאָטישער רענאָוואַציע־פּלאַן סטראַשעט."
+   }
+  }
+ },
+ {
+  "lieu": "films",
+  "annee": "2015",
+  "image": "https://i.ytimg.com/vi/e-STeadxI_U/maxresdefault.jpg",
+  "youtube": "e-STeadxI_U",
+  "liens": [
+   {
+    "texte": 4,
+    "url": "https://www.youtube.com/watch?v=e-STeadxI_U"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Place Garibaldi",
+    "infos": "Le Teil, Ardèche",
+    "description": "Une dent creuse au cœur du quartier Kléber devient une place, au fil des ateliers d'urbanisme entre habitants, mairie et services techniques. Réalisé avec Karolina Blaszyk."
+   },
+   "en": {
+    "titre": "Place Garibaldi",
+    "infos": "Le Teil, Ardèche",
+    "description": "An empty lot in the heart of the Kléber district becomes a square, through planning workshops between residents, the town hall and its technical services. Made with Karolina Blaszyk."
+   },
+   "de": {
+    "titre": "Place Garibaldi",
+    "infos": "Le Teil, Ardèche",
+    "description": "Eine Baulücke im Viertel Kléber wird zum Platz, in Planungswerkstätten mit Anwohnern, Rathaus und Bauamt. Mit Karolina Blaszyk."
+   },
+   "tr": {
+    "titre": "Place Garibaldi",
+    "infos": "Le Teil, Ardèche",
+    "description": "Kléber mahallesinin ortasındaki boş bir arsa, sakinler, belediye ve teknik servisler arasındaki planlama atölyeleriyle bir meydana dönüşür. Karolina Blaszyk ile."
+   },
+   "pl": {
+    "titre": "Place Garibaldi",
+    "infos": "Le Teil, Ardèche",
+    "description": "Pusta działka w sercu dzielnicy Kléber staje się placem dzięki warsztatom urbanistycznym mieszkańców, merostwa i służb technicznych. Zrealizowany z Karoliną Błaszyk."
+   },
+   "yi": {
+    "titre": "Place Garibaldi",
+    "infos": "Le Teil, Ardèche",
+    "description": "אַ ליידיקער שטח אינמיטן קוואַרטאַל Kléber ווערט אַ פּלאַץ, דורך פּלאַנירונג־וואַרשטאַטן צווישן תּושבֿים, דער שטאָט־פֿאַרוואַלטונג און אירע טעכנישע דינסטן. געמאַכט מיט Karolina Blaszyk."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2026",
+  "image": "https://i.ytimg.com/vi/YjHkbz25NEc/maxresdefault.jpg",
+  "youtube": "YjHkbz25NEc",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/eR2LbJ"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Primal Legacy",
+    "infos": "bande-annonce Steam",
+    "description": "Bande-annonce réalisée en quelques jours pour la page Steam du jeu : capture, animation, éclairage et montage."
+   },
+   "en": {
+    "titre": "Primal Legacy",
+    "infos": "Steam trailer",
+    "description": "A trailer made in a few days for the game's Steam page: capture, animation, lighting and editing."
+   },
+   "de": {
+    "titre": "Primal Legacy",
+    "infos": "Steam-Trailer",
+    "description": "Ein in wenigen Tagen produzierter Trailer für die Steam-Seite des Spiels: Aufnahme, Animation, Licht und Schnitt."
+   },
+   "tr": {
+    "titre": "Primal Legacy",
+    "infos": "Steam fragmanı",
+    "description": "Oyunun Steam sayfası için birkaç günde yapılmış bir fragman: çekim, animasyon, ışık ve kurgu."
+   },
+   "pl": {
+    "titre": "Primal Legacy",
+    "infos": "zwiastun na Steam",
+    "description": "Zwiastun zrobiony w kilka dni na stronę gry na Steam: nagranie, animacja, oświetlenie i montaż."
+   },
+   "yi": {
+    "titre": "Primal Legacy",
+    "infos": "טריילער פֿאַר Steam",
+    "description": "אַ טריילער געמאַכט אין עטלעכע טעג פֿאַר דער Steam־זײַט פֿון דער שפּיל: אויפֿנעמען, אַנימאַציע, באַלײַכטונג און מאָנטאַזש."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2025",
+  "image": "https://i.ytimg.com/vi/lzWpsCTx1Es/maxresdefault.jpg",
+  "youtube": "lzWpsCTx1Es",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/ZlnZJX"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "LightHouse",
+    "infos": "jeu en cours · UE5",
+    "description": "Quinze minutes dans une capsule spatiale : un détenu qu'on « réhabilite » par l'isolement et le travail."
+   },
+   "en": {
+    "titre": "LightHouse",
+    "infos": "game in progress · UE5",
+    "description": "Fifteen minutes in a space capsule: a prisoner being “rehabilitated” through isolation and labor."
+   },
+   "de": {
+    "titre": "LightHouse",
+    "infos": "Spiel in Arbeit · UE5",
+    "description": "Fünfzehn Minuten in einer Raumkapsel: ein Häftling, der durch Isolation und Arbeit „resozialisiert“ wird."
+   },
+   "tr": {
+    "titre": "LightHouse",
+    "infos": "yapım aşamasında oyun · UE5",
+    "description": "Bir uzay kapsülünde on beş dakika: yalnızlık ve çalışmayla “ıslah edilen” bir mahkûm."
+   },
+   "pl": {
+    "titre": "LightHouse",
+    "infos": "gra w toku · UE5",
+    "description": "Piętnaście minut w kapsule kosmicznej: więzień „resocjalizowany” izolacją i pracą."
+   },
+   "yi": {
+    "titre": "LightHouse",
+    "infos": "שפּיל אין גאַנג · UE5",
+    "description": "פֿופֿצן מינוט אין אַ קאָסמישער קאַפּסל: אַ אַרעסטאַנט וואָס מע „רעהאַביליטירט“ מיט אײַנזאַמקייט און אַרבעט."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2025",
+  "image": "https://i.ytimg.com/vi/HKDUu9hBxIk/maxresdefault.jpg",
+  "youtube": "HKDUu9hBxIk",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/3Ee09D"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Le dernier discours de Salvador Allende",
+    "infos": "MetaHuman · UE5",
+    "description": "Le discours radiodiffusé du 11 septembre 1973, remis en images à partir de l'enregistrement d'époque."
+   },
+   "en": {
+    "titre": "Salvador Allende's last speech",
+    "infos": "MetaHuman · UE5",
+    "description": "The radio address of 11 September 1973, put back into images from the original recording."
+   },
+   "de": {
+    "titre": "Die letzte Rede von Salvador Allende",
+    "infos": "MetaHuman · UE5",
+    "description": "Die Radioansprache vom 11. September 1973, anhand der Originalaufnahme neu ins Bild gesetzt."
+   },
+   "tr": {
+    "titre": "Salvador Allende'nin son konuşması",
+    "infos": "MetaHuman · UE5",
+    "description": "11 Eylül 1973 radyo konuşması, orijinal kayıttan yeniden görüntüye dönüştürüldü."
+   },
+   "pl": {
+    "titre": "Ostatnie przemówienie Salvadora Allende",
+    "infos": "MetaHuman · UE5",
+    "description": "Przemówienie radiowe z 11 września 1973 r., odtworzone w obrazach na podstawie oryginalnego nagrania."
+   },
+   "yi": {
+    "titre": "סאַלוואַדאָר אַיענדעס לעצטע רעדע",
+    "infos": "MetaHuman · UE5",
+    "description": "די ראַדיאָ־רעדע פֿונעם 11טן סעפּטעמבער 1973, ווידער אין בילדער לויט דער אָריגינעלער רעקאָרדירונג."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2024",
+  "image": "https://cdna.artstation.com/p/assets/images/images/073/796/310/large/hadrien-basch-screenshot-2024-03-15-102037.jpg?1710494580",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/39WBQB"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Immunotherapy VR",
+    "infos": "réalité virtuelle",
+    "description": "Chef de projet d'une expérience VR sur l'immunothérapie pour un hôpital de Nouvelle-Galles du Sud, en Australie."
+   },
+   "en": {
+    "titre": "Immunotherapy VR",
+    "infos": "virtual reality",
+    "description": "Project lead on a VR experience about immunotherapy for a hospital in New South Wales, Australia."
+   },
+   "de": {
+    "titre": "Immunotherapy VR",
+    "infos": "Virtual Reality",
+    "description": "Projektleitung einer VR-Erfahrung über Immuntherapie für ein Krankenhaus in New South Wales, Australien."
+   },
+   "tr": {
+    "titre": "Immunotherapy VR",
+    "infos": "sanal gerçeklik",
+    "description": "Avustralya, Yeni Güney Galler'deki bir hastane için immünoterapi üzerine bir VR deneyiminin proje yöneticiliği."
+   },
+   "pl": {
+    "titre": "Immunotherapy VR",
+    "infos": "rzeczywistość wirtualna",
+    "description": "Kierownik projektu doświadczenia VR o immunoterapii dla szpitala w Nowej Południowej Walii w Australii."
+   },
+   "yi": {
+    "titre": "Immunotherapy VR",
+    "infos": "ווירטועלע רעאַליטעט",
+    "description": "פּראָיעקט־פֿירער פֿון אַ VR־איבערלעבונג וועגן אימונאָטעראַפּיע פֿאַר אַ שפּיטאָל אין ניו־סאַוט־וויילס, אויסטראַליע."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2024",
+  "image": "https://i.ytimg.com/vi/Y4g13HR4gwI/maxresdefault.jpg",
+  "youtube": "Y4g13HR4gwI",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/Nqa4mb"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "The Rock",
+    "infos": "cinématique UE5",
+    "description": "Une fausse publicité pour l'ordinateur le plus inutile du monde : il ne fait absolument rien."
+   },
+   "en": {
+    "titre": "The Rock",
+    "infos": "UE5 cinematic",
+    "description": "A fake ad for the world's most useless computer: it does absolutely nothing."
+   },
+   "de": {
+    "titre": "The Rock",
+    "infos": "UE5-Cinematic",
+    "description": "Eine Fake-Werbung für den nutzlosesten Computer der Welt: Er tut absolut nichts."
+   },
+   "tr": {
+    "titre": "The Rock",
+    "infos": "UE5 sinematik",
+    "description": "Dünyanın en işe yaramaz bilgisayarı için sahte bir reklam: kesinlikle hiçbir şey yapmıyor."
+   },
+   "pl": {
+    "titre": "The Rock",
+    "infos": "film UE5",
+    "description": "Fałszywa reklama najbardziej bezużytecznego komputera na świecie: nie robi absolutnie nic."
+   },
+   "yi": {
+    "titre": "The Rock",
+    "infos": "UE5־פֿילם",
+    "description": "אַ שווינדל־רעקלאַמע פֿאַרן אומנוצלעכסטן קאָמפּיוטער אויף דער וועלט: ער טוט גאָר גאָרנישט."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2024",
+  "image": "https://i.ytimg.com/vi/GZOjgimFPNU/maxresdefault.jpg",
+  "youtube": "GZOjgimFPNU",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/LRnwZw"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Skyrocket",
+    "infos": "cinématique UE5",
+    "description": "Court métrage en temps réel sous Unreal Engine 5."
+   },
+   "en": {
+    "titre": "Skyrocket",
+    "infos": "UE5 cinematic",
+    "description": "A real-time short film in Unreal Engine 5."
+   },
+   "de": {
+    "titre": "Skyrocket",
+    "infos": "UE5-Cinematic",
+    "description": "Ein Echtzeit-Kurzfilm in Unreal Engine 5."
+   },
+   "tr": {
+    "titre": "Skyrocket",
+    "infos": "UE5 sinematik",
+    "description": "Unreal Engine 5'te gerçek zamanlı bir kısa film."
+   },
+   "pl": {
+    "titre": "Skyrocket",
+    "infos": "film UE5",
+    "description": "Krótki film w czasie rzeczywistym w Unreal Engine 5."
+   },
+   "yi": {
+    "titre": "Skyrocket",
+    "infos": "UE5־פֿילם",
+    "description": "אַ קורצפֿילם אין רעאַלער צײַט אין Unreal Engine 5."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2024",
+  "image": "https://i.ytimg.com/vi/ay5hkpCiPp8/maxresdefault.jpg",
+  "youtube": "ay5hkpCiPp8",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/XgyWP0"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "NYC Deer",
+    "infos": "cinématique UE5",
+    "description": "Un cerf dans les rues de New York, tourné entièrement dans le moteur."
+   },
+   "en": {
+    "titre": "NYC Deer",
+    "infos": "UE5 cinematic",
+    "description": "A deer in the streets of New York, shot entirely in the engine."
+   },
+   "de": {
+    "titre": "NYC Deer",
+    "infos": "UE5-Cinematic",
+    "description": "Ein Hirsch in den Straßen von New York, komplett in der Engine gedreht."
+   },
+   "tr": {
+    "titre": "NYC Deer",
+    "infos": "UE5 sinematik",
+    "description": "New York sokaklarında bir geyik, tamamen motor içinde çekildi."
+   },
+   "pl": {
+    "titre": "NYC Deer",
+    "infos": "film UE5",
+    "description": "Jeleń na ulicach Nowego Jorku, nakręcony w całości w silniku."
+   },
+   "yi": {
+    "titre": "NYC Deer",
+    "infos": "UE5־פֿילם",
+    "description": "אַ הירש אויף די גאַסן פֿון ניו־יאָרק, אינגאַנצן געפֿילמט אינעם מאָטאָר."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2024",
+  "image": "https://i.ytimg.com/vi/H0pDqsPkrZ0/maxresdefault.jpg",
+  "youtube": "H0pDqsPkrZ0",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/rJxLXJ"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Midwest",
+    "infos": "rendu UE5",
+    "description": "Cinématique d'environnement rendue en temps réel sous Unreal Engine 5."
+   },
+   "en": {
+    "titre": "Midwest",
+    "infos": "UE5 render",
+    "description": "An environment cinematic rendered in real time in Unreal Engine 5."
+   },
+   "de": {
+    "titre": "Midwest",
+    "infos": "UE5-Rendering",
+    "description": "Ein Umgebungs-Cinematic, in Echtzeit in Unreal Engine 5 gerendert."
+   },
+   "tr": {
+    "titre": "Midwest",
+    "infos": "UE5 render",
+    "description": "Unreal Engine 5'te gerçek zamanlı render edilmiş bir ortam sinematiği."
+   },
+   "pl": {
+    "titre": "Midwest",
+    "infos": "render UE5",
+    "description": "Film o otoczeniu renderowany w czasie rzeczywistym w Unreal Engine 5."
+   },
+   "yi": {
+    "titre": "Midwest",
+    "infos": "UE5־רענדער",
+    "description": "אַ סבֿיבֿה־פֿילם רענדערירט אין רעאַלער צײַט אין Unreal Engine 5."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2023",
+  "image": "https://i.ytimg.com/vi/3x4G_eQDFvI/maxresdefault.jpg",
+  "zoom": 1.36,
+  "youtube": "3x4G_eQDFvI",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/Pe88BL"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "The Last Plant",
+    "infos": "rendu UE5",
+    "description": "Court rendu UE5, musique composée au synthétiseur MicroFreak."
+   },
+   "en": {
+    "titre": "The Last Plant",
+    "infos": "UE5 render",
+    "description": "A short UE5 render, with music composed on a MicroFreak synthesizer."
+   },
+   "de": {
+    "titre": "The Last Plant",
+    "infos": "UE5-Rendering",
+    "description": "Ein kurzes UE5-Rendering, Musik auf einem MicroFreak-Synthesizer komponiert."
+   },
+   "tr": {
+    "titre": "The Last Plant",
+    "infos": "UE5 render",
+    "description": "Kısa bir UE5 render'ı, müziği MicroFreak synthesizer'da bestelendi."
+   },
+   "pl": {
+    "titre": "The Last Plant",
+    "infos": "render UE5",
+    "description": "Krótki render UE5 z muzyką skomponowaną na syntezatorze MicroFreak."
+   },
+   "yi": {
+    "titre": "The Last Plant",
+    "infos": "UE5־רענדער",
+    "description": "אַ קורצער UE5־רענדער, מיט מוזיק קאָמפּאָנירט אויף אַ MicroFreak־סינטעזאַטאָר."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2019",
+  "image": "https://cdnb.artstation.com/p/assets/images/images/020/668/813/large/hadrien-basch-hadrien-basch-coup3.jpg?1568709951",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/4bxlOL"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "The Coup",
+    "infos": "jeu narratif",
+    "description": "Trente minutes en temps réel dans une chambre d'hôtel du 56e étage, pendant un putsch. Le joueur, riche et puissant, doit décider vite."
+   },
+   "en": {
+    "titre": "The Coup",
+    "infos": "narrative game",
+    "description": "Thirty real-time minutes in a 56th-floor hotel room during a coup. The player, rich and powerful, must decide fast."
+   },
+   "de": {
+    "titre": "The Coup",
+    "infos": "Erzählspiel",
+    "description": "Dreißig Minuten in Echtzeit in einem Hotelzimmer im 56. Stock während eines Putsches. Der Spieler, reich und mächtig, muss schnell entscheiden."
+   },
+   "tr": {
+    "titre": "The Coup",
+    "infos": "anlatı oyunu",
+    "description": "Bir darbe sırasında 56. kattaki bir otel odasında gerçek zamanlı otuz dakika. Zengin ve güçlü oyuncu hızlı karar vermeli."
+   },
+   "pl": {
+    "titre": "The Coup",
+    "infos": "gra narracyjna",
+    "description": "Trzydzieści minut w czasie rzeczywistym w pokoju hotelowym na 56. piętrze podczas zamachu stanu. Gracz, bogaty i wpływowy, musi szybko decydować."
+   },
+   "yi": {
+    "titre": "The Coup",
+    "infos": "דערציילונג־שפּיל",
+    "description": "דרײַסיק מינוט אין רעאַלער צײַט אין אַ האָטעל־צימער אויפֿן 56טן שטאָק בעת אַ פּוטש. דער שפּילער, רײַך און מעכטיק, מוז שנעל באַשליסן."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2018",
+  "image": "https://cdnb.artstation.com/p/assets/images/images/012/904/107/large/hadrien-basch-brain-4.jpg?1537117110",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/ony0z"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "The Wild Brain Project",
+    "infos": "expérience 3D",
+    "description": "Un cerveau en 3D qu'on parcourt à pied, du lobe frontal à l'amygdale, pour comprendre le rôle de chaque zone."
+   },
+   "en": {
+    "titre": "The Wild Brain Project",
+    "infos": "3D experience",
+    "description": "A 3D brain you explore on foot, from the frontal lobe to the amygdala, to understand what each area does."
+   },
+   "de": {
+    "titre": "The Wild Brain Project",
+    "infos": "3D-Erlebnis",
+    "description": "Ein 3D-Gehirn, das man zu Fuß erkundet, vom Frontallappen bis zur Amygdala, um die Rolle jedes Bereichs zu verstehen."
+   },
+   "tr": {
+    "titre": "The Wild Brain Project",
+    "infos": "3D deneyim",
+    "description": "Her bölgenin ne işe yaradığını anlamak için ön lobdan amigdalaya yürüyerek keşfedilen bir 3D beyin."
+   },
+   "pl": {
+    "titre": "The Wild Brain Project",
+    "infos": "doświadczenie 3D",
+    "description": "Mózg 3D, który zwiedza się pieszo, od płata czołowego po ciało migdałowate, by zrozumieć rolę każdego obszaru."
+   },
+   "yi": {
+    "titre": "The Wild Brain Project",
+    "infos": "3D־איבערלעבונג",
+    "description": "אַ 3D־מוח וואָס מע דורכגייט צו פֿוס, פֿונעם שטערן־לאַפּן ביז דער אַמיגדאַלע, כּדי צו פֿאַרשטיין וואָס יעדער טייל טוט."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2022",
+  "image": "https://i.ytimg.com/vi/CS33RSZ0aCY/maxresdefault.jpg",
+  "youtube": "CS33RSZ0aCY",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/eJY5l6"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Svalbard",
+    "infos": "environnement UE5",
+    "description": "Un environnement arctique réaliste avec Nanite et Lumen, monté dans DaVinci Resolve."
+   },
+   "en": {
+    "titre": "Svalbard",
+    "infos": "UE5 environment",
+    "description": "A realistic Arctic environment with Nanite and Lumen, edited in DaVinci Resolve."
+   },
+   "de": {
+    "titre": "Svalbard",
+    "infos": "UE5-Umgebung",
+    "description": "Eine realistische Arktis-Umgebung mit Nanite und Lumen, geschnitten in DaVinci Resolve."
+   },
+   "tr": {
+    "titre": "Svalbard",
+    "infos": "UE5 ortamı",
+    "description": "Nanite ve Lumen ile gerçekçi bir Arktik ortamı, DaVinci Resolve'da kurgulandı."
+   },
+   "pl": {
+    "titre": "Svalbard",
+    "infos": "otoczenie UE5",
+    "description": "Realistyczne arktyczne otoczenie z Nanite i Lumen, zmontowane w DaVinci Resolve."
+   },
+   "yi": {
+    "titre": "Svalbard",
+    "infos": "UE5־סבֿיבֿה",
+    "description": "אַ רעאַליסטישע אַרקטישע סבֿיבֿה מיט Nanite און Lumen, מאָנטירט אין DaVinci Resolve."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2019",
+  "image": "https://cdnb.artstation.com/p/assets/images/images/017/083/191/large/hadrien-basch-ellisisland7.jpg?1554572172",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/W2byEQ"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Ellis Island 1892-2049",
+    "infos": "expérience 3D",
+    "description": "Une expérience sur l'immigration aux États-Unis, du premier port d'arrivée à un futur imaginé."
+   },
+   "en": {
+    "titre": "Ellis Island 1892-2049",
+    "infos": "3D experience",
+    "description": "An experience about immigration to the United States, from the first port of arrival to an imagined future."
+   },
+   "de": {
+    "titre": "Ellis Island 1892-2049",
+    "infos": "3D-Erlebnis",
+    "description": "Ein Erlebnis über die Einwanderung in die USA, vom ersten Ankunftshafen bis in eine erdachte Zukunft."
+   },
+   "tr": {
+    "titre": "Ellis Island 1892-2049",
+    "infos": "3D deneyim",
+    "description": "ABD'ye göç üzerine bir deneyim, ilk varış limanından hayal edilmiş bir geleceğe."
+   },
+   "pl": {
+    "titre": "Ellis Island 1892-2049",
+    "infos": "doświadczenie 3D",
+    "description": "Doświadczenie o imigracji do Stanów Zjednoczonych, od pierwszego portu przybycia po wyobrażoną przyszłość."
+   },
+   "yi": {
+    "titre": "Ellis Island 1892-2049",
+    "infos": "3D־איבערלעבונג",
+    "description": "אַן איבערלעבונג וועגן דער אימיגראַציע קיין אַמעריקע, פֿונעם ערשטן פּאָרט ביז אַן אויסגעטראַכטער צוקונפֿט."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2020",
+  "image": "https://cdna.artstation.com/p/assets/images/images/032/510/248/large/hadrien-basch-adeline-gagnier-ranhvalur.jpg?1606671946",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/mD0V91"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Ranhvalur",
+    "infos": "jeu · Unity",
+    "description": "Jeu de réflexion et de plateforme : game design principal, 3D, programmation, musique et son."
+   },
+   "en": {
+    "titre": "Ranhvalur",
+    "infos": "game · Unity",
+    "description": "A puzzle platformer: lead game design, 3D, programming, music and sound."
+   },
+   "de": {
+    "titre": "Ranhvalur",
+    "infos": "Spiel · Unity",
+    "description": "Ein Puzzle-Plattformer: Lead Game Design, 3D, Programmierung, Musik und Sound."
+   },
+   "tr": {
+    "titre": "Ranhvalur",
+    "infos": "oyun · Unity",
+    "description": "Bulmaca-platform oyunu: baş oyun tasarımı, 3D, programlama, müzik ve ses."
+   },
+   "pl": {
+    "titre": "Ranhvalur",
+    "infos": "gra · Unity",
+    "description": "Logiczna gra platformowa: główny game design, 3D, programowanie, muzyka i dźwięk."
+   },
+   "yi": {
+    "titre": "Ranhvalur",
+    "infos": "שפּיל · Unity",
+    "description": "אַ רעטעניש־ און פּלאַטפֿאָרמע־שפּיל: הויפּט־שפּיל־דיזײַן, 3D, פּראָגראַמירונג, מוזיק און קלאַנג."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "2020",
+  "image": "https://cdnb.artstation.com/p/assets/images/images/032/360/699/large/hadrien-basch-capturempl1.jpg?1606223111",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/xJexb2"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "MPL · Presqu'îles",
+    "infos": "jeu · itch.io",
+    "description": "Un road trip en cabriolet pour le groupe MPL, jouable sur itch.io."
+   },
+   "en": {
+    "titre": "MPL · Presqu'îles",
+    "infos": "game · itch.io",
+    "description": "A convertible road trip for the band MPL, playable on itch.io."
+   },
+   "de": {
+    "titre": "MPL · Presqu'îles",
+    "infos": "Spiel · itch.io",
+    "description": "Ein Roadtrip im Cabrio für die Band MPL, spielbar auf itch.io."
+   },
+   "tr": {
+    "titre": "MPL · Presqu'îles",
+    "infos": "oyun · itch.io",
+    "description": "MPL grubu için üstü açık arabayla bir yolculuk, itch.io'da oynanabilir."
+   },
+   "pl": {
+    "titre": "MPL · Presqu'îles",
+    "infos": "gra · itch.io",
+    "description": "Podróż kabrioletem dla zespołu MPL, do zagrania na itch.io."
+   },
+   "yi": {
+    "titre": "MPL · Presqu'îles",
+    "infos": "שפּיל · itch.io",
+    "description": "אַ נסיעה אין אַ קאַבריאָלעט פֿאַר דער קאַפּעליע MPL, צו שפּילן אויף itch.io."
+   }
+  }
+ },
+ {
+  "lieu": "unreal",
+  "annee": "",
+  "image": "https://cdnb.artstation.com/p/assets/images/images/097/178/445/large/hadrien-basch-cameratestlevelsequence-0149.webp?1773401923",
+  "liens": [
+   {
+    "texte": 6,
+    "url": "https://www.artstation.com/artwork/1xY5yG"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Formation Unreal Engine au CERN",
+    "infos": "Formation · sous NDA",
+    "description": "Formation à Unreal Engine pour des équipes du CERN, projet sous NDA."
+   },
+   "en": {
+    "titre": "Unreal Engine training at CERN",
+    "infos": "Training · under NDA",
+    "description": "Unreal Engine training for CERN teams, project under NDA."
+   },
+   "de": {
+    "titre": "Unreal-Engine-Schulung am CERN",
+    "infos": "Schulung · unter NDA",
+    "description": "Unreal-Engine-Schulung für Teams des CERN, Projekt unter NDA."
+   },
+   "tr": {
+    "titre": "CERN'de Unreal Engine eğitimi",
+    "infos": "Eğitim · gizlilik sözleşmesi altında",
+    "description": "CERN ekipleri için Unreal Engine eğitimi, gizlilik sözleşmesi kapsamında."
+   },
+   "pl": {
+    "titre": "Szkolenie z Unreal Engine w CERN",
+    "infos": "Szkolenie · objęte NDA",
+    "description": "Szkolenie z Unreal Engine dla zespołów CERN, projekt objęty NDA."
+   },
+   "yi": {
+    "titre": "Unreal Engine־קורס בײַ CERN",
+    "infos": "קורס · אונטער סודיות־אָפּמאַך",
+    "description": "אַ Unreal Engine־קורס פֿאַר גרופּעס בײַ CERN, אַ פּראָיעקט אונטער סודיות־אָפּמאַך."
+   }
+  }
+ }
+]

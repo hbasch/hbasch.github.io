@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="__LANG__"__DIR__>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITRE__</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="https://hadrienbasch.com/__CHEMIN__">
+__ALTERNES__<meta property="og:title" content="__TITRE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:image" content="https://hadrienbasch.com/img/partage-quartier.jpg">
+<meta property="og:url" content="https://hadrienbasch.com/__CHEMIN__">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ff5b1c'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23fff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..900&family=Noto+Sans+Hebrew:wght@500..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#86bddb;color:#111;font:500 16px/1.5 "Red Hat Display","Noto Sans Hebrew",Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #111;outline-offset:3px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+header{position:fixed;left:clamp(16px,3vw,40px);top:clamp(14px,2.4vw,32px);max-width:min(430px,calc(100vw - 32px));z-index:2;pointer-events:none;transition:opacity .3s}
+h1{font-size:clamp(34px,4.6vw,64px);font-weight:850;letter-spacing:-.035em;line-height:.95}
+header p{margin-top:10px;font-size:17px;line-height:1.4;font-weight:600;max-width:27em}
+.nuit header{color:#fff}
+#menu{position:fixed;left:clamp(12px,3vw,40px);bottom:max(16px,env(safe-area-inset-bottom));z-index:2;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 230px)}
+#menu button,.bt,.et{border:0;background:#fff;color:#111;font-weight:700;min-height:44px;padding:0 15px}
+#menu button:hover,.bt:hover,#menu button[aria-pressed=true]{background:#111;color:#fff}
+#barre{position:fixed;right:clamp(12px,3vw,40px);bottom:max(16px,env(safe-area-inset-bottom));z-index:2;display:flex;gap:6px}
+.bt{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+#heure{background:#ff5b1c}
+#langue{position:relative}summary{list-style:none}summary::-webkit-details-marker{display:none}
+#langue ul{position:absolute;right:0;bottom:50px;background:#fff;min-width:150px}
+#langue li a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:#111;font-weight:700;text-decoration:none}
+#langue li a:hover,#langue [aria-current]{background:#111;color:#fff}
+#panneau.tout{width:100%;padding-inline:clamp(16px,5vw,80px)}
+.groupe{margin-top:34px}.groupe h3{font-size:28px;margin:0 0 8px}
+.rangs{border-top:2px solid #111}
+.rangs li{display:grid;grid-template-columns:104px minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,300px);gap:4px 20px;align-items:center;padding:8px 0;border-bottom:1px solid #ccc}
+.rangs img{width:104px;height:58px;object-fit:cover;display:block}
+.rangs b{font-size:19px;font-weight:800;line-height:1.15}.rangs .m{margin:0;font-size:15px;line-height:1.35}
+.rangs .l{margin:0;justify-content:flex-end}
+@media (max-width:759px){.rangs li{grid-template-columns:84px minmax(0,1fr)}.rangs img{width:84px;height:48px}.rangs li>div{grid-column:2}.rangs .m,.rangs .l{grid-column:2;justify-content:flex-start}}
+#geste{display:none}
+#etiquettes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.et{position:absolute;left:0;top:0;pointer-events:auto;min-height:34px;padding:0 11px;font-size:15px;white-space:nowrap}
+.et::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:14px;background:#fff}
+.et.sur,.et:hover{background:#ff5b1c}
+.dedans #etiquettes{display:none}
+#panneau{position:fixed;right:0;top:0;bottom:0;width:min(620px,46vw);background:#fff;color:#111;overflow-y:auto;overscroll-behavior:contain;z-index:3;padding:0 clamp(18px,2.6vw,40px) 60px;animation:glisse .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes glisse{from{transform:translateX(60px);opacity:0}}
+.tete{position:sticky;top:0;background:#fff;padding:10px 0;z-index:2}
+.tete button{border:0;background:none;padding:0;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#panneau h2{font-size:clamp(36px,4.2vw,60px);font-weight:850;letter-spacing:-.035em;line-height:.98;margin-top:8px;outline:0}
+.intro{font-size:19px;line-height:1.42;margin:14px 0 30px;max-width:32em}
+.proj{padding-bottom:36px}
+.vig{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#ddd;overflow:hidden}
+.vig[aria-hidden]{cursor:default}
+.vig img,.vig iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vig span{position:absolute;left:0;bottom:0;background:#ff5b1c;color:#111;font-weight:750;padding:10px 18px}
+.vig:hover span{background:#111;color:#fff}
+h3{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:14px}
+.m{color:#565656;margin:3px 0 8px}.s{font-weight:800;margin-top:8px}
+.l{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:6px}
+.l a{color:#111;font-weight:750;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;text-decoration-thickness:2px}
+.l a:hover{background:#ff5b1c}
+.enliste #menu,.enliste #c{display:none!important}
+.sans3d #c,.sans3d #etiquettes{display:none}
+@media (max-width:759px){
+ header p{font-size:15px}
+ #menu{max-width:none;right:12px;bottom:max(10px,env(safe-area-inset-bottom))}
+ #menu button{min-height:44px;padding:0 11px;font-size:15px}
+ #barre{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}#heure{margin-inline-start:auto}#langue ul{right:auto;left:auto;inset-inline-start:0}
+ h1{font-size:34px}
+ header p{margin-top:12px}
+ .et{min-height:36px;font-size:14px;padding:0 10px}
+ #menu{display:none}
+ .sans3d #menu{display:flex}
+ #geste{display:block;position:fixed;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px);text-align:center;font-weight:700;pointer-events:none;z-index:2;transition:opacity .4s}
+ .nuit #geste{color:#fff}.promene #geste,.dedans #geste{opacity:0}
+ #panneau.tout{top:0!important}
+ #panneau{top:44%;width:100%;animation-name:monte}
+ .dedans #menu,.dedans header,.dedans #barre{opacity:0;pointer-events:none}
+}
+@keyframes monte{from{transform:translateY(60px);opacity:0}}
+@media (min-width:760px){body:not(.dedans):not(.sans3d) #menu{display:none}.dedans #menu{max-width:50vw}.dedans #barre,.dedans header{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><h1>Hadrien Basch</h1><p>__INTRO__</p></header>
+<div id="etiquettes"></div>
+<p id="geste">__GESTE__</p>
+<noscript><style>html,body{overflow:auto}header{position:static}#c,#barre,#geste{display:none!important}</style><section style="background:#fff;padding:24px">__SECOURS__</section></noscript>
+<nav id="menu" aria-label="__LIEUX__"></nav>
+<main id="panneau" hidden></main>
+<div id="barre"><a class="bt" id="vers-liste" href="#liste">__LISTE__</a><details id="langue"><summary class="bt" aria-label="__LANGUE__">__COURT__</summary><ul>__LANGUES__</ul></details><button type="button" class="bt" id="heure" hidden></button></div>
+<script type="application/json" id="donnees">__D__</script>
+<script type="module">document.fonts.load('800 40px "Red Hat Display"').catch(()=>0).then(()=>import('/quartier/scene.js?v=__V__'))</script>
+</body>
+</html>

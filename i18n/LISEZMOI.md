@@ -1,11 +1,12 @@
 # Versions traduites du portfolio
 
-Les pages `en/`, `de/`, `tr/`, `pl/` et `yi/` sont générées à partir des pages françaises.
+**L'accueil** (les 6 langues) est fabriqué par `quartier/build.py`, plus par ce dossier. Pour ajouter ou modifier un projet :
 
-Après toute modification de `index.html`, `sabotage/index.html`, `chatterville/index.html` ou `contact.html` :
+1. modifier `quartier/projets.json` (`lieu` : sabotage, films, jeux, rien, unreal ou outils ; `textes` par langue, l'anglais sert si une langue manque) ;
+2. lancer `python3 quartier/build.py` depuis la racine. Ne pas modifier `index.html` à la main, il serait écrasé.
 
-1. ajouter les nouvelles phrases dans `tr_index.py` / `tr_sub.py` (français → anglais), puis dans `tr_de.py`, `tr_tr.py`, `tr_pl.py`, `tr_yi.py` (anglais → langue) ;
-2. lancer `python3 i18n/build.py` depuis la racine du dépôt (nécessite `beautifulsoup4`) ;
-3. le script signale les phrases françaises introuvables (« MISSING ») et les phrases non traduites.
+Les noms des bâtiments et des boutons sont dans `quartier/langues.py`, la scène 3D dans `quartier/scene.js` (augmenter `V` dans `build.py` après un changement).
 
-Le yiddish s'affiche de droite à gauche (`dir="rtl"`) avec les polices Noto Hebrew.
+**Les pages anglaises** `en/sabotage`, `en/chatterville` et `en/contact.html` viennent des pages françaises : traduire dans `tr_sub.py`, puis lancer `python3 i18n/build.py` (nécessite `beautifulsoup4`). « MISSING » signale une phrase introuvable.
+
+`ancien/` garde l'accueil d'avant le 23 décembre 2026. Les `tr_*.py` d'accueil ne servent plus qu'à titre d'archive.

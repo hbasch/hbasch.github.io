@@ -61,11 +61,7 @@ def bump(s):
     return re.sub(r'style\.css\?v=\d+', 'style.css?' + VER, s)
 
 # ---------- FR pages: add switcher + alternates ----------
-fr = open(ROOT + 'index.html').read()
-fr = re.sub(r'<details class="langues">.*?</details>(<button class="theme".*?</button>)?(<a class="lien-li".*?</a>)?\n', '', fr, flags=re.S)
-fr = re.sub(r'<link rel="alternate" hreflang[^>]*>\n', '', fr)
-fr = head_extra(add_switch(fr, 'fr', 0, 'home'), 0)
-open(ROOT + 'index.html', 'w').write(bump(fr))
+# L'accueil n'est plus fait ici : voir quartier/build.py
 for p, page in [('sabotage/index.html', 'sabotage'), ('chatterville/index.html', 'chatterville'), ('contact.html', 'contact')]:
     s = open(ROOT + p).read()
     s = re.sub(r'<details class="langues">.*?</details>(<button class="theme".*?</button>)?(<a class="lien-li".*?</a>)?\n', '', s, flags=re.S)
@@ -73,21 +69,7 @@ for p, page in [('sabotage/index.html', 'sabotage'), ('chatterville/index.html',
     s = add_switch(s, 'fr', depth, page)
     open(ROOT + p, 'w').write(bump(s))
 
-# ---------- EN home ----------
-src = open(ROOT + 'index.html').read()
-src = re.sub(r'<details class="langues">.*?</details>(<button class="theme".*?</button>)?(<a class="lien-li".*?</a>)?\n', '', src, flags=re.S)
-src = re.sub(r'<link rel="alternate" hreflang[^>]*>\n', '', src)
-en = apply(src, T, 'index')
-for a, b in [('href="style.css', 'href="../style.css'), ('src="img/', 'src="../img/'), ('href="img/', 'href="../img/'),
-             ('href="cv/', 'href="../cv/'), ('href="films/', 'href="../films/'), ('src="jeux.js', 'src="../jeux.js')]:
-    en = en.replace(a, b)
-en_base = en
 import os
-os.makedirs(ROOT + 'en', exist_ok=True)
-en_out = head_extra(add_switch(en, 'en', 1, 'home'), 1)
-en_out = en_out.replace('content="https://hadrienbasch.com/img/', 'content="https://hadrienbasch.com/img/')
-open(ROOT + 'en/index.html', 'w').write(bump(en_out))
-
 # ---------- EN sub pages ----------
 def sub(path, pairs, page):
     s = open(ROOT + path).read()
@@ -109,39 +91,3 @@ sub('sabotage/index.html', SAB, 'sabotage')
 sub('chatterville/index.html', CHAT, 'chatterville')
 sub('contact.html', CONTACT, 'contact')
 
-# ---------- other languages from EN ----------
-def translate(html, D, code):
-    soup = BeautifulSoup(html, 'html.parser')
-    missing = set()
-    for t in list(soup.find_all(string=True)):
-        if t.parent.name in ('script', 'style'):
-            continue
-        x = t.strip()
-        if not x:
-            continue
-        xn = x.replace('\xa0', ' ')
-        if xn in D:
-            t.replace_with(NavigableString(t.replace(x, D[xn])))
-        elif re.search(r'[A-Za-z]{4,}', x) and ' ' in x:
-            missing.add(x)
-    for tag in soup.find_all(True):
-        for at in ('alt', 'content', 'aria-label', 'title'):
-            v = tag.get(at)
-            if v and v in D:
-                tag[at] = D[v]
-    out = str(soup)
-    return out, missing
-
-for code, label, path in LANGS[2:]:
-    D = importlib.import_module('tr_' + code).D
-    h = en_base.replace('<html lang="en">', f'<html lang="{code}"' + (' dir="rtl"' if code == 'yi' else '') + '>')
-    # sub pages only exist in FR/EN: point to the English ones
-    h = h.replace('href="sabotage/"', 'href="../en/sabotage/"').replace('href="contact.html"', 'href="../en/contact.html"')
-    h, miss = translate(h, D, code)
-    if code == 'yi':
-        h = h.replace('family=Source+Serif+4', 'family=Noto+Serif+Hebrew:wght@400;500;600&family=Noto+Sans+Hebrew:wght@400;500;600&family=Source+Serif+4')
-    h = head_extra(add_switch(h, code, 1, 'home'), 1)
-    os.makedirs(ROOT + path, exist_ok=True)
-    open(ROOT + path + 'index.html', 'w').write(bump(h))
-    print(code, 'untranslated:', len(miss))
-    for m in sorted(miss): print('   ', m[:110])

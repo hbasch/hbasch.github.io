@@ -1,21 +1,11 @@
 <!DOCTYPE html>
-
 <html lang="tr">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hadrien Basch · Yönetmen, gerçek zamanlı 3D sanatçısı ve geliştirici</title>
-<meta content="Hadrien Basch, yönetmen, gerçek zamanlı 3D sanatçısı ve geliştirici: belgeseller, oyunlar, Unreal Engine sinematikleri ve web araçları." name="description"/>
-<meta content="Hadrien Basch · Yönetmen, gerçek zamanlı 3D sanatçısı ve geliştirici" property="og:title"/>
-<meta content="Filmler, oyunlar ve 3D deneyimler, belgeselden gerçek zamana." property="og:description"/>
-<meta content="https://hadrienbasch.com/img/partage.jpg?v=2" property="og:image"/>
-<meta content="website" property="og:type"/>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23f5f3ef' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E" rel="icon"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="../style.css?v=33" rel="stylesheet"/>
-<script>(function(){var r=document.documentElement;try{var p=new URLSearchParams(location.search).get('palette')||localStorage.getItem('palette');if(p){r.dataset.palette=p;localStorage.setItem('palette',p)}}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.theme');if(!b)return;var p=r.dataset.palette;var n=(!p||p==='nuit')?'jour':'nuit';r.dataset.palette=n;try{localStorage.setItem('palette',n)}catch(e){}})})()</script>
+<meta name="description" content="Hadrien Basch, yönetmen, gerçek zamanlı 3D sanatçısı ve geliştirici: belgeseller, oyunlar, Unreal Engine sinematikleri ve web araçları.">
+<link rel="canonical" href="https://hadrienbasch.com/tr/">
 <link rel="alternate" hreflang="fr" href="https://hadrienbasch.com/">
 <link rel="alternate" hreflang="en" href="https://hadrienbasch.com/en/">
 <link rel="alternate" hreflang="de" href="https://hadrienbasch.com/de/">
@@ -23,440 +13,103 @@
 <link rel="alternate" hreflang="pl" href="https://hadrienbasch.com/pl/">
 <link rel="alternate" hreflang="yi" href="https://hadrienbasch.com/yi/">
 <link rel="alternate" hreflang="x-default" href="https://hadrienbasch.com/">
+<meta property="og:title" content="Hadrien Basch · Yönetmen, gerçek zamanlı 3D sanatçısı ve geliştirici">
+<meta property="og:description" content="Hadrien Basch, yönetmen, gerçek zamanlı 3D sanatçısı ve geliştirici: belgeseller, oyunlar, Unreal Engine sinematikleri ve web araçları.">
+<meta property="og:image" content="https://hadrienbasch.com/img/partage-quartier.jpg">
+<meta property="og:url" content="https://hadrienbasch.com/tr/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ff5b1c'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23fff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..900&family=Noto+Sans+Hebrew:wght@500..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#86bddb;color:#111;font:500 16px/1.5 "Red Hat Display","Noto Sans Hebrew",Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #111;outline-offset:3px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+header{position:fixed;left:clamp(16px,3vw,40px);top:clamp(14px,2.4vw,32px);max-width:min(430px,calc(100vw - 32px));z-index:2;pointer-events:none;transition:opacity .3s}
+h1{font-size:clamp(34px,4.6vw,64px);font-weight:850;letter-spacing:-.035em;line-height:.95}
+header p{margin-top:10px;font-size:17px;line-height:1.4;font-weight:600;max-width:27em}
+.nuit header{color:#fff}
+#menu{position:fixed;left:clamp(12px,3vw,40px);bottom:max(16px,env(safe-area-inset-bottom));z-index:2;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 230px)}
+#menu button,.bt,.et{border:0;background:#fff;color:#111;font-weight:700;min-height:44px;padding:0 15px}
+#menu button:hover,.bt:hover,#menu button[aria-pressed=true]{background:#111;color:#fff}
+#barre{position:fixed;right:clamp(12px,3vw,40px);bottom:max(16px,env(safe-area-inset-bottom));z-index:2;display:flex;gap:6px}
+.bt{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+#heure{background:#ff5b1c}
+#langue{position:relative}summary{list-style:none}summary::-webkit-details-marker{display:none}
+#langue ul{position:absolute;right:0;bottom:50px;background:#fff;min-width:150px}
+#langue li a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:#111;font-weight:700;text-decoration:none}
+#langue li a:hover,#langue [aria-current]{background:#111;color:#fff}
+#panneau.tout{width:100%;padding-inline:clamp(16px,5vw,80px)}
+.groupe{margin-top:34px}.groupe h3{font-size:28px;margin:0 0 8px}
+.rangs{border-top:2px solid #111}
+.rangs li{display:grid;grid-template-columns:104px minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,300px);gap:4px 20px;align-items:center;padding:8px 0;border-bottom:1px solid #ccc}
+.rangs img{width:104px;height:58px;object-fit:cover;display:block}
+.rangs b{font-size:19px;font-weight:800;line-height:1.15}.rangs .m{margin:0;font-size:15px;line-height:1.35}
+.rangs .l{margin:0;justify-content:flex-end}
+@media (max-width:759px){.rangs li{grid-template-columns:84px minmax(0,1fr)}.rangs img{width:84px;height:48px}.rangs li>div{grid-column:2}.rangs .m,.rangs .l{grid-column:2;justify-content:flex-start}}
+#geste{display:none}
+#etiquettes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.et{position:absolute;left:0;top:0;pointer-events:auto;min-height:34px;padding:0 11px;font-size:15px;white-space:nowrap}
+.et::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:14px;background:#fff}
+.et.sur,.et:hover{background:#ff5b1c}
+.dedans #etiquettes{display:none}
+#panneau{position:fixed;right:0;top:0;bottom:0;width:min(620px,46vw);background:#fff;color:#111;overflow-y:auto;overscroll-behavior:contain;z-index:3;padding:0 clamp(18px,2.6vw,40px) 60px;animation:glisse .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes glisse{from{transform:translateX(60px);opacity:0}}
+.tete{position:sticky;top:0;background:#fff;padding:10px 0;z-index:2}
+.tete button{border:0;background:none;padding:0;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#panneau h2{font-size:clamp(36px,4.2vw,60px);font-weight:850;letter-spacing:-.035em;line-height:.98;margin-top:8px;outline:0}
+.intro{font-size:19px;line-height:1.42;margin:14px 0 30px;max-width:32em}
+.proj{padding-bottom:36px}
+.vig{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#ddd;overflow:hidden}
+.vig[aria-hidden]{cursor:default}
+.vig img,.vig iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vig span{position:absolute;left:0;bottom:0;background:#ff5b1c;color:#111;font-weight:750;padding:10px 18px}
+.vig:hover span{background:#111;color:#fff}
+h3{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:14px}
+.m{color:#565656;margin:3px 0 8px}.s{font-weight:800;margin-top:8px}
+.l{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:6px}
+.l a{color:#111;font-weight:750;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;text-decoration-thickness:2px}
+.l a:hover{background:#ff5b1c}
+.enliste #menu,.enliste #c{display:none!important}
+.sans3d #c,.sans3d #etiquettes{display:none}
+@media (max-width:759px){
+ header p{font-size:15px}
+ #menu{max-width:none;right:12px;bottom:max(10px,env(safe-area-inset-bottom))}
+ #menu button{min-height:44px;padding:0 11px;font-size:15px}
+ #barre{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}#heure{margin-inline-start:auto}#langue ul{right:auto;left:auto;inset-inline-start:0}
+ h1{font-size:34px}
+ header p{margin-top:12px}
+ .et{min-height:36px;font-size:14px;padding:0 10px}
+ #menu{display:none}
+ .sans3d #menu{display:flex}
+ #geste{display:block;position:fixed;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px);text-align:center;font-weight:700;pointer-events:none;z-index:2;transition:opacity .4s}
+ .nuit #geste{color:#fff}.promene #geste,.dedans #geste{opacity:0}
+ #panneau.tout{top:0!important}
+ #panneau{top:44%;width:100%;animation-name:monte}
+ .dedans #menu,.dedans header,.dedans #barre{opacity:0;pointer-events:none}
+}
+@keyframes monte{from{transform:translateY(60px);opacity:0}}
+@media (min-width:760px){body:not(.dedans):not(.sans3d) #menu{display:none}.dedans #menu{max-width:50vw}.dedans #barre,.dedans header{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<a class="evitement" href="#projets">Projelere geç</a>
-<header class="entete">
-<div class="conteneur">
-<a class="nom" href="./"><span aria-hidden="true" class="sigle">HB</span>Hadrien Basch</a>
-<nav aria-label="Ana menü">
-<a href="#projets">Projeler</a>
-<a href="#films">Filmler</a>
-<a href="#apropos">Hakkımda</a>
-<a href="../cv/Hadrien-Basch-Resume-EN.pdf">Özgeçmiş</a>
-<a class="bouton petit" href="../en/contact.html">İletişim</a>
-<details class="langues"><summary aria-label="Dil">TR</summary><ul><li><a href="../" hreflang="fr" lang="fr">Français</a></li><li><a href="../en/" hreflang="en" lang="en">English</a></li><li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../tr/" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li><li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="../yi/" hreflang="yi" lang="yi">ייִדיש</a></li></ul></details><button class="theme" type="button" aria-label="Gündüz ya da gece modu" title="Gündüz ya da gece modu"><svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button><a class="lien-li" href="https://www.linkedin.com/in/hadrien-basch-390b62192/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.6 4.78 6V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg></a>
-</nav>
-</div>
-</header>
-<main>
-<section class="hero">
-<div class="conteneur">
-<p class="sur">Yönetmen, gerçek zamanlı 3D sanatçısı ve geliştirici</p>
-<h1>Filmler, oyunlar ve 3D deneyimler yapıyorum, <span class="doux">belgeselden gerçek zamana.</span></h1>
-<div class="hero-bas">
-<ul class="faits">
-<li><b>Filmler</b> Venedik Bienali, Tromsø</li>
-<li><b>8 yıl</b> Unreal Engine ile</li>
-<li><b>Epic Authorized</b> Unreal Instructor</li>
-<li><b>Gobelins</b> Oyun tasarımı yüksek lisansı</li>
-</ul>
-</div>
-</div>
-<nav aria-label="Bölümler" class="rubriques conteneur">
-<a class="rubrique" data-filtre="jeu" href="#jeux"><img alt="" height="634" src="../img/rien-de-grave.jpg" style="object-position:center 20%" width="800"/><span class="rub-texte"><span class="rub-titre">Oyunlar</span><span class="rub-desc">Tarayıcıda oynanabilir</span></span><span class="rub-nb" data-compte="jeu"></span></a>
-<a class="rubrique" href="#films"><img alt="" height="467" src="../img/de-grands-travaux.jpg?v=2" width="831"/><span class="rub-texte"><span class="rub-titre">Filmler</span><span class="rub-desc">Belgesel ve mimari</span></span><span class="rub-nb" data-compte="films"></span></a>
-<a class="rubrique" href="#unreal"><img alt="" height="360" src="https://i.ytimg.com/vi/3x4G_eQDFvI/hqdefault.jpg" width="480"/><span class="rub-texte"><span class="rub-titre">Unreal Engine</span><span class="rub-desc">Sinematikler ve 3D ortamlar</span></span><span class="rub-nb" data-compte="unreal"></span></a>
-<a class="rubrique" data-filtre="outil" href="#jeux"><img alt="" height="500" src="../img/outils-web.jpg" style="object-position:center top" width="800"/><span class="rub-texte"><span class="rub-titre">Web araçları</span></span><span class="rub-nb" data-compte="outil"></span></a>
-</nav>
-</section>
-<section aria-labelledby="refs" class="references">
-<div class="conteneur"><div class="refs-ligne">
-<h2 class="etiquette-section" id="refs">Referanslar</h2>
-<ul>
-<li>Blue Dot Games</li>
-<li>The HUG</li>
-<li>“83” (oyun)</li>
-<li>CERN · gerçek zamanlı görselleştirme</li>
-<li>Fransa Pavyonu, Venedik Bienali · film</li>
-<li>KORO, Tromsø · film</li>
-<li>ICAN</li>
-</ul>
-</div></div>
-</section>
-<section aria-labelledby="titre-selection" class="selection" id="projets">
-<div class="conteneur">
-<div class="entete-section">
-<h2 class="titre-section" id="titre-selection">Öne çıkan projeler</h2>
-</div>
-<article class="etude">
-<a aria-hidden="true" class="etude-img" href="../en/sabotage/" tabindex="-1"><img alt="" height="900" loading="lazy" src="../img/sabotage-cafe.jpg" width="1600"/></a>
-<div class="etude-texte">
-<p class="num">Anlatı oyunu · Unreal Engine 5</p>
-<h3>Sabotage</h3>
-<p class="laureat">FAJV (CNC) senaryo yazım desteği</p>
-<p class="desc">İşgal altındaki Paris, Montmartre. Amcasının kafe-bakkalında garsonluk yapan ve yavaş yavaş Direniş'e kayan Suzanne'ı oynuyorsunuz. Gözlemlediklerinizden kime güvenebileceğinizi çıkardığınız birinci şahıs bir oyun.</p>
-<dl class="fiche-etude">
-<div><dt>Rol</dt><dd>Tasarım, ortamlar, ışık, karakterler</dd></div>
-<div><dt>Destek</dt><dd>Fransız Ulusal Sinema Merkezi (CNC) bünyesindeki FAJV'den senaryo yazım desteği</dd></div>
-<div><dt>Durum</dt><dd>Vertical slice yapım aşamasında, oynanabilir prototip çevrimiçi</dd></div>
-<div><dt>Ekip</dt><dd>Sarah Beaulieu (anlatı tasarımı), Eloi Fromangé Gonin (bölüm tasarımı), Lothario Areski (oyun tasarımı), Sébastien Albertelli (tarih danışmanı)</dd></div>
-<div><dt>Araçlar</dt><dd>Unreal Engine 5, MetaHuman, three.js</dd></div>
-</dl>
-<div class="actions">
-<a class="bouton" href="../en/sabotage/">Proje ayrıntıları</a>
-<a class="bouton clair" href="https://hadrienbasch.com/sabotage-proto/">Prototipi dene ↗</a>
-</div>
-<p class="jouable-ligne"><span aria-hidden="true">▶</span> Prototip tarayıcıda oynanabilir, kurulum gerekmez</p>
-</div>
-</article>
-<article class="etude inverse">
-<a aria-hidden="true" class="etude-img clair" href="https://hadrienbasch.com/riendegrave/" tabindex="-1"><img alt="" height="634" loading="lazy" src="../img/rien-de-grave.jpg" width="800"/></a>
-<div class="etude-texte">
-<p class="num">Etkileşimli hikâye · tarayıcı</p>
-<h3>Rien de grave <span class="doux">(Ciddi bir şey yok)</span></h3>
-<p class="desc">Elle çizilmiş bir sokak, önce 2028'de sonra 2034'te. Doğrudan tarayıcıda oynanan kısa bir etkileşimli hikâye (Fransızca).</p>
-<dl class="fiche-etude">
-<div><dt>Rol</dt><dd>Yazım, tasarım, geliştirme</dd></div>
-<div><dt>Yayın</dt><dd>hadrienbasch.com ve itch.io, ücretsiz</dd></div>
-<div><dt>Format</dt><dd>Tarayıcı, bilgisayar ve telefon</dd></div>
-</dl>
-<div class="actions">
-<a class="bouton" href="https://hadrienbasch.com/riendegrave/">Oyna ↗</a>
-</div>
-<p class="jouable-ligne"><span aria-hidden="true">▶</span> Tarayıcıda, bilgisayarda ve telefonda oynanabilir</p>
-</div>
-</article>
-</div>
-</section>
-<section aria-labelledby="titre-tous" class="tous" id="jeux">
-<div class="conteneur">
-<div class="entete-section">
-<h2 class="titre-section" id="titre-tous">Tüm projeler</h2>
-<div aria-label="Projeleri filtrele" class="filtres" role="group">
-<button aria-pressed="true" data-filtre="tout" type="button">Tümü</button>
-<button aria-pressed="false" data-filtre="jeu" type="button">Oyunlar</button>
-<button aria-pressed="false" data-filtre="3d" type="button">Gerçek zamanlı 3D</button>
-<button aria-pressed="false" data-filtre="outil" type="button">Web araçları</button>
-</div>
-</div>
-<ul class="grille">
-<li data-cat="jeu"><a class="carte" href="https://hadrienbasch.com/strates/">
-<span class="carte-img"><img alt="Strates ana ekranı: nerede ve ne zaman, ve müze eserleriyle bir toprak kesiti" height="800" loading="lazy" src="../img/strates.jpg" style="object-position: left top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Günlük oyun · çok oyunculu</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Strates</span>
-<span class="carte-desc">Topraktan beş müze eseri çıkıyor: nerede ve ne zaman yapıldıklarını tahmin edin.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/la_juste_part/pendant-ce-temps/">
-<span class="carte-img"><img alt="Pendant ce temps: kasa fişi şeklinde oyun, milyarderin plajı ve asgari ücretlinin fabrikası" height="732" loading="lazy" src="../img/pendant-ce-temps.jpg" style="object-position: left top" width="799"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Aktivist oyun · La Juste Part</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Pendant ce temps <span class="doux">(Bu arada)</span></span>
-<span class="carte-desc">40 saniyede 24 saat: Fransa'nın en zengini uyurken zenginleşiyor, sen asgari ücret alıyorsun.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/la_juste_part/depenser/">
-<span class="carte-img"><img alt="Dev bir para yığını, düzinelerce helikopter ve yatlarla kaplı bir deniz" height="800" loading="lazy" src="../img/qui-arrivera-a-depenser.jpg" style="object-position: center top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Meydan okuma · three.js · La Juste Part</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Qui arrivera à dépenser ? <span class="doux">(Kim harcayabilecek?)</span></span>
-<span class="carte-desc">Bir milyarderi oynuyor ve yılı başladığından daha fakir bitirmeye çalışıyorsun.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/sabotage-proto/">
-<span class="carte-img"><img alt="Sabotage prototipinde Ağustos 1941'de bir Montmartre sokağı: arnavut kaldırımı, çınar, ilan sütunu" height="800" loading="lazy" src="../img/sabotage-proto.jpg" width="800"/><span class="badge">Devam ediyor</span><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Prototip · three.js</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Sabotage, oynanabilir prototip</span>
-<span class="carte-desc">Vertical slice (1939, 1941, 1942), Unreal öncesinde mekanikleri ve ritmi ayarlamak için tarayıcıda test edildi.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/petite-ville/">
-<span class="carte-img"><img alt="Gece Chatterville meydanı, 3D, sokak lambalarıyla aydınlatılmış" height="1350" loading="lazy" src="../img/chatterville-nuit.jpg" style="object-position: center 55%" width="1080"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Oyun · three.js, Supabase</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Chatterville</span>
-<span class="carte-desc">Küçük bir 3D kasabanın sakinleriyle konuşarak İngilizce öğrenmek.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/maquis/">
-<span class="carte-img"><img alt="Gece Vercors karında bir direnişçi kulübesi, ışıklı bir pencere, önünde variller ve sandıklar" height="800" loading="lazy" src="../img/maquis.jpg?v=2" width="800"/><span class="badge">Devam ediyor</span></span>
-<span class="carte-meta"><span>Oyun · three.js, Blender, IGN LiDAR</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Maquis</span>
-<span class="carte-desc">Vercors, Kasım 1943, kar altında. Tek başına ya da sekiz oyuncuya kadar, gece çayırı işaretler, uçakların bıraktığı konteynerleri birlikte toplarsınız (kütükler iki kişiyle, paketler elden ele, tek bir lamba, motorları dinleyen tek bir kişi), sonra ağaç keser, inşa eder ve yola tuzak kurarsınız. Darbounouse'un gerçek arazisinde, BBC'nin gerçek mesajlarıyla.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/crue/">
-<span class="carte-img"><img alt="Paletler, mavi variller, kırmızı bir kapı ve bir buzdolabından yapılmış, her parçasında çamur izi olan bir sal" height="800" loading="lazy" src="../img/crue.jpg" width="800"/><span class="badge">Devam ediyor</span><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Oyun · three.js, Rapier, Blender</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Crue <span class="doux">(Sel)</span></span>
-<span class="carte-desc">Selden sonra suyun sürüklediklerinden bir sal yapın, sonra nehirden aşağı inip kıyılarda bekleyenleri alın. Baptiste Morizot'dan esinlenildi.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/tes-ou/">
-<span class="carte-img"><img alt="Başı gramofon borusu olan üniformalı bir kontrolör, büyük bir lunapark makinesinin önünde bir çocuğa eğiliyor" height="800" loading="lazy" src="../img/tes-ou.jpg" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Çok oyunculu oyun · three.js, Blender</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">T'es où ? <span class="doux">(Neredesin?)</span></span>
-<span class="carte-desc">Siste kaybolan arkadaşlar birbirlerini sesle bulur ve Kontrolör'e duyurmadan bir makineyi tamir eder. 1-6 oyuncu, kulaklıkla.</span>
-</a></li>
-<li data-cat="3d"><a class="carte" href="https://hadrienbasch.com/rangement-express/">
-<span class="carte-img"><img alt="3D olarak yeniden yapılmış bir itfaiye aracı" height="800" loading="lazy" src="../img/rangement-express.jpg" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Tarayıcıda oynanabilir</span></span>
-<span class="carte-meta"><span>Simülatör · three.js</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Rangement Express</span>
-<span class="carte-desc">Acil durum araçları için bir yükleme simülatörü; her ekipmanın nerede durduğunu öğrenmek için.</span>
-</a></li>
-<li data-cat="outil"><a class="carte" href="https://hadrienbasch.com/coupdepouce/">
-<span class="carte-img"><img alt="Coup de pouce ana sayfası" height="562" loading="lazy" src="../img/coup-de-pouce.jpg" style="object-position: left top" width="900"/><span class="jouable"><span aria-hidden="true">↗</span> Tarayıcıda çalışır</span></span>
-<span class="carte-meta"><span>Ücretsiz araç · tasarım ve kod</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Coup de pouce <span class="doux">(Bir yardım eli)</span></span>
-<span class="carte-desc">Resmî bir yazıyı anlamak, dolandırıcılığı fark etmek, mektup yazmak. Her şey telefonda kalır.</span>
-</a></li>
-<li data-cat="outil"><a class="carte" href="https://hadrienbasch.com/ma-commune/saint-laurent-en-royans/">
-<span class="carte-img"><img alt="Ma commune en clair: belediye meclisi kararlarının özeti" height="800" loading="lazy" src="../img/ma-commune.jpg" style="object-position: left top" width="800"/><span class="jouable"><span aria-hidden="true">↗</span> Tarayıcıda çalışır</span></span>
-<span class="carte-meta"><span>Yurttaşlık aracı · tasarım ve kod</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Ma commune en clair <span class="doux">(Belediyem, sade dille)</span></span>
-<span class="carte-desc">Belediye meclisi tutanakları sade bir dille yeniden yazıldı, her karar kaynağına bağlı.</span>
-</a></li>
-</ul>
-</div>
-</section>
-<section aria-labelledby="titre-films" class="films" id="films">
-<div class="conteneur">
-<div class="entete-section">
-<h2 class="titre-section" id="titre-films">Filmler</h2>
-<p class="etiquette-section">Belgesel ve mimari</p>
-</div>
-<p class="films-intro">Fransa'da, Venedik'te ve Norveç'te mimarlar, mahalle sakinleri ve çocuklarla çekilmiş belgeseller ve filmler. İkisi Venedik Bienali Fransa Pavyonu ve Tromsø'daki KORO, Public Art Norway tarafından sipariş edildi. Filmler Fransızcadır.</p>
-<ul class="grille films-grille">
-<li><a class="carte" href="https://www.youtube.com/watch?v=dxxrtKJYgIA">
-<span class="carte-img video"><img alt="Tout reste à construire belgeselinden bir kare" height="720" loading="lazy" src="https://i.ytimg.com/vi/dxxrtKJYgIA/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>Belgesel · 45 dk · Les Films du Bilboquet</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Tout reste à construire <span class="doux">(Her şey hâlâ inşa edilecek)</span></span>
-<span class="carte-desc">Marsilya'nın Belle de Mai mahallesine yerleşip Collectif Etc'yi gün gün çektim: kentsel planlamayı mahalle sakinleriyle yeniden icat eden on genç mimar ve bu pratiğin sınırları.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=eS3UXfWV_v8">
-<span class="carte-img video"><img alt="Lieux infinis filminden bir kare" height="720" loading="lazy" src="https://i.ytimg.com/vi/eS3UXfWV_v8/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2018 · Venedik Mimarlık Bienali</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Lieux infinis, bir Venedik macerası</span>
-<span class="carte-desc">Bienal'deki Fransa Pavyonu, Encore Heureux ile. Ronan Letourneur, Karolina Blaszyk ve Nicola Delon ile ortak yönetmenlik.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=-8AHN21kjsg">
-<span class="carte-img video"><img alt="Lanas'ta bir arsada kollarını açmış sarı yelekli köylüler ve çocuklar" height="467" loading="lazy" src="../img/de-grands-travaux.jpg?v=2" width="831"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2018 · Lanas, Ardèche · 35 min</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">De grands travaux nous attendent <span class="doux">(Bizi büyük işler bekliyor)</span></span>
-<span class="carte-desc">Bir meydanı birlikte inşa ederken köy sakinleri bizimle, çocukların köylerini dönüştürdüğü bir kurgu yazıp çekti. Karolina Blaszyk ve Jean Boiron Lajous ile ortak yönetmenlik, atelier Bivouac ile.</span>
-</a><div class="carte-annexe">
-<a class="affiche" href="../img/de-grands-travaux-affiche.jpg"><img alt="De grands travaux nous attendent afişi" height="170" loading="lazy" src="../img/de-grands-travaux-affiche-petite.jpg" width="120"/></a>
-<span class="carte-liens"><a class="carte-lien" href="../img/de-grands-travaux-affiche.jpg">Afişi gör</a><a class="carte-lien" href="../films/de-grands-travaux-nous-attendent-dossier-de-presse.pdf">Basın dosyası (PDF, Fransızca)</a></span>
-</div></li>
-<li><a class="carte" href="https://www.youtube.com/watch_videos?video_ids=4JqGpn01SxY,mMoQaRTAJPc,x86cd2QsdPc,RZTwE3ockc0,N1OLeoQU9b8,og3hKg-LTtM">
-<span class="carte-img video"><img alt="Place au chantier'nin ilk bölümünden bir kare" height="360" loading="lazy" src="https://i.ytimg.com/vi/4JqGpn01SxY/hqdefault.jpg" style="aspect-ratio:16/9;object-fit:cover" width="480"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2016 · Montreal · 6 bölüm · 10 dk</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Place au chantier <span class="doux">(Şantiyeye yer açın)</span></span>
-<span class="carte-desc">Collectif Etc'nin Griffintown'daki rezidansı, Temmuz 2016: Smith promenadında halka açık bir kentsel tasarım şantiyesi, gün gün filme alındı. Tıklayınca dizi oynatma listesi olarak başlar.</span>
-</a><nav aria-label="Place au chantier bölümleri" class="jours"><a class="jour" href="https://www.youtube.com/watch?v=4JqGpn01SxY">Gün 1</a><a class="jour" href="https://www.youtube.com/watch?v=mMoQaRTAJPc">Gün 2</a><a class="jour" href="https://www.youtube.com/watch?v=x86cd2QsdPc">Gün 3</a><a class="jour" href="https://www.youtube.com/watch?v=RZTwE3ockc0">Gün 4</a><a class="jour" href="https://www.youtube.com/watch?v=N1OLeoQU9b8">Gün 5</a><a class="jour" href="https://www.youtube.com/watch?v=og3hKg-LTtM">Gün 6</a></nav></li>
-<li><a class="carte" href="https://vimeo.com/320465235">
-<span class="carte-img video"><img alt="Tromsø'da çekilen Lekeplass'tan bir kare" height="720" loading="lazy" src="https://i.vimeocdn.com/video/762902478-7b34a5e69494aea12529b0fea443447aa5caa463e942328cddeef2183bf173c1-d_1280?region=us" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2018 · Tromsø, Norveç · 11 dk</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Lekeplass</span>
-<span class="carte-desc">Genç bir kasaba sakini, kasabanın üstündeki ormanda bir walkman bulur. Karolina Blaszyk ile “Un atoll au Nord” projesi için.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=R3zpHF0QqX0">
-<span class="carte-img video"><img alt="Le Rocher filminden bir kare" height="720" loading="lazy" src="https://i.ytimg.com/vi/R3zpHF0QqX0/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2019 · Arbois platosu, GR2013 patikası</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Le Rocher <span class="doux">(Kaya)</span></span>
-<span class="carte-desc">Yanık ahşaptan bir manzara gözlemevi, Étang de Berre'nin üstündeki GR2013 patikasında bir mola noktası.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=mFfCWZglpro">
-<span class="carte-img video"><img alt="Ortak film Plus rien à lire'den bir kare" height="720" loading="lazy" src="https://i.ytimg.com/vi/mFfCWZglpro/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2019 · Marsilya, Révolution ilkokulu</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Plus rien à lire <span class="doux">(Okunacak bir şey kalmadı)</span></span>
-<span class="carte-desc">Kitapların bir gecede yasaklandığı bir dünya: Fahrenheit 451'in serbest uyarlaması; Saint-Mauront'tan 25 öğrenciyle yazıldı, çekildi, kurgulandı ve müziği yapıldı, 3D dahil. Karolina Blaszyk ile.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=3bfmO72oEkI">
-<span class="carte-img video"><img alt="Caen'da çekilen La halle Turbine'den bir kare" height="720" loading="lazy" src="https://i.ytimg.com/vi/3bfmO72oEkI/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2017 · Caen · 4 dk</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">La halle Turbine</span>
-<span class="carte-desc">Caen'da Collectif Etc ile çekildi.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=7_RCWih_iiM">
-<span class="carte-img video"><img alt="Les tables de La Plaine'den bir kare, Marsilya" height="720" loading="lazy" src="https://i.ytimg.com/vi/7_RCWih_iiM/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2015 · Marsilya · 1 dk 30 sn</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Les tables de La Plaine <span class="doux">(La Plaine'in masaları)</span></span>
-<span class="carte-desc">Jean-Jaurès Meydanı sakinlerinin yaptığı, belediyenin yenileme projesiyle tehdit altındaki bir masa ve banklar.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=e-STeadxI_U">
-<span class="carte-img video"><img alt="Place Garibaldi'den bir kare, Le Teil" height="720" loading="lazy" src="https://i.ytimg.com/vi/e-STeadxI_U/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2015 · Le Teil, Ardèche</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Place Garibaldi</span>
-<span class="carte-desc">Kléber mahallesinin ortasındaki boş bir arsa, sakinler, belediye ve teknik servisler arasındaki planlama atölyeleriyle bir meydana dönüşür. Karolina Blaszyk ile.</span>
-</a></li>
-</ul>
-</div>
-</section>
-<section aria-labelledby="titre-unreal" class="unreal" id="unreal">
-<div class="conteneur">
-<div class="entete-section">
-<h2 class="titre-section" id="titre-unreal">Unreal Engine</h2>
-<a class="etiquette-section lien-section" href="https://www.artstation.com/hbasch">Hepsi ArtStation'da ↗</a>
-</div>
-<ul class="grille grille-4">
-<li><a class="carte" href="https://www.artstation.com/artwork/eR2LbJ">
-<span class="carte-img video"><img alt="Primal Legacy fragmanı" height="720" loading="lazy" src="https://i.ytimg.com/vi/YjHkbz25NEc/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2026 · Steam fragmanı</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Primal Legacy</span>
-<span class="carte-desc">Oyunun Steam sayfası için birkaç günde yapılmış bir fragman: çekim, animasyon, ışık ve kurgu.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/ZlnZJX">
-<span class="carte-img video"><img alt="LightHouse, Unreal Engine 5 oyunu" height="720" loading="lazy" src="https://i.ytimg.com/vi/lzWpsCTx1Es/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2025 · yapım aşamasında oyun · UE5</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">LightHouse</span>
-<span class="carte-desc">Bir uzay kapsülünde on beş dakika: yalnızlık ve çalışmayla “ıslah edilen” bir mahkûm.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/3Ee09D">
-<span class="carte-img video"><img alt="MetaHuman ile yeniden yaratılan Salvador Allende" height="720" loading="lazy" src="https://i.ytimg.com/vi/HKDUu9hBxIk/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2025 · MetaHuman · UE5</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Salvador Allende'nin son konuşması</span>
-<span class="carte-desc">11 Eylül 1973 radyo konuşması, orijinal kayıttan yeniden görüntüye dönüştürüldü.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/39WBQB">
-<span class="carte-img video"><img alt="Immunotherapy VR" height="1284" loading="lazy" src="https://cdna.artstation.com/p/assets/images/images/073/796/310/large/hadrien-basch-screenshot-2024-03-15-102037.jpg?1710494580" width="1895"/></span>
-<span class="carte-meta"><span>2024 · sanal gerçeklik</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Immunotherapy VR</span>
-<span class="carte-desc">Avustralya, Yeni Güney Galler'deki bir hastane için immünoterapi üzerine bir VR deneyiminin proje yöneticiliği.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/Nqa4mb">
-<span class="carte-img video"><img alt="The Rock, Unreal Engine 5 cinematic" height="720" loading="lazy" src="https://i.ytimg.com/vi/Y4g13HR4gwI/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2024 · UE5 sinematik</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">The Rock</span>
-<span class="carte-desc">Dünyanın en işe yaramaz bilgisayarı için sahte bir reklam: kesinlikle hiçbir şey yapmıyor.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/LRnwZw">
-<span class="carte-img video"><img alt="Skyrocket, Unreal Engine 5 cinematic" height="720" loading="lazy" src="https://i.ytimg.com/vi/GZOjgimFPNU/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2024 · UE5 sinematik</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Skyrocket</span>
-<span class="carte-desc">Unreal Engine 5'te gerçek zamanlı bir kısa film.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/XgyWP0">
-<span class="carte-img video"><img alt="NYC Deer, Unreal Engine 5 cinematic" height="720" loading="lazy" src="https://i.ytimg.com/vi/ay5hkpCiPp8/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2024 · UE5 sinematik</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">NYC Deer</span>
-<span class="carte-desc">New York sokaklarında bir geyik, tamamen motor içinde çekildi.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/rJxLXJ">
-<span class="carte-img video"><img alt="Midwest, Unreal Engine 5 render" height="720" loading="lazy" src="https://i.ytimg.com/vi/H0pDqsPkrZ0/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2024 · UE5 render</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Midwest</span>
-<span class="carte-desc">Unreal Engine 5'te gerçek zamanlı render edilmiş bir ortam sinematiği.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/Pe88BL">
-<span class="carte-img video"><img alt="The Last Plant, Unreal Engine 5 render" height="720" loading="lazy" src="https://i.ytimg.com/vi/3x4G_eQDFvI/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2023 · UE5 render</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">The Last Plant</span>
-<span class="carte-desc">Kısa bir UE5 render'ı, müziği MicroFreak synthesizer'da bestelendi.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/4bxlOL">
-<span class="carte-img video"><img alt="The Coup, 56. katta bir otel odası" height="720" loading="lazy" src="https://cdnb.artstation.com/p/assets/images/images/020/668/813/large/hadrien-basch-hadrien-basch-coup3.jpg?1568709951" width="1280"/></span>
-<span class="carte-meta"><span>2019 · anlatı oyunu</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">The Coup</span>
-<span class="carte-desc">Bir darbe sırasında 56. kattaki bir otel odasında gerçek zamanlı otuz dakika. Zengin ve güçlü oyuncu hızlı karar vermeli.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/ony0z">
-<span class="carte-img video"><img alt="The Wild Brain Project, 3D bir beyin" height="720" loading="lazy" src="https://cdnb.artstation.com/p/assets/images/images/012/904/107/large/hadrien-basch-brain-4.jpg?1537117110" width="1280"/></span>
-<span class="carte-meta"><span>2018 · 3D deneyim</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">The Wild Brain Project</span>
-<span class="carte-desc">Her bölgenin ne işe yaradığını anlamak için ön lobdan amigdalaya yürüyerek keşfedilen bir 3D beyin.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/eJY5l6">
-<span class="carte-img video"><img alt="Svalbard, Unreal Engine 5 environment" height="720" loading="lazy" src="https://i.ytimg.com/vi/CS33RSZ0aCY/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2022 · UE5 ortamı</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Svalbard</span>
-<span class="carte-desc">Nanite ve Lumen ile gerçekçi bir Arktik ortamı, DaVinci Resolve'da kurgulandı.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/W2byEQ">
-<span class="carte-img video"><img alt="Ellis Island 1892-2049" height="711" loading="lazy" src="https://cdnb.artstation.com/p/assets/images/images/017/083/191/large/hadrien-basch-ellisisland7.jpg?1554572172" width="1194"/></span>
-<span class="carte-meta"><span>2019 · 3D deneyim</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Ellis Island 1892-2049</span>
-<span class="carte-desc">ABD'ye göç üzerine bir deneyim, ilk varış limanından hayal edilmiş bir geleceğe.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/mD0V91">
-<span class="carte-img video"><img alt="Ranhvalur, platform oyunu" height="720" loading="lazy" src="https://cdna.artstation.com/p/assets/images/images/032/510/248/large/hadrien-basch-adeline-gagnier-ranhvalur.jpg?1606671946" width="1280"/></span>
-<span class="carte-meta"><span>2020 · oyun · Unity</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Ranhvalur</span>
-<span class="carte-desc">Bulmaca-platform oyunu: baş oyun tasarımı, 3D, programlama, müzik ve ses.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/xJexb2">
-<span class="carte-img video"><img alt="MPL Presqu'îles, oyun" height="720" loading="lazy" src="https://cdnb.artstation.com/p/assets/images/images/032/360/699/large/hadrien-basch-capturempl1.jpg?1606223111" width="1280"/></span>
-<span class="carte-meta"><span>2020 · oyun · itch.io</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">MPL · Presqu'îles</span>
-<span class="carte-desc">MPL grubu için üstü açık arabayla bir yolculuk, itch.io'da oynanabilir.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/1xY5yG">
-<span class="carte-img video"><img alt="CERN'de Unreal Engine eğitimi" height="720" loading="lazy" src="https://cdnb.artstation.com/p/assets/images/images/097/178/445/large/hadrien-basch-cameratestlevelsequence-0149.webp?1773401923" width="1280"/></span>
-<span class="carte-meta"><span>Eğitim · gizlilik sözleşmesi altında</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">CERN'de Unreal Engine eğitimi</span>
-<span class="carte-desc">CERN ekipleri için Unreal Engine eğitimi, gizlilik sözleşmesi kapsamında.</span>
-</a></li>
-</ul>
-</div>
-</section>
-<section aria-labelledby="titre-apropos" class="apropos" id="apropos">
-<div class="conteneur">
-<div class="apropos-grille">
-<div>
-<h2 class="titre-section" id="titre-apropos">Hakkımda</h2>
-</div>
-<div class="apropos-texte">
-<p class="grand">Belgesel filmle başladım, sonra gerçek zamanlı 3D'ye geçtim; sekiz yıldır Unreal Engine'de ortam ve ışık tasarlıyorum.</p>
-<p>Venedik Bienali Fransa Pavyonu ve Tromsø'daki KORO, Public Art Norway için sipariş filmler çektim. Unreal'da Blue Dot Games ve The HUG gibi stüdyolar için, “83” oyununda çalıştım ve CERN tünelinin gerçek zamanlı görselleştirmesini tek başıma yaptım. Bugün anlatı oyunlarından faydalı web araçlarına kadar kendi projelerimi tasarlayıp kodluyor, tarayıcıda hızlı prototipler yapıyorum.</p>
-<p>Gobelins (oyun tasarımı yüksek lisansı), Sciences Po Lille ve Lussas'ta belgesel yönetmenliği eğitimi aldım. Epic Authorized Unreal Instructor olarak 2025'te ICAN'da son sınıfın müfredat koordinasyonunu ve sanat yönetmenliğini üstlendim.</p>
-<p class="cv-liens"><a class="bouton petit" href="../cv/Hadrien-Basch-Resume-EN.pdf">Özgeçmiş (PDF, İngilizce)</a> <a class="lien-cv" href="../cv/Hadrien-Basch-CV.pdf">Fransızca sürüm</a></p>
-<p class="missions">Son işler: Bright için MetaHuman'lar ve 4K render (2025-2026), UCL Multimedia Anthropology Lab için VR (2024-2025), “La Haine” müzikalinin ışığı (2024), prewatch-lab için UE5'te Gaussian splatting (2025), ECV Bordeaux'da UE5 atölyesi (2026).</p>
-</div>
-</div>
-<div class="savoirs">
-<div>
-<p class="num">01</p>
-<h3>Gerçek zamanlı 3D</h3>
-<p>Ortamlar, ışık, sahneleme ve karakterler.</p>
-<ul><li>Unreal Engine 5</li><li>Lumen, Nanite</li><li>MetaHuman, mocap</li><li>Fotogrametri</li><li>Gaussian splatting</li><li>Blender</li></ul>
-</div>
-<div>
-<p class="num">02</p>
-<h3>Oyunlar ve prototipler</h3>
-<p>Oyun tasarımı, etkileşimli yazım ve tarayıcıda oynanabilen prototipler.</p>
-<ul><li>three.js</li><li>Game design</li><li>Etkileşimli anlatım</li><li>Ses ve seslendirme (ElevenLabs)</li></ul>
-</div>
-<div>
-<p class="num">03</p>
-<h3>Web araçları</h3>
-<p>Somut kullanımlar için sade arayüzler, önce mobil.</p>
-<ul><li>Arayüz tasarımı</li><li>HTML, CSS, JavaScript</li><li>Supabase</li><li>Python</li></ul>
-</div>
-</div>
-</div>
-</section>
-<section aria-labelledby="titre-appel" class="appel">
-<div class="conteneur">
-<h2 id="titre-appel">Bir proje, bir iş, <span class="doux">bir soru?</span></h2>
-<div class="appel-bas">
-<a class="mail" href="mailto:hadrienbasch@gmail.com">hadrienbasch@gmail.com</a>
-<div class="actions">
-<a class="bouton inverse" href="../en/contact.html">Mesaj gönder</a>
-<a class="bouton contour" href="../cv/Hadrien-Basch-Resume-EN.pdf">Özgeçmiş (PDF, İngilizce)</a>
-<a class="bouton contour" href="https://www.linkedin.com/in/hadrien-basch-390b62192/">LinkedIn ↗</a>
-</div>
-</div>
-</div>
-</section>
-</main>
-<footer class="pied sombre">
-<div class="conteneur">
-<span>© 2026 Hadrien Basch</span>
-<nav aria-label="Dış bağlantılar">
-<a href="../cv/Hadrien-Basch-Resume-EN.pdf">Özgeçmiş</a>
-<a href="https://www.linkedin.com/in/hadrien-basch-390b62192/">LinkedIn</a>
-<a href="https://www.artstation.com/hbasch">ArtStation</a>
-<a href="https://github.com/hbasch">GitHub</a>
-<a href="https://hadrienbasch.itch.io/">itch.io</a>
-</nav>
-</div>
-</footer>
-<script>
-// project grid filters et rubriques
-(function(){
-  const boutons = document.querySelectorAll('.filtres button'), cartes = document.querySelectorAll('.tous .grille > li');
-  const filtrer = f => {
-    boutons.forEach(x => x.setAttribute('aria-pressed', x.dataset.filtre === f ? 'true' : 'false'));
-    cartes.forEach(c => { c.hidden = f !== 'tout' && !c.dataset.cat.split(' ').includes(f); });
-  };
-  boutons.forEach(b => b.addEventListener('click', () => filtrer(b.dataset.filtre)));
-  const compte = { jeu: [...cartes].filter(c => c.dataset.cat.split(' ').includes('jeu')).length, outil: [...cartes].filter(c => c.dataset.cat.split(' ').includes('outil')).length,
-    films: document.querySelectorAll('.films-grille > li').length, unreal: document.querySelectorAll('#unreal .grille-4 > li').length };
-  document.querySelectorAll('[data-compte]').forEach(e => { e.textContent = compte[e.dataset.compte] || ''; });
-  document.querySelectorAll('.rubrique[data-filtre]').forEach(r => r.addEventListener('click', () => filtrer(r.dataset.filtre)));
-})();
-</script>
-<script defer="" src="../jeux.js?v=5"></script>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><h1>Hadrien Basch</h1><p>Yönetmen, gerçek zamanlı 3D sanatçısı ve geliştirici. Burası benim mahallem: bir binaya gir.</p></header>
+<div id="etiquettes"></div>
+<p id="geste">Gezinmek için parmağını kaydır</p>
+<noscript><style>html,body{overflow:auto}header{position:static}#c,#barre,#geste{display:none!important}</style><section style="background:#fff;padding:24px"><h2>Sabotage kafesi</h2><p>Ana projem: işgal altındaki Montmartre&#x27;da geçen bir anlatı oyunu.</p><ul><li><b>Sabotage</b> İşgal altındaki Paris, Montmartre. Amcasının kafe-bakkalında garsonluk yapan ve yavaş yavaş Direniş&#x27;e kayan Suzanne&#x27;ı oynuyorsunuz. Gözlemlediklerinizden kime güvenebileceğinizi çıkardığınız birinci şahıs bir oyun. <a href="/en/sabotage/">Proje sayfası</a> <a href="https://hadrienbasch.com/sabotage-proto/">Prototipi oyna</a></li><li><b>Sabotage, oynanabilir prototip</b> Vertical slice (1939, 1941, 1942), Unreal öncesinde mekanikleri ve ritmi ayarlamak için tarayıcıda test edildi. <a href="https://hadrienbasch.com/sabotage-proto/">Oyna</a></li></ul><h2>Sinema</h2><p>Şehir, şantiyeler ve orada yaşayanlar üzerine belgeseller ve kurmaca filmler.</p><ul><li><b>Tout reste à construire (Her şey hâlâ inşa edilecek)</b> Marsilya&#x27;nın Belle de Mai mahallesine yerleşip Collectif Etc&#x27;yi gün gün çektim: kentsel planlamayı mahalle sakinleriyle yeniden icat eden on genç mimar ve bu pratiğin sınırları. <a href="https://www.youtube.com/watch?v=dxxrtKJYgIA">YouTube&#x27;da izle</a></li><li><b>Lieux infinis, bir Venedik macerası</b> Bienal&#x27;deki Fransa Pavyonu, Encore Heureux ile. Ronan Letourneur, Karolina Blaszyk ve Nicola Delon ile ortak yönetmenlik. <a href="https://www.youtube.com/watch?v=eS3UXfWV_v8">YouTube&#x27;da izle</a></li><li><b>De grands travaux nous attendent (Bizi büyük işler bekliyor)</b> Bir meydanı birlikte inşa ederken köy sakinleri bizimle, çocukların köylerini dönüştürdüğü bir kurgu yazıp çekti. Karolina Blaszyk ve Jean Boiron Lajous ile ortak yönetmenlik, atelier Bivouac ile. <a href="https://www.youtube.com/watch?v=-8AHN21kjsg">YouTube&#x27;da izle</a></li><li><b>Place au chantier (Şantiyeye yer açın)</b> Collectif Etc&#x27;nin Griffintown&#x27;daki rezidansı, Temmuz 2016: Smith promenadında halka açık bir kentsel tasarım şantiyesi, gün gün filme alındı. Tıklayınca dizi oynatma listesi olarak başlar. <a href="https://www.youtube.com/watch_videos?video_ids=4JqGpn01SxY,mMoQaRTAJPc,x86cd2QsdPc,RZTwE3ockc0,N1OLeoQU9b8,og3hKg-LTtM">Diziyi YouTube&#x27;da izle</a></li><li><b>Lekeplass</b> Genç bir kasaba sakini, kasabanın üstündeki ormanda bir walkman bulur. Karolina Blaszyk ile “Un atoll au Nord” projesi için. <a href="https://vimeo.com/320465235">Vimeo&#x27;da izle</a></li><li><b>Le Rocher (Kaya)</b> Yanık ahşaptan bir manzara gözlemevi, Étang de Berre&#x27;nin üstündeki GR2013 patikasında bir mola noktası. <a href="https://www.youtube.com/watch?v=R3zpHF0QqX0">YouTube&#x27;da izle</a></li><li><b>Plus rien à lire (Okunacak bir şey kalmadı)</b> Kitapların bir gecede yasaklandığı bir dünya: Fahrenheit 451&#x27;in serbest uyarlaması; Saint-Mauront&#x27;tan 25 öğrenciyle yazıldı, çekildi, kurgulandı ve müziği yapıldı, 3D dahil. Karolina Blaszyk ile. <a href="https://www.youtube.com/watch?v=mFfCWZglpro">YouTube&#x27;da izle</a></li><li><b>La halle Turbine</b> Caen&#x27;da Collectif Etc ile çekildi. <a href="https://www.youtube.com/watch?v=3bfmO72oEkI">YouTube&#x27;da izle</a></li><li><b>Les tables de La Plaine (La Plaine&#x27;in masaları)</b> Jean-Jaurès Meydanı sakinlerinin yaptığı, belediyenin yenileme projesiyle tehdit altındaki bir masa ve banklar. <a href="https://www.youtube.com/watch?v=7_RCWih_iiM">YouTube&#x27;da izle</a></li><li><b>Place Garibaldi</b> Kléber mahallesinin ortasındaki boş bir arsa, sakinler, belediye ve teknik servisler arasındaki planlama atölyeleriyle bir meydana dönüşür. Karolina Blaszyk ile. <a href="https://www.youtube.com/watch?v=e-STeadxI_U">YouTube&#x27;da izle</a></li></ul><h2>Oyun salonu</h2><p>Doğrudan tarayıcıda açılan oyunlar ve hâlâ yapım aşamasında olan birkaçı.</p><ul><li><b>Strates</b> Topraktan beş müze eseri çıkıyor: nerede ve ne zaman yapıldıklarını tahmin edin. <a href="https://hadrienbasch.com/strates/">Oyna</a></li><li><b>Pendant ce temps (Bu arada)</b> 40 saniyede 24 saat: Fransa&#x27;nın en zengini uyurken zenginleşiyor, sen asgari ücret alıyorsun. <a href="https://hadrienbasch.com/la_juste_part/pendant-ce-temps/">Oyna</a></li><li><b>Qui arrivera à dépenser ? (Kim harcayabilecek?)</b> Bir milyarderi oynuyor ve yılı başladığından daha fakir bitirmeye çalışıyorsun. <a href="https://hadrienbasch.com/la_juste_part/depenser/">Oyna</a></li><li><b>Chatterville</b> Küçük bir 3D kasabanın sakinleriyle konuşarak İngilizce öğrenmek. <a href="https://hadrienbasch.com/petite-ville/">Oyna</a></li><li><b>Maquis</b> Vercors, Kasım 1943, kar altında. Tek başına ya da sekiz oyuncuya kadar, gece çayırı işaretler, uçakların bıraktığı konteynerleri birlikte toplarsınız (kütükler iki kişiyle, paketler elden ele, tek bir lamba, motorları dinleyen tek bir kişi), sonra ağaç keser, inşa eder ve yola tuzak kurarsınız. Darbounouse&#x27;un gerçek arazisinde, BBC&#x27;nin gerçek mesajlarıyla. </li><li><b>Crue (Sel)</b> Selden sonra suyun sürüklediklerinden bir sal yapın, sonra nehirden aşağı inip kıyılarda bekleyenleri alın. Baptiste Morizot&#x27;dan esinlenildi. <a href="https://hadrienbasch.com/crue/">Oyna</a></li><li><b>T&#x27;es où ? (Neredesin?)</b> Siste kaybolan arkadaşlar birbirlerini sesle bulur ve Kontrolör&#x27;e duyurmadan bir makineyi tamir eder. 1-6 oyuncu, kulaklıkla. <a href="https://hadrienbasch.com/tes-ou/">Oyna</a></li><li><b>Rangement Express</b> Acil durum araçları için bir yükleme simülatörü; her ekipmanın nerede durduğunu öğrenmek için. <a href="https://hadrienbasch.com/rangement-express/">Oyna</a></li></ul><h2>Rien de grave şantiyesi</h2><p>Çizgiyle çizilmiş bir sokak, önce 2028&#x27;de, sonra 2034&#x27;te.</p><ul><li><b>Rien de grave (Ciddi bir şey yok)</b> Elle çizilmiş bir sokak, önce 2028&#x27;de sonra 2034&#x27;te. Doğrudan tarayıcıda oynanan kısa bir etkileşimli hikâye (Fransızca). <a href="https://hadrienbasch.com/riendegrave/">Oyna</a></li></ul><h2>Unreal atölyesi</h2><p>Gerçek zamanlı sinematikler, ortamlar ve deneyimler.</p><ul><li><b>Primal Legacy</b> Oyunun Steam sayfası için birkaç günde yapılmış bir fragman: çekim, animasyon, ışık ve kurgu. <a href="https://www.artstation.com/artwork/eR2LbJ">ArtStation&#x27;da gör</a></li><li><b>LightHouse</b> Bir uzay kapsülünde on beş dakika: yalnızlık ve çalışmayla “ıslah edilen” bir mahkûm. <a href="https://www.artstation.com/artwork/ZlnZJX">ArtStation&#x27;da gör</a></li><li><b>Salvador Allende&#x27;nin son konuşması</b> 11 Eylül 1973 radyo konuşması, orijinal kayıttan yeniden görüntüye dönüştürüldü. <a href="https://www.artstation.com/artwork/3Ee09D">ArtStation&#x27;da gör</a></li><li><b>Immunotherapy VR</b> Avustralya, Yeni Güney Galler&#x27;deki bir hastane için immünoterapi üzerine bir VR deneyiminin proje yöneticiliği. <a href="https://www.artstation.com/artwork/39WBQB">ArtStation&#x27;da gör</a></li><li><b>The Rock</b> Dünyanın en işe yaramaz bilgisayarı için sahte bir reklam: kesinlikle hiçbir şey yapmıyor. <a href="https://www.artstation.com/artwork/Nqa4mb">ArtStation&#x27;da gör</a></li><li><b>Skyrocket</b> Unreal Engine 5&#x27;te gerçek zamanlı bir kısa film. <a href="https://www.artstation.com/artwork/LRnwZw">ArtStation&#x27;da gör</a></li><li><b>NYC Deer</b> New York sokaklarında bir geyik, tamamen motor içinde çekildi. <a href="https://www.artstation.com/artwork/XgyWP0">ArtStation&#x27;da gör</a></li><li><b>Midwest</b> Unreal Engine 5&#x27;te gerçek zamanlı render edilmiş bir ortam sinematiği. <a href="https://www.artstation.com/artwork/rJxLXJ">ArtStation&#x27;da gör</a></li><li><b>The Last Plant</b> Kısa bir UE5 render&#x27;ı, müziği MicroFreak synthesizer&#x27;da bestelendi. <a href="https://www.artstation.com/artwork/Pe88BL">ArtStation&#x27;da gör</a></li><li><b>The Coup</b> Bir darbe sırasında 56. kattaki bir otel odasında gerçek zamanlı otuz dakika. Zengin ve güçlü oyuncu hızlı karar vermeli. <a href="https://www.artstation.com/artwork/4bxlOL">ArtStation&#x27;da gör</a></li><li><b>The Wild Brain Project</b> Her bölgenin ne işe yaradığını anlamak için ön lobdan amigdalaya yürüyerek keşfedilen bir 3D beyin. <a href="https://www.artstation.com/artwork/ony0z">ArtStation&#x27;da gör</a></li><li><b>Svalbard</b> Nanite ve Lumen ile gerçekçi bir Arktik ortamı, DaVinci Resolve&#x27;da kurgulandı. <a href="https://www.artstation.com/artwork/eJY5l6">ArtStation&#x27;da gör</a></li><li><b>Ellis Island 1892-2049</b> ABD&#x27;ye göç üzerine bir deneyim, ilk varış limanından hayal edilmiş bir geleceğe. <a href="https://www.artstation.com/artwork/W2byEQ">ArtStation&#x27;da gör</a></li><li><b>Ranhvalur</b> Bulmaca-platform oyunu: baş oyun tasarımı, 3D, programlama, müzik ve ses. <a href="https://www.artstation.com/artwork/mD0V91">ArtStation&#x27;da gör</a></li><li><b>MPL · Presqu&#x27;îles</b> MPL grubu için üstü açık arabayla bir yolculuk, itch.io&#x27;da oynanabilir. <a href="https://www.artstation.com/artwork/xJexb2">ArtStation&#x27;da gör</a></li><li><b>CERN&#x27;de Unreal Engine eğitimi</b> CERN ekipleri için Unreal Engine eğitimi, gizlilik sözleşmesi kapsamında. <a href="https://www.artstation.com/artwork/1xY5yG">ArtStation&#x27;da gör</a></li></ul><h2>Büfe</h2><p>Gündelik ihtiyaçlar için ücretsiz araçlar.</p><ul><li><b>Coup de pouce (Bir yardım eli)</b> Resmî bir yazıyı anlamak, dolandırıcılığı fark etmek, mektup yazmak. Her şey telefonda kalır. <a href="https://hadrienbasch.com/coupdepouce/">Aç</a></li><li><b>Ma commune en clair (Belediyem, sade dille)</b> Belediye meclisi tutanakları sade bir dille yeniden yazıldı, her karar kaynağına bağlı. <a href="https://hadrienbasch.com/ma-commune/saint-laurent-en-royans/">Aç</a></li></ul><h2>Benim evim</h2><p>Belgesel filmle başladım, sonra gerçek zamanlı 3D&#x27;ye geçtim; sekiz yıldır Unreal Engine&#x27;de ortam ve ışık tasarlıyorum. Venedik Bienali Fransız Pavyonu, Tromsø&#x27;daki KORO müzesi, Blue Dot Games ve The HUG için çalıştım. Gobelins, Sciences Po Lille ve Lussas&#x27;ta eğitim aldım.</p><ul></ul><p><a href="mailto:hadrienbasch@gmail.com">hadrienbasch@gmail.com</a> <a href="/cv/Hadrien-Basch-Resume-EN.pdf">CV</a></p></section></noscript>
+<nav id="menu" aria-label="Mahalledeki yerler"></nav>
+<main id="panneau" hidden></main>
+<div id="barre"><a class="bt" id="vers-liste" href="#liste">Liste</a><details id="langue"><summary class="bt" aria-label="Dil">TR</summary><ul><li><a href="/" lang="fr" hreflang="fr">Français</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/tr/" lang="tr" hreflang="tr" aria-current=page>Türkçe</a></li><li><a href="/pl/" lang="pl" hreflang="pl">Polski</a></li><li><a href="/yi/" lang="yi" hreflang="yi">ייִדיש</a></li></ul></details><button type="button" class="bt" id="heure" hidden></button></div>
+<script type="application/json" id="donnees">{"projets": [{"k": "sabotage", "t": "Sabotage", "m": "Anlatı oyunu · Unreal Engine 5", "d": "İşgal altındaki Paris, Montmartre. Amcasının kafe-bakkalında garsonluk yapan ve yavaş yavaş Direniş'e kayan Suzanne'ı oynuyorsunuz. Gözlemlediklerinizden kime güvenebileceğinizi çıkardığınız birinci şahıs bir oyun.", "s": "FAJV (CNC) senaryo yazım desteği", "a": "", "img": "/img/sabotage-rue.jpg", "l": [["Proje sayfası", "/en/sabotage/"], ["Prototipi oyna", "https://hadrienbasch.com/sabotage-proto/"]]}, {"k": "rien", "t": "Rien de grave (Ciddi bir şey yok)", "m": "Etkileşimli hikâye · tarayıcı", "d": "Elle çizilmiş bir sokak, önce 2028'de sonra 2034'te. Doğrudan tarayıcıda oynanan kısa bir etkileşimli hikâye (Fransızca).", "s": "", "a": "", "img": "/riendegrave/img/rue.jpg", "l": [["Oyna", "https://hadrienbasch.com/riendegrave/"]]}, {"k": "jeux", "t": "Strates", "m": "Günlük oyun · çok oyunculu", "d": "Topraktan beş müze eseri çıkıyor: nerede ve ne zaman yapıldıklarını tahmin edin.", "s": "", "a": "", "img": "/img/strates.jpg", "l": [["Oyna", "https://hadrienbasch.com/strates/"]]}, {"k": "jeux", "t": "Pendant ce temps (Bu arada)", "m": "Aktivist oyun · La Juste Part", "d": "40 saniyede 24 saat: Fransa'nın en zengini uyurken zenginleşiyor, sen asgari ücret alıyorsun.", "s": "", "a": "", "img": "/img/pendant-ce-temps.jpg", "l": [["Oyna", "https://hadrienbasch.com/la_juste_part/pendant-ce-temps/"]]}, {"k": "jeux", "t": "Qui arrivera à dépenser ? (Kim harcayabilecek?)", "m": "Meydan okuma · three.js · La Juste Part", "d": "Bir milyarderi oynuyor ve yılı başladığından daha fakir bitirmeye çalışıyorsun.", "s": "", "a": "", "img": "/img/qui-arrivera-a-depenser.jpg", "l": [["Oyna", "https://hadrienbasch.com/la_juste_part/depenser/"]]}, {"k": "sabotage", "t": "Sabotage, oynanabilir prototip", "m": "Prototip · three.js", "d": "Vertical slice (1939, 1941, 1942), Unreal öncesinde mekanikleri ve ritmi ayarlamak için tarayıcıda test edildi.", "s": "", "a": "", "img": "/img/sabotage-proto.jpg", "l": [["Oyna", "https://hadrienbasch.com/sabotage-proto/"]]}, {"k": "jeux", "t": "Chatterville", "m": "Oyun · three.js, Supabase", "d": "Küçük bir 3D kasabanın sakinleriyle konuşarak İngilizce öğrenmek.", "s": "", "a": "", "img": "/img/chatterville-nuit.jpg", "l": [["Oyna", "https://hadrienbasch.com/petite-ville/"]]}, {"k": "jeux", "t": "Maquis", "m": "Oyun · three.js, Blender, IGN LiDAR", "d": "Vercors, Kasım 1943, kar altında. Tek başına ya da sekiz oyuncuya kadar, gece çayırı işaretler, uçakların bıraktığı konteynerleri birlikte toplarsınız (kütükler iki kişiyle, paketler elden ele, tek bir lamba, motorları dinleyen tek bir kişi), sonra ağaç keser, inşa eder ve yola tuzak kurarsınız. Darbounouse'un gerçek arazisinde, BBC'nin gerçek mesajlarıyla.", "s": "", "a": "", "img": "/img/maquis.jpg?v=2", "l": []}, {"k": "jeux", "t": "Crue (Sel)", "m": "Oyun · three.js, Rapier, Blender", "d": "Selden sonra suyun sürüklediklerinden bir sal yapın, sonra nehirden aşağı inip kıyılarda bekleyenleri alın. Baptiste Morizot'dan esinlenildi.", "s": "", "a": "", "img": "/img/crue.jpg", "l": [["Oyna", "https://hadrienbasch.com/crue/"]]}, {"k": "jeux", "t": "T'es où ? (Neredesin?)", "m": "Çok oyunculu oyun · three.js, Blender", "d": "Siste kaybolan arkadaşlar birbirlerini sesle bulur ve Kontrolör'e duyurmadan bir makineyi tamir eder. 1-6 oyuncu, kulaklıkla.", "s": "", "a": "", "img": "/img/tes-ou.jpg", "l": [["Oyna", "https://hadrienbasch.com/tes-ou/"]]}, {"k": "jeux", "t": "Rangement Express", "m": "Simülatör · three.js", "d": "Acil durum araçları için bir yükleme simülatörü; her ekipmanın nerede durduğunu öğrenmek için.", "s": "", "a": "", "img": "/img/rangement-express.jpg", "l": [["Oyna", "https://hadrienbasch.com/rangement-express/"]]}, {"k": "outils", "t": "Coup de pouce (Bir yardım eli)", "m": "Ücretsiz araç · tasarım ve kod", "d": "Resmî bir yazıyı anlamak, dolandırıcılığı fark etmek, mektup yazmak. Her şey telefonda kalır.", "s": "", "a": "", "img": "/img/coup-de-pouce.jpg", "l": [["Aç", "https://hadrienbasch.com/coupdepouce/"]]}, {"k": "outils", "t": "Ma commune en clair (Belediyem, sade dille)", "m": "Yurttaşlık aracı · tasarım ve kod", "d": "Belediye meclisi tutanakları sade bir dille yeniden yazıldı, her karar kaynağına bağlı.", "s": "", "a": "", "img": "/img/ma-commune.jpg", "l": [["Aç", "https://hadrienbasch.com/ma-commune/saint-laurent-en-royans/"]]}, {"k": "films", "t": "Tout reste à construire (Her şey hâlâ inşa edilecek)", "m": "Belgesel · 45 dk · Les Films du Bilboquet", "d": "Marsilya'nın Belle de Mai mahallesine yerleşip Collectif Etc'yi gün gün çektim: kentsel planlamayı mahalle sakinleriyle yeniden icat eden on genç mimar ve bu pratiğin sınırları.", "s": "", "a": "", "img": "https://i.ytimg.com/vi/dxxrtKJYgIA/maxresdefault.jpg", "l": [["YouTube'da izle", "https://www.youtube.com/watch?v=dxxrtKJYgIA"]], "yt": "dxxrtKJYgIA"}, {"k": "films", "t": "Lieux infinis, bir Venedik macerası", "m": "Venedik Mimarlık Bienali", "d": "Bienal'deki Fransa Pavyonu, Encore Heureux ile. Ronan Letourneur, Karolina Blaszyk ve Nicola Delon ile ortak yönetmenlik.", "s": "", "a": "2018", "img": "https://i.ytimg.com/vi/eS3UXfWV_v8/maxresdefault.jpg", "l": [["YouTube'da izle", "https://www.youtube.com/watch?v=eS3UXfWV_v8"]], "yt": "eS3UXfWV_v8"}, {"k": "films", "t": "De grands travaux nous attendent (Bizi büyük işler bekliyor)", "m": "Lanas, Ardèche · 35 min", "d": "Bir meydanı birlikte inşa ederken köy sakinleri bizimle, çocukların köylerini dönüştürdüğü bir kurgu yazıp çekti. Karolina Blaszyk ve Jean Boiron Lajous ile ortak yönetmenlik, atelier Bivouac ile.", "s": "", "a": "2018", "img": "/img/de-grands-travaux.jpg?v=2", "l": [["YouTube'da izle", "https://www.youtube.com/watch?v=-8AHN21kjsg"]], "yt": "-8AHN21kjsg"}, {"k": "films", "t": "Place au chantier (Şantiyeye yer açın)", "m": "Montreal · 6 bölüm · 10 dk", "d": "Collectif Etc'nin Griffintown'daki rezidansı, Temmuz 2016: Smith promenadında halka açık bir kentsel tasarım şantiyesi, gün gün filme alındı. Tıklayınca dizi oynatma listesi olarak başlar.", "s": "", "a": "2016", "img": "https://i.ytimg.com/vi/4JqGpn01SxY/hqdefault.jpg", "l": [["Diziyi YouTube'da izle", "https://www.youtube.com/watch_videos?video_ids=4JqGpn01SxY,mMoQaRTAJPc,x86cd2QsdPc,RZTwE3ockc0,N1OLeoQU9b8,og3hKg-LTtM"]], "z": 1.36}, {"k": "films", "t": "Lekeplass", "m": "Tromsø, Norveç · 11 dk", "d": "Genç bir kasaba sakini, kasabanın üstündeki ormanda bir walkman bulur. Karolina Blaszyk ile “Un atoll au Nord” projesi için.", "s": "", "a": "2018", "img": "https://i.vimeocdn.com/video/762902478-7b34a5e69494aea12529b0fea443447aa5caa463e942328cddeef2183bf173c1-d_1280?region=us", "l": [["Vimeo'da izle", "https://vimeo.com/320465235"]]}, {"k": "films", "t": "Le Rocher (Kaya)", "m": "Arbois platosu, GR2013 patikası", "d": "Yanık ahşaptan bir manzara gözlemevi, Étang de Berre'nin üstündeki GR2013 patikasında bir mola noktası.", "s": "", "a": "2019", "img": "https://i.ytimg.com/vi/R3zpHF0QqX0/maxresdefault.jpg", "l": [["YouTube'da izle", "https://www.youtube.com/watch?v=R3zpHF0QqX0"]], "yt": "R3zpHF0QqX0"}, {"k": "films", "t": "Plus rien à lire (Okunacak bir şey kalmadı)", "m": "Marsilya, Révolution ilkokulu", "d": "Kitapların bir gecede yasaklandığı bir dünya: Fahrenheit 451'in serbest uyarlaması; Saint-Mauront'tan 25 öğrenciyle yazıldı, çekildi, kurgulandı ve müziği yapıldı, 3D dahil. Karolina Blaszyk ile.", "s": "", "a": "2019", "img": "https://i.ytimg.com/vi/mFfCWZglpro/maxresdefault.jpg", "l": [["YouTube'da izle", "https://www.youtube.com/watch?v=mFfCWZglpro"]], "yt": "mFfCWZglpro"}, {"k": "films", "t": "La halle Turbine", "m": "Caen · 4 dk", "d": "Caen'da Collectif Etc ile çekildi.", "s": "", "a": "2017", "img": "https://i.ytimg.com/vi/3bfmO72oEkI/maxresdefault.jpg", "l": [["YouTube'da izle", "https://www.youtube.com/watch?v=3bfmO72oEkI"]], "yt": "3bfmO72oEkI"}, {"k": "films", "t": "Les tables de La Plaine (La Plaine'in masaları)", "m": "Marsilya · 1 dk 30 sn", "d": "Jean-Jaurès Meydanı sakinlerinin yaptığı, belediyenin yenileme projesiyle tehdit altındaki bir masa ve banklar.", "s": "", "a": "2015", "img": "https://i.ytimg.com/vi/7_RCWih_iiM/maxresdefault.jpg", "l": [["YouTube'da izle", "https://www.youtube.com/watch?v=7_RCWih_iiM"]], "yt": "7_RCWih_iiM"}, {"k": "films", "t": "Place Garibaldi", "m": "Le Teil, Ardèche", "d": "Kléber mahallesinin ortasındaki boş bir arsa, sakinler, belediye ve teknik servisler arasındaki planlama atölyeleriyle bir meydana dönüşür. Karolina Blaszyk ile.", "s": "", "a": "2015", "img": "https://i.ytimg.com/vi/e-STeadxI_U/maxresdefault.jpg", "l": [["YouTube'da izle", "https://www.youtube.com/watch?v=e-STeadxI_U"]], "yt": "e-STeadxI_U"}, {"k": "unreal", "t": "Primal Legacy", "m": "Steam fragmanı", "d": "Oyunun Steam sayfası için birkaç günde yapılmış bir fragman: çekim, animasyon, ışık ve kurgu.", "s": "", "a": "2026", "img": "https://i.ytimg.com/vi/YjHkbz25NEc/maxresdefault.jpg", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/eR2LbJ"]], "yt": "YjHkbz25NEc"}, {"k": "unreal", "t": "LightHouse", "m": "yapım aşamasında oyun · UE5", "d": "Bir uzay kapsülünde on beş dakika: yalnızlık ve çalışmayla “ıslah edilen” bir mahkûm.", "s": "", "a": "2025", "img": "https://i.ytimg.com/vi/lzWpsCTx1Es/maxresdefault.jpg", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/ZlnZJX"]], "yt": "lzWpsCTx1Es"}, {"k": "unreal", "t": "Salvador Allende'nin son konuşması", "m": "MetaHuman · UE5", "d": "11 Eylül 1973 radyo konuşması, orijinal kayıttan yeniden görüntüye dönüştürüldü.", "s": "", "a": "2025", "img": "https://i.ytimg.com/vi/HKDUu9hBxIk/maxresdefault.jpg", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/3Ee09D"]], "yt": "HKDUu9hBxIk"}, {"k": "unreal", "t": "Immunotherapy VR", "m": "sanal gerçeklik", "d": "Avustralya, Yeni Güney Galler'deki bir hastane için immünoterapi üzerine bir VR deneyiminin proje yöneticiliği.", "s": "", "a": "2024", "img": "https://cdna.artstation.com/p/assets/images/images/073/796/310/large/hadrien-basch-screenshot-2024-03-15-102037.jpg?1710494580", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/39WBQB"]]}, {"k": "unreal", "t": "The Rock", "m": "UE5 sinematik", "d": "Dünyanın en işe yaramaz bilgisayarı için sahte bir reklam: kesinlikle hiçbir şey yapmıyor.", "s": "", "a": "2024", "img": "https://i.ytimg.com/vi/Y4g13HR4gwI/maxresdefault.jpg", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/Nqa4mb"]], "yt": "Y4g13HR4gwI"}, {"k": "unreal", "t": "Skyrocket", "m": "UE5 sinematik", "d": "Unreal Engine 5'te gerçek zamanlı bir kısa film.", "s": "", "a": "2024", "img": "https://i.ytimg.com/vi/GZOjgimFPNU/maxresdefault.jpg", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/LRnwZw"]], "yt": "GZOjgimFPNU"}, {"k": "unreal", "t": "NYC Deer", "m": "UE5 sinematik", "d": "New York sokaklarında bir geyik, tamamen motor içinde çekildi.", "s": "", "a": "2024", "img": "https://i.ytimg.com/vi/ay5hkpCiPp8/maxresdefault.jpg", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/XgyWP0"]], "yt": "ay5hkpCiPp8"}, {"k": "unreal", "t": "Midwest", "m": "UE5 render", "d": "Unreal Engine 5'te gerçek zamanlı render edilmiş bir ortam sinematiği.", "s": "", "a": "2024", "img": "https://i.ytimg.com/vi/H0pDqsPkrZ0/maxresdefault.jpg", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/rJxLXJ"]], "yt": "H0pDqsPkrZ0"}, {"k": "unreal", "t": "The Last Plant", "m": "UE5 render", "d": "Kısa bir UE5 render'ı, müziği MicroFreak synthesizer'da bestelendi.", "s": "", "a": "2023", "img": "https://i.ytimg.com/vi/3x4G_eQDFvI/maxresdefault.jpg", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/Pe88BL"]], "z": 1.36, "yt": "3x4G_eQDFvI"}, {"k": "unreal", "t": "The Coup", "m": "anlatı oyunu", "d": "Bir darbe sırasında 56. kattaki bir otel odasında gerçek zamanlı otuz dakika. Zengin ve güçlü oyuncu hızlı karar vermeli.", "s": "", "a": "2019", "img": "https://cdnb.artstation.com/p/assets/images/images/020/668/813/large/hadrien-basch-hadrien-basch-coup3.jpg?1568709951", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/4bxlOL"]]}, {"k": "unreal", "t": "The Wild Brain Project", "m": "3D deneyim", "d": "Her bölgenin ne işe yaradığını anlamak için ön lobdan amigdalaya yürüyerek keşfedilen bir 3D beyin.", "s": "", "a": "2018", "img": "https://cdnb.artstation.com/p/assets/images/images/012/904/107/large/hadrien-basch-brain-4.jpg?1537117110", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/ony0z"]]}, {"k": "unreal", "t": "Svalbard", "m": "UE5 ortamı", "d": "Nanite ve Lumen ile gerçekçi bir Arktik ortamı, DaVinci Resolve'da kurgulandı.", "s": "", "a": "2022", "img": "https://i.ytimg.com/vi/CS33RSZ0aCY/maxresdefault.jpg", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/eJY5l6"]], "yt": "CS33RSZ0aCY"}, {"k": "unreal", "t": "Ellis Island 1892-2049", "m": "3D deneyim", "d": "ABD'ye göç üzerine bir deneyim, ilk varış limanından hayal edilmiş bir geleceğe.", "s": "", "a": "2019", "img": "https://cdnb.artstation.com/p/assets/images/images/017/083/191/large/hadrien-basch-ellisisland7.jpg?1554572172", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/W2byEQ"]]}, {"k": "unreal", "t": "Ranhvalur", "m": "oyun · Unity", "d": "Bulmaca-platform oyunu: baş oyun tasarımı, 3D, programlama, müzik ve ses.", "s": "", "a": "2020", "img": "https://cdna.artstation.com/p/assets/images/images/032/510/248/large/hadrien-basch-adeline-gagnier-ranhvalur.jpg?1606671946", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/mD0V91"]]}, {"k": "unreal", "t": "MPL · Presqu'îles", "m": "oyun · itch.io", "d": "MPL grubu için üstü açık arabayla bir yolculuk, itch.io'da oynanabilir.", "s": "", "a": "2020", "img": "https://cdnb.artstation.com/p/assets/images/images/032/360/699/large/hadrien-basch-capturempl1.jpg?1606223111", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/xJexb2"]]}, {"k": "unreal", "t": "CERN'de Unreal Engine eğitimi", "m": "Eğitim · gizlilik sözleşmesi altında", "d": "CERN ekipleri için Unreal Engine eğitimi, gizlilik sözleşmesi kapsamında.", "s": "", "a": "", "img": "https://cdnb.artstation.com/p/assets/images/images/097/178/445/large/hadrien-basch-cameratestlevelsequence-0149.webp?1773401923", "l": [["ArtStation'da gör", "https://www.artstation.com/artwork/1xY5yG"]]}], "lieux": [{"id": "sabotage", "nom": "Sabotage", "titre": "Sabotage kafesi", "intro": "Ana projem: işgal altındaki Montmartre'da geçen bir anlatı oyunu.", "p": [0, 5]}, {"id": "films", "nom": "Filmler", "titre": "Sinema", "intro": "Şehir, şantiyeler ve orada yaşayanlar üzerine belgeseller ve kurmaca filmler.", "p": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22]}, {"id": "jeux", "nom": "Oyunlar", "titre": "Oyun salonu", "intro": "Doğrudan tarayıcıda açılan oyunlar ve hâlâ yapım aşamasında olan birkaçı.", "p": [2, 3, 4, 6, 7, 8, 9, 10]}, {"id": "rien", "nom": "Rien de grave", "titre": "Rien de grave şantiyesi", "intro": "Çizgiyle çizilmiş bir sokak, önce 2028'de, sonra 2034'te.", "p": [1]}, {"id": "unreal", "nom": "Unreal Engine", "titre": "Unreal atölyesi", "intro": "Gerçek zamanlı sinematikler, ortamlar ve deneyimler.", "p": [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]}, {"id": "outils", "nom": "Web araçları", "titre": "Büfe", "intro": "Gündelik ihtiyaçlar için ücretsiz araçlar.", "p": [11, 12]}, {"id": "maison", "nom": "İletişim", "titre": "Benim evim", "intro": "Belgesel filmle başladım, sonra gerçek zamanlı 3D'ye geçtim; sekiz yıldır Unreal Engine'de ortam ve ışık tasarlıyorum. Venedik Bienali Fransız Pavyonu, Tromsø'daki KORO müzesi, Blue Dot Games ve The HUG için çalıştım. Gobelins, Sciences Po Lille ve Lussas'ta eğitim aldım.", "p": []}], "t": {"nuit": "Geceyi aç", "jour": "Gündüze dön", "retour": "Mahalleye dön", "lire": "Oynat", "lirev": "Videoyu oynat", "tous": "Tüm projeler", "ens": ["FİLMLER", "OYUNLAR", "ARAÇLAR"]}, "cv": "/cv/Hadrien-Basch-Resume-EN.pdf"}</script>
+<script type="module">document.fonts.load('800 40px "Red Hat Display"').catch(()=>0).then(()=>import('/quartier/scene.js?v=10'))</script>
 </body>
 </html>

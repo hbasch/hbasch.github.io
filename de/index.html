@@ -1,21 +1,11 @@
 <!DOCTYPE html>
-
 <html lang="de">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hadrien Basch · Filmemacher, Echtzeit-3D-Künstler und Entwickler</title>
-<meta content="Hadrien Basch, Filmemacher, Echtzeit-3D-Künstler und Entwickler: Dokumentarfilme, Spiele, Unreal-Engine-Cinematics und Web-Tools." name="description"/>
-<meta content="Hadrien Basch · Filmemacher, Echtzeit-3D-Künstler und Entwickler" property="og:title"/>
-<meta content="Filme, Spiele und 3D-Erlebnisse, vom Dokumentarfilm bis zur Echtzeit." property="og:description"/>
-<meta content="https://hadrienbasch.com/img/partage.jpg?v=2" property="og:image"/>
-<meta content="website" property="og:type"/>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23f5f3ef' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E" rel="icon"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="../style.css?v=33" rel="stylesheet"/>
-<script>(function(){var r=document.documentElement;try{var p=new URLSearchParams(location.search).get('palette')||localStorage.getItem('palette');if(p){r.dataset.palette=p;localStorage.setItem('palette',p)}}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.theme');if(!b)return;var p=r.dataset.palette;var n=(!p||p==='nuit')?'jour':'nuit';r.dataset.palette=n;try{localStorage.setItem('palette',n)}catch(e){}})})()</script>
+<meta name="description" content="Hadrien Basch, Filmemacher, Echtzeit-3D-Künstler und Entwickler: Dokumentarfilme, Spiele, Unreal-Engine-Cinematics und Web-Tools.">
+<link rel="canonical" href="https://hadrienbasch.com/de/">
 <link rel="alternate" hreflang="fr" href="https://hadrienbasch.com/">
 <link rel="alternate" hreflang="en" href="https://hadrienbasch.com/en/">
 <link rel="alternate" hreflang="de" href="https://hadrienbasch.com/de/">
@@ -23,440 +13,103 @@
 <link rel="alternate" hreflang="pl" href="https://hadrienbasch.com/pl/">
 <link rel="alternate" hreflang="yi" href="https://hadrienbasch.com/yi/">
 <link rel="alternate" hreflang="x-default" href="https://hadrienbasch.com/">
+<meta property="og:title" content="Hadrien Basch · Filmemacher, Echtzeit-3D-Künstler und Entwickler">
+<meta property="og:description" content="Hadrien Basch, Filmemacher, Echtzeit-3D-Künstler und Entwickler: Dokumentarfilme, Spiele, Unreal-Engine-Cinematics und Web-Tools.">
+<meta property="og:image" content="https://hadrienbasch.com/img/partage-quartier.jpg">
+<meta property="og:url" content="https://hadrienbasch.com/de/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ff5b1c'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23fff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..900&family=Noto+Sans+Hebrew:wght@500..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#86bddb;color:#111;font:500 16px/1.5 "Red Hat Display","Noto Sans Hebrew",Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #111;outline-offset:3px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+header{position:fixed;left:clamp(16px,3vw,40px);top:clamp(14px,2.4vw,32px);max-width:min(430px,calc(100vw - 32px));z-index:2;pointer-events:none;transition:opacity .3s}
+h1{font-size:clamp(34px,4.6vw,64px);font-weight:850;letter-spacing:-.035em;line-height:.95}
+header p{margin-top:10px;font-size:17px;line-height:1.4;font-weight:600;max-width:27em}
+.nuit header{color:#fff}
+#menu{position:fixed;left:clamp(12px,3vw,40px);bottom:max(16px,env(safe-area-inset-bottom));z-index:2;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 230px)}
+#menu button,.bt,.et{border:0;background:#fff;color:#111;font-weight:700;min-height:44px;padding:0 15px}
+#menu button:hover,.bt:hover,#menu button[aria-pressed=true]{background:#111;color:#fff}
+#barre{position:fixed;right:clamp(12px,3vw,40px);bottom:max(16px,env(safe-area-inset-bottom));z-index:2;display:flex;gap:6px}
+.bt{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+#heure{background:#ff5b1c}
+#langue{position:relative}summary{list-style:none}summary::-webkit-details-marker{display:none}
+#langue ul{position:absolute;right:0;bottom:50px;background:#fff;min-width:150px}
+#langue li a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:#111;font-weight:700;text-decoration:none}
+#langue li a:hover,#langue [aria-current]{background:#111;color:#fff}
+#panneau.tout{width:100%;padding-inline:clamp(16px,5vw,80px)}
+.groupe{margin-top:34px}.groupe h3{font-size:28px;margin:0 0 8px}
+.rangs{border-top:2px solid #111}
+.rangs li{display:grid;grid-template-columns:104px minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,300px);gap:4px 20px;align-items:center;padding:8px 0;border-bottom:1px solid #ccc}
+.rangs img{width:104px;height:58px;object-fit:cover;display:block}
+.rangs b{font-size:19px;font-weight:800;line-height:1.15}.rangs .m{margin:0;font-size:15px;line-height:1.35}
+.rangs .l{margin:0;justify-content:flex-end}
+@media (max-width:759px){.rangs li{grid-template-columns:84px minmax(0,1fr)}.rangs img{width:84px;height:48px}.rangs li>div{grid-column:2}.rangs .m,.rangs .l{grid-column:2;justify-content:flex-start}}
+#geste{display:none}
+#etiquettes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.et{position:absolute;left:0;top:0;pointer-events:auto;min-height:34px;padding:0 11px;font-size:15px;white-space:nowrap}
+.et::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:14px;background:#fff}
+.et.sur,.et:hover{background:#ff5b1c}
+.dedans #etiquettes{display:none}
+#panneau{position:fixed;right:0;top:0;bottom:0;width:min(620px,46vw);background:#fff;color:#111;overflow-y:auto;overscroll-behavior:contain;z-index:3;padding:0 clamp(18px,2.6vw,40px) 60px;animation:glisse .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes glisse{from{transform:translateX(60px);opacity:0}}
+.tete{position:sticky;top:0;background:#fff;padding:10px 0;z-index:2}
+.tete button{border:0;background:none;padding:0;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#panneau h2{font-size:clamp(36px,4.2vw,60px);font-weight:850;letter-spacing:-.035em;line-height:.98;margin-top:8px;outline:0}
+.intro{font-size:19px;line-height:1.42;margin:14px 0 30px;max-width:32em}
+.proj{padding-bottom:36px}
+.vig{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#ddd;overflow:hidden}
+.vig[aria-hidden]{cursor:default}
+.vig img,.vig iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vig span{position:absolute;left:0;bottom:0;background:#ff5b1c;color:#111;font-weight:750;padding:10px 18px}
+.vig:hover span{background:#111;color:#fff}
+h3{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:14px}
+.m{color:#565656;margin:3px 0 8px}.s{font-weight:800;margin-top:8px}
+.l{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:6px}
+.l a{color:#111;font-weight:750;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;text-decoration-thickness:2px}
+.l a:hover{background:#ff5b1c}
+.enliste #menu,.enliste #c{display:none!important}
+.sans3d #c,.sans3d #etiquettes{display:none}
+@media (max-width:759px){
+ header p{font-size:15px}
+ #menu{max-width:none;right:12px;bottom:max(10px,env(safe-area-inset-bottom))}
+ #menu button{min-height:44px;padding:0 11px;font-size:15px}
+ #barre{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}#heure{margin-inline-start:auto}#langue ul{right:auto;left:auto;inset-inline-start:0}
+ h1{font-size:34px}
+ header p{margin-top:12px}
+ .et{min-height:36px;font-size:14px;padding:0 10px}
+ #menu{display:none}
+ .sans3d #menu{display:flex}
+ #geste{display:block;position:fixed;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px);text-align:center;font-weight:700;pointer-events:none;z-index:2;transition:opacity .4s}
+ .nuit #geste{color:#fff}.promene #geste,.dedans #geste{opacity:0}
+ #panneau.tout{top:0!important}
+ #panneau{top:44%;width:100%;animation-name:monte}
+ .dedans #menu,.dedans header,.dedans #barre{opacity:0;pointer-events:none}
+}
+@keyframes monte{from{transform:translateY(60px);opacity:0}}
+@media (min-width:760px){body:not(.dedans):not(.sans3d) #menu{display:none}.dedans #menu{max-width:50vw}.dedans #barre,.dedans header{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<a class="evitement" href="#projets">Zu den Projekten</a>
-<header class="entete">
-<div class="conteneur">
-<a class="nom" href="./"><span aria-hidden="true" class="sigle">HB</span>Hadrien Basch</a>
-<nav aria-label="Hauptnavigation">
-<a href="#projets">Projekte</a>
-<a href="#films">Filme</a>
-<a href="#apropos">Über mich</a>
-<a href="../cv/Hadrien-Basch-Resume-EN.pdf">Lebenslauf</a>
-<a class="bouton petit" href="../en/contact.html">Kontakt</a>
-<details class="langues"><summary aria-label="Sprache">DE</summary><ul><li><a href="../" hreflang="fr" lang="fr">Français</a></li><li><a href="../en/" hreflang="en" lang="en">English</a></li><li><a href="../de/" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="../tr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="../yi/" hreflang="yi" lang="yi">ייִדיש</a></li></ul></details><button class="theme" type="button" aria-label="Tag- oder Nachtmodus" title="Tag- oder Nachtmodus"><svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button><a class="lien-li" href="https://www.linkedin.com/in/hadrien-basch-390b62192/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.6 4.78 6V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg></a>
-</nav>
-</div>
-</header>
-<main>
-<section class="hero">
-<div class="conteneur">
-<p class="sur">Filmemacher, Echtzeit-3D-Künstler und Entwickler</p>
-<h1>Ich mache Filme, Spiele und 3D-Erlebnisse, <span class="doux">vom Dokumentarfilm bis zur Echtzeit.</span></h1>
-<div class="hero-bas">
-<ul class="faits">
-<li><b>Filme</b> Biennale Venedig, Tromsø</li>
-<li><b>8 Jahre</b> mit Unreal Engine</li>
-<li><b>Epic Authorized</b> Unreal Instructor</li>
-<li><b>Gobelins</b> Master Game Design</li>
-</ul>
-</div>
-</div>
-<nav aria-label="Rubriken" class="rubriques conteneur">
-<a class="rubrique" data-filtre="jeu" href="#jeux"><img alt="" height="634" src="../img/rien-de-grave.jpg" style="object-position:center 20%" width="800"/><span class="rub-texte"><span class="rub-titre">Spiele</span><span class="rub-desc">Im Browser spielbar</span></span><span class="rub-nb" data-compte="jeu"></span></a>
-<a class="rubrique" href="#films"><img alt="" height="467" src="../img/de-grands-travaux.jpg?v=2" width="831"/><span class="rub-texte"><span class="rub-titre">Filme</span><span class="rub-desc">Dokumentarfilm und Architektur</span></span><span class="rub-nb" data-compte="films"></span></a>
-<a class="rubrique" href="#unreal"><img alt="" height="360" src="https://i.ytimg.com/vi/3x4G_eQDFvI/hqdefault.jpg" width="480"/><span class="rub-texte"><span class="rub-titre">Unreal Engine</span><span class="rub-desc">Cinematics und 3D-Umgebungen</span></span><span class="rub-nb" data-compte="unreal"></span></a>
-<a class="rubrique" data-filtre="outil" href="#jeux"><img alt="" height="500" src="../img/outils-web.jpg" style="object-position:center top" width="800"/><span class="rub-texte"><span class="rub-titre">Web-Tools</span></span><span class="rub-nb" data-compte="outil"></span></a>
-</nav>
-</section>
-<section aria-labelledby="refs" class="references">
-<div class="conteneur"><div class="refs-ligne">
-<h2 class="etiquette-section" id="refs">Referenzen</h2>
-<ul>
-<li>Blue Dot Games</li>
-<li>The HUG</li>
-<li>„83“ (Spiel)</li>
-<li>CERN · Echtzeit-Visualisierung</li>
-<li>Französischer Pavillon, Biennale Venedig · Film</li>
-<li>KORO, Tromsø · film</li>
-<li>ICAN</li>
-</ul>
-</div></div>
-</section>
-<section aria-labelledby="titre-selection" class="selection" id="projets">
-<div class="conteneur">
-<div class="entete-section">
-<h2 class="titre-section" id="titre-selection">Ausgewählte Projekte</h2>
-</div>
-<article class="etude">
-<a aria-hidden="true" class="etude-img" href="../en/sabotage/" tabindex="-1"><img alt="" height="900" loading="lazy" src="../img/sabotage-cafe.jpg" width="1600"/></a>
-<div class="etude-texte">
-<p class="num">Erzählspiel · Unreal Engine 5</p>
-<h3>Sabotage</h3>
-<p class="laureat">Drehbuchförderung des FAJV (CNC)</p>
-<p class="desc">Das besetzte Paris, Montmartre. Man spielt Suzanne, Kellnerin im Café-Laden ihres Onkels, die nach und nach in die Résistance gerät. Ein Spiel in der Ich-Perspektive, in dem man aus dem Beobachteten ableitet, wem man trauen kann.</p>
-<dl class="fiche-etude">
-<div><dt>Rolle</dt><dd>Konzept, Umgebungen, Licht, Figuren</dd></div>
-<div><dt>Förderung</dt><dd>Entwicklungsförderung des FAJV, Centre national du cinéma (CNC)</dd></div>
-<div><dt>Stand</dt><dd>Vertical Slice in Produktion, spielbarer Prototyp online</dd></div>
-<div><dt>Team</dt><dd>Sarah Beaulieu (Narrative Design), Eloi Fromangé Gonin (Level Design), Lothario Areski (Game Design), Sébastien Albertelli (historische Beratung)</dd></div>
-<div><dt>Werkzeuge</dt><dd>Unreal Engine 5, MetaHuman, three.js</dd></div>
-</dl>
-<div class="actions">
-<a class="bouton" href="../en/sabotage/">Projekt im Detail</a>
-<a class="bouton clair" href="https://hadrienbasch.com/sabotage-proto/">Prototyp testen ↗</a>
-</div>
-<p class="jouable-ligne"><span aria-hidden="true">▶</span> Prototyp im Browser spielbar, ohne Installation</p>
-</div>
-</article>
-<article class="etude inverse">
-<a aria-hidden="true" class="etude-img clair" href="https://hadrienbasch.com/riendegrave/" tabindex="-1"><img alt="" height="634" loading="lazy" src="../img/rien-de-grave.jpg" width="800"/></a>
-<div class="etude-texte">
-<p class="num">Interaktive Geschichte · Browser</p>
-<h3>Rien de grave <span class="doux">(Nichts Schlimmes)</span></h3>
-<p class="desc">Eine gezeichnete Straße, 2028 und dann 2034. Eine kurze interaktive Geschichte, direkt im Browser spielbar (auf Französisch).</p>
-<dl class="fiche-etude">
-<div><dt>Rolle</dt><dd>Text, Konzept, Entwicklung</dd></div>
-<div><dt>Veröffentlichung</dt><dd>hadrienbasch.com und itch.io, kostenlos</dd></div>
-<div><dt>Format</dt><dd>Browser, Computer und Smartphone</dd></div>
-</dl>
-<div class="actions">
-<a class="bouton" href="https://hadrienbasch.com/riendegrave/">Spielen ↗</a>
-</div>
-<p class="jouable-ligne"><span aria-hidden="true">▶</span> Im Browser spielbar, auf Computer und Smartphone</p>
-</div>
-</article>
-</div>
-</section>
-<section aria-labelledby="titre-tous" class="tous" id="jeux">
-<div class="conteneur">
-<div class="entete-section">
-<h2 class="titre-section" id="titre-tous">Alle Projekte</h2>
-<div aria-label="Projekte filtern" class="filtres" role="group">
-<button aria-pressed="true" data-filtre="tout" type="button">Alle</button>
-<button aria-pressed="false" data-filtre="jeu" type="button">Spiele</button>
-<button aria-pressed="false" data-filtre="3d" type="button">Echtzeit-3D</button>
-<button aria-pressed="false" data-filtre="outil" type="button">Web-Tools</button>
-</div>
-</div>
-<ul class="grille">
-<li data-cat="jeu"><a class="carte" href="https://hadrienbasch.com/strates/">
-<span class="carte-img"><img alt="Startbildschirm von Strates: wo und wann, und ein Erdschnitt mit Museumsobjekten" height="800" loading="lazy" src="../img/strates.jpg" style="object-position: left top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Tägliches Spiel · Multiplayer</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Strates</span>
-<span class="carte-desc">Fünf Museumsobjekte kommen aus der Erde: Wo und wann wurden sie hergestellt?</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/la_juste_part/pendant-ce-temps/">
-<span class="carte-img"><img alt="Pendant ce temps: das Spiel als Kassenbon, der Strand des Milliardärs und die Fabrik des Mindestlöhners" height="732" loading="lazy" src="../img/pendant-ce-temps.jpg" style="object-position: left top" width="799"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Engagiertes Spiel · La Juste Part</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Pendant ce temps <span class="doux">(Währenddessen)</span></span>
-<span class="carte-desc">24 Stunden in 40 Sekunden: Der reichste Mensch Frankreichs wird im Schlaf reicher, du bekommst Mindestlohn.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/la_juste_part/depenser/">
-<span class="carte-img"><img alt="Ein riesiger Geldstapel, dutzende Hubschrauber und ein Meer voller Jachten" height="800" loading="lazy" src="../img/qui-arrivera-a-depenser.jpg" style="object-position: center top" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Challenge · three.js · La Juste Part</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Qui arrivera à dépenser ? <span class="doux">(Wer schafft es, das auszugeben?)</span></span>
-<span class="carte-desc">Du spielst einen Milliardär und versuchst, das Jahr ärmer zu beenden, als du es begonnen hast.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/sabotage-proto/">
-<span class="carte-img"><img alt="Eine Straße in Montmartre im August 1941 im Prototyp von Sabotage: Kopfsteinpflaster, Platane, Litfaßsäule" height="800" loading="lazy" src="../img/sabotage-proto.jpg" width="800"/><span class="badge">In Arbeit</span><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Prototyp · three.js</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Sabotage, spielbarer Prototyp</span>
-<span class="carte-desc">Die Vertical Slice (1939, 1941, 1942), im Browser getestet, um Mechaniken und Rhythmus vor Unreal abzustimmen.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/petite-ville/">
-<span class="carte-img"><img alt="Der Platz von Chatterville bei Nacht, in 3D, von Straßenlaternen beleuchtet" height="1350" loading="lazy" src="../img/chatterville-nuit.jpg" style="object-position: center 55%" width="1080"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Spiel · three.js, Supabase</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Chatterville</span>
-<span class="carte-desc">Englisch lernen, indem man mit den Bewohnern einer kleinen 3D-Stadt spricht.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/maquis/">
-<span class="carte-img"><img alt="Eine Hütte des Maquis nachts im Schnee des Vercors, ein erleuchtetes Fenster, davor Fässer und Kisten" height="800" loading="lazy" src="../img/maquis.jpg?v=2" width="800"/><span class="badge">In Arbeit</span></span>
-<span class="carte-meta"><span>Spiel · three.js, Blender, IGN-LiDAR</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Maquis</span>
-<span class="carte-desc">Vercors, November 1943, im Schnee. Allein oder mit bis zu acht Spielern markiert man nachts die Wiese und birgt gemeinsam die abgeworfenen Container (Stämme zu zweit, Pakete von Hand zu Hand, eine einzige Lampe, einer lauscht auf die Motoren), dann wird gefällt, gebaut und die Straße vermint. Im echten Gelände von Darbounouse, mit den echten BBC-Botschaften.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/crue/">
-<span class="carte-img"><img alt="Ein Floß aus Paletten, blauen Fässern, einer roten Tür und einem Kühlschrank, jedes Teil mit einer Schlammlinie" height="800" loading="lazy" src="../img/crue.jpg" width="800"/><span class="badge">In Arbeit</span><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Spiel · three.js, Rapier, Blender</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Crue <span class="doux">(Hochwasser)</span></span>
-<span class="carte-desc">Nach dem Hochwasser ein Floß aus dem bauen, was das Wasser mitgerissen hat, dann den Fluss hinunterfahren und die Menschen am Ufer aufnehmen. Inspiriert von Baptiste Morizot.</span>
-</a></li>
-<li data-cat="jeu 3d"><a class="carte" href="https://hadrienbasch.com/tes-ou/">
-<span class="carte-img"><img alt="Ein Kontrolleur in Uniform mit einem Grammophontrichter als Kopf beugt sich zu einem Kind vor einer großen Jahrmarktsmaschine" height="800" loading="lazy" src="../img/tes-ou.jpg" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Multiplayer-Spiel · three.js, Blender</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">T'es où ? <span class="doux">(Wo bist du?)</span></span>
-<span class="carte-desc">Im Nebel verloren, finden sich Freunde nach Gehör und reparieren eine Maschine, ohne dass der Kontrolleur sie hört. 1 bis 6 Spieler, mit Kopfhörern.</span>
-</a></li>
-<li data-cat="3d"><a class="carte" href="https://hadrienbasch.com/rangement-express/">
-<span class="carte-img"><img alt="Ein Feuerwehrfahrzeug in 3D nachgebaut" height="800" loading="lazy" src="../img/rangement-express.jpg" width="800"/><span class="jouable"><span aria-hidden="true">▶</span> Im Browser spielbar</span></span>
-<span class="carte-meta"><span>Simulator · three.js</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Rangement Express</span>
-<span class="carte-desc">Ein Beladesimulator für Rettungsfahrzeuge, um zu lernen, wo jedes Gerät verstaut ist.</span>
-</a></li>
-<li data-cat="outil"><a class="carte" href="https://hadrienbasch.com/coupdepouce/">
-<span class="carte-img"><img alt="Die Startseite von Coup de pouce" height="562" loading="lazy" src="../img/coup-de-pouce.jpg" style="object-position: left top" width="900"/><span class="jouable"><span aria-hidden="true">↗</span> Im Browser nutzbar</span></span>
-<span class="carte-meta"><span>Kostenloses Tool · Design und Code</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Coup de pouce <span class="doux">(Eine helfende Hand)</span></span>
-<span class="carte-desc">Einen Behördenbrief verstehen, Betrug erkennen, einen Brief schreiben. Alles bleibt auf dem Telefon.</span>
-</a></li>
-<li data-cat="outil"><a class="carte" href="https://hadrienbasch.com/ma-commune/saint-laurent-en-royans/">
-<span class="carte-img"><img alt="Ma commune en clair: Gemeinderatsbeschlüsse zusammengefasst" height="800" loading="lazy" src="../img/ma-commune.jpg" style="object-position: left top" width="800"/><span class="jouable"><span aria-hidden="true">↗</span> Im Browser nutzbar</span></span>
-<span class="carte-meta"><span>Bürger-Tool · Design und Code</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Ma commune en clair <span class="doux">(Meine Gemeinde, verständlich)</span></span>
-<span class="carte-desc">Gemeinderatsprotokolle in einfacher Sprache, jeder Beschluss mit seiner Quelle verknüpft.</span>
-</a></li>
-</ul>
-</div>
-</section>
-<section aria-labelledby="titre-films" class="films" id="films">
-<div class="conteneur">
-<div class="entete-section">
-<h2 class="titre-section" id="titre-films">Filme</h2>
-<p class="etiquette-section">Dokumentarfilm und Architektur</p>
-</div>
-<p class="films-intro">Dokumentarfilme und Filme mit Architekten, Anwohnern und Kindern, in Frankreich, Venedig und Norwegen. Zwei davon entstanden im Auftrag des Französischen Pavillons der Biennale Venedig und von KORO, Public Art Norway, in Tromsø. Die Filme sind auf Französisch.</p>
-<ul class="grille films-grille">
-<li><a class="carte" href="https://www.youtube.com/watch?v=dxxrtKJYgIA">
-<span class="carte-img video"><img alt="Standbild aus dem Dokumentarfilm Tout reste à construire" height="720" loading="lazy" src="https://i.ytimg.com/vi/dxxrtKJYgIA/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>Dokumentarfilm · 45 Min. · Les Films du Bilboquet</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Tout reste à construire <span class="doux">(Alles ist noch zu bauen)</span></span>
-<span class="carte-desc">Ich ziehe ins Viertel Belle de Mai in Marseille und filme Tag für Tag das Collectif Etc: zehn junge Architekten, die mit den Anwohnern die Stadtplanung neu erfinden, und die Grenzen dieser Praxis.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=eS3UXfWV_v8">
-<span class="carte-img video"><img alt="Standbild aus Lieux infinis" height="720" loading="lazy" src="https://i.ytimg.com/vi/eS3UXfWV_v8/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2018 · Architekturbiennale Venedig</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Lieux infinis, ein venezianisches Abenteuer</span>
-<span class="carte-desc">Der Französische Pavillon der Biennale, mit Encore Heureux. Gemeinsame Regie mit Ronan Letourneur, Karolina Blaszyk und Nicola Delon.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=-8AHN21kjsg">
-<span class="carte-img video"><img alt="Bewohner und Kinder in gelben Westen mit ausgebreiteten Armen auf einem Grundstück in Lanas" height="467" loading="lazy" src="../img/de-grands-travaux.jpg?v=2" width="831"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2018 · Lanas, Ardèche · 35 min</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">De grands travaux nous attendent <span class="doux">(Große Arbeiten warten auf uns)</span></span>
-<span class="carte-desc">Während der gemeinsamen Gestaltung eines Platzes schreiben und drehen die Bewohner mit uns eine Fiktion, in der die Kinder ihr Dorf verwandeln. Gemeinsame Regie mit Karolina Blaszyk und Jean Boiron Lajous, mit dem Atelier Bivouac.</span>
-</a><div class="carte-annexe">
-<a class="affiche" href="../img/de-grands-travaux-affiche.jpg"><img alt="Plakat von De grands travaux nous attendent" height="170" loading="lazy" src="../img/de-grands-travaux-affiche-petite.jpg" width="120"/></a>
-<span class="carte-liens"><a class="carte-lien" href="../img/de-grands-travaux-affiche.jpg">Plakat ansehen</a><a class="carte-lien" href="../films/de-grands-travaux-nous-attendent-dossier-de-presse.pdf">Pressemappe (PDF, französisch)</a></span>
-</div></li>
-<li><a class="carte" href="https://www.youtube.com/watch_videos?video_ids=4JqGpn01SxY,mMoQaRTAJPc,x86cd2QsdPc,RZTwE3ockc0,N1OLeoQU9b8,og3hKg-LTtM">
-<span class="carte-img video"><img alt="Standbild aus der ersten Folge von Place au chantier" height="360" loading="lazy" src="https://i.ytimg.com/vi/4JqGpn01SxY/hqdefault.jpg" style="aspect-ratio:16/9;object-fit:cover" width="480"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2016 · Montreal · 6 Folgen · 10 Min.</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Place au chantier <span class="doux">(Platz für die Baustelle)</span></span>
-<span class="carte-desc">Residenz des Collectif Etc in Griffintown, Juli 2016: eine öffentlich zugängliche Stadtgestaltungs-Baustelle auf der Promenade Smith, Tag für Tag gefilmt. Ein Klick spielt die Serie als Playlist ab.</span>
-</a><nav aria-label="Folgen von Place au chantier" class="jours"><a class="jour" href="https://www.youtube.com/watch?v=4JqGpn01SxY">Tag 1</a><a class="jour" href="https://www.youtube.com/watch?v=mMoQaRTAJPc">Tag 2</a><a class="jour" href="https://www.youtube.com/watch?v=x86cd2QsdPc">Tag 3</a><a class="jour" href="https://www.youtube.com/watch?v=RZTwE3ockc0">Tag 4</a><a class="jour" href="https://www.youtube.com/watch?v=N1OLeoQU9b8">Tag 5</a><a class="jour" href="https://www.youtube.com/watch?v=og3hKg-LTtM">Tag 6</a></nav></li>
-<li><a class="carte" href="https://vimeo.com/320465235">
-<span class="carte-img video"><img alt="Standbild aus Lekeplass, gedreht in Tromsø" height="720" loading="lazy" src="https://i.vimeocdn.com/video/762902478-7b34a5e69494aea12529b0fea443447aa5caa463e942328cddeef2183bf173c1-d_1280?region=us" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2018 · Tromsø, Norwegen · 11 Min.</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Lekeplass</span>
-<span class="carte-desc">Eine junge Bewohnerin findet im Wald über der Stadt einen Walkman. Mit Karolina Blaszyk für das Projekt „Un atoll au Nord“.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=R3zpHF0QqX0">
-<span class="carte-img video"><img alt="Standbild aus Le Rocher" height="720" loading="lazy" src="https://i.ytimg.com/vi/R3zpHF0QqX0/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2019 · Plateau de l'Arbois, Wanderweg GR2013</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Le Rocher <span class="doux">(Der Fels)</span></span>
-<span class="carte-desc">Ein Landschaftsobservatorium aus verkohltem Holz, Rastpunkt am Wanderweg GR2013 über dem Étang de Berre.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=mFfCWZglpro">
-<span class="carte-img video"><img alt="Standbild aus dem Gemeinschaftsfilm Plus rien à lire" height="720" loading="lazy" src="https://i.ytimg.com/vi/mFfCWZglpro/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2019 · Marseille, Grundschule Révolution</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Plus rien à lire <span class="doux">(Nichts mehr zu lesen)</span></span>
-<span class="carte-desc">Eine Welt, in der Bücher über Nacht verboten werden: eine freie Adaption von Fahrenheit 451, geschrieben, gedreht, geschnitten und vertont mit 25 Schulkindern aus Saint-Mauront, 3D inklusive. Mit Karolina Blaszyk.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=3bfmO72oEkI">
-<span class="carte-img video"><img alt="Standbild aus La halle Turbine, gedreht in Caen" height="720" loading="lazy" src="https://i.ytimg.com/vi/3bfmO72oEkI/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2017 · Caen · 4 Min.</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">La halle Turbine</span>
-<span class="carte-desc">Gedreht in Caen mit dem Collectif Etc.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=7_RCWih_iiM">
-<span class="carte-img video"><img alt="Standbild aus Les tables de La Plaine, Marseille" height="720" loading="lazy" src="https://i.ytimg.com/vi/7_RCWih_iiM/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2015 · Marseille · 1:30 Min.</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Les tables de La Plaine <span class="doux">(Die Tische von La Plaine)</span></span>
-<span class="carte-desc">Ein Tisch und Bänke, von den Anwohnern der Place Jean-Jaurès gebaut und vom Umbauprojekt der Stadt bedroht.</span>
-</a></li>
-<li><a class="carte" href="https://www.youtube.com/watch?v=e-STeadxI_U">
-<span class="carte-img video"><img alt="Standbild aus Place Garibaldi, Le Teil" height="720" loading="lazy" src="https://i.ytimg.com/vi/e-STeadxI_U/maxresdefault.jpg" width="1280"/><span aria-hidden="true" class="lecture"></span></span>
-<span class="carte-meta"><span>2015 · Le Teil, Ardèche</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Place Garibaldi</span>
-<span class="carte-desc">Eine Baulücke im Viertel Kléber wird zum Platz, in Planungswerkstätten mit Anwohnern, Rathaus und Bauamt. Mit Karolina Blaszyk.</span>
-</a></li>
-</ul>
-</div>
-</section>
-<section aria-labelledby="titre-unreal" class="unreal" id="unreal">
-<div class="conteneur">
-<div class="entete-section">
-<h2 class="titre-section" id="titre-unreal">Unreal Engine</h2>
-<a class="etiquette-section lien-section" href="https://www.artstation.com/hbasch">Alles auf ArtStation ↗</a>
-</div>
-<ul class="grille grille-4">
-<li><a class="carte" href="https://www.artstation.com/artwork/eR2LbJ">
-<span class="carte-img video"><img alt="Trailer von Primal Legacy" height="720" loading="lazy" src="https://i.ytimg.com/vi/YjHkbz25NEc/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2026 · Steam-Trailer</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Primal Legacy</span>
-<span class="carte-desc">Ein in wenigen Tagen produzierter Trailer für die Steam-Seite des Spiels: Aufnahme, Animation, Licht und Schnitt.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/ZlnZJX">
-<span class="carte-img video"><img alt="LightHouse, Unreal-Engine-5-Spiel" height="720" loading="lazy" src="https://i.ytimg.com/vi/lzWpsCTx1Es/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2025 · Spiel in Arbeit · UE5</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">LightHouse</span>
-<span class="carte-desc">Fünfzehn Minuten in einer Raumkapsel: ein Häftling, der durch Isolation und Arbeit „resozialisiert“ wird.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/3Ee09D">
-<span class="carte-img video"><img alt="Salvador Allende, mit MetaHuman nachgebildet" height="720" loading="lazy" src="https://i.ytimg.com/vi/HKDUu9hBxIk/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2025 · MetaHuman · UE5</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Die letzte Rede von Salvador Allende</span>
-<span class="carte-desc">Die Radioansprache vom 11. September 1973, anhand der Originalaufnahme neu ins Bild gesetzt.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/39WBQB">
-<span class="carte-img video"><img alt="Immunotherapy VR" height="1284" loading="lazy" src="https://cdna.artstation.com/p/assets/images/images/073/796/310/large/hadrien-basch-screenshot-2024-03-15-102037.jpg?1710494580" width="1895"/></span>
-<span class="carte-meta"><span>2024 · Virtual Reality</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Immunotherapy VR</span>
-<span class="carte-desc">Projektleitung einer VR-Erfahrung über Immuntherapie für ein Krankenhaus in New South Wales, Australien.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/Nqa4mb">
-<span class="carte-img video"><img alt="The Rock, Unreal Engine 5 cinematic" height="720" loading="lazy" src="https://i.ytimg.com/vi/Y4g13HR4gwI/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2024 · UE5-Cinematic</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">The Rock</span>
-<span class="carte-desc">Eine Fake-Werbung für den nutzlosesten Computer der Welt: Er tut absolut nichts.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/LRnwZw">
-<span class="carte-img video"><img alt="Skyrocket, Unreal Engine 5 cinematic" height="720" loading="lazy" src="https://i.ytimg.com/vi/GZOjgimFPNU/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2024 · UE5-Cinematic</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Skyrocket</span>
-<span class="carte-desc">Ein Echtzeit-Kurzfilm in Unreal Engine 5.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/XgyWP0">
-<span class="carte-img video"><img alt="NYC Deer, Unreal Engine 5 cinematic" height="720" loading="lazy" src="https://i.ytimg.com/vi/ay5hkpCiPp8/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2024 · UE5-Cinematic</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">NYC Deer</span>
-<span class="carte-desc">Ein Hirsch in den Straßen von New York, komplett in der Engine gedreht.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/rJxLXJ">
-<span class="carte-img video"><img alt="Midwest, Unreal Engine 5 render" height="720" loading="lazy" src="https://i.ytimg.com/vi/H0pDqsPkrZ0/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2024 · UE5-Rendering</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Midwest</span>
-<span class="carte-desc">Ein Umgebungs-Cinematic, in Echtzeit in Unreal Engine 5 gerendert.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/Pe88BL">
-<span class="carte-img video"><img alt="The Last Plant, Unreal Engine 5 render" height="720" loading="lazy" src="https://i.ytimg.com/vi/3x4G_eQDFvI/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2023 · UE5-Rendering</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">The Last Plant</span>
-<span class="carte-desc">Ein kurzes UE5-Rendering, Musik auf einem MicroFreak-Synthesizer komponiert.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/4bxlOL">
-<span class="carte-img video"><img alt="The Coup, ein Hotelzimmer im 56. Stock" height="720" loading="lazy" src="https://cdnb.artstation.com/p/assets/images/images/020/668/813/large/hadrien-basch-hadrien-basch-coup3.jpg?1568709951" width="1280"/></span>
-<span class="carte-meta"><span>2019 · Erzählspiel</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">The Coup</span>
-<span class="carte-desc">Dreißig Minuten in Echtzeit in einem Hotelzimmer im 56. Stock während eines Putsches. Der Spieler, reich und mächtig, muss schnell entscheiden.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/ony0z">
-<span class="carte-img video"><img alt="The Wild Brain Project, ein 3D-Gehirn" height="720" loading="lazy" src="https://cdnb.artstation.com/p/assets/images/images/012/904/107/large/hadrien-basch-brain-4.jpg?1537117110" width="1280"/></span>
-<span class="carte-meta"><span>2018 · 3D-Erlebnis</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">The Wild Brain Project</span>
-<span class="carte-desc">Ein 3D-Gehirn, das man zu Fuß erkundet, vom Frontallappen bis zur Amygdala, um die Rolle jedes Bereichs zu verstehen.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/eJY5l6">
-<span class="carte-img video"><img alt="Svalbard, Unreal Engine 5 environment" height="720" loading="lazy" src="https://i.ytimg.com/vi/CS33RSZ0aCY/maxresdefault.jpg" width="1280"/></span>
-<span class="carte-meta"><span>2022 · UE5-Umgebung</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Svalbard</span>
-<span class="carte-desc">Eine realistische Arktis-Umgebung mit Nanite und Lumen, geschnitten in DaVinci Resolve.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/W2byEQ">
-<span class="carte-img video"><img alt="Ellis Island 1892-2049" height="711" loading="lazy" src="https://cdnb.artstation.com/p/assets/images/images/017/083/191/large/hadrien-basch-ellisisland7.jpg?1554572172" width="1194"/></span>
-<span class="carte-meta"><span>2019 · 3D-Erlebnis</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Ellis Island 1892-2049</span>
-<span class="carte-desc">Ein Erlebnis über die Einwanderung in die USA, vom ersten Ankunftshafen bis in eine erdachte Zukunft.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/mD0V91">
-<span class="carte-img video"><img alt="Ranhvalur, Plattformspiel" height="720" loading="lazy" src="https://cdna.artstation.com/p/assets/images/images/032/510/248/large/hadrien-basch-adeline-gagnier-ranhvalur.jpg?1606671946" width="1280"/></span>
-<span class="carte-meta"><span>2020 · Spiel · Unity</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Ranhvalur</span>
-<span class="carte-desc">Ein Puzzle-Plattformer: Lead Game Design, 3D, Programmierung, Musik und Sound.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/xJexb2">
-<span class="carte-img video"><img alt="MPL Presqu'îles, Spiel" height="720" loading="lazy" src="https://cdnb.artstation.com/p/assets/images/images/032/360/699/large/hadrien-basch-capturempl1.jpg?1606223111" width="1280"/></span>
-<span class="carte-meta"><span>2020 · Spiel · itch.io</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">MPL · Presqu'îles</span>
-<span class="carte-desc">Ein Roadtrip im Cabrio für die Band MPL, spielbar auf itch.io.</span>
-</a></li>
-<li><a class="carte" href="https://www.artstation.com/artwork/1xY5yG">
-<span class="carte-img video"><img alt="Unreal-Engine-Schulung am CERN" height="720" loading="lazy" src="https://cdnb.artstation.com/p/assets/images/images/097/178/445/large/hadrien-basch-cameratestlevelsequence-0149.webp?1773401923" width="1280"/></span>
-<span class="carte-meta"><span>Schulung · unter NDA</span><span aria-hidden="true" class="fleche">↗</span></span>
-<span class="carte-titre">Unreal-Engine-Schulung am CERN</span>
-<span class="carte-desc">Unreal-Engine-Schulung für Teams des CERN, Projekt unter NDA.</span>
-</a></li>
-</ul>
-</div>
-</section>
-<section aria-labelledby="titre-apropos" class="apropos" id="apropos">
-<div class="conteneur">
-<div class="apropos-grille">
-<div>
-<h2 class="titre-section" id="titre-apropos">Über mich</h2>
-</div>
-<div class="apropos-texte">
-<p class="grand">Ich habe mit dem Dokumentarfilm angefangen und bin dann zur Echtzeit-3D gewechselt, wo ich seit acht Jahren Umgebungen und Licht in Unreal Engine gestalte.</p>
-<p>Ich habe Filme im Auftrag des Französischen Pavillons der Biennale Venedig und von KORO, Public Art Norway, in Tromsø gedreht. In Unreal habe ich für Studios wie Blue Dot Games und The HUG gearbeitet, am Spiel „83“ mitgewirkt und allein eine Echtzeit-Visualisierung des CERN-Tunnels gebaut. Heute entwerfe und programmiere ich eigene Projekte, vom Erzählspiel bis zum nützlichen Web-Tool, mit schnellen Prototypen im Browser.</p>
-<p>Ausgebildet an den Gobelins (Master Game Design), an der Sciences Po Lille und im Dokumentarfilm in Lussas. Als Epic Authorized Unreal Instructor habe ich 2025 an der ICAN die pädagogische Koordination und Art Direction des Abschlussjahrgangs übernommen.</p>
-<p class="cv-liens"><a class="bouton petit" href="../cv/Hadrien-Basch-Resume-EN.pdf">Lebenslauf (PDF, englisch)</a> <a class="lien-cv" href="../cv/Hadrien-Basch-CV.pdf">Französische Version</a></p>
-<p class="missions">Aktuelle Aufträge: MetaHumans und 4K-Rendering für Bright (2025-2026), VR für das UCL Multimedia Anthropology Lab (2024-2025), Licht für das Musical „La Haine“ (2024), Gaussian Splatting in UE5 für prewatch-lab (2025), UE5-Workshop an der ECV Bordeaux (2026).</p>
-</div>
-</div>
-<div class="savoirs">
-<div>
-<p class="num">01</p>
-<h3>Echtzeit-3D</h3>
-<p>Umgebungen, Licht, Inszenierung und Figuren.</p>
-<ul><li>Unreal Engine 5</li><li>Lumen, Nanite</li><li>MetaHuman, mocap</li><li>Photogrammetrie</li><li>Gaussian splatting</li><li>Blender</li></ul>
-</div>
-<div>
-<p class="num">02</p>
-<h3>Spiele und Prototypen</h3>
-<p>Game Design, interaktives Schreiben und im Browser spielbare Prototypen.</p>
-<ul><li>three.js</li><li>Game design</li><li>Interaktives Erzählen</li><li>Sound und Stimme (ElevenLabs)</li></ul>
-</div>
-<div>
-<p class="num">03</p>
-<h3>Web-Tools</h3>
-<p>Einfache Oberflächen für konkrete Zwecke, zuerst fürs Smartphone.</p>
-<ul><li>Interface-Design</li><li>HTML, CSS, JavaScript</li><li>Supabase</li><li>Python</li></ul>
-</div>
-</div>
-</div>
-</section>
-<section aria-labelledby="titre-appel" class="appel">
-<div class="conteneur">
-<h2 id="titre-appel">Ein Projekt, ein Auftrag, <span class="doux">eine Frage?</span></h2>
-<div class="appel-bas">
-<a class="mail" href="mailto:hadrienbasch@gmail.com">hadrienbasch@gmail.com</a>
-<div class="actions">
-<a class="bouton inverse" href="../en/contact.html">Nachricht schreiben</a>
-<a class="bouton contour" href="../cv/Hadrien-Basch-Resume-EN.pdf">Lebenslauf (PDF, englisch)</a>
-<a class="bouton contour" href="https://www.linkedin.com/in/hadrien-basch-390b62192/">LinkedIn ↗</a>
-</div>
-</div>
-</div>
-</section>
-</main>
-<footer class="pied sombre">
-<div class="conteneur">
-<span>© 2026 Hadrien Basch</span>
-<nav aria-label="Externe Links">
-<a href="../cv/Hadrien-Basch-Resume-EN.pdf">Lebenslauf</a>
-<a href="https://www.linkedin.com/in/hadrien-basch-390b62192/">LinkedIn</a>
-<a href="https://www.artstation.com/hbasch">ArtStation</a>
-<a href="https://github.com/hbasch">GitHub</a>
-<a href="https://hadrienbasch.itch.io/">itch.io</a>
-</nav>
-</div>
-</footer>
-<script>
-// project grid filters et rubriques
-(function(){
-  const boutons = document.querySelectorAll('.filtres button'), cartes = document.querySelectorAll('.tous .grille > li');
-  const filtrer = f => {
-    boutons.forEach(x => x.setAttribute('aria-pressed', x.dataset.filtre === f ? 'true' : 'false'));
-    cartes.forEach(c => { c.hidden = f !== 'tout' && !c.dataset.cat.split(' ').includes(f); });
-  };
-  boutons.forEach(b => b.addEventListener('click', () => filtrer(b.dataset.filtre)));
-  const compte = { jeu: [...cartes].filter(c => c.dataset.cat.split(' ').includes('jeu')).length, outil: [...cartes].filter(c => c.dataset.cat.split(' ').includes('outil')).length,
-    films: document.querySelectorAll('.films-grille > li').length, unreal: document.querySelectorAll('#unreal .grille-4 > li').length };
-  document.querySelectorAll('[data-compte]').forEach(e => { e.textContent = compte[e.dataset.compte] || ''; });
-  document.querySelectorAll('.rubrique[data-filtre]').forEach(r => r.addEventListener('click', () => filtrer(r.dataset.filtre)));
-})();
-</script>
-<script defer="" src="../jeux.js?v=5"></script>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><h1>Hadrien Basch</h1><p>Regisseur, Echtzeit-3D-Künstler und Entwickler. Das ist mein Viertel: Tritt in ein Gebäude ein.</p></header>
+<div id="etiquettes"></div>
+<p id="geste">Zum Spazieren mit dem Finger ziehen</p>
+<noscript><style>html,body{overflow:auto}header{position:static}#c,#barre,#geste{display:none!important}</style><section style="background:#fff;padding:24px"><h2>Das Café Sabotage</h2><p>Mein Hauptprojekt: ein narratives Spiel im besetzten Montmartre.</p><ul><li><b>Sabotage</b> Das besetzte Paris, Montmartre. Man spielt Suzanne, Kellnerin im Café-Laden ihres Onkels, die nach und nach in die Résistance gerät. Ein Spiel in der Ich-Perspektive, in dem man aus dem Beobachteten ableitet, wem man trauen kann. <a href="/en/sabotage/">Projektseite</a> <a href="https://hadrienbasch.com/sabotage-proto/">Prototyp spielen</a></li><li><b>Sabotage, spielbarer Prototyp</b> Die Vertical Slice (1939, 1941, 1942), im Browser getestet, um Mechaniken und Rhythmus vor Unreal abzustimmen. <a href="https://hadrienbasch.com/sabotage-proto/">Spielen</a></li></ul><h2>Das Kino</h2><p>Dokumentar- und Spielfilme über die Stadt, über Baustellen und die Menschen, die dort leben.</p><ul><li><b>Tout reste à construire (Alles ist noch zu bauen)</b> Ich ziehe ins Viertel Belle de Mai in Marseille und filme Tag für Tag das Collectif Etc: zehn junge Architekten, die mit den Anwohnern die Stadtplanung neu erfinden, und die Grenzen dieser Praxis. <a href="https://www.youtube.com/watch?v=dxxrtKJYgIA">Auf YouTube ansehen</a></li><li><b>Lieux infinis, ein venezianisches Abenteuer</b> Der Französische Pavillon der Biennale, mit Encore Heureux. Gemeinsame Regie mit Ronan Letourneur, Karolina Blaszyk und Nicola Delon. <a href="https://www.youtube.com/watch?v=eS3UXfWV_v8">Auf YouTube ansehen</a></li><li><b>De grands travaux nous attendent (Große Arbeiten warten auf uns)</b> Während der gemeinsamen Gestaltung eines Platzes schreiben und drehen die Bewohner mit uns eine Fiktion, in der die Kinder ihr Dorf verwandeln. Gemeinsame Regie mit Karolina Blaszyk und Jean Boiron Lajous, mit dem Atelier Bivouac. <a href="https://www.youtube.com/watch?v=-8AHN21kjsg">Auf YouTube ansehen</a></li><li><b>Place au chantier (Platz für die Baustelle)</b> Residenz des Collectif Etc in Griffintown, Juli 2016: eine öffentlich zugängliche Stadtgestaltungs-Baustelle auf der Promenade Smith, Tag für Tag gefilmt. Ein Klick spielt die Serie als Playlist ab. <a href="https://www.youtube.com/watch_videos?video_ids=4JqGpn01SxY,mMoQaRTAJPc,x86cd2QsdPc,RZTwE3ockc0,N1OLeoQU9b8,og3hKg-LTtM">Serie auf YouTube ansehen</a></li><li><b>Lekeplass</b> Eine junge Bewohnerin findet im Wald über der Stadt einen Walkman. Mit Karolina Blaszyk für das Projekt „Un atoll au Nord“. <a href="https://vimeo.com/320465235">Auf Vimeo ansehen</a></li><li><b>Le Rocher (Der Fels)</b> Ein Landschaftsobservatorium aus verkohltem Holz, Rastpunkt am Wanderweg GR2013 über dem Étang de Berre. <a href="https://www.youtube.com/watch?v=R3zpHF0QqX0">Auf YouTube ansehen</a></li><li><b>Plus rien à lire (Nichts mehr zu lesen)</b> Eine Welt, in der Bücher über Nacht verboten werden: eine freie Adaption von Fahrenheit 451, geschrieben, gedreht, geschnitten und vertont mit 25 Schulkindern aus Saint-Mauront, 3D inklusive. Mit Karolina Blaszyk. <a href="https://www.youtube.com/watch?v=mFfCWZglpro">Auf YouTube ansehen</a></li><li><b>La halle Turbine</b> Gedreht in Caen mit dem Collectif Etc. <a href="https://www.youtube.com/watch?v=3bfmO72oEkI">Auf YouTube ansehen</a></li><li><b>Les tables de La Plaine (Die Tische von La Plaine)</b> Ein Tisch und Bänke, von den Anwohnern der Place Jean-Jaurès gebaut und vom Umbauprojekt der Stadt bedroht. <a href="https://www.youtube.com/watch?v=7_RCWih_iiM">Auf YouTube ansehen</a></li><li><b>Place Garibaldi</b> Eine Baulücke im Viertel Kléber wird zum Platz, in Planungswerkstätten mit Anwohnern, Rathaus und Bauamt. Mit Karolina Blaszyk. <a href="https://www.youtube.com/watch?v=e-STeadxI_U">Auf YouTube ansehen</a></li></ul><h2>Die Spielhalle</h2><p>Spiele, die direkt im Browser laufen, und einige, die noch im Bau sind.</p><ul><li><b>Strates</b> Fünf Museumsobjekte kommen aus der Erde: Wo und wann wurden sie hergestellt? <a href="https://hadrienbasch.com/strates/">Spielen</a></li><li><b>Pendant ce temps (Währenddessen)</b> 24 Stunden in 40 Sekunden: Der reichste Mensch Frankreichs wird im Schlaf reicher, du bekommst Mindestlohn. <a href="https://hadrienbasch.com/la_juste_part/pendant-ce-temps/">Spielen</a></li><li><b>Qui arrivera à dépenser ? (Wer schafft es, das auszugeben?)</b> Du spielst einen Milliardär und versuchst, das Jahr ärmer zu beenden, als du es begonnen hast. <a href="https://hadrienbasch.com/la_juste_part/depenser/">Spielen</a></li><li><b>Chatterville</b> Englisch lernen, indem man mit den Bewohnern einer kleinen 3D-Stadt spricht. <a href="https://hadrienbasch.com/petite-ville/">Spielen</a></li><li><b>Maquis</b> Vercors, November 1943, im Schnee. Allein oder mit bis zu acht Spielern markiert man nachts die Wiese und birgt gemeinsam die abgeworfenen Container (Stämme zu zweit, Pakete von Hand zu Hand, eine einzige Lampe, einer lauscht auf die Motoren), dann wird gefällt, gebaut und die Straße vermint. Im echten Gelände von Darbounouse, mit den echten BBC-Botschaften. </li><li><b>Crue (Hochwasser)</b> Nach dem Hochwasser ein Floß aus dem bauen, was das Wasser mitgerissen hat, dann den Fluss hinunterfahren und die Menschen am Ufer aufnehmen. Inspiriert von Baptiste Morizot. <a href="https://hadrienbasch.com/crue/">Spielen</a></li><li><b>T&#x27;es où ? (Wo bist du?)</b> Im Nebel verloren, finden sich Freunde nach Gehör und reparieren eine Maschine, ohne dass der Kontrolleur sie hört. 1 bis 6 Spieler, mit Kopfhörern. <a href="https://hadrienbasch.com/tes-ou/">Spielen</a></li><li><b>Rangement Express</b> Ein Beladesimulator für Rettungsfahrzeuge, um zu lernen, wo jedes Gerät verstaut ist. <a href="https://hadrienbasch.com/rangement-express/">Spielen</a></li></ul><h2>Die Baustelle Rien de grave</h2><p>Eine gezeichnete Straße, erst 2028, dann 2034.</p><ul><li><b>Rien de grave (Nichts Schlimmes)</b> Eine gezeichnete Straße, 2028 und dann 2034. Eine kurze interaktive Geschichte, direkt im Browser spielbar (auf Französisch). <a href="https://hadrienbasch.com/riendegrave/">Spielen</a></li></ul><h2>Die Unreal-Werkstatt</h2><p>Cinematics, Umgebungen und Erlebnisse in Echtzeit.</p><ul><li><b>Primal Legacy</b> Ein in wenigen Tagen produzierter Trailer für die Steam-Seite des Spiels: Aufnahme, Animation, Licht und Schnitt. <a href="https://www.artstation.com/artwork/eR2LbJ">Auf ArtStation ansehen</a></li><li><b>LightHouse</b> Fünfzehn Minuten in einer Raumkapsel: ein Häftling, der durch Isolation und Arbeit „resozialisiert“ wird. <a href="https://www.artstation.com/artwork/ZlnZJX">Auf ArtStation ansehen</a></li><li><b>Die letzte Rede von Salvador Allende</b> Die Radioansprache vom 11. September 1973, anhand der Originalaufnahme neu ins Bild gesetzt. <a href="https://www.artstation.com/artwork/3Ee09D">Auf ArtStation ansehen</a></li><li><b>Immunotherapy VR</b> Projektleitung einer VR-Erfahrung über Immuntherapie für ein Krankenhaus in New South Wales, Australien. <a href="https://www.artstation.com/artwork/39WBQB">Auf ArtStation ansehen</a></li><li><b>The Rock</b> Eine Fake-Werbung für den nutzlosesten Computer der Welt: Er tut absolut nichts. <a href="https://www.artstation.com/artwork/Nqa4mb">Auf ArtStation ansehen</a></li><li><b>Skyrocket</b> Ein Echtzeit-Kurzfilm in Unreal Engine 5. <a href="https://www.artstation.com/artwork/LRnwZw">Auf ArtStation ansehen</a></li><li><b>NYC Deer</b> Ein Hirsch in den Straßen von New York, komplett in der Engine gedreht. <a href="https://www.artstation.com/artwork/XgyWP0">Auf ArtStation ansehen</a></li><li><b>Midwest</b> Ein Umgebungs-Cinematic, in Echtzeit in Unreal Engine 5 gerendert. <a href="https://www.artstation.com/artwork/rJxLXJ">Auf ArtStation ansehen</a></li><li><b>The Last Plant</b> Ein kurzes UE5-Rendering, Musik auf einem MicroFreak-Synthesizer komponiert. <a href="https://www.artstation.com/artwork/Pe88BL">Auf ArtStation ansehen</a></li><li><b>The Coup</b> Dreißig Minuten in Echtzeit in einem Hotelzimmer im 56. Stock während eines Putsches. Der Spieler, reich und mächtig, muss schnell entscheiden. <a href="https://www.artstation.com/artwork/4bxlOL">Auf ArtStation ansehen</a></li><li><b>The Wild Brain Project</b> Ein 3D-Gehirn, das man zu Fuß erkundet, vom Frontallappen bis zur Amygdala, um die Rolle jedes Bereichs zu verstehen. <a href="https://www.artstation.com/artwork/ony0z">Auf ArtStation ansehen</a></li><li><b>Svalbard</b> Eine realistische Arktis-Umgebung mit Nanite und Lumen, geschnitten in DaVinci Resolve. <a href="https://www.artstation.com/artwork/eJY5l6">Auf ArtStation ansehen</a></li><li><b>Ellis Island 1892-2049</b> Ein Erlebnis über die Einwanderung in die USA, vom ersten Ankunftshafen bis in eine erdachte Zukunft. <a href="https://www.artstation.com/artwork/W2byEQ">Auf ArtStation ansehen</a></li><li><b>Ranhvalur</b> Ein Puzzle-Plattformer: Lead Game Design, 3D, Programmierung, Musik und Sound. <a href="https://www.artstation.com/artwork/mD0V91">Auf ArtStation ansehen</a></li><li><b>MPL · Presqu&#x27;îles</b> Ein Roadtrip im Cabrio für die Band MPL, spielbar auf itch.io. <a href="https://www.artstation.com/artwork/xJexb2">Auf ArtStation ansehen</a></li><li><b>Unreal-Engine-Schulung am CERN</b> Unreal-Engine-Schulung für Teams des CERN, Projekt unter NDA. <a href="https://www.artstation.com/artwork/1xY5yG">Auf ArtStation ansehen</a></li></ul><h2>Der Kiosk</h2><p>Kostenlose Werkzeuge für den Alltag.</p><ul><li><b>Coup de pouce (Eine helfende Hand)</b> Einen Behördenbrief verstehen, Betrug erkennen, einen Brief schreiben. Alles bleibt auf dem Telefon. <a href="https://hadrienbasch.com/coupdepouce/">Öffnen</a></li><li><b>Ma commune en clair (Meine Gemeinde, verständlich)</b> Gemeinderatsprotokolle in einfacher Sprache, jeder Beschluss mit seiner Quelle verknüpft. <a href="https://hadrienbasch.com/ma-commune/saint-laurent-en-royans/">Öffnen</a></li></ul><h2>Bei mir</h2><p>Angefangen habe ich mit Dokumentarfilm, dann kam Echtzeit-3D: Seit acht Jahren gestalte ich Umgebungen und Licht in der Unreal Engine. Ich habe für den französischen Pavillon der Biennale von Venedig, das Museum KORO in Tromsø, Blue Dot Games und The HUG gearbeitet. Ausgebildet an den Gobelins, an der Sciences Po Lille und in Lussas.</p><ul></ul><p><a href="mailto:hadrienbasch@gmail.com">hadrienbasch@gmail.com</a> <a href="/cv/Hadrien-Basch-Resume-EN.pdf">CV</a></p></section></noscript>
+<nav id="menu" aria-label="Orte im Viertel"></nav>
+<main id="panneau" hidden></main>
+<div id="barre"><a class="bt" id="vers-liste" href="#liste">Liste</a><details id="langue"><summary class="bt" aria-label="Sprache">DE</summary><ul><li><a href="/" lang="fr" hreflang="fr">Français</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/de/" lang="de" hreflang="de" aria-current=page>Deutsch</a></li><li><a href="/tr/" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="/pl/" lang="pl" hreflang="pl">Polski</a></li><li><a href="/yi/" lang="yi" hreflang="yi">ייִדיש</a></li></ul></details><button type="button" class="bt" id="heure" hidden></button></div>
+<script type="application/json" id="donnees">{"projets": [{"k": "sabotage", "t": "Sabotage", "m": "Erzählspiel · Unreal Engine 5", "d": "Das besetzte Paris, Montmartre. Man spielt Suzanne, Kellnerin im Café-Laden ihres Onkels, die nach und nach in die Résistance gerät. Ein Spiel in der Ich-Perspektive, in dem man aus dem Beobachteten ableitet, wem man trauen kann.", "s": "Drehbuchförderung des FAJV (CNC)", "a": "", "img": "/img/sabotage-rue.jpg", "l": [["Projektseite", "/en/sabotage/"], ["Prototyp spielen", "https://hadrienbasch.com/sabotage-proto/"]]}, {"k": "rien", "t": "Rien de grave (Nichts Schlimmes)", "m": "Interaktive Geschichte · Browser", "d": "Eine gezeichnete Straße, 2028 und dann 2034. Eine kurze interaktive Geschichte, direkt im Browser spielbar (auf Französisch).", "s": "", "a": "", "img": "/riendegrave/img/rue.jpg", "l": [["Spielen", "https://hadrienbasch.com/riendegrave/"]]}, {"k": "jeux", "t": "Strates", "m": "Tägliches Spiel · Multiplayer", "d": "Fünf Museumsobjekte kommen aus der Erde: Wo und wann wurden sie hergestellt?", "s": "", "a": "", "img": "/img/strates.jpg", "l": [["Spielen", "https://hadrienbasch.com/strates/"]]}, {"k": "jeux", "t": "Pendant ce temps (Währenddessen)", "m": "Engagiertes Spiel · La Juste Part", "d": "24 Stunden in 40 Sekunden: Der reichste Mensch Frankreichs wird im Schlaf reicher, du bekommst Mindestlohn.", "s": "", "a": "", "img": "/img/pendant-ce-temps.jpg", "l": [["Spielen", "https://hadrienbasch.com/la_juste_part/pendant-ce-temps/"]]}, {"k": "jeux", "t": "Qui arrivera à dépenser ? (Wer schafft es, das auszugeben?)", "m": "Challenge · three.js · La Juste Part", "d": "Du spielst einen Milliardär und versuchst, das Jahr ärmer zu beenden, als du es begonnen hast.", "s": "", "a": "", "img": "/img/qui-arrivera-a-depenser.jpg", "l": [["Spielen", "https://hadrienbasch.com/la_juste_part/depenser/"]]}, {"k": "sabotage", "t": "Sabotage, spielbarer Prototyp", "m": "Prototyp · three.js", "d": "Die Vertical Slice (1939, 1941, 1942), im Browser getestet, um Mechaniken und Rhythmus vor Unreal abzustimmen.", "s": "", "a": "", "img": "/img/sabotage-proto.jpg", "l": [["Spielen", "https://hadrienbasch.com/sabotage-proto/"]]}, {"k": "jeux", "t": "Chatterville", "m": "Spiel · three.js, Supabase", "d": "Englisch lernen, indem man mit den Bewohnern einer kleinen 3D-Stadt spricht.", "s": "", "a": "", "img": "/img/chatterville-nuit.jpg", "l": [["Spielen", "https://hadrienbasch.com/petite-ville/"]]}, {"k": "jeux", "t": "Maquis", "m": "Spiel · three.js, Blender, IGN-LiDAR", "d": "Vercors, November 1943, im Schnee. Allein oder mit bis zu acht Spielern markiert man nachts die Wiese und birgt gemeinsam die abgeworfenen Container (Stämme zu zweit, Pakete von Hand zu Hand, eine einzige Lampe, einer lauscht auf die Motoren), dann wird gefällt, gebaut und die Straße vermint. Im echten Gelände von Darbounouse, mit den echten BBC-Botschaften.", "s": "", "a": "", "img": "/img/maquis.jpg?v=2", "l": []}, {"k": "jeux", "t": "Crue (Hochwasser)", "m": "Spiel · three.js, Rapier, Blender", "d": "Nach dem Hochwasser ein Floß aus dem bauen, was das Wasser mitgerissen hat, dann den Fluss hinunterfahren und die Menschen am Ufer aufnehmen. Inspiriert von Baptiste Morizot.", "s": "", "a": "", "img": "/img/crue.jpg", "l": [["Spielen", "https://hadrienbasch.com/crue/"]]}, {"k": "jeux", "t": "T'es où ? (Wo bist du?)", "m": "Multiplayer-Spiel · three.js, Blender", "d": "Im Nebel verloren, finden sich Freunde nach Gehör und reparieren eine Maschine, ohne dass der Kontrolleur sie hört. 1 bis 6 Spieler, mit Kopfhörern.", "s": "", "a": "", "img": "/img/tes-ou.jpg", "l": [["Spielen", "https://hadrienbasch.com/tes-ou/"]]}, {"k": "jeux", "t": "Rangement Express", "m": "Simulator · three.js", "d": "Ein Beladesimulator für Rettungsfahrzeuge, um zu lernen, wo jedes Gerät verstaut ist.", "s": "", "a": "", "img": "/img/rangement-express.jpg", "l": [["Spielen", "https://hadrienbasch.com/rangement-express/"]]}, {"k": "outils", "t": "Coup de pouce (Eine helfende Hand)", "m": "Kostenloses Tool · Design und Code", "d": "Einen Behördenbrief verstehen, Betrug erkennen, einen Brief schreiben. Alles bleibt auf dem Telefon.", "s": "", "a": "", "img": "/img/coup-de-pouce.jpg", "l": [["Öffnen", "https://hadrienbasch.com/coupdepouce/"]]}, {"k": "outils", "t": "Ma commune en clair (Meine Gemeinde, verständlich)", "m": "Bürger-Tool · Design und Code", "d": "Gemeinderatsprotokolle in einfacher Sprache, jeder Beschluss mit seiner Quelle verknüpft.", "s": "", "a": "", "img": "/img/ma-commune.jpg", "l": [["Öffnen", "https://hadrienbasch.com/ma-commune/saint-laurent-en-royans/"]]}, {"k": "films", "t": "Tout reste à construire (Alles ist noch zu bauen)", "m": "Dokumentarfilm · 45 Min. · Les Films du Bilboquet", "d": "Ich ziehe ins Viertel Belle de Mai in Marseille und filme Tag für Tag das Collectif Etc: zehn junge Architekten, die mit den Anwohnern die Stadtplanung neu erfinden, und die Grenzen dieser Praxis.", "s": "", "a": "", "img": "https://i.ytimg.com/vi/dxxrtKJYgIA/maxresdefault.jpg", "l": [["Auf YouTube ansehen", "https://www.youtube.com/watch?v=dxxrtKJYgIA"]], "yt": "dxxrtKJYgIA"}, {"k": "films", "t": "Lieux infinis, ein venezianisches Abenteuer", "m": "Architekturbiennale Venedig", "d": "Der Französische Pavillon der Biennale, mit Encore Heureux. Gemeinsame Regie mit Ronan Letourneur, Karolina Blaszyk und Nicola Delon.", "s": "", "a": "2018", "img": "https://i.ytimg.com/vi/eS3UXfWV_v8/maxresdefault.jpg", "l": [["Auf YouTube ansehen", "https://www.youtube.com/watch?v=eS3UXfWV_v8"]], "yt": "eS3UXfWV_v8"}, {"k": "films", "t": "De grands travaux nous attendent (Große Arbeiten warten auf uns)", "m": "Lanas, Ardèche · 35 min", "d": "Während der gemeinsamen Gestaltung eines Platzes schreiben und drehen die Bewohner mit uns eine Fiktion, in der die Kinder ihr Dorf verwandeln. Gemeinsame Regie mit Karolina Blaszyk und Jean Boiron Lajous, mit dem Atelier Bivouac.", "s": "", "a": "2018", "img": "/img/de-grands-travaux.jpg?v=2", "l": [["Auf YouTube ansehen", "https://www.youtube.com/watch?v=-8AHN21kjsg"]], "yt": "-8AHN21kjsg"}, {"k": "films", "t": "Place au chantier (Platz für die Baustelle)", "m": "Montreal · 6 Folgen · 10 Min.", "d": "Residenz des Collectif Etc in Griffintown, Juli 2016: eine öffentlich zugängliche Stadtgestaltungs-Baustelle auf der Promenade Smith, Tag für Tag gefilmt. Ein Klick spielt die Serie als Playlist ab.", "s": "", "a": "2016", "img": "https://i.ytimg.com/vi/4JqGpn01SxY/hqdefault.jpg", "l": [["Serie auf YouTube ansehen", "https://www.youtube.com/watch_videos?video_ids=4JqGpn01SxY,mMoQaRTAJPc,x86cd2QsdPc,RZTwE3ockc0,N1OLeoQU9b8,og3hKg-LTtM"]], "z": 1.36}, {"k": "films", "t": "Lekeplass", "m": "Tromsø, Norwegen · 11 Min.", "d": "Eine junge Bewohnerin findet im Wald über der Stadt einen Walkman. Mit Karolina Blaszyk für das Projekt „Un atoll au Nord“.", "s": "", "a": "2018", "img": "https://i.vimeocdn.com/video/762902478-7b34a5e69494aea12529b0fea443447aa5caa463e942328cddeef2183bf173c1-d_1280?region=us", "l": [["Auf Vimeo ansehen", "https://vimeo.com/320465235"]]}, {"k": "films", "t": "Le Rocher (Der Fels)", "m": "Plateau de l'Arbois, Wanderweg GR2013", "d": "Ein Landschaftsobservatorium aus verkohltem Holz, Rastpunkt am Wanderweg GR2013 über dem Étang de Berre.", "s": "", "a": "2019", "img": "https://i.ytimg.com/vi/R3zpHF0QqX0/maxresdefault.jpg", "l": [["Auf YouTube ansehen", "https://www.youtube.com/watch?v=R3zpHF0QqX0"]], "yt": "R3zpHF0QqX0"}, {"k": "films", "t": "Plus rien à lire (Nichts mehr zu lesen)", "m": "Marseille, Grundschule Révolution", "d": "Eine Welt, in der Bücher über Nacht verboten werden: eine freie Adaption von Fahrenheit 451, geschrieben, gedreht, geschnitten und vertont mit 25 Schulkindern aus Saint-Mauront, 3D inklusive. Mit Karolina Blaszyk.", "s": "", "a": "2019", "img": "https://i.ytimg.com/vi/mFfCWZglpro/maxresdefault.jpg", "l": [["Auf YouTube ansehen", "https://www.youtube.com/watch?v=mFfCWZglpro"]], "yt": "mFfCWZglpro"}, {"k": "films", "t": "La halle Turbine", "m": "Caen · 4 Min.", "d": "Gedreht in Caen mit dem Collectif Etc.", "s": "", "a": "2017", "img": "https://i.ytimg.com/vi/3bfmO72oEkI/maxresdefault.jpg", "l": [["Auf YouTube ansehen", "https://www.youtube.com/watch?v=3bfmO72oEkI"]], "yt": "3bfmO72oEkI"}, {"k": "films", "t": "Les tables de La Plaine (Die Tische von La Plaine)", "m": "Marseille · 1:30 Min.", "d": "Ein Tisch und Bänke, von den Anwohnern der Place Jean-Jaurès gebaut und vom Umbauprojekt der Stadt bedroht.", "s": "", "a": "2015", "img": "https://i.ytimg.com/vi/7_RCWih_iiM/maxresdefault.jpg", "l": [["Auf YouTube ansehen", "https://www.youtube.com/watch?v=7_RCWih_iiM"]], "yt": "7_RCWih_iiM"}, {"k": "films", "t": "Place Garibaldi", "m": "Le Teil, Ardèche", "d": "Eine Baulücke im Viertel Kléber wird zum Platz, in Planungswerkstätten mit Anwohnern, Rathaus und Bauamt. Mit Karolina Blaszyk.", "s": "", "a": "2015", "img": "https://i.ytimg.com/vi/e-STeadxI_U/maxresdefault.jpg", "l": [["Auf YouTube ansehen", "https://www.youtube.com/watch?v=e-STeadxI_U"]], "yt": "e-STeadxI_U"}, {"k": "unreal", "t": "Primal Legacy", "m": "Steam-Trailer", "d": "Ein in wenigen Tagen produzierter Trailer für die Steam-Seite des Spiels: Aufnahme, Animation, Licht und Schnitt.", "s": "", "a": "2026", "img": "https://i.ytimg.com/vi/YjHkbz25NEc/maxresdefault.jpg", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/eR2LbJ"]], "yt": "YjHkbz25NEc"}, {"k": "unreal", "t": "LightHouse", "m": "Spiel in Arbeit · UE5", "d": "Fünfzehn Minuten in einer Raumkapsel: ein Häftling, der durch Isolation und Arbeit „resozialisiert“ wird.", "s": "", "a": "2025", "img": "https://i.ytimg.com/vi/lzWpsCTx1Es/maxresdefault.jpg", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/ZlnZJX"]], "yt": "lzWpsCTx1Es"}, {"k": "unreal", "t": "Die letzte Rede von Salvador Allende", "m": "MetaHuman · UE5", "d": "Die Radioansprache vom 11. September 1973, anhand der Originalaufnahme neu ins Bild gesetzt.", "s": "", "a": "2025", "img": "https://i.ytimg.com/vi/HKDUu9hBxIk/maxresdefault.jpg", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/3Ee09D"]], "yt": "HKDUu9hBxIk"}, {"k": "unreal", "t": "Immunotherapy VR", "m": "Virtual Reality", "d": "Projektleitung einer VR-Erfahrung über Immuntherapie für ein Krankenhaus in New South Wales, Australien.", "s": "", "a": "2024", "img": "https://cdna.artstation.com/p/assets/images/images/073/796/310/large/hadrien-basch-screenshot-2024-03-15-102037.jpg?1710494580", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/39WBQB"]]}, {"k": "unreal", "t": "The Rock", "m": "UE5-Cinematic", "d": "Eine Fake-Werbung für den nutzlosesten Computer der Welt: Er tut absolut nichts.", "s": "", "a": "2024", "img": "https://i.ytimg.com/vi/Y4g13HR4gwI/maxresdefault.jpg", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/Nqa4mb"]], "yt": "Y4g13HR4gwI"}, {"k": "unreal", "t": "Skyrocket", "m": "UE5-Cinematic", "d": "Ein Echtzeit-Kurzfilm in Unreal Engine 5.", "s": "", "a": "2024", "img": "https://i.ytimg.com/vi/GZOjgimFPNU/maxresdefault.jpg", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/LRnwZw"]], "yt": "GZOjgimFPNU"}, {"k": "unreal", "t": "NYC Deer", "m": "UE5-Cinematic", "d": "Ein Hirsch in den Straßen von New York, komplett in der Engine gedreht.", "s": "", "a": "2024", "img": "https://i.ytimg.com/vi/ay5hkpCiPp8/maxresdefault.jpg", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/XgyWP0"]], "yt": "ay5hkpCiPp8"}, {"k": "unreal", "t": "Midwest", "m": "UE5-Rendering", "d": "Ein Umgebungs-Cinematic, in Echtzeit in Unreal Engine 5 gerendert.", "s": "", "a": "2024", "img": "https://i.ytimg.com/vi/H0pDqsPkrZ0/maxresdefault.jpg", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/rJxLXJ"]], "yt": "H0pDqsPkrZ0"}, {"k": "unreal", "t": "The Last Plant", "m": "UE5-Rendering", "d": "Ein kurzes UE5-Rendering, Musik auf einem MicroFreak-Synthesizer komponiert.", "s": "", "a": "2023", "img": "https://i.ytimg.com/vi/3x4G_eQDFvI/maxresdefault.jpg", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/Pe88BL"]], "z": 1.36, "yt": "3x4G_eQDFvI"}, {"k": "unreal", "t": "The Coup", "m": "Erzählspiel", "d": "Dreißig Minuten in Echtzeit in einem Hotelzimmer im 56. Stock während eines Putsches. Der Spieler, reich und mächtig, muss schnell entscheiden.", "s": "", "a": "2019", "img": "https://cdnb.artstation.com/p/assets/images/images/020/668/813/large/hadrien-basch-hadrien-basch-coup3.jpg?1568709951", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/4bxlOL"]]}, {"k": "unreal", "t": "The Wild Brain Project", "m": "3D-Erlebnis", "d": "Ein 3D-Gehirn, das man zu Fuß erkundet, vom Frontallappen bis zur Amygdala, um die Rolle jedes Bereichs zu verstehen.", "s": "", "a": "2018", "img": "https://cdnb.artstation.com/p/assets/images/images/012/904/107/large/hadrien-basch-brain-4.jpg?1537117110", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/ony0z"]]}, {"k": "unreal", "t": "Svalbard", "m": "UE5-Umgebung", "d": "Eine realistische Arktis-Umgebung mit Nanite und Lumen, geschnitten in DaVinci Resolve.", "s": "", "a": "2022", "img": "https://i.ytimg.com/vi/CS33RSZ0aCY/maxresdefault.jpg", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/eJY5l6"]], "yt": "CS33RSZ0aCY"}, {"k": "unreal", "t": "Ellis Island 1892-2049", "m": "3D-Erlebnis", "d": "Ein Erlebnis über die Einwanderung in die USA, vom ersten Ankunftshafen bis in eine erdachte Zukunft.", "s": "", "a": "2019", "img": "https://cdnb.artstation.com/p/assets/images/images/017/083/191/large/hadrien-basch-ellisisland7.jpg?1554572172", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/W2byEQ"]]}, {"k": "unreal", "t": "Ranhvalur", "m": "Spiel · Unity", "d": "Ein Puzzle-Plattformer: Lead Game Design, 3D, Programmierung, Musik und Sound.", "s": "", "a": "2020", "img": "https://cdna.artstation.com/p/assets/images/images/032/510/248/large/hadrien-basch-adeline-gagnier-ranhvalur.jpg?1606671946", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/mD0V91"]]}, {"k": "unreal", "t": "MPL · Presqu'îles", "m": "Spiel · itch.io", "d": "Ein Roadtrip im Cabrio für die Band MPL, spielbar auf itch.io.", "s": "", "a": "2020", "img": "https://cdnb.artstation.com/p/assets/images/images/032/360/699/large/hadrien-basch-capturempl1.jpg?1606223111", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/xJexb2"]]}, {"k": "unreal", "t": "Unreal-Engine-Schulung am CERN", "m": "Schulung · unter NDA", "d": "Unreal-Engine-Schulung für Teams des CERN, Projekt unter NDA.", "s": "", "a": "", "img": "https://cdnb.artstation.com/p/assets/images/images/097/178/445/large/hadrien-basch-cameratestlevelsequence-0149.webp?1773401923", "l": [["Auf ArtStation ansehen", "https://www.artstation.com/artwork/1xY5yG"]]}], "lieux": [{"id": "sabotage", "nom": "Sabotage", "titre": "Das Café Sabotage", "intro": "Mein Hauptprojekt: ein narratives Spiel im besetzten Montmartre.", "p": [0, 5]}, {"id": "films", "nom": "Filme", "titre": "Das Kino", "intro": "Dokumentar- und Spielfilme über die Stadt, über Baustellen und die Menschen, die dort leben.", "p": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22]}, {"id": "jeux", "nom": "Spiele", "titre": "Die Spielhalle", "intro": "Spiele, die direkt im Browser laufen, und einige, die noch im Bau sind.", "p": [2, 3, 4, 6, 7, 8, 9, 10]}, {"id": "rien", "nom": "Rien de grave", "titre": "Die Baustelle Rien de grave", "intro": "Eine gezeichnete Straße, erst 2028, dann 2034.", "p": [1]}, {"id": "unreal", "nom": "Unreal Engine", "titre": "Die Unreal-Werkstatt", "intro": "Cinematics, Umgebungen und Erlebnisse in Echtzeit.", "p": [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]}, {"id": "outils", "nom": "Web-Tools", "titre": "Der Kiosk", "intro": "Kostenlose Werkzeuge für den Alltag.", "p": [11, 12]}, {"id": "maison", "nom": "Kontakt", "titre": "Bei mir", "intro": "Angefangen habe ich mit Dokumentarfilm, dann kam Echtzeit-3D: Seit acht Jahren gestalte ich Umgebungen und Licht in der Unreal Engine. Ich habe für den französischen Pavillon der Biennale von Venedig, das Museum KORO in Tromsø, Blue Dot Games und The HUG gearbeitet. Ausgebildet an den Gobelins, an der Sciences Po Lille und in Lussas.", "p": []}], "t": {"nuit": "Nacht anschalten", "jour": "Zurück zum Tag", "retour": "Zurück ins Viertel", "lire": "Abspielen", "lirev": "Video abspielen", "tous": "Alle Projekte", "ens": ["FILME", "SPIELE", "TOOLS"]}, "cv": "/cv/Hadrien-Basch-Resume-EN.pdf"}</script>
+<script type="module">document.fonts.load('800 40px "Red Hat Display"').catch(()=>0).then(()=>import('/quartier/scene.js?v=10'))</script>
 </body>
 </html>
