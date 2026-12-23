@@ -1,6 +1,6 @@
 // Vice caché : règles et physique, sans affichage. Tourne aussi dans Node.
 // Repère : x à droite, y en haut, la route descend vers -z. s = -z = mètres parcourus.
-import { DEF, NAMES } from './defs.js?v=1798026444';
+import { DEF, NAMES } from './defs.js?v=1798026736';
 export { DEF, NAMES };
 export const DT = 1 / 60;
 const hyp = Math.hypot, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;

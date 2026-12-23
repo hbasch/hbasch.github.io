@@ -27,7 +27,7 @@ export async function host({ onJoin, onLeave, onMsg, onState }) {
     const bye = () => { if (H.players.delete(P)) onLeave(P); }; conn.on('close', bye); conn.on('error', bye); P.bye = bye;
   });
   // téléphone éteint, wifi coupé : la place redevient un bot
-  const iv = setInterval(() => { for (const P of [...H.players]) if (performance.now() - P.seen > 9000) { P.conn.close(); P.bye(); } }, 2000);
+  const iv = setInterval(() => { for (const P of H.players) P.send({ t: 'p' }); for (const P of [...H.players]) if (performance.now() - P.seen > 14000) { P.conn.close(); P.bye(); } }, 2000);
   H.all = o => H.players.forEach(P => P.send(o)); H.fast = (buf, f) => H.players.forEach(P => { if (P.kind == 'pc' && P.dc?.readyState == 'open' && P.dc.bufferedAmount < 60000 && (!f || f(P))) try { P.dc.send(buf); } catch { } });
   H.close = () => { H.closed = true; clearInterval(iv); H.all({ t: 'fini' }); setTimeout(() => peer.destroy(), 300); };
   return H;
@@ -38,8 +38,8 @@ export async function join(code, { name, kind, onMsg, onFast, onLost }) {
     const peer = new Peer(opts()); let done = false, dead = false; const C = { send: () => { }, close: () => { dead = true; clearInterval(iv); peer.destroy(); } }, fail = e => { if (done || dead) return; dead = true; clearTimeout(to); peer.destroy(); ko(e); }, to = setTimeout(() => fail({ type: 'lent' }), 20000); let iv, seen = performance.now();
     peer.on('error', fail); peer.on('open', () => {
       const conn = peer.connect(PREFIX + code, { reliable: true, serialization: 'json' }); C.send = o => { try { conn.open && conn.send(o); } catch { } };
-      conn.on('open', () => { C.dc = fast(conn, onFast); C.send({ t: 'hello', v: VERSION, name, kind, tok }); });
-      conn.on('data', m => { seen = performance.now(); if (!m || typeof m != 'object') return; if (m.t == 'non') { return fail({ type: 'refus', m: m.m }); } if (!done) { done = true; clearTimeout(to); ok(C); iv = setInterval(() => { C.send({ t: 'p' }); if (performance.now() - seen > 9000) lost(); }, 1500); } onMsg(m); });
+      conn.on('open', () => { C.dc = fast(conn, onFast && (b => { seen = performance.now(); onFast(b); })); C.send({ t: 'hello', v: VERSION, name, kind, tok }); });
+      conn.on('data', m => { seen = performance.now(); if (!m || typeof m != 'object') return; if (m.t == 'non') { return fail({ type: 'refus', m: m.m }); } if (!done) { done = true; clearTimeout(to); ok(C); iv = setInterval(() => { C.send({ t: 'p' }); if (performance.now() - seen > 14000) lost(); }, 1500); } onMsg(m); });
       conn.on('close', () => done ? lost() : fail({ type: 'lent' }));
     });
     const lost = () => { if (dead) return; C.close(); onLost(); };
