@@ -1,6 +1,6 @@
 // Vice caché : règles et physique, sans affichage. Tourne aussi dans Node.
 // Repère : x à droite, y en haut, la route descend vers -z. s = -z = mètres parcourus.
-import { DEF, NAMES } from './defs.js?v=1798031889';
+import { DEF, NAMES } from './defs.js?v=1798032110';
 export { DEF, NAMES };
 export const DT = 1 / 60;
 const hyp = Math.hypot, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
@@ -81,16 +81,18 @@ export function newGame(R, opt = {}) {
   // les bots font la corvée : quatre roues et le volant. Le reste, ce sont les choix des joueurs.
   const want = () => { const held = G.chars.filter(c => c.hold || c.plan?.o).map(c => (c.hold || c.plan.o).d), n = f => count(f) + held.filter(f).length; if (n(d => d.wheel) < 4) return d => d.wheel; if (!n(d => d.steer)) return d => d.steer; if (!opt.auto) return null; if (!n(d => d.brake)) return d => d.brake; if (n(d => d.thrust || d.boost) < 2) return d => d.thrust || d.boost; if (n(d => d.seat) < 2) return d => d.seat; return d => !d.wheel && !d.steer; };
   const wspot = me => { const S = [[-1, -1.45], [1, -1.45], [-1, 1.45], [1, 1.45]].map(([x, z]) => [x, z, Math.min(9, ...G.pieces.filter(o => o.on && o.d.wheel).map(o => hyp(o.p[0] - x * 1.1, o.p[2] - YARD.z - z)), ...G.chars.filter(c => c != me && c.plan?.sp && c.plan.o.d.wheel).map(c => c.plan.sp[0] == x && c.plan.sp[1] == z ? 0 : 9))]); return S.sort((a, b) => b[2] - a[2])[0]; };
+  // contourner l'engin : si la cible est de l'autre côté, on longe le plateau du côté le plus court
+  const autour = (c, dx, dz) => { const cx = c.p[0], cz = c.p[2] - YARD.z; if (Math.abs(cx) > 2.1 || Math.abs(cz) > 3 || dx * cx + dz * cz >= 0) return [dx, dz]; const l = hyp(cx, cz) || 1, k = (-cz * dx + cx * dz) < 0 ? -1 : 1; return [k * -cz / l * 3 + cx / l, k * cx / l * 3 + cz / l]; };
   const brain = c => {
     if ((c.think -= DT) > 0) { c.v = 0; return; }
     if (!c.hold) {
       if (!c.plan || c.plan.o.held != null || c.plan.o.on) { const f = c.done >= (opt.botMax ?? 1) ? null : want(), L = f ? G.pieces.filter(o => !o.on && o.held == null && !o.out && !G.chars.some(x => x != c && x.plan?.o == o) && f(o.d)) : []; if (!L.length) { c.plan = null; const a = c.id / 6 * TAU + G.time * .08; const dx = Math.sin(a) * 4.2 - c.p[0], dz = YARD.z + Math.cos(a) * 4.2 - c.p[2]; hyp(dx, dz) > .3 ? walk(c, dx, dz, 1.4) : (c.v = 0, c.a = Math.atan2(-c.p[0], YARD.z - c.p[2])); return; } c.plan = { o: L.sort((a, b) => hyp(a.p[0] - c.p[0], a.p[2] - c.p[2]) - hyp(b.p[0] - c.p[0], b.p[2] - c.p[2]))[0] }; }
-      const o = c.plan.o, dx = o.p[0] - c.p[0], dz = o.p[2] - c.p[2]; if (hyp(dx, dz) > 1) walk(c, dx, dz, 2.3); else { take(c, o); c.plan = { o, try: 0 }; c.think = .35; }
+      const o = c.plan.o, dx = o.p[0] - c.p[0], dz = o.p[2] - c.p[2]; if (hyp(dx, dz) > 1) { const [x, z] = autour(c, dx, dz); walk(c, x, z, 2.3); } else { take(c, o); c.plan = { o, try: 0 }; c.think = .35; }
       return;
     }
     const o = c.hold, P = c.plan, back = o.d.thrust || o.d.boost || o.d.brake, zr = () => back ? rr(.8, 1.6) : o.d.steer ? rr(-1.7, -1.2) : rr(-1.3, 1.3); if (!P.to) { if (o.d.wheel) { P.sp = wspot(c); P.to = [P.sp[0] * 2.45, YARD.z + P.sp[1]]; P.dir = [-P.sp[0], 0, 0]; c.lvl = 0; c.ori = 0; } else { const a = back ? rr(-.5, .5) : o.d.steer ? Math.PI + rr(-.2, .2) : rnd() * TAU; P.to = [Math.sin(a) * 2.1, YARD.z + Math.cos(a) * 3.1]; const g = [rr(-.4, .4), YARD.z + zr()]; P.dir = nor([g[0] - P.to[0], 0, g[1] - P.to[1]]); c.lvl = 1; c.ori = 0; } P.t = 0; }
     // contourne l'engin
-    const dx = P.to[0] - c.p[0], dz = P.to[1] - c.p[2], cx = c.p[0], cz = c.p[2] - YARD.z, rd = hyp(cx, cz); P.t += DT; if (hyp(dx, dz) > .14 && P.t < 9) { let x = dx, z = dz; if (rd < 2.7 && dx * cx + dz * cz < 0) { x += -cz * 1.6; z += cx * 1.6; } walk(c, x, z, 1.9); return; }
+    const dx = P.to[0] - c.p[0], dz = P.to[1] - c.p[2], cx = c.p[0], cz = c.p[2] - YARD.z, rd = hyp(cx, cz); P.t += DT; if (hyp(dx, dz) > .14 && P.t < 9) { const [x, z] = hyp(dx, dz) > 1.2 ? autour(c, dx, dz) : [dx, dz]; walk(c, x, z, 1.9); return; }
     c.a = Math.atan2(P.dir[0], P.dir[2]); c.v = 0; const tryAt = (at, dir) => G.solve(o.k, at, dir, c.ori, c.lvl);
     let sol = tryAt([P.to[0], 0, P.to[1]], P.dir); if (!o.d.wheel) for (let i = 0; i < 7; i++) { const g = [rr(-.6, .6), YARD.z + zr()], u = tryAt([g[0] - P.dir[0] * 1.15, 0, g[1] - P.dir[2] * 1.15], P.dir); if (u && (!sol || u.p[1] < sol.p[1])) sol = u; }
     if (sol && sol.p[1] < 2.3) { stick(c, sol); c.plan = null; c.think = rr(1.2, 2.6); } else { P.to = null; c.think = .4; if (++P.try > 5) { drop(c); c.plan = null; c.done++; } }
