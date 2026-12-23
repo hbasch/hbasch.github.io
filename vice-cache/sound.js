@@ -1,5 +1,5 @@
 // Son : bruitages enregistrés d'avance, trois ambiances et deux musiques qui se fondent l'une dans l'autre.
-const ONE = ['bois0', 'bois1', 'bois2', 'metal0', 'metal1', 'metal2', 'email', 'casse0', 'casse1', 'chute', 'corde0', 'corde1', 'colle', 'prend', 'tourne', 'mouton0', 'mouton1', 'mouton2', 'aah0', 'aah1', 'aah2', 'hourra', 'ooh', 'klaxon', 'fusee', 'piano0', 'piano1', 'piano2', 'gagne', 'perdu', 'depart', 'debloque', 'role'];
+const ONE = ['bois0', 'bois1', 'bois2', 'metal0', 'metal1', 'metal2', 'email', 'casse0', 'casse1', 'chute', 'corde0', 'corde1', 'colle', 'prend', 'tourne', 'mouton0', 'mouton1', 'mouton2', 'aah0', 'aah1', 'aah2', 'hourra', 'ooh', 'klaxon', 'fusee', 'piano0', 'piano1', 'piano2', 'gagne', 'perdu', 'depart', 'debloque', 'role', 'boum', 'verre', 'pop', 'boing', 'siffle', 'abeilles', 'craque', 'canon', 'cogne'];
 const LOOP = { jet: 2.4, moteur: 2, roule_pave: 4, roule_terre: 4, vent: 4, campagne: 8, marche: 8, musique_atelier: 64 * 60 / 126, musique_course: 64 * 60 / 204 };
 let ac, bus, mus, fx, amb, B = {}, L = {}, mute = false, pan = () => 0; const lastT = {};
 export const setPan = f => pan = f;
