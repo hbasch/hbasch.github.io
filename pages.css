@@ -1,0 +1,58 @@
+/* Pages intérieures : même langage que le quartier (accueil). Une couleur par rubrique. */
+.p-sabotage { --c: #1f5c46; --e: #fff; --c-nuit: #7cc4a4; }
+.p-jeux { --c: #2b4fd8; --e: #fff; --c-nuit: #9db3ff; }
+.p-contact { --c: #54b9b0; --e: #111; --c-nuit: #54b9b0; }
+html, html[data-palette="jour"] { --fond: #fff; --fond-2: #f0f0ee; --carte: #fff; --encre: #111; --texte: #222; --doux: #565656; --ligne: #cfcfcf; --bloc: #111; --bloc-texte: #fff; color-scheme: light; }
+html[data-palette="nuit"] { --fond: #121a40; --fond-2: #1a2454; --carte: #1a2454; --encre: #fff; --texte: #e6e9f6; --doux: #aeb6d8; --ligne: #3a4681; --bloc: #0b1130; --bloc-texte: #fff; color-scheme: dark; }
+body { --accent: var(--c); --accent-texte: var(--e); background: var(--fond); color: var(--texte); font-family: "Red Hat Display", Arial, sans-serif; font-weight: 500; }
+body::after { display: none; }
+h1, h2, h3, .grand, .lede, .nom { font-family: "Red Hat Display", Arial, sans-serif !important; font-style: normal; }
+
+/* en-tête et titre forment un seul bandeau de couleur */
+.entete, html[data-palette] .entete { position: static; background: var(--c); color: var(--e); border: 0; backdrop-filter: none; }
+.entete .nom, .entete nav > a:not(.bouton) { color: var(--e); font-weight: 750; }
+.entete nav > a:not(.bouton):hover { text-decoration: underline; text-underline-offset: 5px; }
+.entete .sigle { display: none; }
+.entete .bouton, .langues summary, .entete .theme, .entete .lien-li { background: #fff !important; color: #111 !important; border: 0 !important; border-radius: 0 !important; font-weight: 700; min-height: 40px; }
+.entete .theme, .entete .lien-li { width: 40px; height: 40px; }
+.entete .bouton:hover, .langues summary:hover, .entete .theme:hover, .entete .lien-li:hover { background: #111 !important; color: #fff !important; }
+.langues ul { background: #fff; border: 0; border-radius: 0; }
+.langues li a { color: #111; font-weight: 700; }
+.langues li a:hover, .langues [aria-current] { background: #111; color: #fff; }
+
+/* le bandeau suit la hauteur réelle du titre, sur toute la largeur de l'écran */
+body { overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; }
+.page-projet { padding-top: 0; }
+.fil, .projet-titre { background: var(--c); color: var(--e) !important; box-shadow: 0 0 0 100vmax var(--c); clip-path: inset(0 -100vmax); }
+.fil { border: 0; margin: 0; padding: 18px 0 26px; font-size: 15px; font-weight: 600; }
+.fil a, .fil span { color: var(--e) !important; }
+.projet-titre { font-size: clamp(52px, 9vw, 120px); font-weight: 850; letter-spacing: -.045em; line-height: .95; margin: 0; padding: 0 0 clamp(26px, 3.4vw, 46px); }
+.laureat, .projet-titre + .laureat { margin: 26px 0 0; padding: 9px 16px; background: var(--c); color: var(--e); border: 0; border-radius: 0; font-size: 17px; font-weight: 750; }
+.chapeau { margin-top: 30px; }
+.chapeau .lede, .contact-infos .lede { font-size: clamp(20px, 2.1vw, 27px); font-weight: 600; line-height: 1.38; letter-spacing: -.01em; color: var(--encre); }
+.bloc h2 { font-size: clamp(28px, 3.4vw, 46px); font-weight: 850; letter-spacing: -.035em; line-height: 1; color: var(--c); }
+html[data-palette="nuit"] .bloc h2 { color: var(--c-nuit); }
+.bloc .corps p { font-size: 18px; line-height: 1.6; }
+.fiche { font-size: 16px; } .fiche dt { font-size: 14px; font-weight: 600; } .fiche dd { font-weight: 700; color: var(--encre); }
+.fiche a { text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.equipe b { font-size: 18px; font-weight: 800; } .equipe span { font-size: 15px; } .paire figcaption { font-size: 15px; }
+.visuel, .paire img, .suivant img { border-radius: 0 !important; }
+.visuel { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); height: auto; max-height: 86vh; object-fit: cover; }
+main .bouton { border-radius: 0; background: var(--c); color: var(--e); border: 0; font-weight: 750; min-height: 52px; }
+main .bouton:hover { background: #111; color: #fff; }
+html[data-palette="nuit"] main .bouton:hover { background: #fff; color: #111; }
+.formulaire input, .formulaire textarea { border-radius: 0; border: 2px solid var(--encre); background: var(--fond); color: var(--encre); font: inherit; }
+.formulaire input:focus, .formulaire textarea:focus { outline: 4px solid var(--c); outline-offset: 0; }
+.formulaire label { font-size: 15px; font-weight: 700; color: var(--encre); }
+.pied { border: 0; background: var(--bloc); color: #fff; }
+.pied a, .pied span { color: #fff; font-weight: 650; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.suivant { border-top: 4px solid var(--c); } .suivant .haut { font-size: 15px; } .suivant .grand { font-weight: 850; letter-spacing: -.035em; }
+.savoirs .num, .corps .num { display: none; }
+.savoirs h3, .corps h3 { font-size: 19px; font-weight: 800; }
+.savoirs li, .identite { border-radius: 0 !important; }
+/* de nuit, la couleur s'éclaircit pour rester lisible sur le bleu */
+html[data-palette="nuit"] main .bouton, html[data-palette="nuit"] .laureat { background: var(--c-nuit); color: #111; }
+@media (max-width: 480px) { .contact-infos .fiche { grid-template-columns: 1fr; } }
