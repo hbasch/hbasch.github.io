@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Vice caché</title>
+<meta name="claude:search" content="Vice caché, jeu 3D coopératif avec physique dans le navigateur. Six personnes bricolent un engin avec les objets d'un vide-grenier (baignoire, roues, armoire, caddie, extincteur), le collent pièce par pièce puis dévalent la pente du village pour aller le plus loin possible. Un ou deux joueurs, les autres sont des bots.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@500;600;700&display=swap">
+<style>
+:root{--ink:#4a3530;--paper:#fbf1dc;--red:#d9412b;--blue:#6c8c93}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#caa878;color:var(--ink);font:500 17px/1.4 Barlow,"Arial Narrow",Arial,sans-serif;overflow:hidden;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1,h2,.slab{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;line-height:1;margin:0}
+button{font:700 17px/1.2 Barlow,Arial,sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:4px;min-height:46px;padding:10px 18px;cursor:pointer;box-shadow:0 3px 0 rgba(42,28,20,.4)}
+button:hover{background:#fff8e6}button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.go{background:var(--red);color:#fff;font-size:20px;padding:13px 26px}.go:hover{background:#d8452f}
+kbd{font:700 15px Barlow,Arial,sans-serif;background:#fffaf0;color:var(--ink);border-radius:4px;padding:2px 8px;box-shadow:0 2px 0 rgba(42,28,20,.35);white-space:nowrap}
+p{margin:0 0 10px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(74,53,48,.8),0 0 18px rgba(74,53,48,.55)}#hud button{pointer-events:auto;text-shadow:none}
+#tl{position:absolute;left:22px;top:18px}#big{font-size:clamp(40px,5.4vw,72px)}#sub{font-size:19px;font-weight:600}
+#tr{position:absolute;right:22px;top:18px;text-align:right;font-weight:600;font-size:18px;display:grid;gap:10px;justify-items:end}
+#msg{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);font-size:clamp(26px,3.8vw,48px);text-align:center;width:90vw;transition:opacity .25s;opacity:0}
+.pl{position:absolute;bottom:18px;display:grid;gap:7px;font-weight:600}#p0{left:22px}#p1{right:22px;justify-items:end}
+.pl{color:var(--ink);text-shadow:none;background:var(--paper);padding:12px 16px;border-radius:6px;box-shadow:0 3px 0 rgba(74,53,48,.3)}.pl b{font-size:21px}.pl i{font-style:normal;opacity:.95}.pl div{display:flex;gap:8px;align-items:center}
+#road{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(460px,34vw)}#road u{display:block;height:6px;background:rgba(255,248,230,.45);border-radius:3px}#road s{display:block;height:6px;margin-top:-6px;background:#fff;border-radius:3px;width:0}#road em{position:absolute;top:-7px;width:4px;height:20px;background:var(--red);box-shadow:0 0 0 2px #fff;font-style:normal}
+#road span{display:block;text-align:center;font-weight:600;margin-top:6px;font-size:16px}
+</style>
+<div id="hud" hidden>
+ <div id="tl"><div id="big" class="slab"></div><div id="sub"></div></div>
+ <div id="tr"><span id="rec"></span><button id="launch" class="go">Lancer l'engin (L)</button></div>
+ <div id="msg" class="slab"></div><div class="pl" id="p0"></div><div class="pl" id="p1" hidden></div>
+ <div id="road" hidden><u></u><s id="rb"></s><em id="rm"></em><span id="rt"></span></div>
+</div>
+<style>
+.scr{position:fixed;inset:0;overflow:auto;display:grid;padding:22px}
+#menu{align-items:center}#menu>div{width:min(470px,100%);background:var(--paper);padding:28px 30px 30px;margin-left:1.5vw;border-radius:6px;box-shadow:0 8px 30px rgba(74,53,48,.35)}
+#menu h1{font-size:clamp(50px,6.2vw,84px);color:var(--red);line-height:.9;margin-bottom:16px}#menu p{font-size:19px;max-width:40ch}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}#keys{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:4px 0 20px;align-items:baseline}
+#end{place-items:end center;pointer-events:none}.card{pointer-events:auto;background:var(--paper);padding:clamp(18px,2.6vw,32px);width:min(760px,100%);display:grid;grid-template-columns:auto 1fr;gap:6px 30px;align-items:center;border-radius:6px;box-shadow:0 10px 40px rgba(30,15,5,.4)}
+#ed{font-size:clamp(60px,8vw,108px);color:var(--red);grid-row:span 3}#et{font-size:26px}
+@media(max-width:760px){.card{grid-template-columns:1fr}#menu{background:rgba(247,236,212,.9)}#road{display:none}}
+</style>
+<div class="scr" id="menu"><div><h1>Vice<br>caché</h1>
+ <p>Six bricoleurs, un vide-grenier, une grande pente. Collez ce que vous trouvez, montez dessus, allez le plus loin possible.</p>
+ <div class="row"><button data-n="1" aria-pressed="true">1 joueur + 5 bots</button><button data-n="2" aria-pressed="false">2 joueurs + 4 bots</button></div>
+ <div id="keys"></div><button class="go" id="start" disabled>Chargement…</button></div></div>
+<div class="scr" id="end" hidden><div class="card"><div id="ed" class="slab"></div><h2 id="et"></h2><p id="ep"></p><div class="row" style="margin:6px 0 0"><button class="go" id="keep">Réparer et améliorer</button><button id="fresh">Tout refaire</button></div></div></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","rapier":"./lib/rapier.es.js"}}</script>
+<script type="module" src="./main.js"></script>
+</body></html>
