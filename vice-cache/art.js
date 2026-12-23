@@ -8,7 +8,7 @@ import { ShaderPass } from './lib/jsm/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from './lib/jsm/postprocessing/UnrealBloomPass.js';
 export const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const TL = new T.TextureLoader(), tx = {};
-export const tex = (n, s = 1, col = true) => { const k = n + s; if (tx[k]) return tx[k]; const t = tx[k] = TL.load(`./tex/${n}.webp`); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(s, s); t.anisotropy = 8; if (col) t.colorSpace = T.SRGBColorSpace; return t; };
+export const tex = (n, s = 1, col = true) => { const k = n + s; if (tx[k]) return tx[k]; const t = tx[k] = TL.load(`./tex/${n}.webp?v=1798017266`); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(s, s); t.anisotropy = 8; if (col) t.colorSpace = T.SRGBColorSpace; return t; };
 // nom de matière dans Blender -> réglages
 const DEF = {
   bois: { t: 'bois', s: .9 }, matelas: { t: 'matelas', s: 1.05 }, email: { r: .3, e: .7 }, chrome: { r: .3, m: .7, e: 1.2 }, laiton: { r: .32, m: .6, e: 1 }, metal: { r: .55, m: .2 }, verre: { r: .25, e: .5 }, eau: { r: .2, e: .8 }, feuille: { two: 1 }, toile: { two: 1 }, lampe: { em: '#ffcf80' }, oeil: { r: .35 }, peint: { r: .5 }, cuir: { r: .6 }
@@ -27,7 +27,7 @@ export function material(name, color) {
 }
 export const LIB = {}; let HUM;
 export async function load(onp) {
-  const L = new GLTFLoader(), files = ['props', 'world', 'human'], g = await Promise.all(files.map(async (f, i) => { const r = await L.loadAsync(`./${f}.glb`); onp?.(i); return r; }));
+  const L = new GLTFLoader(), files = ['props', 'world', 'human'], g = await Promise.all(files.map(async (f, i) => { const r = await L.loadAsync(`./${f}.glb?v=1798017266`); onp?.(i); return r; }));
   for (const q of g) q.scene.traverse(o => { if (o.isMesh) { o.material = material(o.material.name); o.castShadow = o.receiveShadow = true; } });
   for (const q of g.slice(0, 2)) [...q.scene.children].forEach(o => { LIB[o.name] = o; }); HUM = g[2].scene; HUM.updateMatrixWorld(true);
 }
@@ -78,7 +78,7 @@ export class Human {
     const set = (n, q, pos) => { W[n].q.copy(q).multiply(R[n].q); W[n].p.copy(pos); };
     q1.setFromEuler(new T.Euler(c.lean * .25, c.twist * .3, c.side * .3)); set('bassin', q1, c.hip); q2.setFromEuler(new T.Euler(c.lean, c.twist, c.side)); const at = (q, a, b) => va.copy(R[b].p).sub(R[a].p).applyQuaternion(q);
     W.torse.p.copy(c.hip).add(at(q1, 'bassin', 'torse')); set('torse', q2, W.torse.p); W.cou.p.copy(W.torse.p).add(at(q2, 'torse', 'cou')); const qh = this.qh ??= new T.Quaternion(); qh.setFromEuler(new T.Euler(c.lean * .4 + c.nod, c.turn, c.side * .3)); set('cou', qI.copy(q2).slerp(qh, .5), W.cou.p); W.tete.p.copy(W.cou.p).add(at(qI, 'cou', 'tete')); set('tete', qh, W.tete.p);
-    for (const s of 'GD') { const x = s == 'G' ? 1 : -1, sh = W['bras' + s].p.copy(W.torse.p).add(at(q2, 'torse', 'bras' + s)), h = c['h' + s], e = W['avant' + s].p; elbow(sh, h, L.ar, L.fo, vaH.set(x * .55, -.7, -.55).applyQuaternion(q2), e); this.al('bras' + s, sh, e, q2); vd.copy(h).sub(e).setLength(L.fo).add(e); this.al('avant' + s, e, vd, q2); W['main' + s].p.copy(vd); W['main' + s].q.copy(qa).multiply(R['main' + s].q);
+    for (const s of 'GD') { const x = s == 'G' ? 1 : -1, sh = W['bras' + s].p.copy(W.torse.p).add(at(q2, 'torse', 'bras' + s)), h = c['h' + s], e = W['avant' + s].p; elbow(sh, h, L.ar, L.fo, vaH.set(x * .28, -.75, -.6).applyQuaternion(q2), e); this.al('bras' + s, sh, e, q2); vd.copy(h).sub(e).setLength(L.fo).add(e); this.al('avant' + s, e, vd, q2); W['main' + s].p.copy(vd); W['main' + s].q.copy(qa).multiply(R['main' + s].q);
       const hp = W['cuisse' + s].p.copy(c.hip).add(at(q1, 'bassin', 'cuisse' + s)), f = c['f' + s], kn = W['tibia' + s].p; elbow(hp, f, L.th, L.sh, vaH.set(x * .22, .25, 1), kn); this.al('cuisse' + s, hp, kn, q1); vd.copy(f).sub(kn).setLength(L.sh).add(kn); this.al('tibia' + s, kn, vd, q1); W['pied' + s].p.copy(vd); W['pied' + s].q.setFromEuler(new T.Euler(p.toe || 0, 0, 0)).multiply(R['pied' + s].q); }
     for (const n of this.order) { const b = this.B[n], pr = this.par[n]; if (pr) { q1.copy(W[pr].q).invert(); b.position.copy(W[n].p).sub(W[pr].p).applyQuaternion(q1); b.quaternion.copy(q1).multiply(W[n].q); } else { b.position.copy(W[n].p).applyQuaternion(this.root0); b.quaternion.copy(this.root0).multiply(W[n].q); } }
     this.head.position.copy(W.tete.p); this.head.quaternion.copy(qh); this.bust.position.copy(W.torse.p); this.bust.quaternion.copy(q2);
