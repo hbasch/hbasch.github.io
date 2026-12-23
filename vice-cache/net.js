@@ -1,6 +1,6 @@
 // Réseau : un PC héberge (il calcule tout), les autres envoient leurs commandes et reçoivent l'état.
 // Connexion directe entre machines (WebRTC) ; un serveur public de rendez-vous, PeerJS, sert seulement à se trouver.
-export const VERSION = 1, SITE = 'https://hadrienbasch.com/vice-cache/', PREFIX = 'vice-cache-' + VERSION + '-';
+export const VERSION = 2, SITE = 'https://hadrienbasch.com/vice-cache/', PREFIX = 'vice-cache-' + VERSION + '-';
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ', local = /^(localhost|127\.)/.test(location.hostname), ps = local && new URLSearchParams(location.search).get('ps');
 export const newCode = () => Array.from(crypto.getRandomValues(new Uint32Array(4)), n => ABC[n % ABC.length]).join('');
 export const cleanCode = s => String(s || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
@@ -19,11 +19,11 @@ export async function host({ onJoin, onLeave, onMsg, onState }) {
   const H = { code, players: new Set(), closed: false };
   peer.on('error', () => { }); peer.on('disconnected', () => { if (!H.closed) { onState?.('Reconnexion au serveur de rendez-vous…'); setTimeout(() => !H.closed && !peer.destroyed && peer.reconnect(), 1500); } }); peer.on('open', () => onState?.(''));
   peer.on('connection', conn => {
-    const P = { conn, x: 0, z: 0, fh: 0, e: {}, seen: performance.now(), last: {}, id: -1, dc: null, send: o => { try { conn.open && conn.send(o); } catch { } } }; let hi = false;
+    const P = { conn, x: 0, z: 0, fh: 0, sh: 0, e: {}, seen: performance.now(), last: {}, id: -1, dc: null, send: o => { try { conn.open && conn.send(o); } catch { } } }; let hi = false;
     conn.on('open', () => { P.dc = fast(conn); });
     conn.on('data', m => { if (!m || typeof m != 'object') return; P.seen = performance.now();
       if (!hi) { if (m.t != 'hello') return; if (m.v !== VERSION) return P.send({ t: 'non', m: 'Recharge la page : vous n\'avez pas la même version.' }); hi = true; P.name = cleanName(m.name) || 'Invité'; P.kind = m.kind == 'pad' ? 'pad' : 'pc'; P.tok = String(m.tok || '').slice(0, 40); const r = onJoin(P); if (r) { P.send({ t: 'non', m: r }); hi = false; return setTimeout(() => conn.close(), 800); } H.players.add(P); return; }
-      if (m.t == 'i') { P.x = Math.max(-1, Math.min(1, +m.x || 0)); P.z = Math.max(-1, Math.min(1, +m.z || 0)); P.fh = m.h ? 1 : 0; for (const k of 'abcf') if (typeof m.e == 'string' && m.e.includes(k)) P.e[k] = 1; } else onMsg(P, m); });
+      if (m.t == 'i') { P.x = Math.max(-1, Math.min(1, +m.x || 0)); P.z = Math.max(-1, Math.min(1, +m.z || 0)); P.fh = m.h & 1; P.sh = m.h >> 1 & 1; for (const k of 'abcf') if (typeof m.e == 'string' && m.e.includes(k)) P.e[k] = 1; } else onMsg(P, m); });
     const bye = () => { if (H.players.delete(P)) onLeave(P); }; conn.on('close', bye); conn.on('error', bye); P.bye = bye;
   });
   // téléphone éteint, wifi coupé : la place redevient un bot
@@ -67,9 +67,9 @@ export function unpack(b) {
 // ---------- état lent : envoyé seulement quand il change
 const r2 = v => Math.round(v * 100) / 100;
 export const slow = (G, NAMES) => ({
-  m: { phase: G.phase, mode: G.mode, round: G.round, best: G.best, run: G.run, nom: G.nom || '', lost: G.lost || 0, n0: G.n0 || 0, anc: G.anc?.id ?? 0, main: G.phase == 'build' ? [] : G.main?.l.map(o => o.id) || [], names: [...NAMES], hum: G.chars.map(c => c.bot ? 0 : 1) },
-  p: G.pieces.map(o => [o.id, o.k, (o.on ? 1 : 0) | (o.gone ? 2 : 0) | (o.lit ? 4 : 0) | (o.out ? 8 : 0) | (o.fuel > 0 ? 16 : 0) | (o.fuse != null && o.fuse < 1.1 ? 32 : 0) | (o.sky ? 64 : 0), o.held ?? -1, o.n ?? 7]),
+  m: { phase: G.phase, mode: G.mode, round: G.round, best: G.best, run: G.run, nom: G.nom || '', lost: G.lost || 0, n0: G.n0 || 0, pil: G.pil ?? -1, rot: Math.max(0, Math.ceil(G.rotT || 0)), cmd: G.cmd, total: G.total || 0, brake: G.brake ? 1 : 0, posts: (G.posts || []).map(o => o.id), anc: G.anc?.id ?? 0, main: G.phase == 'build' ? [] : G.main?.l.map(o => o.id) || [], names: [...NAMES], hum: G.chars.map(c => c.bot ? 0 : 1) },
+  p: G.pieces.map(o => [o.id, o.k, (o.on ? 1 : 0) | (o.gone ? 2 : 0) | (o.lit && o.fuel > 0 || o.act ? 4 : 0) | (o.out ? 8 : 0) | (o.fuel > 0 ? 16 : 0) | (o.fuse != null && o.fuse < 1.1 ? 32 : 0) | (o.sky ? 64 : 0), o.held ?? -1, Math.max(0, Math.ceil((o.fuel ?? 1) * 10))]),
   g: G.glue.map(g => [g.a.id, g.b.id, Math.ceil(g.hp * 10), r2(g.pt[0]), r2(g.pt[1]), r2(g.pt[2])]),
-  c: G.chars.map(c => [c.seat ? c.seat.sit : -1, c.strap ? 1 : 0, c.work ? 1 : 0, c.fixing ? c.fixing.b.id : -1])
+  c: G.chars.map(c => [c.seat ? c.seat.sit : -1, c.mit ? 1 : 0, c.work ? 1 : 0, c.fixing ? c.fixing.b.id : -1, c.post ? c.post.id : -1])
 });
-export const mine = c => ({ t: 'moi', near: c.near?.id ?? -1, fix: c.fix?.id ?? -1, ori: c.ori, lvl: c.lvl, gh: c.ghost && c.hold ? [c.ghost.p.map(r2), c.ghost.q.map(v => Math.round(v * 1e3) / 1e3)] : null });
+export const mine = c => ({ t: 'moi', near: c.near?.id ?? -1, fix: c.fix?.id ?? -1, fl: c.fixl ? 1 : 0, ori: c.ori, lvl: c.lvl, gh: c.ghost && c.hold ? [c.ghost.p.map(r2), c.ghost.q.map(v => Math.round(v * 1e3) / 1e3)] : null });
