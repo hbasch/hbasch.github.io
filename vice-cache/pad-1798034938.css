@@ -1,0 +1,7 @@
+.pad{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:flex-end;padding:14px max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.joy{pointer-events:auto;touch-action:none;position:relative;width:clamp(132px,42vmin,220px);aspect-ratio:1;border-radius:50%;background:rgba(251,241,220,.34);border:3px solid #fbf1dc}
+.joy i{position:absolute;inset:29%;border-radius:50%;background:#fbf1dc;box-shadow:0 3px 0 rgba(74,53,48,.4)}.joy::after{content:attr(data-m);position:absolute;left:0;bottom:calc(100% + 8px);white-space:nowrap;font:700 16px Barlow,Arial,sans-serif;color:#fff;text-shadow:0 1px 3px #4a3530}
+.joy.alerte{border-color:#ff7a5c;background:rgba(217,65,43,.4)}
+.btns{display:grid;grid-template-columns:repeat(2,clamp(112px,38vmin,190px));gap:10px;pointer-events:auto}
+.pad .btns button{touch-action:none;-webkit-touch-callout:none;min-height:clamp(60px,21vmin,108px);padding:8px;font:700 clamp(15px,4.3vmin,21px)/1.12 Barlow,Arial,sans-serif;border:0;border-radius:12px;background:#fbf1dc;color:#4a3530;box-shadow:0 4px 0 rgba(74,53,48,.45);transition:none}
+.pad .btns button[data-k=a]{background:#d9412b;color:#fff}.pad .btns button[data-k=f]{background:#446770;color:#fff}.pad .btns button.on{transform:translateY(3px);box-shadow:0 1px 0 rgba(74,53,48,.45);filter:brightness(1.12)}.pad .btns button:disabled{opacity:.28}
