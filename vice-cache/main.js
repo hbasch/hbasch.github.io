@@ -1,8 +1,8 @@
 import * as T from 'three';
 import R from 'rapier';
-import * as A from './art.js?v=1798021536';
-import * as S from './sound.js?v=1798021536';
-import { newGame, DEF, NAMES, YARD, ROADW, roadX, roadY, groundY, OBST, RAMPS, LEN, Q, DT, UNLOCK, GOAL, ROUNDS, ZONES, GATES, HOLES } from './sim.js?v=1798021536';
+import * as A from './art.js?v=1798021671';
+import * as S from './sound.js?v=1798021671';
+import { newGame, DEF, NAMES, YARD, ROADW, roadX, roadY, groundY, OBST, RAMPS, LEN, Q, DT, UNLOCK, GOAL, ROUNDS, ZONES, GATES, HOLES } from './sim.js?v=1798021671';
 const $ = i => document.getElementById(i), V = A.V, PI = Math.PI, clamp = T.MathUtils.clamp;
 const ren = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); document.body.prepend(ren.domElement); ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap;
 const sc = new T.Scene(), cam = new T.PerspectiveCamera(42, 1, .15, 430); sc.fog = new T.Fog('#e6d3b8', 45, 330);
@@ -199,7 +199,7 @@ function draw(dt, t) {
   let n = 0; for (const g of G.glue) if (g.hp > 0 && g.a.on !== false && (G.phase == 'build' ? g.b.on : g.a.g && g.a.g == g.b.g)) { const m = ropeV[n] ??= mkRope(); n++; m.visible = true; const p = Q.rot(g.a.q, g.pt); m.position.set(g.a.p[0] + p[0], g.a.p[1] + p[1], g.a.p[2] + p[2]); m.quaternion.set(...g.a.q); m.scale.setScalar(.8 + .5 * (1 - g.hp)); const bad = G.phase == 'run' && g.hp < .4 && Math.sin(t * 14) > -.2; if (m.bad !== bad) { m.bad = bad; m.children.forEach(x => x.material = bad ? ropeBad : ropeMat); } } for (; n < ropeV.length; n++) ropeV[n].visible = false;
   for (let i = 0; i < 2; i++) { const c = G.chars[i], on = playing && i < nH, gh = ghosts[i], s = on && G.phase == 'build' && c.hold && c.ghost, k = s ? c.hold.k : null; if (gh.k != k) { if (gh.m) sc.remove(gh.m); gh.m = null; gh.k = k; if (k) { gh.m = A.make(k); gh.m.traverse(x => { if (x.isMesh) { x.material = ghostMat; x.castShadow = false; } }); sc.add(gh.m); } } if (s) { gh.m.position.set(...s.p); gh.m.quaternion.set(...s.q); ghostMat.opacity = .36 + .12 * Math.sin(t * 7); }
     const near = on && G.phase == 'build' && !c.hold && c.near; rings[i].visible = false; const ol = outl[i]; if (ol.o != near) { if (ol.m) ol.m.parent?.remove(ol.m); ol.o = near; ol.m = null; if (near) { ol.m = A.make(near.k); ol.m.traverse(x => { if (x.isMesh) { x.material = outM; x.castShadow = false; } }); view(near).g.add(ol.m); } } if (near && near.on) { marks[i].position.set(near.p[0], near.p[1] + near.d.h[1] + .35, near.p[2]); } if (near) { rings[i].position.set(near.p[0], .03, near.p[2]); rings[i].scale.setScalar(1.1 + Math.min(1.1, Math.max(near.d.h[0], near.d.h[2])) + Math.sin(t * 6) * .06); } marks[i].visible = on && G.phase != 'end'; if (on && !near?.on) marks[i].position.set(c.p[0], c.p[1] + (c.st == 'ride' && c.seat?.sit ? 1.15 : 2.15) + Math.sin(t * 4) * .04, c.p[2]); }
-  people(dt, t); sheepView(t); beeV(t); blobs(); birdV(dt, t); day(G.phase == 'build' ? 0 : -G.anc.p[2], dt); A.UT.value = t; comp.fin.uniforms.a.value += ((G.phase == 'run' ? clamp((G.v - 5) / 11, 0, 1.25) : 0) - comp.fin.uniforms.a.value) * Math.min(1, dt * 4);
+  people(dt, t); sheepView(t); beeV(t); blobs(); birdV(dt, t); day(G.phase == 'build' ? 0 : -G.anc.p[2], dt); A.UT.value = t; A.cull(cam.position.z); comp.fin.uniforms.a.value += ((G.phase == 'run' ? clamp((G.v - 5) / 11, 0, 1.25) : 0) - comp.fin.uniforms.a.value) * Math.min(1, dt * 4);
   // caméra
   const e = 1 - Math.exp(-dt * 3.4); if (!cy) { cy = 1; cp.set(0, 6, 22); cl.set(0, 1, 0); }
   if (G.phase == 'build') { const me = playing ? G.chars.slice(0, nH) : [], x = me.reduce((s, c) => s + c.p[0], 0) / (me.length || 1) * .3, z = me.length ? (me.reduce((s, c) => s + c.p[2], 0) / me.length - YARD.z) * .22 : 0; if (playing) { cp.lerp(tmp.set(x, 4.7, YARD.z + 8.3 + z), e); cl.lerp(tmp.set(x * .8, .75, YARD.z - .8 + z), e); } else { cp.lerp(tmp.set(-3.4 + Math.sin(t * .12), 2.3, YARD.z + 8), e); cl.lerp(tmp.set(-2.6, 1.15, YARD.z - 1), e); } }
@@ -210,7 +210,7 @@ function draw(dt, t) {
   stepP(dt); if (!window.__nr) comp.render();
 }
 let lt = 0, acc = 0, dtS = 0; function tick(ms) {
-  const dt = Math.min(.1, (ms - lt) / 1000 || 0); lt = ms; if (slowT > 0) { slowT -= dt; dtS = dt * .32; } else dtS = dt; if (!window.__stop && ms > 6000 && !document.hidden) { lag = dt > .026 ? lag + 1 : Math.max(0, lag - .5); if (lag > 70 && qual > .55) { qual *= .8; lag = 0; size(); } } // baisse la netteté si la machine peine
+  const dt = Math.min(.1, (ms - lt) / 1000 || 0); lt = ms; if (slowT > 0) { slowT -= dt; dtS = dt * .32; } else dtS = dt; if (!window.__stop && ms > 6000 && !document.hidden) { lag = dt > .026 ? lag + 1 : Math.max(0, lag - .5); if (lag > 70 && qual > .55) { qual *= .8; lag = 0; if (sun.shadow.mapSize.x > 2000) { sun.shadow.mapSize.set(1536, 1536); sun.shadow.map?.dispose(); sun.shadow.map = null; } size(); } } // baisse la netteté si la machine peine
   acc += $('role').hidden ? dtS : 0; if (!$('role').hidden) stepRole(dt); let f = true; while (acc >= DT) { acc -= DT; const inp = playing ? Array.from({ length: nH }, (_, i) => read(i)) : []; if (f) { for (const k in P) P[k] = 0; f = false; } G.step(inp); for (const e of G.events) FX[e.type]?.(e); G.events.length = 0; }
   if (playing && $('end').hidden) hud(); ambiance(); if (playing && G.phase == 'run') { const z = ZONES.findLastIndex(z => z[0] <= G.dist); if (z > zone) { zone = z; msg(ZONES[z][1], 2); } if (G.air > .55 && G.air < .57 && G.v > 9) slow(.8); for (const o of G.main.l) if (o.k == 'fusee' && o.lit && !o.bang) { o.bang = 1; FX.fusee(); } } if (msgT > 0 && (msgT -= dt) <= 0) $('msg').style.opacity = 0; if (endT > 0 && (endT -= dt) <= 0) ending(); draw(dt, ms / 1000, dtS); if (!window.__stop) requestAnimationFrame(tick);
 }
@@ -218,6 +218,6 @@ try {
   await Promise.all([R.init(), A.load(i => { $('start').textContent = 'Chargement du village…'; }), Promise.race([document.fonts.load('700 42px Barlow'), new Promise(r => setTimeout(r, 2000))]).catch(() => { })]);
   ground(); decor(); A.LOOKS.forEach((o, i) => { const h = new A.Human(o); hum.push(h); sc.add(h.g); });
   const T2 = ['#8fa3b0', '#e3d6b8', '#8f9a78', '#cf9a7c', '#a87068', '#d3a45c']; for (let i = 0; i < 16; i++) { const s = 6 + i * 6.6, sd = i % 2 ? -1 : 1, x = roadX(s) + sd * (ROADW + .35), h = new A.Human({ top: T2[i % 6], leg: ['#3d4a5c', '#5d5344', '#34343a'][i % 3], hair: ['cheveux1', 'cheveux2', 'chapeau', 'cheveux3', 'casquette'][i % 5], hc: ['#2a1d16', '#6e4526', '#b98a4c', '#8f8a82'][i % 4], skin: (i * 5) % 6, h: .92 + hash(i, 5) * .14, w: .95 + hash(i, 9) * .22, st: i % 5 == 2, wear: i % 3 ? [[['gilet', 'tablier', 'bretelles'][i % 4 % 3], ['#6c8c93', '#a8644c', '#7a6a58'][(i * 2) % 3]]] : [] }); h.g.position.set(x, groundY(x, -s), -s); h.g.rotation.y = -sd * (PI / 2 + .3); h.pose(A.POSE.repos(i)); crowd.push(h); sc.add(h.g); }
-  size(); boot(0); $('start').disabled = false; $('start').textContent = 'Au boulot'; requestAnimationFrame(tick);
+  size(); boot(0); try { await Promise.race([ren.compileAsync(sc, cam), new Promise(r => setTimeout(r, 6000))]); } catch { } $('start').disabled = false; $('start').textContent = 'Au boulot'; requestAnimationFrame(tick);
 } catch (e) { $('start').textContent = 'Le chargement a échoué, recharge la page'; console.error(e); }
 window.__v = { LIB: A.LIB, sc, cam, S, get G() { return G; }, K, P, tick, ren };
