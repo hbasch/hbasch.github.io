@@ -66,7 +66,7 @@ button:focus-visible{outline:3px solid #ffcf33;outline-offset:3px}
 <h1 id="h">Feu vert</h1><p id="t">Tu pars en vacances. Au feu rouge, deux fourgons noirs s'arrêtent derrière toi. Ils ne vont pas en vacances.</p>
 <dl id="keys"><dt class="pc">Flèches ou ZQSD</dt><dd class="pc">conduire</dd><dt class="pc">Espace</dt><dd class="pc">frein à main, pour déraper</dd><dt class="pc">R / P / M</dt><dd class="pc">dernier point de passage / pause / son</dd><dt class="ph">Pouce gauche</dt><dd class="ph">glisser pour tourner</dd><dt class="ph">Pouce droit</dt><dd class="ph">freiner, déraper (ça accélère tout seul)</dd></dl>
 <dl id="stats" hidden></dl>
-<div id="solo"><button id="go">Démarrer</button><button id="again" hidden>Tout reprendre</button><button id="multi">Multijoueur</button></div>
+<div id="solo"><button id="go" disabled>Chargement…</button><button id="again" hidden>Tout reprendre</button><button id="multi" disabled>Multijoueur</button></div>
 <div id="mj" hidden>
 <div id="mj1"><div class="row"><input id="nom" maxlength="12" placeholder="Ton prénom" aria-label="Ton prénom" autocomplete="off"></div><div class="row"><button id="creer">Créer une partie</button></div><div class="row"><input id="cd" maxlength="4" placeholder="Code" aria-label="Code de la partie" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase"><button id="rej">Rejoindre</button></div></div>
 <div id="mj2" hidden><div class="row" style="align-items:center"><span id="code"></span><button id="copie">Copier le lien</button></div><ul id="who"></ul>
@@ -648,6 +648,6 @@ function tick(dt,now){if(mp?.run)mpTick(dt);if(state==='run'){acc+=dt;while(acc>
  if(mt>0&&(mt-=dt)<=0)$('msg').classList.remove('on');camera(dt);if(state!=='title')hud()}
 function loop(t){t/=1000;const raw=t-pt0,dt=min(.05,raw);pt0=t;if(state==='run'){slowN=raw>.026&&raw<.2?slowN+1:max(0,slowN-1);if(slowN>90&&ao?.enabled){ao.enabled=false;slowN=0}else if(slowN>90&&pr>(TAC?1:.8)){pr*=.8;slowN=0;size()}}tick(dt,t);draw();requestAnimationFrame(loop)}
 {const h=NET.cleanCode(location.hash.slice(1));if(h.length===4){$('cd').value=h;mpOpen()}}
-sized=1;reset(true);show(player,0);for(const v of vans)show(v,0);
+sized=1;$('go').disabled=$('multi').disabled=false;$('go').textContent='Démarrer';reset(true);show(player,0);for(const v of vans)show(v,0);
 if(window.__test)Object.assign(window,{G:{tick,draw,start,player,P,Q,marks,mpp:()=>mp,vans,civs,roads,ML,cam,scene,ren,get s(){return{state,time,fuel,hp,fines,bagN,cp,bang,retries,why:$('h').textContent}},set(k,v){k==='cp'&&(cp=v);k==='hp'&&(hp=v);k==='fuel'&&(fuel=v)},reset}});else requestAnimationFrame(loop);
 </script></body></html>
