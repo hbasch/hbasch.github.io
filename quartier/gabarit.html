@@ -18,7 +18,7 @@ __ALTERNES__<meta property="og:title" content="__TITRE__">
 <meta name="theme-color" content="#23395b">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/polices/red-hat-display-latin.woff2">
 <script>/* tout ce qu'il faut pour la première image part en même temps ; la nuit d'abord, sauf si le visiteur avait choisi le jour */
-(function(){var j=false;try{j=sessionStorage.getItem('heure')==='jour'}catch(e){}window.leJour=j;var h=document.head,p=function(r,u){var l=document.createElement('link');l.rel=r;l.href='/quartier/'+u;if(r==='preload'){l.as='fetch';l.crossOrigin='anonymous'}h.appendChild(l)};if(location.hash==='#liste'||!window.WebGL2RenderingContext)return;['scene.js?v=__V__','three-0.170.0.module.min.js','pieces.js?v=2','son.js?v=2'].forEach(function(u){p('modulepreload',u)});['maquette.json','maquette.bin.gz'].concat('__TEXTURES__'.split(' ').map(function(n){return'tex/p/'+n+(j?'_jour':'_nuit')+'.webp'})).forEach(function(u){p('preload',u+'?v=__V__')})})()</script>
+(function(){var j=false;try{j=sessionStorage.getItem('heure')==='jour'}catch(e){}window.leJour=j;var h=document.head,p=function(r,u){var l=document.createElement('link');l.rel=r;l.href='/quartier/'+u;if(r==='preload'){l.as='fetch';l.crossOrigin='anonymous'}h.appendChild(l)};if(location.hash==='#liste'||!window.WebGL2RenderingContext)return;['scene.js?v=__V__','three-0.170.0.module.min.js','pieces.js?v=3','son.js?v=2'].forEach(function(u){p('modulepreload',u)});['maquette.json','maquette.bin.gz'].concat('__TEXTURES__'.split(' ').map(function(n){return'tex/p/'+n+(j?'_jour':'_nuit')+'.webp'})).forEach(function(u){p('preload',u+'?v=__V__')})})()</script>
 <script type="application/ld+json">__IDENTITE__</script>
 <style>
 @font-face{font-family:"Red Hat Display";font-weight:300 900;font-display:swap;src:url(/polices/red-hat-display-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -35,7 +35,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 #c,.et,header,#menu,#barre,#ecrire,#aide,#entrer,#bobines,#fondu{touch-action:none}.loupe #c,.loupe .et,.loupe header,.loupe #barre,.loupe #menu{touch-action:auto}
 header{position:fixed;left:clamp(16px,3vw,40px);top:clamp(14px,2.4vw,32px);max-width:min(430px,calc(100vw - 32px));z-index:2;pointer-events:none;transition:opacity .3s}
 h1{font-size:clamp(34px,4.6vw,64px);font-weight:850;letter-spacing:-.035em;line-height:.95}
-header p{margin-top:10px;font-size:17px;line-height:1.4;font-weight:600;max-width:27em}
+header p{margin-top:10px;font-size:17px;line-height:1.4;font-weight:600;max-width:27em;text-wrap:pretty}
 body.nuit{background:#23395b}
 .nuit header{color:#fff}
 #menu{position:fixed;left:clamp(12px,3vw,40px);bottom:max(16px,env(safe-area-inset-bottom));z-index:2;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 230px)}
@@ -59,11 +59,14 @@ body.nuit{background:#23395b}
 @media (max-width:759px){.rangs li{grid-template-columns:84px minmax(0,1fr)}.rangs img{width:84px;height:48px}.rangs li>div{grid-column:2}.rangs .m,.rangs .l{grid-column:2;justify-content:flex-start}}
 .enliste #charge{display:none}
 header .dispo{margin-top:6px;font-weight:800}
+#da{pointer-events:auto;margin-top:14px;background:#ffc56b;color:#111;font-weight:800;padding:0 16px}.marche #da,.serre #da,.dedans #da{display:none}
+.une{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:6px 28px;align-items:center;margin-top:26px;color:inherit;text-decoration:none;background:#111;color:#fff}.une img{display:block;width:100%;height:100%;min-height:120px;object-fit:cover}.une div{padding-block:18px;padding-inline-end:20px}.une b{display:block;font-size:clamp(26px,3vw,40px);font-weight:850;letter-spacing:-.03em;line-height:1.02}.une span{display:block;margin-top:8px}
+@media (max-width:759px){.une{grid-template-columns:1fr}.une div{padding:8px 18px 20px}}
 #ecrire{position:fixed;right:clamp(12px,3vw,40px);top:clamp(14px,2.4vw,32px);z-index:2;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#c22f2a;color:#fff;font-weight:800;text-decoration:none}.dedans #ecrire{display:none}
 .tete{display:flex;justify-content:space-between;align-items:center;gap:16px}.tete a{color:inherit;font-weight:800;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;text-decoration-thickness:2px}
 #son[aria-pressed=true]{background:#111;color:#fff}
 #fondu{position:fixed;inset:0;background:#0b0d14;opacity:0;pointer-events:none;transition:opacity .32s;z-index:1}#fondu.noir{opacity:1}
-#entrer{position:fixed;z-index:2;left:clamp(12px,3vw,40px);top:clamp(14px,2.4vw,32px);border:0;min-height:48px;padding:0 20px;background:var(--c);color:var(--e);font-weight:800;font-size:18px}#entrer.attend{pointer-events:none}#entrer.attend::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:currentColor;transform-origin:0 0;animation:attend 2.4s infinite}@keyframes attend{0%{transform:scaleX(0)}100%{transform:scaleX(1);opacity:0}}
+#entrer{position:fixed;z-index:2;left:clamp(12px,3vw,40px);top:clamp(14px,2.4vw,32px);border:0;min-height:48px;padding:0 20px;background:var(--c);color:var(--e);font-weight:800;font-size:18px}#heure{position:relative}#entrer.attend{pointer-events:none}.attend::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:currentColor;transform-origin:0 0;animation:attend 2.4s infinite}@keyframes attend{0%{transform:scaleX(0)}100%{transform:scaleX(1);opacity:0}}
 #bobines{position:fixed;right:clamp(12px,3vw,40px);top:calc(clamp(14px,2.4vw,32px) + 52px);z-index:2;background:rgba(255,255,255,.97);color:#111;font-weight:700;padding:10px 16px;width:max-content;max-width:min(300px,calc(100vw - 32px))}#bobines a{color:inherit;font-weight:800}.dedans #bobines{display:none}
 .reste{border-top:4px solid var(--c);margin-bottom:30px}.reste summary{cursor:pointer;font-weight:800;font-size:19px;min-height:54px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--c)}.reste[open] summary{display:none}
 .reste .proj{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 18px;padding:16px 0;border-top:1px solid #ccc}.reste .proj>*{grid-column:2}.reste .proj .vig{grid-column:1;grid-row:1/span 6;align-self:start}.reste h3{font-size:20px;margin-top:0}.reste .m{margin:2px 0 4px;font-size:15px}.reste .proj p{font-size:15px;line-height:1.4}.reste .vig:has(iframe){grid-column:1/-1;grid-row:auto;margin-bottom:12px}
@@ -104,6 +107,7 @@ h3{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-t
  #menu button{min-height:44px;padding:0 11px;font-size:15px}
  #barre{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}#heure{margin-inline-start:auto}#langue ul{right:auto;left:auto;inset-inline-start:0}
  h1{font-size:clamp(26px,8.6vw,34px)}
+ [dir=rtl] #ecrire{right:auto;left:12px}
  header p{margin-top:12px}
  .et{min-height:36px;font-size:14px;padding:0 10px}
  #menu{display:none}
@@ -120,14 +124,14 @@ h3{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-t
 @media (max-width:759px) and (max-aspect-ratio:1/1){#aide{font-size:14px;padding:8px 12px}.marche header p,.serre header p{display:none}.marche h1,.serre h1{font-size:18px;background:#fff;color:#111;padding:7px 12px;width:max-content;letter-spacing:-.02em}.marche #barre>:not(#promener):not(#heure),.serre #barre>:not(#promener):not(#heure){display:none}.marche #barre,.serre #barre{left:auto}.marche #barre .bt,.serre #barre .bt{white-space:nowrap}}
 /* téléphone tenu couché */
 @media (max-height:480px) and (min-aspect-ratio:1/1){header{max-width:225px;top:12px}h1{font-size:26px}header p{font-size:13px;line-height:1.3;margin-top:6px}.dedans #menu{display:none!important}#ecrire,#entrer{top:12px;min-height:40px;font-size:15px;padding:0 14px}#bobines{top:60px;font-size:14px}#panneau{width:max(46vw,290px)}#panneau h2{font-size:30px;margin-top:2px}.intro{font-size:16px;margin-top:8px}.bandeau{padding-bottom:16px;margin-bottom:18px}.tete.couleur{padding-block:2px}.bt,.et{font-size:14px}.bt{padding:0 12px}}
-@media (hover:hover){#menu button:hover,.bt:hover,#ecrire:hover,#entrer:hover,.et:hover,#langue li a:hover,.vig:hover span{background:#111;color:#fff}.et:hover::after{background:#111}#heure:hover{background:#000!important;color:#fff!important}.l a:hover{background:var(--c);color:var(--e)}}
+@media (hover:hover){#menu button:hover,.bt:hover,#ecrire:hover,#entrer:hover,.et:hover,#langue li a:hover,.vig:hover span,#da:hover{background:#111;color:#fff}.et:hover::after{background:#111}#heure:hover{background:#000!important;color:#fff!important}.l a:hover{background:var(--c);color:var(--e)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <script>if(!window.leJour)document.body.classList.add('nuit')</script>
 <canvas id="c" aria-hidden="true"></canvas>
-<header><h1>Hadrien Basch</h1><p>__INTRO__</p><p class="dispo">__DISPO__</p></header>
+<header><h1>Hadrien Basch</h1><p>__INTRO__</p><p class="dispo">__DISPO__</p><a class="bt" id="da" href="__DAURL__">__DA__</a></header>
 <a id="ecrire" href="mailto:hadrienbasch@gmail.com">__ECRIRE__</a>
 <div id="fondu"></div>
 <button type="button" id="entrer" hidden></button>

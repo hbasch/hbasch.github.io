@@ -166,8 +166,8 @@ lieu('rien',14.8,6.4,()=>{
  for(const[u,v]of[[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]])barre([u,0,v],[0,2.2,0],.08,O);barre([0,2.2,0],[-5.4,.62,0],.035,M.fer);barre([0,2.2,0],[2.4,.15,0],.035,M.fer);
  boite(1,.9,.7,2,-.75,0,M.gris);boite(.4,.16,.5,-6.2,-.06,0,M.fer,false);barre([-6.2,0,0],[-6.2,-3.9,0],.03,M.fer);boite(1.5,.16,.5,-6.2,-4.15,0,M.bois,false);cur=g});
 /* rue : voitures, colonne d'affiches, vélos */
-const voiture=(x,z,ry,h)=>{const g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry;cur.add(g);auto(T,h,poseur(g))};
-voiture(-7.75,8.6,Math.PI/2,'#3f7d63');voiture(8.55,9.6,Math.PI/2,'#e9e3d4');voiture(-15.4,-2.95,0,'#c9a24a');
+const voiture=(x,z,ry,h,o)=>{const g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry;cur.add(g);auto(T,h,poseur(g),o)};
+voiture(-7.75,8.6,Math.PI/2,'#3f7d63',{type:1,toit:'#efe7d6'});voiture(8.55,9.6,Math.PI/2,'#e9e3d4',{type:0,toit:'#9c4038'});voiture(-15.4,-2.95,0,'#c9a24a',{type:2});
 {const x=6.6,z=1;ajoute(new T.CylinderGeometry(.42,.48,.3,18),M.gris,x,.29,z,false);ajoute(new T.CylinderGeometry(.38,.38,1.9,18),M.creme,x,1.35,z,false);ajoute(new T.CylinderGeometry(.54,.54,.14,18),M.orange,x,2.36,z,false);ajoute(new T.SphereGeometry(.42,16,8,0,Math.PI*2,0,Math.PI/2),M.ardoise,x,2.42,z,false);sousGroupe(x,1.4,z,.4,()=>image(P('sabotage')[0],.5,.8,0,0,.4))}
 /* verdure de la place : pelouses, massifs, allée ; fontaine, vélos, bacs, pigeons, chat */
 const fleurs=(x,z,w,d,n)=>{boite(w,.16,d,x,.14,z,M.terre,false);for(let i=0;i<n;i++){const u=x+(hasard()-.5)*(w-.16),v=z+(hasard()-.5)*(d-.16);ajoute(new T.IcosahedronGeometry(.09+hasard()*.05,0),[M.fl1,M.fl2,M.fl3,M.feuille][i%4],u,.36+hasard()*.08,v,false)}};

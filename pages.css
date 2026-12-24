@@ -56,3 +56,8 @@ html[data-palette="nuit"] main .bouton:hover { background: #fff; color: #111; }
 /* de nuit, la couleur s'éclaircit pour rester lisible sur le bleu */
 html[data-palette="nuit"] main .bouton, html[data-palette="nuit"] .laureat { background: var(--c-nuit); color: #111; }
 @media (max-width: 480px) { .contact-infos .fiche { grid-template-columns: 1fr; } }
+
+/* le menu tient sur une ligne, tablette comprise */
+.entete nav > a:not(.bouton) { white-space: nowrap; }
+@media (max-width: 960px) { .entete nav { gap: 4px 14px; } }
+@media (max-width: 860px) { .entete nav a[href$="#apropos"] { display: none; } }

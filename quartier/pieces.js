@@ -57,14 +57,58 @@ export const POSTURES={
 export function figee(T,n,pose,posture,o={}){const M=[],P=POSTURES[posture]||POSTURES.debout;
  OS.forEach((p,i)=>{const a=P[i]||[0,0,0],m=new T.Matrix4().makeRotationFromEuler(new T.Euler(...a)),q=PARENT[i]<0?p:p.map((v,k)=>v-OS[PARENT[i]][k]);m.setPosition(...q);M[i]=PARENT[i]<0?m:M[PARENT[i]].clone().multiply(m)});
  const e=new T.Euler(),l=new T.Matrix4();figure(T,n,(g,c,x,y,z,rx=0,ry=0,rz=0,k=0)=>{l.makeRotationFromEuler(e.set(rx,ry,rz)).setPosition(x-OS[k][0],y-OS[k][1],z-OS[k][2]);g.applyMatrix4(l).applyMatrix4(M[k]);pose(g,c,0,0,0,0,0,0,0)},{leger:true,...o})}
-export function voiture(T,couleur,pose){
- const prof=(pts,l,b)=>{const s=new T.Shape();s.moveTo(...pts[0]);for(const p of pts.slice(1))p.length>2?s.quadraticCurveTo(...p):s.lineTo(...p);const g=new T.ExtrudeGeometry(s,{depth:l-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:8});g.translate(0,0,-(l-2*b)/2);return g};
- // caisse aux ailes rondes, habitacle, vitres, pare-chocs, phares, roues
- pose(prof([[-.92,.2],[-.95,.36,-.9,.47],[-.72,.53,-.5,.54],[.38,.54],[.78,.52,.9,.42],[.96,.34,.94,.2]],.84,.045),couleur,0,0,0,0,0,0,0);
- pose(prof([[-.62,.53],[-.58,.8,-.36,.84],[.02,.87,.18,.83],[.34,.72,.42,.53]],.72,.05),couleur,0,0,0,0,0,0,0);
- for(const k of[-1,1]){const v=new T.Shape();v.moveTo(-.5,.57);v.quadraticCurveTo(-.46,.77,-.34,.785);v.lineTo(-.1,.79);v.lineTo(-.1,.57);const w=new T.Shape();w.moveTo(-.05,.57);w.lineTo(-.05,.79);w.quadraticCurveTo(.12,.79,.17,.755);w.quadraticCurveTo(.27,.68,.31,.57);for(const q of[v,w]){const g=new T.ExtrudeGeometry(q,{depth:.012,bevelEnabled:false});pose(g,'#53636d',0,0,k>0?.358:-.37,0,0,0,0)}
-  for(const x of[-.58,.58]){pose(new T.CylinderGeometry(.185,.185,.12,20),'#25282b',x,.185,k*.375,Math.PI/2,0,0,0);pose(new T.CylinderGeometry(.1,.1,.13,16),'#d8d6cf',x,.185,k*.378,Math.PI/2,0,0,0)}
-  const p=new T.SphereGeometry(.062,10,8);p.scale(.5,1,1);pose(p,'#fff3cf',.93,.41,k*.29,0,0,0,0);pose(new T.BoxGeometry(.03,.07,.1),'#b3261e',-.94,.4,k*.3,0,0,0,0)}
- pose(new T.BoxGeometry(.05,.07,.86),'#c9c7c0',.965,.24,0,0,0,0,0);pose(new T.BoxGeometry(.05,.07,.86),'#c9c7c0',-.965,.24,0,0,0,0,0);
- pose(new T.BoxGeometry(.012,.17,.52),'#53636d',.34,.68,0,0,0,.62,0);pose(new T.BoxGeometry(.012,.16,.5),'#53636d',-.6,.69,0,0,0,-.35,0);
+/* voitures inventées, esprit années 50. o.type : 0 berline, 1 break à boiseries, 2 fourgonnette ; o.toit : couleur du toit.
+   Une peau lissée passe par des sections le long de la voiture, les passages de roues sont découpés dedans.
+   Groupes pour pose() : 0 caisse, 1 roues avant, 2 roues arrière (articulations dans AXES). */
+export const AXES=[[0,.2,0],[.58,.185,0],[-.58,.185,0]];
+export function voiture(T,couleur,pose,o={}){
+ const type=o.type||0,van=type===2,brk=type===1,CH='#d9d8d2',VI='#2f3d48',NO='#1c1e21',CR='#efe7d6',toit=o.toit||couleur,R=.216;
+ const bo=(x,a,b)=>x<a?a:x>b?b:x,pas=(a,b,x)=>{x=bo((x-a)/(b-a),0,1);return x*x*(3-2*x)},bosse=(x,c,l)=>Math.exp(-(((x-c)/l)**2));
+ /* surface à partir d'une grille de points ; ombre : bas de caisse assombri (les voitures en marche n'ont pas de lumière calculée) */
+ const peau=(G,ferme,ombre)=>{const n=G.length,m=G[0].length,p=new Float32Array(n*m*3),k=[];G.forEach((l,i)=>l.forEach((v,j)=>p.set(v,(i*m+j)*3)));for(let i=0;i<n-1;i++)for(let j=0;j<m-(ferme?0:1);j++){const a=i*m+j,b=i*m+(j+1)%m,c=a+m,d=b+m;k.push(a,c,b,b,c,d)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setIndex(k);g.computeVertexNormals();if(ombre){const c=new Float32Array(n*m*3);for(let i=0;i<n*m;i++)c.fill(.46+.54*pas(.14,.44,p[i*3+1]),i*3,i*3+3);g.setAttribute('color',new T.BufferAttribute(c,3))}return g};
+ const tour=(P,s)=>new T.LatheGeometry(P.map(q=>new T.Vector2(...q)),s),boite=(x,y,z)=>new T.BoxGeometry(x,y,z),bille=(r,x=1,y=1,z=1)=>new T.SphereGeometry(r,8,5).scale(x,y,z);
+ /* --- caisse --- */
+ const X=[-.965,-.955,-.925,-.87];for(const c of[-.58,.58])for(let i=0;i<=7;i++)X.push(c-R*Math.cos(i/7*Math.PI));X.push(-.2,.02,.2,.87,.925,.955,.965);X.sort((a,b)=>a-b);
+ const large=x=>.415*Math.pow(Math.max(0,1-Math.pow(Math.abs(x)/.972,15)),.36)+.017*(bosse(x,.6,.2)+bosse(x,-.6,.2));
+ const haut=x=>{const f=Math.pow(Math.max(0,1-Math.pow(Math.abs(x)/.985,22)),.5);return .3+(van?(x>.5?.325-.1*pas(.5,.95,x):.325):x>.4?.27-.08*pas(.42,.98,x):x<-.6&&!brk?.262-.09*pas(-.6,-.98,x):.27)*f};
+ const G=X.map(x=>{const w=large(x),t=haut(x),e=t-Math.min(.11,(t-.2)*.45);let b=.165+.05*pas(.88,.965,Math.abs(x));for(const c of[-.58,.58]){const d=R*R-(x-c)**2;if(d>1e-9)b=Math.max(b,.185+Math.sqrt(d))}b=Math.min(b,e+.015);
+  const av=pas(.4,.62,x)*pas(.97,.86,x)*(van?0:1),l=[];for(let i=0;i<3;i++){const y=b+(e-b)*i/3;l.push([w*(1-.075*((e-y)/.35)**2),y])}
+  for(let i=0;i<=7;i++){const a=i/7*Math.PI/2,z=w*Math.pow(Math.cos(a),.6),q=e+(t-e)*Math.pow(Math.sin(a),.6);l.push([Math.max(z,0),q-.026*av*bosse(z,w*.62,.055)+.018*av*bosse(z,0,.13)])}
+  return[...l.map(([z,y])=>[x,y,z]),...l.slice(0,-1).reverse().map(([z,y])=>[x,y,-z])]});
+ pose(peau(G,false,1),couleur,0,0,0);pose(boite(1.7,.2,.6),NO,0,.28,0);pose(boite(1.5,.05,.7),NO,0,.15,0);
+ for(const s of[-1,1]){const l=G[s<0?0:G.length-1],c=new T.BufferGeometry(),p=[s*.968,.33,0],k=[];l.forEach(v=>p.push(...v));for(let j=1;j<=l.length;j++){const q=j%l.length+1;s>0?k.push(0,q,j):k.push(0,j,q)}c.setAttribute('position',new T.Float32BufferAttribute(p,3));c.setIndex(k);c.computeVertexNormals();pose(c,couleur,0,0,0)}
+ for(const c of[-.58,.58])for(const k of[-1,1])pose(new T.TorusGeometry(R+.004,.012,4,10,Math.PI),couleur,c,.185,k*(large(c)*.98-.005));
+ /* morceau de la peau, décollé vers l'extérieur : boiseries, bas de caisse */
+ const flanc=(x0,x1,j0,j1,k,d)=>peau((k>0?G:[...G].reverse()).filter(l=>l[0][0]>=x0&&l[0][0]<=x1).map(l=>{const m=l.length;return Array.from({length:j1-j0+1},(_,j)=>{const v=l[k>0?j0+j:m-1-j0-j];return[v[0],v[1],v[2]+k*d]})}),false);
+ /* --- habitacle : anneaux empilés ; vitres sombres, montants et toit par-dessus --- */
+ const N=32,nn=van?6.5:4.4,an=(y,a0,a1,b,n=nn,r=0)=>[...Array(N)].map((_,i)=>{const t=i/N*Math.PI*2,c=Math.cos(t),s=Math.sin(t),f=(v,q)=>Math.sign(v)*Math.pow(Math.abs(v),2/n)*q;return[(a0+a1)/2+f(c,(a1-a0)/2+r),y,f(s,b+r)]});
+ /* chaque étage : hauteur, arrière, avant, demi-largeur */
+ const ET=van?[[.58,-.94,.56,.4],[.7,-.94,.515,.398],[.87,-.935,.43,.385],[.955,-.925,.375,.372]]:brk?[[.545,-.915,.43,.374],[.66,-.91,.355,.361],[.77,-.9,.265,.341],[.835,-.89,.2,.323]]:[[.545,-.72,.43,.374],[.66,-.625,.355,.361],[.77,-.515,.265,.341],[.835,-.43,.19,.323]];
+ const etage=y=>{let k=0;while(k<ET.length-2&&ET[k+1][0]<y)k++;const u=(y-ET[k][0])/(ET[k+1][0]-ET[k][0]);return ET[k].map((v,i)=>v+(ET[k+1][i]-v)*u)};
+ const tranche=(i0,i1,Y,r)=>peau(Y.map(y=>{const p=etage(y),a=an(y,p[1],p[2],p[3],nn,r),q=[];for(let i=i0;i<=i1;i++)q.push(a[(i+N)%N]);return q}),false),YY=ET.map(e=>e[0]);
+ pose(peau(ET.map(e=>an(...e)),true),van?couleur:VI,0,0,0);
+ if(van){pose(tranche(-3,3,[.675,.78,.9],.005),VI,0,0,0);pose(boite(.014,.25,.014),couleur,.476,.79,0,0,0,.36);
+  for(const s of[1,-1]){pose(boite(.25,.19,.01),VI,.255,.79,s*.394,-s*.09,0,0);pose(boite(.014,.2,.016),couleur,.16,.79,s*.395,-s*.09,0,0);pose(boite(.005,.5,.008),NO,.1,.62,s*.402);for(let i=0;i<6;i++)pose(new T.CapsuleGeometry(.009,.25,1,5),couleur,-.04-i*.145,.765,s*.394,-s*.05,0,0);pose(boite(.07,.014,.018),CH,.17,.6,s*.408);pose(boite(.01,.15,.21),VI,-.943,.8,s*.15)}
+  pose(boite(.01,.6,.008),NO,-.947,.6,0);pose(boite(.014,.05,.014),CH,-.955,.6,.03)}
+ else{pose(tranche(0,N,[.545,.572],.008),couleur,0,0,0);pose(tranche(0,N,[.572,.581],.011),CH,0,0,0);
+  for(const s of[1,-1])for(const[a,b]of brk?[[4,5],[8,8.99],[12,13]]:[[4,5],[8,8.99],[11,13]]){if(b%1){const p=[[0,.572],[0,.835]];pose(boite(.028,.268,.012),couleur,-.13,.703,s*.3535,-s*.19,0,0)}else pose(tranche(s>0?a:-b,s>0?b:-a,YY,.006),brk&&a>8?'#d9b27c':couleur,0,0,0)}
+  for(const s of[1,-1]){pose(boite(.005,.34,.008),NO,-.13,.395,s*.4165);pose(boite(.005,.3,.008),NO,.29,.42,s*.4155);pose(boite(.07,.014,.018),CH,-.04,.5,s*.419);if(!brk)pose(boite(.07,.014,.018),CH,-.4,.5,s*.424);
+   if(brk){const B='#8a5a32',C='#dcb67f';pose(boite(.028,.25,.014),C,-.52,.703,s*.352,-s*.19,0,0);pose(flanc(-.93,-.19,1,4,s,.006),B,0,0,0);pose(flanc(-.93,-.19,4,5,s,.012),C,0,0,0);for(const x of[-.22,-.4,-.58,-.76])pose(boite(.026,x<-.35&&x>-.8?.1:.2,.014),C,x,x<-.35&&x>-.8?.475:.42,s*(large(x)+.004))}
+   else pose(boite(1.24,.013,.012),CH,-.03,.445,s*.424)}
+  if(brk){pose(boite(.012,.19,.56),'#8a5a32',-.966,.45,0);for(const y of[.36,.45,.54])pose(boite(.018,.022,.58),'#dcb67f',-.968,y,0)}}
+ {const e=ET.at(-1),h=van?.055:.052,L=[[0,.02],[.014,.021],[.45*h,.012],[.78*h,-.035],[.97*h,-.11]].map(([d,r])=>an(e[0]-.004+d,e[1]-r,e[2]+r,e[3]+r,van?6:3.8));L.push(L[0].map(()=>[(e[1]+e[2])/2,e[0]-.004+h*1.05,0]));pose(peau(L,true),toit,0,0,0);
+  if(!van)pose(peau([an(e[0]-.007,e[1],e[2],e[3],3.8,.02),an(e[0]+.006,e[1],e[2],e[3],3.8,.026)],true),CH,0,0,0);
+  if(van)for(const x of[-.7,-.3,.1])pose(new T.CapsuleGeometry(.009,.6,1,5),CH,x,1.022,0,Math.PI/2,0,0)}
+ /* --- roues : pneu, flanc blanc, jante ajourée, enjoliveur --- */
+ for(const[i,c]of[[1,.58],[2,-.58]])for(const k of[-1,1]){const z=k*.358,p=(P,h,s)=>pose(tour(P,s),h,c,.185,z,k*Math.PI/2,0,0,i);
+  p([[.1,-.05],[.172,-.05],[.185,-.018],[.185,.022],[.172,.052],[.11,.056]],NO,16);p([[.146,.0555],[.117,.0575]],CR,16);p([[.117,.057],[.106,.046],[.088,.034],[.062,.048]],van?CR:couleur,12);p([[.064,.047],[.05,.064],[.024,.073],[0,.075]],CH,12);
+  for(let q=0;q<5;q++){const a=q/5*Math.PI*2,g=new T.CircleGeometry(.0125,6);g.scale(1.45,1,1);g.rotateZ(a+Math.PI/2);if(k<0)g.rotateY(Math.PI);pose(g,NO,c+Math.cos(a)*.089*k,.185+Math.sin(a)*.089,z+k*.0365,0,0,0,i)}}
+ /* --- avant et arrière --- */
+ const yp=van?.455:.43;for(const k of[-1,1]){const ph=(P,h,s)=>pose(tour(P,s),h,.905,yp,k*.285,0,0,-Math.PI/2);ph([[.05,-.1],[.06,-.03],[.06,.004]],couleur,12);ph([[.06,.002],[.066,.012],[.054,.024]],CH,12);ph([[.055,.022],[.04,.036],[0,.043]],'#fff1c4',10);
+  pose(bille(.02),'#f0a13a',.945,yp-.105,k*.29);pose(bille(.03,.7,1.35,1),'#b3261e',-.955,.41,k*.3);pose(bille(.022,.6,.9,1.2),CH,.36,.618,k*.408);pose(boite(.01,.05,.01),CH,.365,.592,k*.39,k*.6,0,0)}
+ {const f=new T.TorusGeometry(.1,.0125,5,16);f.scale(1.75,.72,1);f.rotateY(Math.PI/2);pose(f,CH,.975,.36,0);const d=new T.CircleGeometry(.1,16);d.scale(1.72,.7,1);d.rotateY(Math.PI/2);pose(d,NO,.973,.36,0);for(let i=-2;i<3;i++)pose(boite(.012,.0085,.335*Math.sqrt(1-(i/3.1)**2)),CH,.98,.36+i*.024,0);pose(boite(.016,.135,.014),CH,.984,.36,0)}
+ for(const s of[1,-1]){const l=[];for(let j=0;j<=10;j++){const z=-.41+.082*j,x=s*(1.0-.1*Math.pow(Math.abs(z)/.41,3.2));l.push(Array.from({length:7},(_,a)=>{const t=a/6*Math.PI*2;return[x+Math.cos(t)*.019,.222+Math.sin(t)*.03,z]}))}
+  const m=peau(l,false);pose(m,CH,0,0,0);for(const k of[-1,1])pose(new T.CapsuleGeometry(.016,.06,1,6),CH,s*1.018,.237,k*.17)}
+ pose(boite(.012,.055,.2),CR,-.978,van?.42:.3,0);pose(boite(.012,.05,.18),CR,1.0,.285,0);
 }
