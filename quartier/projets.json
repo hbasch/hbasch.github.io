@@ -494,6 +494,10 @@
    {
     "texte": 7,
     "url": "https://hadrienbasch.com/coupdepouce/"
+   },
+   {
+    "texte": 8,
+    "url": "https://hadrienbasch.com/outils.html"
    }
   ],
   "textes": {
@@ -569,6 +573,49 @@
     "titre": "Ma commune en clair (מײַן שטאָט, קלאָר און פּשוט)",
     "infos": "בירגערלעך געצײַג · דיזײַן און קאָד",
     "description": "די פּראָטאָקאָלן פֿון שטאָטראַט איבערגעשריבן אין פּשוטער שפּראַך, יעדער באַשלוס פֿאַרבונדן מיט זײַן מקור."
+   }
+  }
+ },
+ {
+  "lieu": "outils",
+  "annee": "2026",
+  "image": "/img/objets-a-toucher-vignette.jpg",
+  "liens": [
+   {
+    "texte": 7,
+    "url": "https://hadrienbasch.com/objets-a-toucher/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Objets à toucher",
+    "infos": "Musée · impression 3D",
+    "description": "Une lampe à huile romaine et un dodécaèdre, avec leur copie conçue pour l'impression 3D. Dans le noir, on cherche la mèche du bout du doigt pour allumer la lampe."
+   },
+   "en": {
+    "titre": "Objets à toucher (Objects to touch)",
+    "infos": "Museum · 3D printing",
+    "description": "A Roman oil lamp and a dodecahedron, each with a copy designed for 3D printing. In the dark, you feel for the wick with your fingertip to light the lamp."
+   },
+   "de": {
+    "titre": "Objets à toucher (Objekte zum Anfassen)",
+    "infos": "Museum · 3D-Druck",
+    "description": "Eine römische Öllampe und ein Dodekaeder, jeweils mit einer Kopie für den 3D-Druck. Im Dunkeln sucht man mit der Fingerspitze den Docht, um die Lampe anzuzünden."
+   },
+   "tr": {
+    "titre": "Objets à toucher (Dokunulacak nesneler)",
+    "infos": "Müze · 3D baskı",
+    "description": "Bir Roma kandili ve bir on iki yüzlü, ikisinin de 3D baskı için tasarlanmış kopyası var. Karanlıkta fitili parmak ucuyla bulup kandili yakıyorsun."
+   },
+   "pl": {
+    "titre": "Objets à toucher (Przedmioty do dotykania)",
+    "infos": "Muzeum · druk 3D",
+    "description": "Rzymska lampka oliwna i dwunastościan, każde z kopią zaprojektowaną do druku 3D. W ciemności szukasz knota opuszkiem palca, żeby zapalić lampkę."
+   },
+   "yi": {
+    "titre": "Objets à toucher (זאַכן צום אָנרירן)",
+    "infos": "מוזיי · 3D־דרוק",
+    "description": "אַ רוימישער אײל־לאָמפּ און אַ דאָדעקאַעדער, יעדער מיט אַ קאָפּיע געמאַכט פֿאַר 3D־דרוק. אין דער פֿינצטער זוכט מען דעם קנויט מיטן שפּיץ פֿינגער, כּדי אָנצוצינדן דעם לאָמפּ."
    }
   }
  },
