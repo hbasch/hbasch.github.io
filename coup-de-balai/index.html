@@ -32,11 +32,12 @@ h1{font:800 clamp(38px,6vw,64px)/1 system-ui;margin:0 0 6px;color:var(--rouge);l
 .alerte{color:var(--rouge)}
 .chapo{font-size:20px}.regles{margin:10px 0;padding-left:24px;display:grid;gap:6px;font-weight:500}.regles b{font-weight:800}
 .touches kbd{justify-self:start}.touches{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-weight:500;margin:10px 0}.outils{display:grid;gap:5px;margin:8px 0;padding:0;list-style:none;font-weight:500}.outils b{display:inline-block;min-width:104px}
+#papier{position:fixed;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:multiply}
 #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(20,15,30,.38) 100%)}
 #mi{position:absolute;left:18px;top:48px;font-size:14px;background:rgba(30,28,40,.6);padding:3px 9px;border-radius:7px;text-shadow:none}#mi.coupe{background:rgba(190,40,30,.85)}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="vig"></div><div id="hud" hidden><div id="hg"></div><div id="barre"><b></b><i></i></div><div id="bt"></div><div id="hd"><span id="role"></span><div id="av" class="petit"></div></div><div id="viseur"></div><div id="jauge" hidden><b></b></div><div id="invite"></div><div id="bas"></div><div id="sab" hidden></div><div id="fil"></div><div id="gros"></div><div id="mi"></div><div id="clic" hidden>Clique pour reprendre la souris</div></div>
+<div id="papier"></div><div id="vig"></div><div id="hud" hidden><div id="hg"></div><div id="barre"><b></b><i></i></div><div id="bt"></div><div id="hd"><span id="role"></span><div id="av" class="petit"></div></div><div id="viseur"></div><div id="jauge" hidden><b></b></div><div id="invite"></div><div id="bas"></div><div id="sab" hidden></div><div id="fil"></div><div id="gros"></div><div id="mi"></div><div id="clic" hidden>Clique pour reprendre la souris</div></div>
 <div class="voile" id="menu"><div class="carte"><h1>Coup de balai</h1><p class="chapo">Vous êtes l'équipe de ménage d'un musée. <b>L'un de vous sabote le travail en cachette.</b></p>
 <ol class="regles"><li><b>Nettoyez.</b> Un service dure 2 min 30. Il faut finir au moins 70 % du travail.</li><li><b>Observez.</b> Peaux de banane, feux de poubelle, outils qui disparaissent : quelqu'un le fait exprès.</li><li><b>Votez.</b> À la fin du service, tout le monde se retrouve au bureau et vote pour virer un suspect.</li></ol>
 <p class="petit"><b>Les employés gagnent</b> en virant le saboteur. <b>Le saboteur gagne</b> si deux services finissent sous 70 %, s'il tient cinq services, ou s'il ne reste qu'un employé face à lui.</p>
@@ -47,4 +48,4 @@ h1{font:800 clamp(38px,6vw,64px)/1 system-ui;margin:0 0 6px;color:var(--rouge);l
 <div class="rang"><button id="mic">Activer mon micro</button><span class="petit" id="mics">Sans micro, tu entends quand même les autres.</span></div>
 <label class="rang petit" id="lbots"><input type="checkbox" id="bots" checked> Compléter avec des bots jusqu'à 6 joueurs</label><div class="rang"><button class="go" id="lancer">Lancer la partie</button><button id="quitter">Quitter</button></div><p id="se" class="alerte"></p></div></div>
 <div class="voile" id="pan" hidden><div class="carte" id="pc"></div></div>
-<script type="module" src="./jeu-1798134431.js"></script></body></html>
+<script type="module" src="./jeu-1798135029.js"></script></body></html>
