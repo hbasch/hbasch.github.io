@@ -17,7 +17,7 @@ const boite=(w,h,d,x,y,z,mat=M.blanc,a=true)=>ajoute(new T.BoxGeometry(w,h,d),ma
 const prisme=(pts,prof,x,y,z,mat=M.blanc)=>{const s=new T.Shape(pts.map(p=>new T.Vector2(...p)));const g=new T.ExtrudeGeometry(s,{depth:prof,bevelEnabled:false});return ajoute(g,mat,x,y,z,true)};
 // fenêtres
 let gr=7;const hasard=()=>(gr=(gr*16807)%2147483647)/2147483647;
-const pv=new T.PlaneGeometry(1,1);
+const pv=new T.PlaneGeometry(1,1);let gr2=11;const hasard2=()=>(gr2=(gr2*16807)%2147483647)/2147483647;
 const sousGroupe=(x,y,z,ry,f)=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;const p=cur;p.add(g);cur=g;f(g);cur=p;return g};
 const plein=(w,h,d,x,y,z,mat=M.blanc)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;cur.add(m);return m};
 const barre=(p,q,e,mat)=>{const A=new T.Vector3(...p),B=new T.Vector3(...q),d=B.clone().sub(A);const m=new T.Mesh(new T.BoxGeometry(e,d.length(),e),mat);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());m.castShadow=true;cur.add(m)};
@@ -79,7 +79,9 @@ lieu('films',.7,-9,()=>{
  const p=P('films');for(const[k,x]of[[2,-3.1],[0,3.1]]){plein(1.24,1.44,.08,x,1.02,3.33,M.fer);image(p[k],1.1,1.3,x,1.02,3.39)}
  boite(4.2,.1,.9,0,.14,3.9,M.gris);plein(1.5,.03,1.9,0,.17,5,M.orange);for(const k of[-1,1]){for(let i=0;i<3;i++){ajoute(new T.CylinderGeometry(.035,.035,.6,8),M.fl2,k*.95,.44,4.45+i*.7,false);ajoute(new T.SphereGeometry(.06,8,6),M.fl2,k*.95,.76,4.45+i*.7,false)}barre([k*.95,.66,4.45],[k*.95,.66,5.85],.04,M.orange)}
  cote(3,-2.6,2,4.5,4.81,.8,1.3,{c:[2,4]});cote(3,-2.6,2,2.1,4.81,.8,1.3,{c:[2,4]});plein(.1,.1,7,4.84,3.35,-.2);
- boite(1.4,.6,1.1,-2.6,6.85,-1.4,M.gris);ajoute(new T.CylinderGeometry(.32,.32,.4,14),M.gris,2.4,7.05,-1.6,false)});
+ boite(1.4,.6,1.1,-2.6,6.85,-1.4,M.gris);ajoute(new T.CylinderGeometry(.32,.32,.4,14),M.gris,2.4,7.05,-1.6,false);
+ {const c=[2.1,8.25,-.2];for(const k of[-1,1]){const t=ajoute(new T.TorusGeometry(1.2,.1,8,36),M.fer,c[0],c[1],c[2]+k*.2,false);ajoute(new T.CylinderGeometry(.34,.34,.08,20),M.fer,c[0],c[1],c[2]+k*.2,false).rotation.x=Math.PI/2;for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3;barre([c[0],c[1],c[2]+k*.2],[c[0]+Math.cos(a)*1.2,c[1]+Math.sin(a)*1.2,c[2]+k*.2],.13,M.fer)}}
+ ajoute(new T.CylinderGeometry(.86,.86,.3,32),M.orange,c[0],c[1],c[2],false).rotation.x=Math.PI/2;boite(1.6,.28,.7,c[0],6.85,c[2],M.gris)}});
 /* salle de jeux : halle à voûte */
 lieu('jeux',14.2,-8.8,()=>{
  boite(8.8,5.2,6.6,0,.14,0,M.mur);plein(9,.4,6.8,0,.34,0,M.gris);plein(9.1,.2,6.9,0,5.36,0,M.creme);
@@ -90,7 +92,10 @@ lieu('jeux',14.2,-8.8,()=>{
  boite(3.6,1.25,.3,0,5.55,3.35,M.creme);enseigne('@1',3.2,.95,0,6.17,3.52);
  for(let i=0;i<9;i++){const b=new T.Mesh(new T.SphereGeometry(.07,8,6),M.vitre);b.position.set(-1.7+i*.425,6.88,3.4);cur.add(b)}
  porte(4.42,1.6,1,1.8,M.orange,Math.PI/2);cote(2,-2,0,3.8,4.41,.9,1.4,{c:[3,4]});cote(2,-2,0,1.5,4.41,.9,1.4,{c:[3,4]});fen(4.41,3.8,1.9,.9,1.4,Math.PI/2,true,{c:[3,4]});
- for(const[x,o]of[[-3,1],[3,0]]){boite(.7,1.35,.6,x,.14,4.1,o?M.orange:M.creme);const e=new T.Mesh(pv,M.vitre);e.scale.set(.5,.4,1);e.position.set(x,1.15,4.41);cur.add(e);plein(.6,.06,.24,x,.8,4.5,M.fer)}});
+ for(const[x,o]of[[-3,1],[3,0]]){boite(.7,1.35,.6,x,.14,4.1,o?M.orange:M.creme);const e=new T.Mesh(pv,M.vitre);e.scale.set(.5,.4,1);e.position.set(x,1.15,4.41);cur.add(e);plein(.6,.06,.24,x,.8,4.5,M.fer)}
+ // mosaïque en pixels sur le mur aveugle
+ {const T_=.255,PX={o:'#f5b91f',v:'#3f8f5f',w:'#2c6b4a',b:'#2b4fd8',c:'#8fb4ee',r:'#d8402c',p:'#e8b892',j:'#f2e7cf',n:'#22304f',m:'#b9763f',s:'#ffffff'};
+ ['.................oooo..','................oooooo.','...sss..........oooooo.','..sssss....o....oooooo.','...........o.....oooo..','......rr.....ss........','.....rrrr...ssss.......','.....pppp.o........ccc.','.....pppp.........ccccc','....jjjjjj..mmm..ccbbcc','....jjjjjj.......cbbbbc','.....nnnn...vv..cbbbbbb','.....n..n..vvvv.bbbbbbb','vvvvvvvvvvvvvvvvvvwwwww','wwwwwvvvvwwwwwvvvwwwwww','wwwwwwwwwwwwwwwwwwwwwww'].forEach((l,j)=>[...l].forEach((k,i)=>{if(k!=='.'){const g=T_-.022+hasard2()*.008;plein(.05,g,g,-4.415,4.92-j*T_,-2.8+i*T_,mc(PX[k]))}}))}});
 /* immeuble de Sabotage : café au rez-de-chaussée */
 lieu('sabotage',-14.6,5.4,()=>{
  const pierre=std(0xf1e3c8);pierre.nature='pierre';boite(7.6,5.1,6,0,.14,0,pierre);plein(7.76,.3,6.16,0,.29,0,M.gris);
@@ -105,6 +110,10 @@ lieu('sabotage',-14.6,5.4,()=>{
  sousGroupe(.9,7.33,1.6,.6,()=>{const q=ajoute(new T.SphereGeometry(.16,10,8),M.fer,0,.16,0,false);q.scale.set(1.5,1,.9);ajoute(new T.SphereGeometry(.11,10,8),M.fer,.24,.32,0,false);for(const k of[-1,1])ajoute(new T.ConeGeometry(.04,.1,4),M.fer,.24,.45,k*.06,false);barre([-.2,.14,0],[-.42,.42,0],.045,M.fer)});
  plein(.5,.75,.05,3.2,.55,4.35,M.fer);plein(.4,.6,.02,3.2,.57,4.385,M.h4);
  cheminee(-2.5,7.2,-1.2,1.1,4);cheminee(2.2,7.2,-1.6,.95,3);
+ for(let i=0;i<11;i++){const x=-2.9+i*.58;plein(.035,.05,5.9,x,7.355,0,M.gris)}plein(6.3,.07,.05,0,7.36,3,M.gris);
+ boite(1.5,.22,1.1,-.35,7.33,-1.3);{const v=prisme([[-.8,0],[.8,0],[0,.5]],1.16,-.35,7.55,-1.88,M.vitre);for(let i=0;i<5;i++)for(const k of[-1,1])barre([-.35+k*.8,7.56,-1.86+i*.28],[-.35,8.06,-1.86+i*.28],.04,M.fer);barre([-.35,8.07,-1.9],[-.35,8.07,-.7],.05,M.fer)}
+ barre([1,7.3,-2.3],[1,9.1,-2.3],.05,M.fer);barre([.45,8.95,-2.3],[1.55,8.95,-2.3],.035,M.fer);for(let i=0;i<5;i++)barre([.5+i*.25,8.95,-2.6+i*.03],[.5+i*.25,8.95,-2-i*.03],.028,M.fer);
+ boite(.7,.16,.7,2.3,7.33,1.5,M.fer);
  // devanture
  plein(7.3,.5,.16,0,2.08,3.06,M.orange);enseigne('SABOTAGE',4.6,.46,0,2.08,3.16);
  for(let i=0;i<5;i++)plein(.16,1.7,.18,-3.55+i*1.775,.99,3.07,M.orange);

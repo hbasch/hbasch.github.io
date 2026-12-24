@@ -6,6 +6,13 @@ S=sys.argv[1];os.makedirs(S+'/tex',exist_ok=True);PAS=.0012;B=bytearray();O=[]
 def met(a):
     while len(B)%4: B.append(0)
     o=len(B);B.extend(a.tobytes());return o
+# différences d'un sommet au suivant, octets faibles puis forts : gzip les tasse bien mieux
+def d16(a):
+    d=np.diff(a.astype('i8'),axis=0,prepend=0);d=((d+32768)%65536-32768).T.ravel();q=((d<<1)^(d>>63)).astype('i8')&0xFFFF;return met(np.concatenate([q&255,q>>8]).astype('u1'))
+def d8(a):
+    d=np.diff(a.astype('i8')>>1,axis=0,prepend=0);d=((d+64)%128-64).T.ravel();return met((((d<<1)^(d>>63))&255).astype('u1'))
+def dix(i):
+    h=np.maximum.accumulate(np.concatenate([[-1],i[:-1]]))+1;q=h-i;return met(np.concatenate([q&255,(q>>8)&255,q>>16]).astype('u1'))
 srgb=lambda c:np.where(c<=.0031308,c*12.92,1.055*np.clip(c,0,None)**(1/2.4)-.055)
 for f in sorted(glob.glob('cuit/*.npz')):
     n=os.path.basename(f)[:-4];z,t=n.split('_');d=np.load(f);p=np.round(d['v'][d['li']][:,[0,2,1]]*[1,1,-1]/PAS).astype('<i2')
@@ -16,16 +23,18 @@ for f in sorted(glob.glob('cuit/*.npz')):
         # couleurs par sommet : pow(2.2) dans le site, donc même courbe ici
         cj,cn=[np.round(np.clip(d[h],0,1)**(1/2.2)*255).astype('u1')&0xFE for h in('jour','nuit')];cle=np.concatenate([p.astype('i4'),cj>>1,cn>>1],1)
     _,pr,inv=np.unique(cle,axis=0,return_index=True,return_inverse=True);inv=inv.reshape(-1);tri=inv.reshape(-1,3);ok=(tri[:,0]!=tri[:,1])&(tri[:,1]!=tri[:,2])&(tri[:,0]!=tri[:,2]);inv=tri[ok].reshape(-1)
-    nv=len(pr);o.update(nv=nv,ni=len(inv),pos=met(p[pr]),idx=met(inv.astype('<u4' if nv>65535 else '<u2')))
+    # sommets rangés dans l'ordre où les triangles s'en servent : voisins proches, donc fichier plus petit
+    u_,prem=np.unique(inv,return_index=True);ordre=u_[np.argsort(prem)];rang=np.zeros(len(pr),'i8');rang[ordre]=np.arange(len(ordre));pr=pr[ordre];inv=rang[inv]
+    nv=len(pr);o.update(nv=nv,ni=len(inv),pos=d16(p[pr]),idx=dix(inv))
     if t=='gros':
-        o['uv']=met(u[pr])
+        o['uv']=d16(u[pr])
         for h in('jour','nuit'):
             im=Image.open(f'cuit/{n}_{h}.png').convert('RGB')
             if z=='fond':
                 a=np.asarray(im).astype(float)/255;bord=np.concatenate([a[:12].reshape(-1,3),a[-12:].reshape(-1,3),a[:,:12].reshape(-1,3),a[:,-12:].reshape(-1,3)]).mean(0);F[h]=[round(float(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4),5) for x in bord]
             im.save(f'{S}/tex/{z}_{h}.webp',quality=84,method=6)
     else:
-        v4=lambda c:np.concatenate([c[pr],np.full((nv,1),255,'u1')],1).astype('u1');o['cj']=met(v4(cj));o['cn']=met(v4(cn))
+        o['cj']=d8(cj[pr]);o['cn']=d8(cn[pr])
     O.append(o)
-json.dump(dict(objets=O,plans=json.load(open('modele.json'))['plans'],fond=F),open(S+'/maquette.json','w'),separators=(',',':'));import gzip;open(S+'/maquette.bin.gz','wb').write(gzip.compress(bytes(B),9,mtime=0))
+json.dump(dict(objets=O,plans=json.load(open('modele.json'))['plans'],fond=F,plan=json.load(open('plan.json'))),open(S+'/maquette.json','w'),separators=(',',':'));import gzip;open(S+'/maquette.bin.gz','wb').write(gzip.compress(bytes(B),9,mtime=0))
 print(len(B)//1024,'Ko bin',os.path.getsize(S+'/maquette.bin.gz')//1024,'Ko gz',sum(o['ni']//3 for o in O),'triangles',sum(os.path.getsize(x) for x in glob.glob(S+'/tex/*_jour.webp'))//1024,'Ko jour',sum(os.path.getsize(x) for x in glob.glob(S+'/tex/*_nuit.webp'))//1024,'Ko nuit')

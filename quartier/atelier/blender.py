@@ -171,7 +171,7 @@ if A and A[0]=='vue':
     def cadre(x,y,z,d,a,e): 
         p=Vector((x+math.sin(a)*math.cos(e)*d,-(z+math.cos(a)*math.cos(e)*d),y+math.sin(e)*d));co.location=p;co.rotation_euler=(Vector((x,-z,y))-p).to_track_quat('-Z','Y').to_euler()
     sc.render.resolution_x=1366;sc.render.resolution_y=768;sc.cycles.samples=int(A[1])
-    VU={'tout':(0,1.2,1.5,112,.5,.62),'sabotage':(-14.2,3.4,7.4,38,.34,.36),'films':(.7,4,-5.5,38,-.2,.32),'place':(-.5,1.6,7,34,.4,.5)}
+    VU={'jeux':(13.6,3.6,-5.5,40,-.86,.4),'tout':(0,1.2,1.5,112,.5,.62),'sabotage':(-14.2,3.4,7.4,38,.34,.36),'films':(.7,4,-5.5,38,-.2,.32),'place':(-.5,1.6,7,34,.4,.5)}
     c.angle=2*math.atan(math.tan(math.radians(10))*1366/768)
     for v in A[2:]:
         n,h=v.split(':');heure(h=='nuit');cadre(*VU[n]);sc.render.filepath=f'/tmp/v_{n}_{h}.png';t=time.time();bpy.ops.render.render(write_still=True);print(v,round(time.time()-t),'s',flush=True)

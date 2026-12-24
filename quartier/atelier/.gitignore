@@ -5,3 +5,4 @@ three
 node_modules/
 pieces.js
 __pycache__/
+plan.json
