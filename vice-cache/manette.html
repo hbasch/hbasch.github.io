@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Vice caché, manette</title><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4a3530">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@500;600;700&display=swap"><link rel="stylesheet" href="./pad-1798034938.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@500;600;700&display=swap"><link rel="stylesheet" href="./pad-1798121748.css">
 <style>
 :root{--ink:#4a3530;--paper:#fbf1dc;--red:#d9412b}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}body{background:#5d7f86;color:#fff;font:500 18px/1.35 Barlow,Arial,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -14,17 +14,16 @@ form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600}input{font
 #v .cas{display:grid;gap:8px}#v button{width:100%;text-align:left}#v button b{display:block}#v button span{font-weight:500}#v button:disabled{opacity:1;background:#fff8e8}#v em{font-style:normal;font-weight:700;color:var(--red)}#v .votes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#v p{border-top:1px solid #e3d3b4;padding-top:7px;margin:0 0 7px}#v h2{font-size:20px;margin:14px 0 8px}
 </style></head><body>
 <main id="jeu" hidden><div id="haut"><div><div id="qui"></div><div id="big" class="slab"></div></div><div id="info"><b id="ti"></b><span id="tx"></span></div><button id="rb" type="button" hidden>Mon rôle</button></div><div id="pad"></div></main>
-<div class="page" id="p0"><form id="f"><h1>Vice caché</h1><p>Ton téléphone devient ta manette. Regarde l'écran de la personne qui a créé la partie.</p>
-<div class="d"><label>Code<input id="k" maxlength="4" autocapitalize="characters" autocomplete="off" required></label><label>Prénom<input id="n" maxlength="12" autocomplete="given-name"></label></div><p id="e" role="status"></p><button class="go" id="ok">Rejoindre comme manette</button><p style="margin:4px 0 0">Tu n'es pas devant cet écran ? <a id="pl" href="index.html?plein">Joue avec l'image sur ton téléphone</a> (plus lourd, il faut un téléphone récent).</p></form></div>
+<div class="page" id="p0"><form id="f"><h1>Vice caché</h1><div class="d"><label>Code<input id="k" maxlength="4" autocapitalize="characters" autocomplete="off" required></label><label>Prénom<input id="n" maxlength="12" autocomplete="given-name"></label></div><p id="e" role="status"></p><p style="margin:0 0 6px"><b>Chacun chez soi ?</b> Le jeu s'affiche sur ton téléphone.</p><a class="go" id="pl" href="index.html?plein" style="display:flex;align-items:center;justify-content:center;text-decoration:none;font:700 18px/1.2 Barlow,Arial,sans-serif;border-radius:6px;min-height:50px;box-shadow:0 3px 0 rgba(42,28,20,.4)">Jouer sur cet écran</a><p style="margin:18px 0 6px"><b>Même pièce que l'hôte ?</b> Ton téléphone sert de manette, tu regardes son écran.</p><button class="go" id="ok" style="background:#4a3530">Manette</button></form></div>
 <div class="page" id="p1" hidden><div><h1 id="st">Tu es dans la partie</h1><p id="sx">Ça commence dès que l'hôte lance.</p></div></div>
 <div class="page" id="v" hidden><div id="vv"></div></div>
 <div id="rv" hidden><div><h1 id="ro"></h1><p id="rp"></p></div></div>
 <script type="module">
-import * as N from './net-1798034938.js';import {mount} from './pad-1798034938.js';import {NAMES} from './defs-1798034938.js';import {causes} from './txt-1798034938.js';
+import * as N from './net-1798121748.js';import {mount} from './pad-1798121748.js';import {NAMES} from './defs-1798121748.js';import {causes} from './txt-1798121748.js';
 const $=i=>document.getElementById(i);let C=null,id=0,bad=false,mode='coop',last='',tE=0,wake=null;const E=new Set(),pad=mount($('pad'),{onEdge:k=>{E.add(k);envoi()}});
 const vib=p=>{try{navigator.vibrate?.(p)}catch{}},montre=i=>{for(const k of['p0','p1','v'])$(k).hidden=k!=i;$('jeu').hidden=i!='jeu'};
 $('k').value=N.cleanCode(location.hash.slice(1));try{$('n').value=localStorage.getItem('vice-nom')||''}catch{}
-const lien=()=>{$('pl').href='index.html?plein'+(location.search?'&'+location.search.slice(1):'')+'#'+N.cleanCode($('k').value)};$('k').oninput=lien;lien();
+const lien=()=>{$('pl').href='index.html?plein'+(location.search?'&'+location.search.slice(1):'')+'#'+N.cleanCode($('k').value)};$('k').oninput=lien;lien();$('pl').addEventListener('click',()=>{try{localStorage.setItem('vice-nom',N.cleanName($('n').value))}catch{}});
 $('f').onsubmit=async e=>{e.preventDefault();const code=N.cleanCode($('k').value),name=N.cleanName($('n').value);if(code.length<4)return $('e').textContent='Le code fait 4 lettres.';try{localStorage.setItem('vice-nom',name)}catch{}
  $('ok').disabled=true;$('e').textContent='Connexion…';document.activeElement?.blur();try{C=await N.join(code,{name,kind:'pad',onMsg:recu,onLost:()=>{C=null;montre('p0');$('ok').disabled=false;$('e').textContent='La liaison est coupée. Appuie pour revenir, ta place est gardée.'}});$('e').textContent='';if($('p0').hidden==false)montre('p1');veille()}catch(x){$('e').textContent=x.type=='refus'?x.m:N.why(x)}$('ok').disabled=false};
 async function veille(){try{wake=await navigator.wakeLock?.request('screen')}catch{}}document.addEventListener('visibilitychange',()=>{if(!document.hidden&&C)veille()});

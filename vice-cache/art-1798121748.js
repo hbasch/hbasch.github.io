@@ -9,7 +9,7 @@ import { ShaderPass } from './lib/jsm/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from './lib/jsm/postprocessing/UnrealBloomPass.js';
 export const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const TL = new T.TextureLoader(), tx = {};
-export const tex = (n, s = 1, col = true) => { const k = n + s; if (tx[k]) return tx[k]; const t = tx[k] = TL.load(`./tex/${n}.webp?v=1798034433`); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(s, s); t.anisotropy = 8; if (col) t.colorSpace = T.SRGBColorSpace; return t; };
+export const tex = (n, s = 1, col = true) => { const k = n + s; if (tx[k]) return tx[k]; const t = tx[k] = TL.load(`./tex/${n}.webp?v=1798121748`); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(s, s); t.anisotropy = 8; if (col) t.colorSpace = T.SRGBColorSpace; return t; };
 // nom de matière dans Blender -> réglages
 const DEF = {
   bois: { t: 'bois', s: .9 }, matelas: { t: 'matelas', s: 1.05 }, email: { r: .3, e: .7 }, chrome: { r: .3, m: .7, e: 1.2 }, laiton: { r: .32, m: .6, e: 1 }, metal: { r: .55, m: .2 }, verre: { r: .25, e: .5 }, eau: { r: .2, e: .8 }, feuille: { two: 1 }, toile: { two: 1 }, lampe: { em: '#ffcf80' }, braise: { em: '#ff5a1c' }, oeil: { r: .35 }, peint: { r: .5 }, cuir: { r: .6 }
@@ -38,16 +38,16 @@ export function material(name, color) {
 }
 export const LIB = {}; let HUM;
 export async function load(onp) {
-  const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), files = ['props', 'world', 'extra', 'human'], g = await Promise.all(files.map(async (f, i) => { const r = await L.loadAsync(`./${f}-1798034433.glb`); onp?.(i); return r; }));
+  const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), files = ['props', 'world', 'extra', 'human'], g = await Promise.all(files.map(async (f, i) => { const r = await L.loadAsync(`./${f}-1798121748.glb`); onp?.(i); return r; }));
   for (const q of g) q.scene.traverse(o => { if (o.isMesh) { o.material = material(o.material.name); o.castShadow = o.receiveShadow = true; } });
   for (const q of g.slice(0, 3)) [...q.scene.children].forEach(o => { LIB[o.name] = o; }); HUM = g[3].scene; HUM.updateMatrixWorld(true);
 }
 export const make = n => LIB[n].clone();
 // un seul appel de dessin par matière pour des centaines de copies
-export const CH = [], cull = z => { for (const c of CH) c.im.visible = Math.abs(c.z - z) - c.r < c.far; };
+export const CH = [], cull = z => { for (const c of CH) { const d = Math.abs(c.z - z + 14) - c.r; c.im.visible = d < c.far; c.im.castShadow = c.sh && d < 48; } };
 export function scatter(scene, name, list, shadow = true) {
   const src = []; LIB[name].traverse(o => o.isMesh && src.push(o)); const D = new T.Object3D();
-  for (const o of src) { const im = new T.InstancedMesh(o.geometry, o.material, list.length); list.forEach((p, i) => { D.position.set(p.x, p.y, p.z); D.rotation.set(p.rx || 0, p.ry || 0, p.rz || 0); D.scale.setScalar(p.s || 1); D.updateMatrix(); im.setMatrixAt(i, D.matrix); }); im.castShadow = shadow; im.receiveShadow = true; im.computeBoundingSphere(); scene.add(im); const far = { herbe: 85, coquelicot: 95, lavande: 260, tournesol: 260, ble: 240, muret: 210, buisson: 150, paille: 330, platane: 460, olivier: 420, cypres: 460 }[name] || (/etal|lampadaire/.test(name) ? 130 : 0); if (far) CH.push({ im, z: im.boundingSphere.center.z, r: Math.min(60, im.boundingSphere.radius), far }); }
+  for (const o of src) { const im = new T.InstancedMesh(o.geometry, o.material, list.length); list.forEach((p, i) => { D.position.set(p.x, p.y, p.z); D.rotation.set(p.rx || 0, p.ry || 0, p.rz || 0); D.scale.setScalar(p.s || 1); D.updateMatrix(); im.setMatrixAt(i, D.matrix); }); im.castShadow = shadow; im.receiveShadow = true; im.computeBoundingSphere(); scene.add(im); const far = { herbe: 85, coquelicot: 95, lavande: 260, tournesol: 260, ble: 240, muret: 210, buisson: 150, paille: 330, platane: 460, olivier: 420, cypres: 460 }[name] || (/etal|lampadaire/.test(name) ? 190 : /maison|clocher/.test(name) ? 330 : 0); if (far) CH.push({ im, sh: shadow, z: im.boundingSphere.center.z, r: Math.min(60, im.boundingSphere.radius), far }); }
 }
 // ---------- ciel
 const SKYF = `varying vec3 d; uniform vec3 sun, hor, mid, top, glow; uniform float t;
