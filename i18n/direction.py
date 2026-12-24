@@ -43,7 +43,7 @@ html[data-palette="nuit"] .p-da main .bouton:hover{background:#fff;color:#111}ht
 .p-da .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .p-da figure{margin:0}.p-da figcaption{font-size:15px;line-height:1.45;margin-top:10px;color:var(--doux);max-width:62em}
 .p-da .projet-titre{text-wrap:balance}
-.mur{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(4px,.5vw,8px);width:100vw;margin:clamp(28px,3.6vw,48px) 0 clamp(40px,6vw,86px) calc(50% - 50vw)}.mur a{position:relative;display:block;overflow:hidden;color:#111;text-decoration:none}.mur img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}.mur a:hover img{transform:scale(1.03)}
+.mur{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(4px,.5vw,8px);width:100vw;margin:clamp(28px,3.6vw,48px) 0 clamp(40px,6vw,86px) calc(50% - 50vw)}.mur i{display:block;overflow:hidden}.mur a{position:relative;display:block;color:#111;text-decoration:none}.mur img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}.mur a:hover img{transform:scale(1.03)}.mur .scope img{transform:scale(1.36)}.mur a:hover .scope img{transform:scale(1.4)}
 .mur span{position:absolute;left:0;bottom:0;max-width:100%;background:#fff;padding:8px 14px;line-height:1.25;font-size:15px}.mur b{display:block;font-size:17px;font-weight:800}.mur a:hover span{background:#ffc56b}
 .large{margin:clamp(26px,3.4vw,46px) 0 clamp(40px,6vw,86px)}
 .villes{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,.8vw,12px)}.villes figure{grid-column:span 2;position:relative}.villes figure:nth-child(n+4){grid-column:span 3}.villes img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
@@ -54,7 +54,8 @@ html[data-palette="nuit"] .p-da main .bouton:hover{background:#fff;color:#111}ht
 .crans{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px}.crans button{border:0;background:none;color:var(--doux);font:inherit;font-weight:750;font-size:16px;padding:8px 0;min-height:44px;cursor:pointer}.crans button[aria-pressed=true]{color:var(--encre);text-decoration:underline;text-decoration-color:#ffc56b;text-decoration-thickness:4px;text-underline-offset:7px}
 .rue img{display:block;width:100vw;max-width:none;margin-left:calc(50% - 50vw);height:auto;min-height:220px;object-fit:cover}
 .fin{margin-top:clamp(36px,5vw,70px);border-top:4px solid var(--encre);padding:clamp(26px,4vw,54px) 0 clamp(40px,6vw,80px)}.fin h2{margin:0;font-size:clamp(32px,4.6vw,64px);font-weight:850;letter-spacing:-.035em;line-height:1;color:var(--encre);text-wrap:balance;max-width:16em}.fin p{font-size:19px;margin:14px 0 0}
-@media (max-width:760px){.mur{grid-template-columns:1fr 1fr;gap:18px 6px}.mur span,.mur a:hover span{position:static;display:block;background:none;color:var(--doux);font-size:14px;padding:8px 14px 0}.mur b{font-size:16px;color:var(--encre)}.villes figure,.villes figure:nth-child(n+4){grid-column:span 3}.villes figure:first-child{grid-column:1/-1}.crans button{font-size:14px}}
+@media (max-width:1000px){.mur{gap:18px 6px}.mur span,.mur a:hover span{position:static;display:block;background:none;color:var(--doux);font-size:14px;padding:8px 14px 0}.mur b{font-size:16px;color:var(--encre)}}
+@media (max-width:760px){.mur{grid-template-columns:1fr 1fr}.villes figure,.villes figure:nth-child(n+4){grid-column:span 3}.villes figure:first-child{grid-column:1/-1}.crans button{font-size:14px}}
 </style>
 """
 JS="""<script>
@@ -96,7 +97,7 @@ for l,t in T.items():
 {''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>{chr(10)}' for a,b in t['fiche'])}</dl>
 </div>
 
-<div class="mur">{''.join(f'<a href="{u}"><img src="{i if i.startswith("http") else H+i}" width="1280" height="720" alt="{e(d)}"{" loading=lazy" if k>2 else ""}><span><b>{e(n)}</b>{e(g)}</span></a>' for k,(i,n,g,u,d) in enumerate(t['mur']))}</div>
+<div class="mur">{''.join(f'<a href="{u}"><i{' class="scope"' if n=="Svalbard" else ""}><img src="{i if i.startswith("http") else H+i}" width="1280" height="720" alt="{e(d)}"{" loading=lazy" if k>2 else ""}></i><span><b>{e(n)}</b>{e(g)}</span></a>' for k,(i,n,g,u,d) in enumerate(t['mur']))}</div>
 
 {bloc(t['s4'])}
 <div class="large rue"><img src="{img}rien-de-grave.webp" width="1920" height="600" alt="{e(t['rue'])}" loading="lazy">
