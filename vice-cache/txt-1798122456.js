@@ -1,5 +1,5 @@
 // Textes partagés entre l'écran de jeu et les téléphones.
-import { DEF, NAMES } from './defs-1798034938.js';
+import { DEF, NAMES } from './defs-1798122456.js';
 export const CO = ['#8a4a38', '#b8502f', '#446770', '#5f3f54', '#5f6d42', '#a14c30'], cap = s => s[0].toUpperCase() + s.slice(1), who = i => `<b style="color:${CO[i]}">${NAMES[i]}</b>`;
 const CAUSE = { noeud: '<em>nœud défait</em>', choc: 'un choc de trop', portique: 'accroché au portique', gaz: 'soufflé par le gaz' };
 // ce qui a lâché, et pourquoi
