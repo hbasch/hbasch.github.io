@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hadrienbasch.com/__CHEMIN__">
 __ALTERNES__<meta property="og:title" content="__TITRE__">
 <meta property="og:description" content="__DESC__">
-<meta property="og:image" content="https://hadrienbasch.com/img/partage-maquette.jpg">
+<meta property="og:image" content="https://hadrienbasch.com/img/partage-nuit.jpg">
 <meta property="og:url" content="https://hadrienbasch.com/__CHEMIN__">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -49,6 +49,7 @@ body.nuit{background:#23395b}
 .rangs b{font-size:19px;font-weight:800;line-height:1.15}.rangs .m{margin:0;font-size:15px;line-height:1.35}
 .rangs .l{margin:0;justify-content:flex-end}
 @media (max-width:759px){.rangs li{grid-template-columns:84px minmax(0,1fr)}.rangs img{width:84px;height:48px}.rangs li>div{grid-column:2}.rangs .m,.rangs .l{grid-column:2;justify-content:flex-start}}
+.enliste #charge{display:none}
 #charge{position:fixed;left:0;bottom:0;width:100%;height:5px;background:#111;transform:scaleX(0);transform-origin:0 0;transition:transform .3s;z-index:4}.dessine #charge{opacity:0;transition:opacity .5s}.nuit #charge{background:#ffc56b}
 #aide{position:fixed;left:50%;width:max-content;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px);z-index:2;border:0;min-height:44px;padding:9px 18px;background:rgba(255,255,255,.97);color:#111;font-weight:700;max-width:calc(100vw - 24px)}#aide.porte{background:var(--c);color:var(--e)}
 .marche #promener{background:#111;color:#fff}
@@ -103,6 +104,7 @@ h3{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-t
 </style>
 </head>
 <body>
+<script>try{var j=sessionStorage.getItem('heure')==='jour'}catch(e){}if(!j)document.body.classList.add('nuit')</script>
 <canvas id="c" aria-hidden="true"></canvas>
 <header><h1>Hadrien Basch</h1><p>__INTRO__</p></header>
 <div id="etiquettes"></div>

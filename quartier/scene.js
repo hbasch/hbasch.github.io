@@ -45,7 +45,8 @@ const ICI=new URL('.',import.meta.url).href,VT='?v='+(new URL(import.meta.url).s
 const S=new T.Scene(),cam=new T.PerspectiveCamera(20,1,1,400);
 let finesse=Math.min(devicePixelRatio,2);R.setPixelRatio(finesse);
 const petit=etroit();
-const h=new Date().getHours();let nuit=(h>=18||h<7)?1:0,cible=nuit;
+/* la nuit d'abord ; si le visiteur passe au jour, on s'en souvient le temps de sa visite */
+let nuit=document.body.classList.contains('nuit')?1:0,cible=nuit;
 const temps={value:nuit};
 /* chargement, avec avancement */
 const barre=$('#charge');let faits=0,total=1;const avance=()=>{barre.style.transform=`scaleX(${Math.min(1,++faits/total)})`};
@@ -201,7 +202,7 @@ AI.onclick=()=>{if(proche)location.hash=proche};
 const mel=(o,a,b,t)=>o.copy(a).lerp(b,t),cJ=new T.Color(0xffffff),cN=new T.Color(0x7f95e0),sJ=new T.Color(0xffedd0),sN=new T.Color(0x8ea6ff);
 const eclaire=()=>{temps.value=nuit;mel(fond.value,fondJ,fondN,nuit);mel(hemi.color,cJ,cN,nuit);hemi.intensity=1.7-1.05*nuit;mel(sun.color,sJ,sN,nuit);sun.intensity=2-1.65*nuit;om.opacity=1-.35*nuit;phare.opacity=.75*nuit};
 const bj=$('#heure');const dit=()=>{bj.textContent=cible?TX.jour:TX.nuit;document.body.classList.toggle('nuit',!!cible)};eclaire();dit();
-bj.hidden=false;bj.onclick=async()=>{const v=1-cible;if(!pret2){bj.disabled=true;await Promise.race([suite,new Promise(o=>setTimeout(o,12000))]);bj.disabled=false}cible=v;if(calme){nuit=cible;eclaire()}dit()};
+bj.hidden=false;bj.onclick=async()=>{const v=1-cible;if(!pret2){bj.disabled=true;await Promise.race([suite,new Promise(o=>setTimeout(o,12000))]);bj.disabled=false}cible=v;try{sessionStorage.setItem('heure',v?'nuit':'jour')}catch(e){}if(calme){nuit=cible;eclaire()}dit()};
 
 /* caméra */
 const VUES={films:[.7,4.1,-5.5,25,-.3,.4],jeux:[13.6,3.6,-5.5,27,-.86,.4],unreal:[-13.6,3,-5,28,.82,.5],sabotage:[-14.2,3.4,7.4,25],outils:[-2.6,1.6,8.4,13],maison:[3.9,1.9,5.4,15],rien:[14.8,3.4,9,28]};
