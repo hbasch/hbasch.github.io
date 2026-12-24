@@ -50,11 +50,11 @@ body.nuit{background:#23395b}
 .rangs .l{margin:0;justify-content:flex-end}
 @media (max-width:759px){.rangs li{grid-template-columns:84px minmax(0,1fr)}.rangs img{width:84px;height:48px}.rangs li>div{grid-column:2}.rangs .m,.rangs .l{grid-column:2;justify-content:flex-start}}
 #charge{position:fixed;left:0;bottom:0;width:100%;height:5px;background:#111;transform:scaleX(0);transform-origin:0 0;transition:transform .3s;z-index:4}.dessine #charge{opacity:0;transition:opacity .5s}.nuit #charge{background:#ffc56b}
-#aide{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px);z-index:2;border:0;min-height:44px;padding:9px 18px;background:rgba(255,255,255,.97);color:#111;font-weight:700;max-width:calc(100vw - 24px)}#aide.porte{background:var(--c);color:var(--e)}
+#aide{position:fixed;left:50%;width:max-content;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px);z-index:2;border:0;min-height:44px;padding:9px 18px;background:rgba(255,255,255,.97);color:#111;font-weight:700;max-width:calc(100vw - 24px)}#aide.porte{background:var(--c);color:var(--e)}
 .marche #promener{background:#111;color:#fff}
 #geste{display:none}
 #etiquettes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
-.et{position:absolute;left:0;top:0;pointer-events:auto;min-height:34px;padding:0 11px;font-size:15px;white-space:nowrap}
+.et{will-change:transform;position:absolute;left:0;top:0;pointer-events:auto;min-height:34px;padding:0 11px;font-size:15px;white-space:nowrap}
 .et::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:14px;background:var(--c)}
 .et.sur,.et:hover{background:#111;color:#fff}.et.sur::after,.et:hover::after{background:#111}
 .dedans #etiquettes{display:none}
@@ -97,7 +97,8 @@ h3{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-t
  .dedans #menu,.dedans header,.dedans #barre{opacity:0;pointer-events:none}
 }
 @keyframes monte{from{transform:translateY(60px);opacity:0}}
-@media (min-width:760px){body:not(.dedans):not(.sans3d) #menu{display:none}.dedans #menu{max-width:50vw}.dedans #barre,.dedans header{display:none}.marche header p{display:none}.marche h1{font-size:22px;background:#fff;color:#111;padding:8px 14px;width:max-content;letter-spacing:-.02em}}
+@media (min-width:760px){body:not(.dedans):not(.sans3d) #menu{display:none}.dedans #menu{max-width:calc(100vw - min(620px,46vw) - clamp(24px,6vw,80px));gap:5px}.dedans #menu button{padding:0 9px;font-size:14.5px}.dedans #barre,.dedans header{display:none}.marche header p,.serre header p{display:none}.marche h1,.serre h1{font-size:22px;background:#fff;color:#111;padding:8px 14px;width:max-content;letter-spacing:-.02em}}
+@media (max-width:759px){#aide{font-size:14px;padding:8px 12px}.marche header p{display:none}.marche h1{font-size:18px;background:#fff;color:#111;padding:7px 12px;width:max-content;letter-spacing:-.02em}.marche #barre>:not(#promener):not(#heure){display:none}.marche #barre{left:auto}.marche #barre .bt{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>

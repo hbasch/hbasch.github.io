@@ -15,8 +15,8 @@ def dix(i):
     h=np.maximum.accumulate(np.concatenate([[-1],i[:-1]]))+1;q=h-i;return met(np.concatenate([q&255,(q>>8)&255,q>>16]).astype('u1'))
 srgb=lambda c:np.where(c<=.0031308,c*12.92,1.055*np.clip(c,0,None)**(1/2.4)-.055)
 for f in sorted(glob.glob('cuit/*.npz')):
-    n=os.path.basename(f)[:-4];z,t=n.split('_');d=np.load(f);p=np.round(d['v'][d['li']][:,[0,2,1]]*[1,1,-1]/PAS).astype('<i2')
-    o=dict(nom=z,zone=z,pas=PAS)
+    n=os.path.basename(f)[:-4];z,t=n.split('_');d=np.load(f);pas=PAS*(1.3 if z=='fond' else 1);p=np.round(d['v'][d['li']][:,[0,2,1]]*[1,1,-1]/pas);assert abs(p).max()<32767,z;p=p.astype('<i2')
+    o=dict(nom=z,zone=z,pas=pas)
     if t=='gros':
         u=np.round(np.clip(d['uv'],0,1)*65535).astype('<u2');cle=np.concatenate([p.astype('i4'),u.astype('i4')],1)
     else:

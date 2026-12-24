@@ -1,5 +1,5 @@
 /* Modèle du quartier : ne sert qu'à fabriquer la maquette (voir LISEZMOI). Le site charge le résultat, pas ce fichier. */
-import{figure,voiture as auto}from'./pieces.js';
+import{figee,voiture as auto}from'./pieces.js';
 export function modele(T,COUL){
 const std=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:1,...o});
 const M0={blanc:std(0xf6f5f1),gris:std(0xe1e2e0),rue:std(0x99a5ad),carton:std(0xc9a57a),orange:std(0xff5b1c),bois:std(0xc99a68),ardoise:std(0x8c9fae),creme:std(0xefe6d3),fer:std(0x4a5359),mur:std(0xf0e4cc),toit:std(0x7d92a3),feuille:std(0x86b069),feuille2:std(0x9dc078),pelouse:std(0xb9cf8f),trottoir:std(0xede7da),terre:std(0x9c7a58),fl1:std(0xd8433b),fl2:std(0xf6c945),fl3:std(0xf3a3bf),h1:std(0xd8574a),h2:std(0x3f64c9),h3:std(0xf0bf45),h4:std(0x4f8a6d),h5:std(0x6d5a8c),peau:std(0xe3b48f),
@@ -40,7 +40,7 @@ const P=id=>[...Array(20)].map((_,k)=>({lieu:id,k}));
 const arbre=(x,z,s=1)=>{plein(.9*s,.03,.9*s,x,.155,z,M.terre);const t=ajoute(new T.CylinderGeometry(.06*s,.1*s,1*s,8),M.bois,x,.14+.5*s,z,false);for(const[u,v,w,q]of[[0,1.55,0,.66],[.38,1.3,.16,.44],[-.36,1.36,-.12,.46],[.05,1.36,-.36,.42],[-.08,1.25,.38,.4]]){const f=ajoute(new T.IcosahedronGeometry(q*s,1),(q>.6||u<0)?M.feuille:M.feuille2,x+u*s,.14+v*s,z+w*s,false);f.rotation.y=x+u}};
 const cm=new Map();const mc=h=>{if(!cm.has(h)){const m=std(new T.Color(h));m.nature='lisse';cm.set(h,m)}return cm.get(h)};
 const poseur=(g)=>(geo,h,x,y,z,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(geo,mc(h));m.position.set(x,y,z);m.rotation.set(rx,ry,rz);g.add(m)};
-const perso=(n,x,z,ry,y=.14)=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;cur.add(g);figure(T,n,poseur(g))};
+const perso=(n,x,z,ry,p='debout',y=.14)=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;cur.add(g);figee(T,n,poseur(g),p)};
 const lampes=[];
 const reverbere=(x,z)=>{boite(.07,1.9,.07,x,0,z,M.fer,false);boite(.2,.3,.2,x,.1,z,M.fer,false);const b=new T.Mesh(new T.SphereGeometry(.16,12,10),M.vitre);b.position.set(x,1.98,z);cur.add(b);lampes.push([x,z])};
 
@@ -122,7 +122,7 @@ lieu('sabotage',-14.6,5.4,()=>{
  const st=prisme([[0,0],[1.15,-.42],[1.15,-.34],[0,.08]],7.3,3.65,1.86,3.1,M.orange);st.rotation.y=-Math.PI/2;
  for(let i=0;i<18;i++)plein(.2,.14,.03,-3.45+i*.406,1.4,4.24,i%2?M.blanc:M.orange);
  const p=P('sabotage')[0];plein(.08,1.9,2.9,3.82,1.22,-.5,M.fer);image(p,2.74,1.74,3.87,1.22,-.5,Math.PI/2);
- for(let i=0;i<3;i++){const x=-2.4+i*2.2;ajoute(new T.CylinderGeometry(.33,.33,.05,18),M.orange,x,.8,4.9,false);plein(.05,.6,.05,x,.46,4.9,M.fer);for(const k of[-1,1]){plein(.3,.05,.3,x+k*.52,.52,4.9,M.bois);plein(.05,.42,.3,x+k*.66,.74,4.9,M.bois);plein(.04,.36,.26,x+k*.52,.33,4.9,M.fer)}}});
+ for(let i=0;i<3;i++){const x=-2.4+i*2.2;ajoute(new T.CylinderGeometry(.33,.33,.05,18),M.orange,x,.8,4.9,false);plein(.05,.6,.05,x,.46,4.9,M.fer);for(const k of[-1,1]){plein(.3,.05,.3,x+k*.52,.52,4.9,M.bois);plein(.05,.42,.3,x+k*.66,.74,4.9,M.bois);plein(.04,.36,.26,x+k*.52,.33,4.9,M.fer)}for(const[k,n,p]of[[[-1,8,'assis'],[1,1,'croise']],[],[[1,10,'croise']]][i])perso(n,x+k*.55,4.9,-k*Math.PI/2,p,.185);plein(.05,.07,.05,x+.1,.86,4.95,M.blanc)}});
 /* place : kiosque des outils, arbres */
 lieu('outils',-2.6,8.2,()=>{
  ajoute(new T.CylinderGeometry(1.42,1.5,.22,6),M.gris,0,.25,0,true);ajoute(new T.CylinderGeometry(1.2,1.2,2.2,6),M.creme,0,1.36,0,true);
@@ -201,6 +201,6 @@ const etabli=new T.Group();etabli.userData.lieu='table';G.add(etabli);cur=etabli
  ligne(24.6,2,1.53,()=>{plein(19,.06,1.7,0,.04,0,mat('#c3c8cc'));for(let k=0;k<=72;k++)plein(.03,.012,k%10===0?.8:k%5===0?.55:.32,-9+k*.25,.075,.84-(k%10===0?.4:k%5===0?.275:.16),mat('#3a3f44'))});}
 cur=G;
 /* gens immobiles : terrasse, file du cinéma, place, chantier */
-for(const[n,x,z,a]of[[1,-12.8,11.6,2.6],[4,-13.2,11.75,.6],[2,-16.4,11.9,-.4],[0,.45,-3.75,3],[3,.95,-3.3,3.3],[5,.4,-2.85,2.9],[2,2.9,-3.7,-2.4],[6,-1.3,7,-1.1],[1,-1.75,7.1,1.5],[5,1.9,8.6,.7],[3,13,12.3,2.9],[4,13.5,12.4,3.3],[0,11.7,-4,3.1],[6,16.9,-4.1,2.8]])perso(n,x,z,a);
+for(const[n,x,z,a,p]of[[1,-12.8,11.6,2.6,'parle'],[4,-13.2,11.75,.6,'hanches'],[2,-16.4,11.9,-.4,'telephone'],[12,.45,-3.75,3,'debout'],[11,.95,-3.3,3.3,'parle'],[5,.4,-2.85,2.9,'telephone'],[2,2.9,-3.7,-2.4,'debout'],[6,-1.3,7,-1.1,'montre'],[7,-1.75,7.1,1.5,'debout'],[5,1.9,8.6,.7,'debout'],[3,13,12.3,2.9,'montre'],[9,13.5,12.4,3.3,'hanches'],[10,11.7,-4,3.1,'parle'],[13,16.9,-4.1,2.8,'telephone']])perso(n,x,z,a,p);
 
 G.updateMatrixWorld(true);return G}
