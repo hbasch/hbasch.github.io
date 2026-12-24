@@ -1,51 +1,55 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>Coup de balai</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<style>
-:root{--encre:#2a2530;--papier:#fbf3e2;--rouge:#e0432f;--vert:#2f9e62;--jaune:#f2c230}
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#9cc4dc;font:600 17px/1.35 system-ui,"Segoe UI",Arial,sans-serif;color:var(--encre)}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-[hidden]{display:none!important}
-button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:11px 18px;background:#e9dcc0;color:var(--encre);cursor:pointer;box-shadow:0 3px 0 rgba(42,37,48,.3)}button:hover{filter:brightness(1.05)}button:disabled{opacity:.5;cursor:default}button.go{background:var(--rouge);color:#fff}
-input{font:inherit;padding:10px 12px;border-radius:8px;border:2px solid #d5c6a4;background:#fff;min-width:0}
-kbd{font:700 13px system-ui;background:#fff;border-radius:5px;padding:2px 7px;box-shadow:0 2px 0 rgba(42,37,48,.3);margin-right:6px;white-space:nowrap;color:var(--encre);text-shadow:none}
-.voile{position:fixed;inset:0;display:grid;place-items:center;background:rgba(30,28,40,.5);padding:16px;overflow:auto;z-index:5}
-.carte{background:var(--papier);border-radius:14px;padding:clamp(18px,3vw,34px);width:min(680px,100%);box-shadow:0 14px 50px rgba(0,0,0,.4)}
-h1{font:800 clamp(38px,6vw,64px)/1 system-ui;margin:0 0 6px;color:var(--rouge);letter-spacing:-.02em}h2{margin:0 0 10px;font-size:26px}p{margin:8px 0}
-.rang{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.petit{font-weight:500;font-size:15px;opacity:.85}
-.pastille{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:#fff;margin:3px}.pastille i{width:16px;height:16px;border-radius:50%;display:inline-block;border:2px solid rgba(0,0,0,.25)}.pastille.out{opacity:.4;text-decoration:line-through}
-#code{font:800 54px/1 system-ui;letter-spacing:.08em;color:var(--rouge)}
-#hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.55)}
-#hg{position:absolute;left:18px;top:14px;font-size:22px;font-weight:800}#hd{position:absolute;right:18px;top:14px;text-align:right}
-#role{display:inline-block;padding:5px 12px;border-radius:8px;background:var(--vert);text-shadow:none;font-weight:800}#role.sab{background:var(--rouge)}
-#barre{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:min(420px,40vw);height:22px;background:rgba(0,0,0,.4);border-radius:99px;overflow:hidden;border:2px solid #fff}#barre b{display:block;height:100%;background:var(--vert);width:0;transition:width .3s}#barre i{position:absolute;left:70%;top:0;bottom:0;width:3px;background:#fff}
-#bt{position:absolute;left:50%;top:44px;transform:translateX(-50%);font-size:14px;white-space:nowrap}
-#viseur{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}#viseur.ok{background:var(--jaune);transform:scale(1.5)}
-#invite{position:absolute;left:50%;top:57%;transform:translateX(-50%);font-size:19px;white-space:nowrap;text-align:center}
-#jauge{position:absolute;left:50%;top:53.5%;transform:translateX(-50%);width:120px;height:8px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden}#jauge b{display:block;height:100%;background:var(--jaune)}
-#bas{position:absolute;left:18px;bottom:14px;font-size:15px;display:grid;gap:5px;text-shadow:none;color:var(--encre)}#bas div{background:rgba(251,243,226,.92);border-radius:8px;padding:5px 10px;width:max-content}
-#sab{position:absolute;right:18px;bottom:14px;display:grid;gap:5px;text-shadow:none;color:#fff}#sab div{background:rgba(190,40,30,.92);border-radius:8px;padding:6px 10px}#sab div.att{background:rgba(60,50,50,.85)}
-#fil{position:absolute;right:18px;top:92px;display:grid;gap:5px;justify-items:end;font-size:15px}#fil div{background:rgba(30,28,40,.72);padding:4px 10px;border-radius:8px;text-shadow:none}
-#gros{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);font:800 clamp(28px,4.4vw,56px) system-ui;text-align:center;opacity:0;transition:opacity .3s;width:90vw}
-#clic{position:absolute;left:50%;top:70%;transform:translateX(-50%);background:rgba(30,28,40,.8);padding:10px 18px;border-radius:10px;text-shadow:none}
-.votes{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:12px}.votes button{display:flex;align-items:center;gap:10px;text-align:left}.votes i{width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,.25);flex:none}
-.alerte{color:var(--rouge)}
-.chapo{font-size:20px}.regles{margin:10px 0;padding-left:24px;display:grid;gap:6px;font-weight:500}.regles b{font-weight:800}
-.touches kbd{justify-self:start}.touches{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-weight:500;margin:10px 0}.outils{display:grid;gap:5px;margin:8px 0;padding:0;list-style:none;font-weight:500}.outils b{display:inline-block;min-width:104px}
-#papier{position:fixed;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:multiply}
-#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(20,15,30,.38) 100%)}
-#mi{position:absolute;left:18px;top:48px;font-size:14px;background:rgba(30,28,40,.6);padding:3px 9px;border-radius:7px;text-shadow:none}#mi.coupe{background:rgba(190,40,30,.85)}
-</style></head><body>
-<canvas id="c"></canvas>
-<div id="papier"></div><div id="vig"></div><div id="hud" hidden><div id="hg"></div><div id="barre"><b></b><i></i></div><div id="bt"></div><div id="hd"><span id="role"></span><div id="av" class="petit"></div></div><div id="viseur"></div><div id="jauge" hidden><b></b></div><div id="invite"></div><div id="bas"></div><div id="sab" hidden></div><div id="fil"></div><div id="gros"></div><div id="mi"></div><div id="clic" hidden>Clique pour reprendre la souris</div></div>
-<div class="voile" id="menu"><div class="carte"><h1>Coup de balai</h1><p class="chapo">Vous êtes l'équipe de ménage d'un musée. <b>L'un de vous sabote le travail en cachette.</b></p>
-<ol class="regles"><li><b>Nettoyez.</b> Un service dure 2 min 30. Il faut finir au moins 70 % du travail.</li><li><b>Observez.</b> Peaux de banane, feux de poubelle, outils qui disparaissent : quelqu'un le fait exprès.</li><li><b>Votez.</b> À la fin du service, tout le monde se retrouve au bureau et vote pour virer un suspect.</li></ol>
-<p class="petit"><b>Les employés gagnent</b> en virant le saboteur. <b>Le saboteur gagne</b> si deux services finissent sous 70 %, s'il tient cinq services, ou s'il ne reste qu'un employé face à lui.</p>
-<p class="petit">De 4 à 10 joueurs, des bots complètent. Le micro porte à quelques mètres, comme en vrai : il faut être près de quelqu'un pour lui parler.</p>
-<div class="rang"><input id="nom" maxlength="12" placeholder="Ton prénom"><button class="go" id="creer">Créer une partie</button></div>
-<form class="rang" id="fj"><input id="cj" maxlength="4" placeholder="CODE" style="width:110px;text-transform:uppercase;letter-spacing:.1em"><button>Rejoindre</button></form><p id="err" class="alerte" role="status"></p><p class="petit" id="charge">Chargement…</p></div></div>
-<div class="voile" id="salon" hidden><div class="carte"><h2 id="st">Salon</h2><div id="hote" hidden><p class="petit">Donne ce code ou ce lien aux autres :</p><div id="code"></div><p id="lien" class="petit" style="user-select:text;overflow-wrap:anywhere"></p><button id="copie">Copier le lien</button></div><p id="attente" hidden>L'hôte lance la partie quand tout le monde est là.</p><h3 style="margin:16px 0 4px">Équipe</h3><div id="liste"></div>
-<div class="rang"><button id="mic">Activer mon micro</button><span class="petit" id="mics">Sans micro, tu entends quand même les autres.</span></div>
-<label class="rang petit" id="lbots"><input type="checkbox" id="bots" checked> Compléter avec des bots jusqu'à 6 joueurs</label><div class="rang"><button class="go" id="lancer">Lancer la partie</button><button id="quitter">Quitter</button></div><p id="se" class="alerte"></p></div></div>
-<div class="voile" id="pan" hidden><div class="carte" id="pc"></div></div>
-<script type="module" src="./jeu-1798135029.js"></script></body></html>
+<html lang="fr"><head><meta charset="utf-8"><title>Coup de balai</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Une équipe nettoie un musée la nuit. L'un d'eux fait exactement l'inverse. De 1 à 10 joueurs, avec chat vocal de proximité.">
+<meta property="og:title" content="Coup de balai"><meta property="og:description" content="Cette nuit, votre équipe nettoie un musée. L'un de vous est payé pour le salir."><meta property="og:type" content="website"><meta property="og:url" content="https://hadrienbasch.com/coup-de-balai/"><meta property="og:image" content="https://hadrienbasch.com/coup-de-balai/apercu.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#141a33">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 3 18 19' stroke='%23b88a5a' stroke-width='4' stroke-linecap='round'/><path d='m15 17 7-4 8 13q-6 6-13 4z' fill='%23e0a82e' stroke='%232b2a3a' stroke-width='2' stroke-linejoin='round'/></svg>">
+<link rel="preload" href="./v-1798142323/titre.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style-1798142323.css">
+</head><body>
+<canvas id="c"></canvas><div id="flou"></div><div id="vignette"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-sol"><path d="M8 4 17 17"/><path d="m14 17 6-4 8 12q-6 5-12 3z" class="p"/></g>
+<g id="i-mur"><rect x="5" y="5" width="18" height="8" rx="2" class="p"/><path d="M23 9h4v7H16v4"/><path d="M16 21v7" stroke-width="5"/></g>
+<g id="i-tab"><path d="m5 10 21-4 2 16-21 4z" class="p"/><path d="m10 21 5-7 4 4 3-3 2 4"/></g>
+<g id="i-oeu"><path d="M12 4h8v4q7 4 6 11t-6 9h-8q-5-2-6-9t6-11z" class="p"/><path d="M7 16h18"/></g>
+<g id="i-sac"><path d="M13 5h6l-1 5q9 4 9 11 0 7-11 7T5 21q0-7 9-11z" class="p"/><path d="M12 11h8"/></g>
+<g id="i-feu"><path d="M16 3q1 6 6 10 5 4 4 9-1 7-10 7T6 22q-1-6 5-9 1 3 3 3 3-6 2-13z" class="p"/></g>
+<g id="i-disj"><path d="M18 3 8 18h7l-2 11 11-16h-7z" class="p"/></g>
+<g id="i-peau"><path d="M16 6q-1 8-11 13 1 4 5 4 4-1 6-5 1 6 4 8 4 0 5-3-3-3-5-8 3 2 8 1 1-2 0-3-7-1-10-8z" class="p"/></g>
+<g id="i-oeil"><path d="M3 16q13-17 26 0-13 17-26 0z" class="p"/><circle cx="16" cy="16" r="4"/></g>
+<g id="i-ext"><path d="M11 12h10v14q0 3-3 3h-4q-3 0-3-3z" class="p"/><path d="M16 12V7M12 7h10M12 7q-6 1-6 10"/></g>
+<g id="i-micro"><rect x="12" y="4" width="8" height="14" rx="4" class="p"/><path d="M7 15q0 8 9 8t9-8M16 23v5"/></g>
+<g id="i-muet"><rect x="12" y="4" width="8" height="14" rx="4" class="p"/><path d="M7 15q0 8 9 8t9-8M16 23v5"/><path d="M5 4 27 28" stroke="#c8472f" stroke-width="4"/></g>
+<g id="i-bureau"><path d="M4 15 16 5l12 10v13H4z" class="p"/><path d="M13 28v-8h6v8"/></g>
+<g id="i-benne"><path d="M4 11h24l-3 16H7z" class="p"/><path d="M3 11 25 5"/></g>
+</defs></svg>
+
+<div id="hud" hidden>
+  <div id="hg"><div id="heure"><b id="chrono">2:30</b><span id="jour">Lundi</span></div><div id="jauge"><i id="plein"></i><u id="seuil"></u><b id="pct">0 %</b></div><ul id="taches"></ul><div id="avert"></div></div>
+  <div id="fil"></div>
+  <div id="viseur"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" class="f"/><circle cx="32" cy="32" r="25" class="a" id="anneau"/></svg><i></i></div>
+  <div id="invite"></div><div id="main"></div>
+  <div id="guides"></div><div id="noms"></div>
+  <div id="sabo" hidden></div><div id="oeil" hidden><svg viewBox="0 0 32 32"><use href="#i-oeil"/></svg>On te voit</div>
+  <div id="bas"><div id="voix"></div><div id="tenu"></div></div>
+</div>
+<div id="annonce" hidden><i></i><p></p></div>
+<div id="grand" hidden></div>
+<div id="reunion" hidden></div>
+<div id="salon" hidden></div>
+<div id="carte" hidden><canvas width="1040" height="760"></canvas></div>
+<div id="tactile" hidden><div id="manche"><i></i></div><button data-t="clic">Agir</button><button data-t="e">Prendre</button><button data-t="lance">Lancer</button></div>
+
+<main id="menu">
+  <h1><span>Coup</span> <span>de</span> <span>balai</span></h1>
+  <p class="accroche">Cette nuit, votre équipe nettoie un musée.<br>L'un de vous est payé pour le salir.</p>
+  <form id="fmenu"><label>Ton prénom<input id="nom" maxlength="12" autocomplete="off" spellcheck="false"></label>
+    <div class="rang"><button type="button" id="creer" class="fort">Créer une partie</button><button type="button" id="solo">Seul avec des bots</button></div>
+    <div class="rang" id="rejoindre"><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" spellcheck="false" aria-label="Code de la partie"><button type="button" id="cj">Rejoindre</button></div></form>
+  <p class="notes">De 1 à 10 joueurs sur PC, chacun sur le sien. Des bots complètent l'équipe. <button type="button" class="lien" id="regles">Comment on joue</button></p>
+  <p id="msg" role="status"></p>
+</main>
+<div id="charge"><b>On allume les lampes</b><i><u></u></i></div>
+<div id="aide" hidden></div><div id="pause" hidden></div><div id="fin" hidden></div>
+<script type="module" src="./jeu-1798142323.js"></script>
+</body></html>
