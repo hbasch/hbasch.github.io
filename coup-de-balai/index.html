@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Coup de balai</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<style>
+:root{--encre:#2a2530;--papier:#fbf3e2;--rouge:#e0432f;--vert:#2f9e62;--jaune:#f2c230}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#9cc4dc;font:600 17px/1.35 system-ui,"Segoe UI",Arial,sans-serif;color:var(--encre)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:11px 18px;background:#e9dcc0;color:var(--encre);cursor:pointer;box-shadow:0 3px 0 rgba(42,37,48,.3)}button:hover{filter:brightness(1.05)}button:disabled{opacity:.5;cursor:default}button.go{background:var(--rouge);color:#fff}
+input{font:inherit;padding:10px 12px;border-radius:8px;border:2px solid #d5c6a4;background:#fff;min-width:0}
+kbd{font:700 13px system-ui;background:#fff;border-radius:5px;padding:2px 7px;box-shadow:0 2px 0 rgba(42,37,48,.3);margin-right:6px;white-space:nowrap;color:var(--encre);text-shadow:none}
+.voile{position:fixed;inset:0;display:grid;place-items:center;background:rgba(30,28,40,.5);padding:16px;overflow:auto;z-index:5}
+.carte{background:var(--papier);border-radius:14px;padding:clamp(18px,3vw,34px);width:min(680px,100%);box-shadow:0 14px 50px rgba(0,0,0,.4)}
+h1{font:800 clamp(38px,6vw,64px)/1 system-ui;margin:0 0 6px;color:var(--rouge);letter-spacing:-.02em}h2{margin:0 0 10px;font-size:26px}p{margin:8px 0}
+.rang{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.petit{font-weight:500;font-size:15px;opacity:.85}
+.pastille{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:#fff;margin:3px}.pastille i{width:16px;height:16px;border-radius:50%;display:inline-block;border:2px solid rgba(0,0,0,.25)}.pastille.out{opacity:.4;text-decoration:line-through}
+#code{font:800 54px/1 system-ui;letter-spacing:.08em;color:var(--rouge)}
+#hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.55)}
+#hg{position:absolute;left:18px;top:14px;font-size:22px;font-weight:800}#hd{position:absolute;right:18px;top:14px;text-align:right}
+#role{display:inline-block;padding:5px 12px;border-radius:8px;background:var(--vert);text-shadow:none;font-weight:800}#role.sab{background:var(--rouge)}
+#barre{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:min(420px,40vw);height:22px;background:rgba(0,0,0,.4);border-radius:99px;overflow:hidden;border:2px solid #fff}#barre b{display:block;height:100%;background:var(--vert);width:0;transition:width .3s}#barre i{position:absolute;left:70%;top:0;bottom:0;width:3px;background:#fff}
+#bt{position:absolute;left:50%;top:44px;transform:translateX(-50%);font-size:14px;white-space:nowrap}
+#viseur{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}#viseur.ok{background:var(--jaune);transform:scale(1.5)}
+#invite{position:absolute;left:50%;top:57%;transform:translateX(-50%);font-size:19px;white-space:nowrap;text-align:center}
+#jauge{position:absolute;left:50%;top:53.5%;transform:translateX(-50%);width:120px;height:8px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden}#jauge b{display:block;height:100%;background:var(--jaune)}
+#bas{position:absolute;left:18px;bottom:14px;font-size:15px;display:grid;gap:5px;text-shadow:none;color:var(--encre)}#bas div{background:rgba(251,243,226,.92);border-radius:8px;padding:5px 10px;width:max-content}
+#sab{position:absolute;right:18px;bottom:14px;display:grid;gap:5px;text-shadow:none;color:#fff}#sab div{background:rgba(190,40,30,.92);border-radius:8px;padding:6px 10px}#sab div.att{background:rgba(60,50,50,.85)}
+#fil{position:absolute;right:18px;top:92px;display:grid;gap:5px;justify-items:end;font-size:15px}#fil div{background:rgba(30,28,40,.72);padding:4px 10px;border-radius:8px;text-shadow:none}
+#gros{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);font:800 clamp(28px,4.4vw,56px) system-ui;text-align:center;opacity:0;transition:opacity .3s;width:90vw}
+#clic{position:absolute;left:50%;top:70%;transform:translateX(-50%);background:rgba(30,28,40,.8);padding:10px 18px;border-radius:10px;text-shadow:none}
+.votes{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:12px}.votes button{display:flex;align-items:center;gap:10px;text-align:left}.votes i{width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,.25);flex:none}
+.alerte{color:var(--rouge)}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud" hidden><div id="hg"></div><div id="barre"><b></b><i></i></div><div id="bt"></div><div id="hd"><span id="role"></span><div id="av" class="petit"></div></div><div id="viseur"></div><div id="jauge" hidden><b></b></div><div id="invite"></div><div id="bas"></div><div id="sab" hidden></div><div id="fil"></div><div id="gros"></div><div id="clic" hidden>Clique pour reprendre la souris</div></div>
+<div class="voile" id="menu"><div class="carte"><h1>Coup de balai</h1><p>Une équipe de ménage dans un musée. Parmi vous, <b>un saboteur</b>. Nettoyez avant la fin du service, puis votez pour virer quelqu'un.</p>
+<p class="petit"><kbd>ZQSD</kbd>marcher <kbd>Souris</kbd>regarder <kbd>E</kbd>prendre, poser <kbd>Clic</kbd>nettoyer (maintenir) <kbd>Clic droit</kbd>lancer l'outil</p>
+<div class="rang"><input id="nom" maxlength="12" placeholder="Ton prénom"><button class="go" id="creer">Créer une partie</button></div>
+<form class="rang" id="fj"><input id="cj" maxlength="4" placeholder="CODE" style="width:110px;text-transform:uppercase;letter-spacing:.1em"><button>Rejoindre</button></form><p id="err" class="alerte" role="status"></p><p class="petit" id="charge">Chargement…</p></div></div>
+<div class="voile" id="salon" hidden><div class="carte"><h2 id="st">Salon</h2><div id="hote" hidden><p class="petit">Donne ce code ou ce lien aux autres :</p><div id="code"></div><p id="lien" class="petit" style="user-select:text;overflow-wrap:anywhere"></p><button id="copie">Copier le lien</button></div><p id="attente" hidden>L'hôte lance la partie quand tout le monde est là.</p><h3 style="margin:16px 0 4px">Équipe</h3><div id="liste"></div>
+<label class="rang petit" id="lbots"><input type="checkbox" id="bots" checked> Compléter avec des bots jusqu'à 6 joueurs</label><div class="rang"><button class="go" id="lancer">Lancer la partie</button><button id="quitter">Quitter</button></div><p id="se" class="alerte"></p></div></div>
+<div class="voile" id="pan" hidden><div class="carte" id="pc"></div></div>
+<script type="module" src="./jeu-1798133775.js"></script></body></html>
