@@ -74,9 +74,10 @@ button:focus-visible{outline:3px solid #ffcf33;outline-offset:3px}
 <p id="err" role="status"></p><button id="quit" style="background:#ffffff26;color:#fff">Retour</button></div>
 <small id="cred">Inspiré de FFX Runner (Officine Pixel). Ville, voitures et code originaux.</small>
 </div></div>
+<script>addEventListener("error",e=>{if(/WebGL/i.test(e.message||"")){document.getElementById("t").textContent="La 3D est indisponible sur ce navigateur (WebGL désactivé). Essaie Safari, Chrome ou Firefox à jour.";document.getElementById("solo").hidden=true}})</script>
 <script type="module">
 import * as THREE from './lib/three.module.min.js';
-import * as NET from './net.js?v=1798108311';
+import * as NET from './net.js?v=1798108688';
 const $=i=>document.getElementById(i),{sin,cos,PI,abs,min,max,floor,hypot}=Math;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ss=t=>t*t*(3-2*t);
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},rr=(a,b)=>a+(b-a)*rnd(),pick=a=>a[floor(rnd()*a.length)];
