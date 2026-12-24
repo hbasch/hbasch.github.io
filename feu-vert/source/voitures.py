@@ -290,4 +290,4 @@ if __name__ == '__main__':
     for q in qui: o = FAB[q](); L.append(o); b = [max(v.co[i] for v in o.data.vertices)-min(v.co[i] for v in o.data.vertices) for i in range(3)]; print(q, len(o.data.polygons), 'triangles', [round(x, 2) for x in b])
     print('découpes ratées', RATES)
     exporte(L, 'voitures.bin' if len(qui) == len(FAB) else 'essai.bin')
-    bpy.ops.wm.save_as_mainfile(filepath=('voitures.blend' if len(qui) == len(FAB) else 'essai.blend'))
+    bpy.ops.wm.save_as_mainfile(filepath=''+('voitures.blend' if len(qui) == len(FAB) else 'essai.blend'))

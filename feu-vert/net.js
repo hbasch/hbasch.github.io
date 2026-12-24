@@ -1,6 +1,6 @@
 // Réseau : liaisons directes entre navigateurs (WebRTC). PeerJS, serveur public de rendez-vous, sert seulement à se trouver.
 // Le joueur qui crée la partie fait le relais : chacun calcule sa propre voiture, lui calcule les fourgons sans conducteur.
-export const VERSION=1;const PREFIX='feu-vert-'+VERSION+'-',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ';
+export const VERSION=2;const PREFIX='feu-vert-'+VERSION+'-',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ';
 const local=/^(localhost|127\.)/.test(location.hostname),ps=local&&new URLSearchParams(location.search).get('ps');
 export const cleanCode=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 export const cleanName=s=>String(s||'').normalize('NFC').replace(/[^\p{L}\p{N} '-]/gu,'').trim().slice(0,12);
