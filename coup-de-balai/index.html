@@ -30,14 +30,21 @@ h1{font:800 clamp(38px,6vw,64px)/1 system-ui;margin:0 0 6px;color:var(--rouge);l
 #clic{position:absolute;left:50%;top:70%;transform:translateX(-50%);background:rgba(30,28,40,.8);padding:10px 18px;border-radius:10px;text-shadow:none}
 .votes{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:12px}.votes button{display:flex;align-items:center;gap:10px;text-align:left}.votes i{width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,.25);flex:none}
 .alerte{color:var(--rouge)}
+.chapo{font-size:20px}.regles{margin:10px 0;padding-left:24px;display:grid;gap:6px;font-weight:500}.regles b{font-weight:800}
+.touches kbd{justify-self:start}.touches{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-weight:500;margin:10px 0}.outils{display:grid;gap:5px;margin:8px 0;padding:0;list-style:none;font-weight:500}.outils b{display:inline-block;min-width:104px}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(20,15,30,.38) 100%)}
+#mi{position:absolute;left:18px;top:48px;font-size:14px;background:rgba(30,28,40,.6);padding:3px 9px;border-radius:7px;text-shadow:none}#mi.coupe{background:rgba(190,40,30,.85)}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="hud" hidden><div id="hg"></div><div id="barre"><b></b><i></i></div><div id="bt"></div><div id="hd"><span id="role"></span><div id="av" class="petit"></div></div><div id="viseur"></div><div id="jauge" hidden><b></b></div><div id="invite"></div><div id="bas"></div><div id="sab" hidden></div><div id="fil"></div><div id="gros"></div><div id="clic" hidden>Clique pour reprendre la souris</div></div>
-<div class="voile" id="menu"><div class="carte"><h1>Coup de balai</h1><p>Une équipe de ménage dans un musée. Parmi vous, <b>un saboteur</b>. Nettoyez avant la fin du service, puis votez pour virer quelqu'un.</p>
-<p class="petit"><kbd>ZQSD</kbd>marcher <kbd>Souris</kbd>regarder <kbd>E</kbd>prendre, poser <kbd>Clic</kbd>nettoyer (maintenir) <kbd>Clic droit</kbd>lancer l'outil</p>
+<div id="vig"></div><div id="hud" hidden><div id="hg"></div><div id="barre"><b></b><i></i></div><div id="bt"></div><div id="hd"><span id="role"></span><div id="av" class="petit"></div></div><div id="viseur"></div><div id="jauge" hidden><b></b></div><div id="invite"></div><div id="bas"></div><div id="sab" hidden></div><div id="fil"></div><div id="gros"></div><div id="mi"></div><div id="clic" hidden>Clique pour reprendre la souris</div></div>
+<div class="voile" id="menu"><div class="carte"><h1>Coup de balai</h1><p class="chapo">Vous êtes l'équipe de ménage d'un musée. <b>L'un de vous sabote le travail en cachette.</b></p>
+<ol class="regles"><li><b>Nettoyez.</b> Un service dure 2 min 30. Il faut finir au moins 70 % du travail.</li><li><b>Observez.</b> Peaux de banane, feux de poubelle, outils qui disparaissent : quelqu'un le fait exprès.</li><li><b>Votez.</b> À la fin du service, tout le monde se retrouve au bureau et vote pour virer un suspect.</li></ol>
+<p class="petit"><b>Les employés gagnent</b> en virant le saboteur. <b>Le saboteur gagne</b> si deux services finissent sous 70 %, s'il tient cinq services, ou s'il ne reste qu'un employé face à lui.</p>
+<p class="petit">De 4 à 10 joueurs, des bots complètent. Le micro porte à quelques mètres, comme en vrai : il faut être près de quelqu'un pour lui parler.</p>
 <div class="rang"><input id="nom" maxlength="12" placeholder="Ton prénom"><button class="go" id="creer">Créer une partie</button></div>
 <form class="rang" id="fj"><input id="cj" maxlength="4" placeholder="CODE" style="width:110px;text-transform:uppercase;letter-spacing:.1em"><button>Rejoindre</button></form><p id="err" class="alerte" role="status"></p><p class="petit" id="charge">Chargement…</p></div></div>
 <div class="voile" id="salon" hidden><div class="carte"><h2 id="st">Salon</h2><div id="hote" hidden><p class="petit">Donne ce code ou ce lien aux autres :</p><div id="code"></div><p id="lien" class="petit" style="user-select:text;overflow-wrap:anywhere"></p><button id="copie">Copier le lien</button></div><p id="attente" hidden>L'hôte lance la partie quand tout le monde est là.</p><h3 style="margin:16px 0 4px">Équipe</h3><div id="liste"></div>
+<div class="rang"><button id="mic">Activer mon micro</button><span class="petit" id="mics">Sans micro, tu entends quand même les autres.</span></div>
 <label class="rang petit" id="lbots"><input type="checkbox" id="bots" checked> Compléter avec des bots jusqu'à 6 joueurs</label><div class="rang"><button class="go" id="lancer">Lancer la partie</button><button id="quitter">Quitter</button></div><p id="se" class="alerte"></p></div></div>
 <div class="voile" id="pan" hidden><div class="carte" id="pc"></div></div>
-<script type="module" src="./jeu-1798133775.js"></script></body></html>
+<script type="module" src="./jeu-1798134431.js"></script></body></html>

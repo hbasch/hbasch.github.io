@@ -16,7 +16,7 @@ const fast = (conn, on) => { try { const d = conn.peerConnection.createDataChann
 export async function host({ onJoin, onLeave, onMsg, onState }) {
   const Peer = await lib(); let code, peer, tries = 0;
   for (;;) { code = newCode(); try { peer = await new Promise((ok, ko) => { const p = new Peer(PREFIX + code, opts()), t = setTimeout(() => { p.destroy(); ko({ type: 'server-error' }); }, 12000); p.on('open', () => { clearTimeout(t); ok(p); }); p.on('error', e => { clearTimeout(t); p.destroy(); ko(e); }); }); break; } catch (e) { if (e.type != 'unavailable-id' || ++tries > 4) throw e; } }
-  const H = { code, players: new Set(), closed: false };
+  const H = { code, peer, players: new Set(), closed: false };
   peer.on('error', () => { }); peer.on('disconnected', () => { if (!H.closed) { onState?.('Reconnexion au serveur de rendez-vous…'); setTimeout(() => !H.closed && !peer.destroyed && peer.reconnect(), 1500); } }); peer.on('open', () => onState?.(''));
   peer.on('connection', conn => {
     const P = { conn, x: 0, z: 0, fh: 0, sh: 0, e: {}, seen: performance.now(), last: {}, id: -1, dc: null, send: o => { try { conn.open && conn.send(o); } catch { } } }; let hi = false;
@@ -35,7 +35,7 @@ export async function host({ onJoin, onLeave, onMsg, onState }) {
 export async function join(code, { name, kind, onMsg, onFast, onLost }) {
   const Peer = await lib(); let tok; try { tok = sessionStorage.getItem('balai-tok') || Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('balai-tok', tok); } catch { tok = Math.random().toString(36).slice(2); }
   return new Promise((ok, ko) => {
-    const peer = new Peer(opts()); let done = false, dead = false; const C = { send: () => { }, close: () => { dead = true; clearInterval(iv); peer.destroy(); } }, fail = e => { if (done || dead) return; dead = true; clearTimeout(to); peer.destroy(); ko(e); }, to = setTimeout(() => fail({ type: 'lent' }), 40000); let iv, seen = performance.now();
+    const peer = new Peer(opts()); let done = false, dead = false; const C = { peer, send: () => { }, close: () => { dead = true; clearInterval(iv); peer.destroy(); } }, fail = e => { if (done || dead) return; dead = true; clearTimeout(to); peer.destroy(); ko(e); }, to = setTimeout(() => fail({ type: 'lent' }), 40000); let iv, seen = performance.now();
     peer.on('error', fail); peer.on('open', () => {
       const conn = peer.connect(PREFIX + code, { reliable: true, serialization: 'json' }); C.send = o => { try { conn.open && conn.send(o); } catch { } };
       conn.on('open', () => { C.dc = fast(conn, onFast && (b => { seen = performance.now(); onFast(b); })); C.send({ t: 'hello', v: VERSION, name, kind, tok }); });
