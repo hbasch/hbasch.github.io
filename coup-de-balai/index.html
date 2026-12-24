@@ -3,8 +3,8 @@
 <meta name="description" content="Une équipe nettoie un musée la nuit. L'un d'eux fait exactement l'inverse. De 1 à 10 joueurs, avec chat vocal de proximité.">
 <meta property="og:title" content="Coup de balai"><meta property="og:description" content="Cette nuit, votre équipe nettoie un musée. L'un de vous est payé pour le salir."><meta property="og:type" content="website"><meta property="og:url" content="https://hadrienbasch.com/coup-de-balai/"><meta property="og:image" content="https://hadrienbasch.com/coup-de-balai/apercu.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#141a33">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 3 18 19' stroke='%23b88a5a' stroke-width='4' stroke-linecap='round'/><path d='m15 17 7-4 8 13q-6 6-13 4z' fill='%23e0a82e' stroke='%232b2a3a' stroke-width='2' stroke-linejoin='round'/></svg>">
-<link rel="preload" href="./v-1798142323/titre.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./style-1798142323.css">
+<link rel="preload" href="./v-1798144591/titre.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style-1798144591.css">
 </head><body>
 <canvas id="c"></canvas><div id="flou"></div><div id="vignette"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -33,12 +33,14 @@
   <div id="sabo" hidden></div><div id="oeil" hidden><svg viewBox="0 0 32 32"><use href="#i-oeil"/></svg>On te voit</div>
   <div id="bas"><div id="voix"></div><div id="tenu"></div></div>
 </div>
+<div id="iris" hidden></div>
 <div id="annonce" hidden><i></i><p></p></div>
 <div id="grand" hidden></div>
 <div id="reunion" hidden></div>
+<div id="dits" hidden></div><form id="ecrit" hidden><input maxlength="90" autocomplete="off" placeholder="Écris, puis Entrée" aria-label="Message"></form>
 <div id="salon" hidden></div>
 <div id="carte" hidden><canvas width="1040" height="760"></canvas></div>
-<div id="tactile" hidden><div id="manche"><i></i></div><button data-t="clic">Agir</button><button data-t="e">Prendre</button><button data-t="lance">Lancer</button></div>
+<div id="tactile" hidden><div id="manche"><i></i></div><button data-t="clic">Agir</button><button data-t="e">Prendre</button><button data-t="lance">Lancer</button><button data-t="peau" hidden>Peau</button></div>
 
 <main id="menu">
   <h1><span>Coup</span> <span>de</span> <span>balai</span></h1>
@@ -46,10 +48,10 @@
   <form id="fmenu"><label>Ton prénom<input id="nom" maxlength="12" autocomplete="off" spellcheck="false"></label>
     <div class="rang"><button type="button" id="creer" class="fort">Créer une partie</button><button type="button" id="solo">Seul avec des bots</button></div>
     <div class="rang" id="rejoindre"><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" spellcheck="false" aria-label="Code de la partie"><button type="button" id="cj">Rejoindre</button></div></form>
-  <p class="notes">De 1 à 10 joueurs sur PC, chacun sur le sien. Des bots complètent l'équipe. <button type="button" class="lien" id="regles">Comment on joue</button></p>
+  <p class="notes">De 1 à 10 joueurs, chacun sur son écran, de préférence un PC. Des bots complètent l'équipe. <button type="button" class="lien" id="regles">Comment on joue</button></p>
   <p id="msg" role="status"></p>
 </main>
 <div id="charge"><b>On allume les lampes</b><i><u></u></i></div>
 <div id="aide" hidden></div><div id="pause" hidden></div><div id="fin" hidden></div>
-<script type="module" src="./jeu-1798142323.js"></script>
+<script type="module" src="./jeu-1798144591.js"></script>
 </body></html>
