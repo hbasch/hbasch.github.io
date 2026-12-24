@@ -1,8 +1,8 @@
 // Le rendu : carton découpé, gouache et trait d'encre. La lumière des lampes est cuite dans Blender, puis mélangée ici.
 import * as THREE from './lib/three.module.min.js';
-import * as P from './plan-1798142323.js';
+import * as P from './plan-1798145414.js';
 export { THREE };
-const V3 = THREE.Vector3, V4 = THREE.Vector4, C = h => new THREE.Color(h), D = './v-1798142323/';
+const V3 = THREE.Vector3, V4 = THREE.Vector4, C = h => new THREE.Color(h), D = './v-1798145414/';
 export const teinteDe = h => { const c = parseInt(h.slice(1), 16); return new V3((c >> 16) / 255, (c >> 8 & 255) / 255, (c & 255) / 255); };
 // lumières : 0 lampes, 1 ciel et lune, 2 lampe de la table, 3 secours
 export const U = { uL: { value: [new V3(1, .8, .5), new V3(.3, .4, .7), new V3(), new V3()] }, uT: { value: 0 }, uBrume: { value: new V4(.09, .11, .2, .012) }, uFeu: { value: Array.from({ length: 4 }, () => new V4(0, -50, 0, 0)) }, tP: { value: null }, tI: { value: null }, tT: { value: null }, tLM: { value: null }, uAllume: { value: 1 }, uTable: { value: 0 }, uFroid: { value: new V3(.5, .58, 1.1) } };

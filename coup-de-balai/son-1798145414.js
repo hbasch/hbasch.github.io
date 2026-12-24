@@ -1,6 +1,6 @@
 // Le son : bruitages placés dans l'espace, boucles, musique, et la voix de la directrice
-import { libre } from './monde-1798142323.js';
-const { sin, cos, hypot, atan2, max, min, random } = Math, D = './v-1798142323/son/';
+import { libre } from './monde-1798145414.js';
+const { sin, cos, hypot, atan2, max, min, random } = Math, D = './v-1798145414/son/';
 const NOMS = ['pasa0', 'pasa1', 'pasa2', 'pasb0', 'pasb1', 'pasb2', 'pasd0', 'pasd1', 'prend', 'pose', 'lance', 'attrape', 'bonk', 'glisse', 'chute', 'creve', 'benne', 'fait0', 'fait1', 'fait2', 'cadre', 'disj0', 'disj1', 'feu', 'eteint', 'cloche', 'dingdong', 'tonnerre', 'roucoule0', 'roucoule1', 'plumes', 'fiente', 'tampon', 'roulement', 'gagne', 'perd', 'role0', 'role1', 'clic', 'bulle0', 'bulle1', 'bulle2', 'choc0', 'choc1', 'salit', 'journal', 'vote', 'tic', 'jourj', 'syl0', 'syl1', 'syl2', 'syl3', 'syl4', 'syl5', 'syl6', 'syl7'], BOUCLES = {b_nuit:9.0,b_pluie:6.0,b_feu:4.0,b_balai:1.4,b_rouleau:1.2,b_ext:2.4,m_salon:35.55556,m_reunion:24.0,m_tension:6.31579};
 let ac, bus, B = {}, vol = .8; const dern = {}, L = new Map(), E = { x: 0, z: 0, yaw: 0 };
 export function init() { if (ac) { ac.resume(); return; } try { ac = new AudioContext(); bus = ac.createGain(); bus.gain.value = vol; const c = ac.createDynamicsCompressor(); c.threshold.value = -14; c.ratio.value = 4; bus.connect(c).connect(ac.destination); for (const n of [...NOMS, ...Object.keys(BOUCLES)]) fetch(`${D}${n}.mp3`).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(b => { B[n] = b; }).catch(() => { }); } catch { ac = null; } }

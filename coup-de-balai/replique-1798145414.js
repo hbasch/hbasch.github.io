@@ -1,6 +1,6 @@
 // L'état de la partie, tel qu'il voyage : l'hôte envoie ce qui change, l'invité reconstruit la même vue.
-import * as P from './plan-1798142323.js';
-import { creeSol, creeMur } from './monde-1798142323.js';
+import * as P from './plan-1798145414.js';
+import { creeSol, creeMur } from './monde-1798145414.js';
 const { abs, round, max, min, PI, atan2, sin, cos } = Math, lerp = (a, b, k) => a + (b - a) * k, ecart = a => atan2(sin(a), cos(a));
 const ACTES = ['', 'frotte', 'peint', 'redresse', 'eteint', 'rallume'], PUBLIC = { salit: 'frotte', gratte: 'peint', penche: 'redresse', allume: 'eteint', coupe: 'rallume' }, ETATS = ['ok', 'glisse', 'sonne', 'pigeon'];
 export const acte = a => PUBLIC[a] || a || '';
