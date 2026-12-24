@@ -1,7 +1,9 @@
 import bpy,json,sys,math,time,numpy as np,random
 from mathutils import Vector
 A=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
-J=json.load(open('modele.json'));BIN=open('modele.bin','rb').read()
+import os
+INT=bool(os.environ.get('INTERIEUR'));CUIT='cuit_int' if INT else 'cuit'  # INTERIEUR=1 : cinéma et café
+J=json.load(open('int.json' if INT else 'modele.json'));BIN=open('int.bin' if INT else 'modele.bin','rb').read()
 bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
 sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.render.threads_mode='AUTO'
 lin=lambda h:[(c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4) for c in (int(h[i:i+2],16)/255 for i in (1,3,5))]
@@ -117,12 +119,13 @@ for k,p in enumerate(J['pieces']):
         a=rnd.gauss(0,.006);c=(lo+hi)/2;d=v-c;v=np.stack([d[:,0]*math.cos(a)-d[:,1]*math.sin(a),d[:,0]*math.sin(a)+d[:,1]*math.cos(a),d[:,2]],1)+c
     v=v+np.array([rnd.uniform(-.003,.003) for _ in range(3)])
     n=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);l=np.linalg.norm(n,axis=1);ok=l>1e-9;f=f[ok];n=n[ok]/l[ok][:,None]
-    cache=(n[:,1]>.7)|(n[:,2]<-.7)
+    cache=(n[:,1]>2) if INT else (n[:,1]>.7)|(n[:,2]<-.7)
     fin=ext[1]<.105 or (p['type']!='BoxGeometry' and ext[2]<.5) or nat=='lisse' and z!='table'
     if cache.any(): ajoute(('cache','x'),v,f[cache],co,nat,False)
     if (~cache).any(): ajoute((z,'fin' if fin else 'gros'),v,f[~cache],co,nat,p['type'] not in('BoxGeometry','ExtrudeGeometry'))
 # la table
-T=48.;ajoute(('fond','gros'),np.array([[-T,-T,-1.],[T,-T,-1.],[T,T,-1.],[-T,T,-1.]]),np.array([[0,1,2],[0,2,3]]),lin('#9fcde2'),'lisse',False)
+T=48.
+if not INT: ajoute(('fond','gros'),np.array([[-T,-T,-1.],[T,-T,-1.],[T,T,-1.],[-T,T,-1.]]),np.array([[0,1,2],[0,2,3]]),lin('#9fcde2'),'lisse',False)
 objs={}
 for cle,l in lots.items():
     vs=[];fs=[];cs=[];ms=[];ls=[];o=0;noms=[]
@@ -152,14 +155,18 @@ sl=bpy.data.lights.new('soleil','SUN');so=bpy.data.objects.new('soleil',sl);sc.c
 def lampe(pos,e,c,r=.12):
     q=bpy.data.lights.new('l','POINT');q.energy=e;q.color=c;q.shadow_soft_size=r;ob=bpy.data.objects.new('l',q);ob.location=(pos[0],-pos[2],pos[1]);sc.collection.objects.link(ob);LN.append(ob)
 chaud=(1,.62,.27)
-for x,z in [[-5.9,5.8],[.4,6],[6.9,3],[2.6,11.8],[-8.2,-4.1],[7.1,-4.1],[-10,1.2],[-18.9,-4],[19,-4]]: lampe((x,1.78,z),52,chaud)
-for x,y,z,e in [[-16.6,1.25,9.6,24],[-14.4,1.25,9.7,24],[-12.4,1.25,9.6,24],[-1.6,1.5,-3.4,42],[.7,1.5,-3.2,42],[3,1.5,-3.4,42],[11.4,1.6,-4.3,24],[14.2,1.6,-4.2,24],[17,1.6,-4.3,24],[-2.6,2.9,8.2,46],[-4.2,2.8,9.9,16],[-.9,2.8,9.9,16],[-4.2,2.8,6.6,16],[-.9,2.8,6.8,16],[3.05,1.9,6.9,12],[4.7,1.4,6.7,14],[12.2,3.9,12.1,30],[17,3.9,12.1,30],[14.4,4.6,7,40],[-16,2.9,-4.4,26],[-12.4,2.9,-4.4,26],[-9.7,2.6,-4.4,18]]: lampe((x,y,z),e*1.25,chaud,.2)
+if INT:
+    for q in J['lampes']: lampe(q['p'],q['e'],lin(q['c']),q['r'])
+else:
+  for x,z in [[-5.9,5.8],[.4,6],[6.9,3],[2.6,11.8],[-8.2,-4.1],[7.1,-4.1],[-10,1.2],[-18.9,-4],[19,-4]]: lampe((x,1.78,z),52,chaud)
+  for x,y,z,e in [[-16.6,1.25,9.6,24],[-14.4,1.25,9.7,24],[-12.4,1.25,9.6,24],[-1.6,1.5,-3.4,42],[.7,1.5,-3.2,42],[3,1.5,-3.4,42],[11.4,1.6,-4.3,24],[14.2,1.6,-4.2,24],[17,1.6,-4.3,24],[-2.6,2.9,8.2,46],[-4.2,2.8,9.9,16],[-.9,2.8,9.9,16],[-4.2,2.8,6.6,16],[-.9,2.8,6.8,16],[3.05,1.9,6.9,12],[4.7,1.4,6.7,14],[12.2,3.9,12.1,30],[17,3.9,12.1,30],[14.4,4.6,7,40],[-16,2.9,-4.4,26],[-12.4,2.9,-4.4,26],[-9.7,2.6,-4.4,18]]: lampe((x,y,z),e*1.25,chaud,.2)
 aires=[]
 for p in J['plans']:
     if p['type']=='enseigne' or not p['w']>1.9: continue
-    q=bpy.data.lights.new('a','AREA');q.shape='RECTANGLE';q.size=p['w'];q.size_y=p['h'];q.energy=p['w']*p['h']*(5 if p['type']=='ecran' else 2.2);q.color=(1,.86,.72) if p['type']=='ecran' else (.75,.85,1);ob=bpy.data.objects.new('a',q)
+    q=bpy.data.lights.new('a','AREA');q.shape='RECTANGLE';q.size=p['w'];q.size_y=p['h'];q.energy=p['w']*p['h']*((34 if p['type']=='ecran' else 0) if INT else 5 if p['type']=='ecran' else 2.2);q.color=(1,.86,.72) if p['type']=='ecran' else (.75,.85,1);ob=bpy.data.objects.new('a',q)
     d=Vector((math.sin(p['ry']),-math.cos(p['ry']),0));ob.location=Vector((p['pos'][0],-p['pos'][2],p['pos'][1]))+d*.08;ob.rotation_euler=d.to_track_quat('-Z','Z').to_euler();sc.collection.objects.link(ob);LN.append(ob)
 def heure(nuit):
+    if INT: bg.inputs[0].default_value=(.45,.5,.75,1);bg.inputs[1].default_value=.09;sl.energy=0;mats['verre'].node_tree.nodes['nuit'].outputs[0].default_value=1.6;return
     if nuit: bg.inputs[0].default_value=(.10,.16,.42,1);bg.inputs[1].default_value=.21;sl.energy=.2;sl.color=(.55,.68,1);sl.angle=.06;d=Vector((-20,10,-28))
     else: bg.inputs[0].default_value=(.80,.90,1,1);bg.inputs[1].default_value=.52;sl.energy=1.95;sl.color=(1,.925,.80);sl.angle=.075;d=Vector((19,17,-27))
     so.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
@@ -171,23 +178,23 @@ if A and A[0]=='vue':
     def cadre(x,y,z,d,a,e): 
         p=Vector((x+math.sin(a)*math.cos(e)*d,-(z+math.cos(a)*math.cos(e)*d),y+math.sin(e)*d));co.location=p;co.rotation_euler=(Vector((x,-z,y))-p).to_track_quat('-Z','Y').to_euler()
     sc.render.resolution_x=1366;sc.render.resolution_y=768;sc.cycles.samples=int(A[1])
-    VU={'jeux':(13.6,3.6,-5.5,40,-.86,.4),'tout':(0,1.2,1.5,112,.5,.62),'sabotage':(-14.2,3.4,7.4,38,.34,.36),'films':(.7,4,-5.5,38,-.2,.32),'place':(-.5,1.6,7,34,.4,.5)}
+    VU={'cinema':(-18,2.2,-.6,40,.16,.44),'cafe':(18,1.6,-.4,40,-.16,.5),'jeux':(13.6,3.6,-5.5,40,-.86,.4),'tout':(0,1.2,1.5,112,.5,.62),'sabotage':(-14.2,3.4,7.4,38,.34,.36),'films':(.7,4,-5.5,38,-.2,.32),'place':(-.5,1.6,7,34,.4,.5)}
     c.angle=2*math.atan(math.tan(math.radians(10))*1366/768)
     for v in A[2:]:
         n,h=v.split(':');heure(h=='nuit');cadre(*VU[n]);sc.render.filepath=f'/tmp/v_{n}_{h}.png';t=time.time();bpy.ops.render.render(write_still=True);print(v,round(time.time()-t),'s',flush=True)
 
 if A and A[0]=='cuire':
     import os
-    os.makedirs('cuit',exist_ok=True);seul=A[1].split(',') if len(A)>1 and A[1]!='-' else None;ech=float(A[2]) if len(A)>2 else 1
+    os.makedirs(CUIT,exist_ok=True);seul=A[1].split(',') if len(A)>1 and A[1]!='-' else None;ech=float(A[2]) if len(A)>2 else 1
     TA={'sol':2560,'fond':768,'table':1024,'outils':1024,'maison':1024}
     def actif(o):
         bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
     # la marge de cuisson ne doit pas voir l'intérieur : rien à faire, faces cachées déjà à part
     for cle,o in objs.items():
         if cle[0]=='cache' or (seul and '_'.join(cle) not in seul): continue
-        nom='_'.join(cle);fic=f'cuit/{nom}.npz'
+        nom='_'.join(cle);fic=f'{CUIT}/{nom}.npz'
         if os.path.exists(fic) and not seul: continue
-        t0=time.time();me=o.data;actif(o);res=int(TA.get(cle[0],1536)*ech);im={}
+        t0=time.time();me=o.data;actif(o);res=int((2048 if INT else TA.get(cle[0],1536))*ech);im={}
         if cle[1]=='gros':
             me.uv_layers.new(name='uv')
             if cle[0]=='fond': 
@@ -195,20 +202,20 @@ if A and A[0]=='cuire':
             else:
                 bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=math.radians(60),island_margin=2.2/res,area_weight=0,correct_aspect=False,scale_to_bounds=False);bpy.ops.object.mode_set(mode='OBJECT')
             uv=np.empty(len(me.loops)*2,'f4');me.uv_layers[0].data.foreach_get('uv',uv);uv=uv.reshape(-1,2);tuv=time.time()-t0
-            for h in ('jour','nuit'):
-                heure(h=='nuit');sc.cycles.samples=16 if h=='jour' else 24
+            for h in (('jour',) if INT else ('jour','nuit')):
+                heure(h=='nuit');sc.cycles.samples=(48 if INT else 16) if h=='jour' else 24
                 i=bpy.data.images.new(nom+h,res,res,float_buffer=False);i.colorspace_settings.name='sRGB';noeuds=[]
                 for m in me.materials:
                     n=m.node_tree.nodes.new('ShaderNodeTexImage');n.image=i;m.node_tree.nodes.active=n;noeuds.append((m,n))
                 bpy.ops.object.bake(type='COMBINED',pass_filter={'DIRECT','INDIRECT','DIFFUSE','EMIT'},margin=4,margin_type='EXTEND',use_clear=True,target='IMAGE_TEXTURES')
-                i.filepath_raw=f'cuit/{nom}_{h}.png';i.file_format='PNG';i.save()
+                i.filepath_raw=f'{CUIT}/{nom}_{h}.png';i.file_format='PNG';i.save()
                 for m,n in noeuds: m.node_tree.nodes.remove(n)
                 bpy.data.images.remove(i)
             don={'uv':uv};print(nom,res,'uv',round(tuv),'s',flush=True)
         else:
             don={}
-            for h in ('jour','nuit'):
-                heure(h=='nuit');sc.cycles.samples=64 if h=='jour' else 110
+            for h in (('jour',) if INT else ('jour','nuit')):
+                heure(h=='nuit');sc.cycles.samples=(120 if INT else 64) if h=='jour' else 110
                 a=me.color_attributes.new('c_'+h,'FLOAT_COLOR','CORNER');me.color_attributes.active_color=a
                 bpy.ops.object.bake(type='COMBINED',pass_filter={'DIRECT','INDIRECT','DIFFUSE','EMIT'},target='VERTEX_COLORS')
                 c=np.empty(len(me.loops)*4,'f4');me.color_attributes['c_'+h].data.foreach_get('color',c);don[h]=c.reshape(-1,4)[:,:3]

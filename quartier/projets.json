@@ -271,88 +271,90 @@
  {
   "lieu": "jeux",
   "annee": "",
-  "image": "/img/chatterville-nuit.jpg",
+  "image": "/img/chatterville-edimbourg.jpg",
   "liens": [
    {
     "texte": 2,
-    "url": "https://hadrienbasch.com/petite-ville/"
+    "url": "https://hadrienbasch.com/petite-ville/nouveau/"
    }
   ],
   "textes": {
    "fr": {
     "titre": "Chatterville",
-    "infos": "Jeu · three.js, Supabase",
-    "description": "Apprendre l'anglais en parlant aux habitants d'une petite ville en 3D."
+    "infos": "Jeu · three.js, Blender",
+    "description": "Apprendre une langue en vivant une histoire dans une ville : l'anglais à Édimbourg, l'espagnol à Coyoacán, le français à Montmartre. Le chapitre 1 de chaque ville est jouable."
    },
    "en": {
     "titre": "Chatterville",
-    "infos": "Game · three.js, Supabase",
-    "description": "Learn English by talking to the residents of a small 3D town."
+    "infos": "Game · three.js, Blender",
+    "description": "Learn a language by living a story in a city: English in Edinburgh, Spanish in Coyoacán, French in Montmartre. Chapter 1 of each city is playable."
    },
    "de": {
     "titre": "Chatterville",
-    "infos": "Spiel · three.js, Supabase",
-    "description": "Englisch lernen, indem man mit den Bewohnern einer kleinen 3D-Stadt spricht."
+    "infos": "Spiel · three.js, Blender",
+    "description": "Eine Sprache lernen, indem man in einer Stadt eine Geschichte erlebt: Englisch in Edinburgh, Spanisch in Coyoacán, Französisch in Montmartre. Kapitel 1 jeder Stadt ist spielbar."
    },
    "tr": {
     "titre": "Chatterville",
-    "infos": "Oyun · three.js, Supabase",
-    "description": "Küçük bir 3D kasabanın sakinleriyle konuşarak İngilizce öğrenmek."
+    "infos": "Oyun · three.js, Blender",
+    "description": "Bir şehirde bir hikâye yaşayarak dil öğrenmek: Edinburgh'da İngilizce, Coyoacán'da İspanyolca, Montmartre'da Fransızca. Her şehrin 1. bölümü oynanabilir."
    },
    "pl": {
     "titre": "Chatterville",
-    "infos": "Gra · three.js, Supabase",
-    "description": "Nauka angielskiego przez rozmowy z mieszkańcami małego miasteczka 3D."
+    "infos": "Gra · three.js, Blender",
+    "description": "Nauka języka przez przeżywanie historii w mieście: angielski w Edynburgu, hiszpański w Coyoacán, francuski na Montmartrze. Rozdział 1 każdego miasta jest już grywalny."
    },
    "yi": {
     "titre": "Chatterville",
-    "infos": "שפּיל · three.js, Supabase",
-    "description": "לערנען ענגליש דורך רעדן מיט די תּושבֿים פֿון אַ קליין 3D־שטעטל."
+    "infos": "שפּיל · three.js, Blender",
+    "description": "לערנען אַ שפּראַך דורך איבערלעבן אַ געשיכטע אין אַ שטאָט: ענגליש אין עדינבורג, שפּאַניש אין Coyoacán, פֿראַנצייזיש אין מאָנמאַרטער. קאַפּיטל 1 פֿון יעדער שטאָט קען מען שוין שפּילן."
    }
-  }
+  },
+  "phare": 2
  },
  {
   "lieu": "jeux",
   "annee": "",
-  "image": "/img/maquis.jpg?v=2",
+  "image": "/img/maquis-camp.jpg",
   "liens": [],
   "textes": {
    "fr": {
     "titre": "Maquis",
     "infos": "Jeu · three.js, Blender, LiDAR IGN",
-    "description": "Vercors, novembre 1943, sous la neige. Seul ou jusqu'à huit, on balise le pré la nuit, on rentre à plusieurs les conteneurs que les avions larguent (grumes à deux, colis de main en main, une seule lampe, un seul qui écoute les moteurs), puis on abat, on bâtit et on piège la route. Sur le vrai relief de Darbounouse, avec les vrais messages de la BBC."
+    "description": "Vercors, 1943. Deux inconnus quittent leur famille pour le maquis : la cuisine du départ, le camp dans la neige, le convoi, le parachutage, l'arrivée des Allemands. Environ 35 minutes, seul ou à deux."
    },
    "en": {
     "titre": "Maquis",
     "infos": "Game · three.js, Blender, IGN LiDAR",
-    "description": "Vercors, November 1943, in the snow. Alone or up to eight players, you mark out the meadow at night and bring in the containers dropped by planes together (logs carried in pairs, parcels passed hand to hand, a single lamp, one person listening for engines), then fell trees, build and booby-trap the road. On the real terrain of Darbounouse, with the real BBC messages."
+    "description": "Vercors, 1943. Two strangers leave their families for the maquis: the kitchen on the day they leave, the camp in the snow, the convoy, the parachute drop, the arrival of the Germans. About 35 minutes, alone or with a partner."
    },
    "de": {
     "titre": "Maquis",
     "infos": "Spiel · three.js, Blender, IGN-LiDAR",
-    "description": "Vercors, November 1943, im Schnee. Allein oder mit bis zu acht Spielern markiert man nachts die Wiese und birgt gemeinsam die abgeworfenen Container (Stämme zu zweit, Pakete von Hand zu Hand, eine einzige Lampe, einer lauscht auf die Motoren), dann wird gefällt, gebaut und die Straße vermint. Im echten Gelände von Darbounouse, mit den echten BBC-Botschaften."
+    "description": "Vercors, 1943. Zwei Unbekannte verlassen ihre Familien und gehen in den Maquis: die Küche beim Abschied, das Lager im Schnee, der Konvoi, der Fallschirmabwurf, die Ankunft der Deutschen. Etwa 35 Minuten, allein oder zu zweit."
    },
    "tr": {
     "titre": "Maquis",
     "infos": "Oyun · three.js, Blender, IGN LiDAR",
-    "description": "Vercors, Kasım 1943, kar altında. Tek başına ya da sekiz oyuncuya kadar, gece çayırı işaretler, uçakların bıraktığı konteynerleri birlikte toplarsınız (kütükler iki kişiyle, paketler elden ele, tek bir lamba, motorları dinleyen tek bir kişi), sonra ağaç keser, inşa eder ve yola tuzak kurarsınız. Darbounouse'un gerçek arazisinde, BBC'nin gerçek mesajlarıyla."
+    "description": "Vercors, 1943. İki yabancı, maki için ailelerinden ayrılır: ayrılık günündeki mutfak, karın içindeki kamp, konvoy, paraşütle atılan malzeme, Almanların gelişi. Yaklaşık 35 dakika, tek başına ya da iki kişi."
    },
    "pl": {
     "titre": "Maquis",
     "infos": "Gra · three.js, Blender, LiDAR IGN",
-    "description": "Vercors, listopad 1943, w śniegu. W pojedynkę lub w maksymalnie ośmiu graczy oznaczacie nocą łąkę i razem zbieracie kontenery zrzucone z samolotów (pnie we dwóch, paczki z rąk do rąk, jedna lampa, jedna osoba nasłuchuje silników), potem ścinacie drzewa, budujecie i minujecie drogę. Na prawdziwym terenie Darbounouse, z prawdziwymi komunikatami BBC."
+    "description": "Vercors, 1943. Dwoje nieznajomych opuszcza rodziny i idzie do maquis: kuchnia w dniu odejścia, obóz w śniegu, konwój, zrzut, nadejście Niemców. Około 35 minut, samemu lub we dwoje."
    },
    "yi": {
     "titre": "Maquis",
     "infos": "שפּיל · three.js, Blender, IGN LiDAR",
-    "description": "ווערקאָר, נאָוועמבער 1943, אין שניי. אַליין אָדער ביז אַכט שפּילער, צייכנט מען בײַ נאַכט אָפּ די לאָנקע און ברענגט צוזאַמען אַרײַן די קאָנטיינערס וואָס די עראָפּלאַנען וואַרפֿן אַראָפּ (קלעצער צו צווייען, פּעקלעך פֿון האַנט צו האַנט, איין איינציקע לאָמפּ, איינער וואָס הערט זיך צו צו די מאָטאָרן), דערנאָך האַקט מען ביימער, בויט און לייגט פּאַסטקעס אויפֿן וועג. אויפֿן אמתן טערען פֿון Darbounouse, מיט די אמתע מעלדונגען פֿון BBC."
+    "description": "ווערקאָר, 1943. צוויי פֿרעמדע פֿאַרלאָזן זייערע משפּחות און גייען אין מאַקי: די קיך בײַם געזעגענען זיך, דער לאַגער אין שניי, דער קאָנוווי, דער פּאַראַשוט־אַראָפּוואָרף, דאָס אָנקומען פֿון די דײַטשן. אַרום 35 מינוט, אַליין אָדער אין צווייען."
    }
-  }
+  },
+  "phare": 1
  },
  {
   "lieu": "jeux",
   "annee": "",
-  "image": "/img/crue.jpg",
+  "image": "/img/crue-riviere.jpg",
   "liens": [
    {
     "texte": 2,
@@ -390,12 +392,13 @@
     "infos": "שפּיל · three.js, Rapier, Blender",
     "description": "נאָכן מבול בויט מען אַ פּליט פֿון דעם וואָס דאָס וואַסער האָט אַוועקגעטראָגן, און מע פֿאָרט אַראָפּ דעם טײַך און נעמט אַרויף די מענטשן וואָס וואַרטן אויפֿן ברעג. אינספּירירט פֿון Baptiste Morizot."
    }
-  }
+  },
+  "phare": 3
  },
  {
   "lieu": "jeux",
   "annee": "",
-  "image": "/img/tes-ou.jpg",
+  "image": "/img/tes-ou-foire.jpg",
   "liens": [
    {
     "texte": 2,
@@ -606,7 +609,8 @@
     "infos": "דאָקומענטאַר · 45 מינוט · Les Films du Bilboquet",
     "description": "איך האָב זיך באַזעצט אין קוואַרטאַל Belle de Mai אין מאַרסעל און טאָג נאָך טאָג געפֿילמט דעם Collectif Etc: צען יונגע אַרכיטעקטן וואָס דערפֿינען ווידער שטאָט־פּלאַנירונג צוזאַמען מיט די תּושבֿים, און די גרענעצן פֿון אַזאַ פּראַקטיק."
    }
-  }
+  },
+  "phare": 1
  },
  {
   "lieu": "films",
@@ -650,7 +654,8 @@
     "infos": "ווענעציאַנער אַרכיטעקטור־ביענאַלע",
     "description": "דער פֿראַנצייזישער פּאַוויליאָן אויף דער ביענאַלע, מיט Encore Heureux. רעזשיסירט צוזאַמען מיט Ronan Letourneur, Karolina Blaszyk און Nicola Delon."
    }
-  }
+  },
+  "phare": 2
  },
  {
   "lieu": "films",
@@ -694,7 +699,8 @@
     "infos": "Lanas, Ardèche · 35 min",
     "description": "בעת זיי האָבן צוזאַמען געבויט אַ מאַרק־פּלאַץ, האָבן די תּושבֿים מיט אונדז אָנגעשריבן און געפֿילמט אַ דערדיכטונג, וווּ די קינדער פֿאַרוואַנדלען זייער דאָרף. רעזשיסירט צוזאַמען מיט Karolina Blaszyk און Jean Boiron Lajous, מיט אַטעליע Bivouac."
    }
-  }
+  },
+  "phare": 3
  },
  {
   "lieu": "films",
@@ -1045,7 +1051,8 @@
     "infos": "טריילער פֿאַר Steam",
     "description": "אַ טריילער געמאַכט אין עטלעכע טעג פֿאַר דער Steam־זײַט פֿון דער שפּיל: אויפֿנעמען, אַנימאַציע, באַלײַכטונג און מאָנטאַזש."
    }
-  }
+  },
+  "phare": 1
  },
  {
   "lieu": "unreal",
@@ -1133,7 +1140,8 @@
     "infos": "MetaHuman · UE5",
     "description": "די ראַדיאָ־רעדע פֿונעם 11טן סעפּטעמבער 1973, ווידער אין בילדער לויט דער אָריגינעלער רעקאָרדירונג."
    }
-  }
+  },
+  "phare": 2
  },
  {
   "lieu": "unreal",
@@ -1699,6 +1707,7 @@
     "infos": "קורס · אונטער סודיות־אָפּמאַך",
     "description": "אַ Unreal Engine־קורס פֿאַר גרופּעס בײַ CERN, אַ פּראָיעקט אונטער סודיות־אָפּמאַך."
    }
-  }
+  },
+  "phare": 3
  }
 ]

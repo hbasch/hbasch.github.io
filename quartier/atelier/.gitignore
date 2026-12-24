@@ -6,3 +6,6 @@ node_modules/
 pieces.js
 __pycache__/
 plan.json
+int.json
+int.bin
+cuit_int/

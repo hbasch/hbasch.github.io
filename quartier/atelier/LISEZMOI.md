@@ -10,3 +10,14 @@ La maquette de l'accueil est modélisée en code, éclairée et calculée dans B
 6. augmenter `V` dans `quartier/build.py`, puis `python3 quartier/build.py` depuis la racine.
 
 Mesurer la fluidité : dans la console du navigateur, `quartier.mesure()` donne le temps réel d'une image en millisecondes (moins de 16 = 60 images par seconde).
+
+## Intérieurs (cinéma, café de Sabotage)
+
+`interieurs.js` décrit les salles. `node export_int.mjs`, puis `INTERIEUR=1 python blender.py vue 24 cinema:jour cafe:jour` (essai) ou `INTERIEUR=1 python blender.py cuire -`, puis `python emballe.py .. int`.
+
+## Le reste
+
+- `../son.js` : ambiance sonore fabriquée par le navigateur, aucun fichier audio.
+- `../video/extraits.mp4` : boucle muette de l'écran du cinéma (La halle Turbine, Place au chantier).
+- Neige : décembre et janvier, `?neige=0` ou `?neige=1` pour forcer.
+- Projets phares : champ `phare` (1, 2, 3) dans `../projets.json` ; les autres sont repliés.
