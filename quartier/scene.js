@@ -1,6 +1,6 @@
 import * as T from './three-0.170.0.module.min.js';
 import{figure,voiture,OS,PARENT,POSTURES}from'./pieces.js?v=2';
-import{creeSon}from'./son.js?v=1';
+import{creeSon}from'./son.js?v=2';
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const D=JSON.parse($('#donnees').textContent), LIEUX=D.lieux,TX=D.t;
 /* code couleur : une teinte par rubrique (c) et la couleur du texte posé dessus (e) */
@@ -80,12 +80,12 @@ const COMMUN=`uniform float t,eclat,heure_,neige_;uniform sampler2D ombreSol;uni
  float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
  float bruit(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
  /* couche de neige : là où la surface regarde le ciel, plus rare et piétinée sur la chaussée */
- vec3 enneige(vec3 c,float d,float n0){\n#ifdef SANS_NEIGE\nreturn c;\n#endif\nif(neige_<.5||vP.y<-.05)return c;vec3 n=normalize(cross(dFdx(vP),dFdy(vP)));float b=bruit(vP.xz*1.3)*.6+bruit(vP.xz*4.7)*.4;
+ vec3 enneige(vec3 c,float d,float n0){\n#ifdef SANS_NEIGE\nreturn c;\n#else\nvec3 n=normalize(cross(dFdx(vP),dFdy(vP)));float b=bruit(vP.xz*1.3)*.6+bruit(vP.xz*4.7)*.4;
   float m=smoothstep(n0,n0+.22,n.y+(b-.5)*.35);float bas=1.-smoothstep(.09,.13,vP.y),sol=1.-smoothstep(.3,.5,vP.y);
   float voie=max((1.-smoothstep(.1,.24,abs(abs(vP.z+.78)-.38))),(1.-smoothstep(.1,.24,abs(abs(vP.z+2.42)-.38))));
   m*=mix(1.,mix(.62,.12,voie)*smoothstep(.2,.55,b),bas);m*=mix(1.,smoothstep(.12,.42,b),sol*(1.-bas));
-  float s=mix(1.,texture2D(ombreSol,(vP.xz-plan_.xy)/plan_.zw).r,sol);
-  vec3 j=mix(vec3(.36,.45,.62),vec3(.86,.87,.86),s)*d,k=vec3(.15,.21,.37)*d+c*1.15;return mix(c,mix(j,k,t),m*.93);}
+  float s=mix(1.,textureLod(ombreSol,(vP.xz-plan_.xy)/plan_.zw,0.).r,sol);m*=step(.5,neige_)*step(-.05,vP.y);
+  vec3 j=mix(vec3(.36,.45,.62),vec3(.86,.87,.86),s)*d,k=vec3(.15,.21,.37)*d+c*1.15;return mix(c,mix(j,k,t),m*.93);\n#endif\n}
  float nuage(vec2 p){p=p*.05+vec2(heure_*.028,heure_*.011);float n=sin(p.x*2.1+sin(p.y*1.7+heure_*.04))*sin(p.y*2.3+sin(p.x*1.3));return smoothstep(.1,.8,n);}
  vec3 finit(vec3 c){c*=1.-.2*(1.-t)*nuage(vP.xz+vP.y*vec2(.7,-.63));float g=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(g),c,1.1);return pow(max(c,0.),vec3(1.1))*1.09*(1.+eclat*.16);}\n`;
 /* le plan du quartier, tracé sur la table autour de la maquette */
@@ -247,7 +247,7 @@ const vise=()=>{const asp=W/H,pt=etroit();if(ouvert&&VUES[ouvert.id]){const q=in
 const vit_={},ressort=(n,T_,dt)=>{const w=2/T_,x=w*dt,q=1/(1+x+.48*x*x+.235*x*x*x),d=c[n]-v[n],u=((vit_[n]||0)+w*d)*dt;vit_[n]=((vit_[n]||0)-w*u)*q;c[n]=v[n]+(d+u)*q};
 vise();const c=calme||ouvert?{...v}:{...v,d:v.d*1.45,a:v.a+.55,e:v.e+.28};let depart=0;
 /* ---------- intérieurs : chargés seulement quand on pousse la porte ---------- */
-const PIECES={films:{z:'cinema',x:-18,vue:[-18,2.3,-.7,34.5,.1,.42],trajet:[[0,4.5],[0,1.28],[-1.5,1.28]],y:z=>.24*Math.max(0,Math.min(4,Math.round((z+1.7)/1.62)))+.22,assis:[-1.6,1.52]},sabotage:{z:'cafe',x:18,vue:[18,1.7,-.4,33,-.14,.48],trajet:[[1.3,5.1],[1.3,1.5],[-1.1,1.2],[-1.6,-1.75]],y:()=>.0}};
+const PIECES={films:{z:'cinema',x:-18,vue:[-18,2.3,-.7,34.5,.1,.42],trajet:[[0,4.5],[0,1.28],[-1.5,1.28]],y:z=>.24*Math.max(0,Math.min(4,Math.round((z+1.7)/1.62)))+.22,assis:[-1.6,1.52]},sabotage:{z:'cafe',x:18,vue:[18,1.7,-.4,35,-.12,.48],trajet:[[1.3,5.1],[1.3,1.5],[-1.1,1.2],[-1.6,-1.75]],y:()=>.0}};
 let S2=null,salles={},moi2=null,etape=null,faisceau=null,occupe=false;
 const noir=$('#fondu'),be=$('#entrer');let veutEntrer=false;const son=creeSon();
 let pInt=null;const chargeInt=()=>pInt??=lisInt().catch(e=>{pInt=null;throw e});

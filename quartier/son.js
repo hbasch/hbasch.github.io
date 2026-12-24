@@ -21,7 +21,7 @@ export function creeSon(){
   bascule(){if(!A)cree();actif=!actif;if(actif)A.resume();vers(sortie.gain,actif?.9:0,.15);g.proche.gain.value=1;if(!actif)setTimeout(()=>{if(!actif)A.suspend()},700);return actif},
   /* e : proximités de 0 à 1 (cafe, cine, jeux, chantier), nuit, neige, dedans */
   maj(e){if(!actif)return;const t=performance.now();etat=e;if(t-dernier>120){dernier=t;const i=e.dedans;
-    vers(g.vent.gain,i?.02:(e.neige?.34:.2)*(.75+.25*Math.sin(t/5200)),.6);vers(g.cafe.gain,i==='sabotage'?.62:i?0:e.cafe*.34);vers(g.cine.gain,i==='films'?.3:i?0:e.cine*.13);vers(g.jeux.gain,i?0:e.jeux*.5);vers(g.grillon.gain,i||!e.nuit||e.neige?0:.028);
+    vers(g.vent.gain,i?.02:(e.neige?.24:.16)*(.75+.25*Math.sin(t/5200)),.6);vers(g.cafe.gain,i==='sabotage'?.62:i?0:e.cafe*.34);vers(g.cine.gain,i==='films'?.3:i?0:e.cine*.13);vers(g.jeux.gain,i?0:e.jeux*.5);vers(g.grillon.gain,i||!e.nuit||e.neige?0:.028);
     vers(g.v1.gain,.25+Math.random()*.6,.07);vers(g.v2.gain,.08+Math.random()*.42,.05)}
    if(t>proch.blip&&e.jeux>.05&&!e.dedans){const b=[262,330,392,523,659,784][Math.random()*6|0];note(b,.09,.09,'square',g.jeux);if(Math.random()<.5)setTimeout(()=>actif&&note(b*1.5,.12,.08,'square',g.jeux),95);proch.blip=t+260+Math.random()*1300}
    const c=e.dedans==='sabotage'?1:e.dedans?0:e.cafe;if(t>proch.verre&&c>.08){const f=2100+Math.random()*1500;note(f,.32,.035*c);note(f*1.52,.2,.018*c);proch.verre=t+900+Math.random()*3600}
