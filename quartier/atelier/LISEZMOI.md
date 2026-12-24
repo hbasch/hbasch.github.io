@@ -32,9 +32,9 @@ Dézoomer jusqu'au bout, Échap ou le bouton noir font un pas en arrière : sall
 
 `voiture()` dans `../pieces.js` : trois carrosseries (berline, break à boiseries, fourgonnette), entre 5 200 et 5 800 triangles chacune. Celles qui roulent utilisent un seul objet animé par os : les roues tournent, la caisse plonge au freinage, un petit reflet passe sur la tôle. Les phares éclairent la route la nuit (`feuxA` dans `scene.js`). Les voitures garées sont cuites avec le sol (`sol_fin`).
 
-## Page « Directeur artistique IA »
+## Page « Directeur créatif »
 
-`python3 i18n/direction.py` écrit `/direction-artistique-ia/` et `/en/ai-art-direction/` (après `i18n/build.py`). Les textes sont en haut du fichier, les images dans `/img/da/`. `troupe.py` rend les personnages de Chatterville alignés (`python troupe.py troupe 2000`) ou un seul (`python troupe.py un jones 1120`) : corriger le chemin `M` vers les modèles.
+`python3 i18n/direction.py` écrit `/direction-creative/` et `/en/creative-direction/` (après `i18n/build.py`). Les textes et la liste des images sont en haut du fichier.
 
 ## Le reste
 

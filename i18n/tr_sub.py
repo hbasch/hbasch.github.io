@@ -1,5 +1,5 @@
 SAB = [
-('<a href="/direction-artistique-ia/">Direction artistique IA</a>', '<a href="/en/ai-art-direction/">AI art direction</a>'),
+('<a href="/direction-creative/">Direction créative</a>', '<a href="/en/creative-direction/">Creative direction</a>'),
 ('<html lang="fr">','<html lang="en">'),
 ('content="Sabotage : un jeu historique sur la Résistance française. On incarne une femme à Paris entre 1940 et 1944. Unreal Engine."','content="Sabotage: a historical game about the French Resistance. You play a woman in Paris between 1940 and 1944. Unreal Engine."'),
 ('content="Un jeu historique sur la Résistance française, à Paris entre 1940 et 1944."','content="A historical game about the French Resistance, in Paris between 1940 and 1944."'),
@@ -36,7 +36,7 @@ SAB = [
 ('aria-label="Liens externes"','aria-label="External links"'),
 ]
 CHAT = [
-('<a href="/direction-artistique-ia/">Direction artistique IA</a>', '<a href="/en/ai-art-direction/">AI art direction</a>'),
+('<a href="/direction-creative/">Direction créative</a>', '<a href="/en/creative-direction/">Creative direction</a>'),
 ('<html lang="fr">', '<html lang="en">'),
 ('content="Chatterville : un jeu pour apprendre une langue en vivant une histoire dans une ville, de Montmartre à Istanbul."', 'content="Chatterville: a game for learning a language by living a story in a city, from Montmartre to Istanbul."'),
 ('content="Apprendre une langue en vivant une histoire de Montmartre à Istanbul."', 'content="Learn a language by living a story from Montmartre to Istanbul."'),
@@ -83,7 +83,7 @@ CHAT = [
 ('aria-label="Liens externes"', 'aria-label="External links"'),
 ]
 CONTACT = [
-('<a href="/direction-artistique-ia/">Direction artistique IA</a>', '<a href="/en/ai-art-direction/">AI art direction</a>'),
+('<a href="/direction-creative/">Direction créative</a>', '<a href="/en/creative-direction/">Creative direction</a>'),
 ('<html lang="fr">','<html lang="en">'),
 ('content="Écrire à Hadrien Basch : formulaire de contact et adresse mail."','content="Write to Hadrien Basch: contact form and email address."'),
 ('aria-label="Navigation principale"','aria-label="Main navigation"'),
