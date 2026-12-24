@@ -35,7 +35,7 @@ export async function host({ onJoin, onLeave, onMsg, onState }) {
 export async function join(code, { name, kind, onMsg, onFast, onLost }) {
   const Peer = await lib(); let tok; try { tok = sessionStorage.getItem('vice-tok') || Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('vice-tok', tok); } catch { tok = Math.random().toString(36).slice(2); }
   return new Promise((ok, ko) => {
-    const peer = new Peer(opts()); let done = false, dead = false; const C = { send: () => { }, close: () => { dead = true; clearInterval(iv); peer.destroy(); } }, fail = e => { if (done || dead) return; dead = true; clearTimeout(to); peer.destroy(); ko(e); }, to = setTimeout(() => fail({ type: 'lent' }), 20000); let iv, seen = performance.now();
+    const peer = new Peer(opts()); let done = false, dead = false; const C = { send: () => { }, close: () => { dead = true; clearInterval(iv); peer.destroy(); } }, fail = e => { if (done || dead) return; dead = true; clearTimeout(to); peer.destroy(); ko(e); }, to = setTimeout(() => fail({ type: 'lent' }), 40000); let iv, seen = performance.now();
     peer.on('error', fail); peer.on('open', () => {
       const conn = peer.connect(PREFIX + code, { reliable: true, serialization: 'json' }); C.send = o => { try { conn.open && conn.send(o); } catch { } };
       conn.on('open', () => { C.dc = fast(conn, onFast && (b => { seen = performance.now(); onFast(b); })); C.send({ t: 'hello', v: VERSION, name, kind, tok }); });
@@ -49,9 +49,9 @@ export async function join(code, { name, kind, onMsg, onFast, onLost }) {
 // ---------- état compact, envoyé 20 à 30 fois par seconde
 const ST = ['walk', 'ride', 'push', 'fall', 'chase'], q16 = v => Math.max(-32767, Math.min(32767, Math.round(v * 32767))), i8 = v => Math.max(-127, Math.min(127, Math.round(v)));
 const buf = new ArrayBuffer(8192), D = new DataView(buf); let seq = 0;
-export function pack(G, focus) {
+export function pack(G, focus, T) {
   let o = 0; const f = v => { D.setFloat32(o, v); o += 4; }, u = v => { D.setUint8(o, v); o++; }, i = v => { D.setInt8(o, i8(v)); o++; }, q = r => { for (let k = 0; k < 4; k++) { D.setInt16(o, q16(r[k])); o += 2; } }, now = performance.now();
-  u(1); D.setUint32(o, ++seq); o += 4; f(now / 1000 % 65536); f(G.t); f(G.phase == 'build' ? G.left : G.dist); f(G.v || 0); f(G.steer || 0); f(G.air || 0); f((G.bees || 0) - G.t); f(G.bestv || 0);
+  u(1); D.setUint32(o, ++seq); o += 4; f((T ?? now / 1000) % 65536); f(G.t); f(G.phase == 'build' ? G.left : G.dist); f(G.v || 0); f(G.steer || 0); f(G.air || 0); f((G.bees || 0) - G.t); f(G.bestv || 0);
   for (const c of G.chars) { for (const v of c.p) f(v); f(c.a); u(ST.indexOf(c.st)); i((c.v || 0) * 12); i((c.lean || 0) * 100); u(Math.max(0, c.push || 0) * 25); u((c.duck ? 1 : 0) | (c.q ? 2 : 0)); if (c.q) q(c.q); }
   const L = [], n = G.pieces.length; for (const p of G.pieces) { const s = p.ns ??= { p: [1e9, 0, 0], q: [0, 0, 0, 1], t: 0 }; if (Math.abs(p.p[0] - s.p[0]) + Math.abs(p.p[1] - s.p[1]) + Math.abs(p.p[2] - s.p[2]) > .002 || Math.abs(p.q[0] - s.q[0]) + Math.abs(p.q[1] - s.q[1]) + Math.abs(p.q[2] - s.q[2]) + Math.abs(p.q[3] - s.q[3]) > .002) { s.p = [...p.p]; s.q = [...p.q]; s.t = now; } if (now - s.t < 500 || (p.id + seq) % n < 3) L.push(p); }
   u(Math.min(255, L.length)); for (const p of L.slice(0, 255)) { u(p.id); for (const v of p.p) f(v); q(p.q); f(p.spin || 0); }

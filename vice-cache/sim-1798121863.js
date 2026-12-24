@@ -1,6 +1,6 @@
 // Vice caché : règles et physique, sans affichage. Tourne aussi dans Node.
 // Repère : x à droite, y en haut, la route descend vers -z. s = -z = mètres parcourus.
-import { DEF, NAMES } from './defs-1798034678.js';
+import { DEF, NAMES } from './defs-1798121863.js';
 export { DEF, NAMES };
 export const DT = 1 / 60;
 const hyp = Math.hypot, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
@@ -230,6 +230,6 @@ export function newGame(R, opt = {}) {
     if (G.mode == 'traitre') G.round++; G.anc = root; G.main = null; G.sheep = []; G.groups = []; G.pieces = [...FIX]; nid = FIX.length; FIX.forEach(o => { o.p = [...o.home.p]; o.q = o.home.q; o.g = null; o.cl = null; o.spin = 0; }); G.glue = glueFix(); layYard(); G.phase = 'build'; G.left = 80; G.dist = 0; G.lost = 0; G.chars.forEach((c, i) => { const a = i / 6 * TAU; c.p = [Math.sin(a) * 3.6, 0, YARD.z + Math.cos(a) * 4.6]; c.a = a + Math.PI; c.st = 'walk'; c.plan = null; c.done = 0; c.post = null; c.fixing = null; c.think = rr(.5, 3); c.hold = null; c.work = null; c.seat = null; c.lean = 0; }); ev('atelier');
   };
   const sync = () => { for (const g of G.groups) { const t = a3(g.bd.translation()), r = a4(g.bd.rotation()); for (const o of g.l) { o.p = add(t, Q.rot(r, o.lp)); o.q = Q.mul(r, o.lq); } } for (const c of G.chars) if (c.st == 'ride' && c.seat?.o.g) { c.p = add(c.seat.o.p, Q.rot(c.seat.o.q, c.seat.l)); c.q = c.seat.o.g.bd.rotation(); c.q = a4(c.q); } };
-  G.step = (inp = []) => { G.time += DT; if (G.phase == 'build') return build(inp); if (G.phase == 'run') { ride(inp); } G.t += G.phase == 'end' ? DT : 0; if (G.phase != 'build') { W.step(); sync(); if (G.sw) { if (G.groups.includes(G.sw)) setMain(G.sw); G.sw = null; } if (G.brk) { const g = G.brk; G.brk = null; if (G.groups.includes(g)) { breakUp(g); sync(); } } } };
+  G.step = (inp = []) => { G.time += DT; if (G.phase == 'build') return build(inp); if (G.phase == 'run') { ride(inp); } G.t += G.phase == 'end' ? DT : 0; if (G.phase != 'build') { { const b = G.phase == 'run' && G.main?.bd, w = b && a3(b.angvel()); W.step(); if (b && b.isValid()) { const n = a3(b.angvel()), d = sub(n, w), l = hyp(...d), m = .35; let r = l > m ? add(w, mul(d, m / l)) : n; const q = hyp(...r); if (q > 2.4) r = mul(r, 2.4 / q); if (r !== n) b.setAngvel(o3(r), true); } } sync(); if (G.sw) { if (G.groups.includes(G.sw)) setMain(G.sw); G.sw = null; } if (G.brk) { const g = G.brk; G.brk = null; if (G.groups.includes(g)) { breakUp(g); sync(); } } } };
   G.free = () => W?.free(); return G;
 }
