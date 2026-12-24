@@ -1,6 +1,0 @@
-// Bruitages : quelques sons courts, chargés au premier clic
-const NOMS = ['bois0', 'bois1', 'chute', 'boing', 'pop', 'verre', 'casse0', 'tourne', 'role', 'gagne', 'perdu', 'hourra', 'prend', 'colle', 'craque', 'aah0', 'aah1', 'aah2', 'ooh', 'siffle', 'depart', 'debloque', 'cogne', 'metal0', 'jet'];
-let ac, bus, B = {}, muet = false; const dern = {};
-export function init() { if (ac) return ac.resume(); try { ac = new AudioContext(); bus = ac.createGain(); bus.gain.value = .8; bus.connect(ac.destination); NOMS.forEach(async n => { try { B[n] = await ac.decodeAudioData(await (await fetch(`./son/${n}.mp3`)).arrayBuffer()); } catch { } }); } catch { ac = null; } }
-export const bascule = () => { muet = !muet; if (bus) bus.gain.value = muet ? 0 : .8; return muet; };
-export function joue(n, v = 1, o = {}) { if (!ac || muet) return; if (Array.isArray(n)) n = n[Math.random() * n.length | 0]; const b = B[n]; if (!b) return; const t = ac.currentTime; if (t - (dern[n] || 0) < (o.gap ?? .06)) return; dern[n] = t; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.playbackRate.value = (o.rate || 1) * (.95 + Math.random() * .1); g.gain.value = v; s.connect(g).connect(bus); s.start(t); }
