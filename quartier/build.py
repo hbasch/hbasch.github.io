@@ -4,7 +4,7 @@ import json,os,html
 ICI=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(ICI)+'/'
 import sys; sys.path.insert(0,ICI); sys.dont_write_bytecode=True
 from langues import U,N,NOMS,META
-V='16'  # à augmenter à chaque changement de scene.js
+V='17'  # à augmenter à chaque changement de scene.js
 S=json.load(open(ICI+'/projets.json')); tpl=open(ICI+'/gabarit.html').read(); e=html.escape
 ch=lambda l:'' if l=='fr' else l+'/'
 alt=''.join(f'<link rel="alternate" hreflang="{l}" href="https://hadrienbasch.com/{ch(l)}">\n' for l in NOMS)+'<link rel="alternate" hreflang="x-default" href="https://hadrienbasch.com/">\n'
