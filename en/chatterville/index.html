@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chatterville · Hadrien Basch</title>
-<meta name="description" content="Chatterville: a game for learning a language by living a story in a city, in Edinburgh, Coyoacán or Montmartre.">
+<meta name="description" content="Chatterville: a game for learning a language by living a story in a city, from Montmartre to Istanbul.">
 <meta property="og:title" content="Chatterville · Hadrien Basch">
-<meta property="og:description" content="Learn a language by living a story in Edinburgh, Coyoacán or Montmartre.">
+<meta property="og:description" content="Learn a language by living a story from Montmartre to Istanbul.">
 <meta property="og:image" content="https://hadrienbasch.com/img/chatterville-edimbourg.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f5c46'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23fff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..900&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/polices/red-hat-display-latin.woff2">
+<link rel="stylesheet" href="/polices/polices.css">
 <link rel="stylesheet" href="../../style.css?v=33">
 <link rel="stylesheet" href="/pages.css?v=1">
 <script>(function(){var r=document.documentElement;try{var p=new URLSearchParams(location.search).get('palette')||localStorage.getItem('palette');if(p){localStorage.setItem('palette',p)}r.dataset.palette=p==='nuit'?'nuit':'jour'}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.theme');if(!b)return;var p=r.dataset.palette;var n=(!p||p==='nuit')?'jour':'nuit';r.dataset.palette=n;try{localStorage.setItem('palette',n)}catch(e){}})})()</script>
@@ -35,7 +34,7 @@
 <p class="fil"><span><a href="../">Portfolio</a> / Chatterville</span><span>A game for learning a language</span></p>
 <h1 class="projet-titre">Chatterville</h1>
 <div class="chapeau">
-<p class="lede">A game for learning a language by living a story in a city: English in Edinburgh, Spanish in Coyoacán, French in Montmartre. You play in the browser, on phone or computer.</p>
+<p class="lede">A game for learning a language by living a story in a city: English in Edinburgh, Spanish in Coyoacán, French in Montmartre, Turkish in Istanbul and Swedish in Stockholm. You play in the browser, on phone or computer.</p>
 <dl class="fiche">
 <div><dt>Role</dt><dd>Founder: design, code, 3D</dd></div>
 <div><dt>Year</dt><dd>2026</dd></div>
@@ -62,14 +61,18 @@
 <figure><img src="../../img/chatterville-coyoacan.jpg" alt="The Coyoacán square, with its bandstand and cacti, in a line-drawn style" loading="lazy"><figcaption>Coyoacán, in Spanish: bright colours and ink outlines.</figcaption></figure>
 <figure><img src="../../img/chatterville-montmartre.jpg" alt="The Montmartre square, with the fountain, the stairs and the advertising column" loading="lazy"><figcaption>Montmartre, in French: a gouache-like picture.</figcaption></figure>
 </div>
+<div class="paire">
+<figure><img src="../../img/chatterville-istanbul.jpg" alt="The Kuzguncuk square in Istanbul, with its big plane tree and wooden houses" loading="lazy"><figcaption>Istanbul, in Turkish: the Kuzguncuk neighbourhood, in gouache.</figcaption></figure>
+<figure><img src="../../img/chatterville-stockholm.jpg" alt="The main square of Stockholm's old town under the snow" loading="lazy"><figcaption>Stockholm, in Swedish: the old town as a scale model.</figcaption></figure>
+</div>
 
 <section class="bloc">
 <h2>What I built</h2>
 <div class="corps">
 <ol class="points">
-<li><span class="num">01</span><h3>Three cities, three styles</h3><p>A scale model for Edinburgh, a poster for Coyoacán, a gouache for Montmartre. Day and evening light is computed in advance in Blender, then displayed with three.js.</p></li>
+<li><span class="num">01</span><h3>Five cities, three styles</h3><p>A scale model for Edinburgh and Stockholm, a poster for Coyoacán, a gouache for Montmartre and Istanbul. Day and evening light is computed in advance in Blender, then displayed with three.js.</p></li>
 <li><span class="num">02</span><h3>Voice at the centre</h3><p>Forgiving speech recognition that accepts close sounds and keeps listening when a sentence is unfinished. You can also answer by tapping.</p></li>
-<li><span class="num">03</span><h3>Missions worth telling</h3><p>A stolen suitcase, a missing recipe book, witnesses who lie: the words you learn help you investigate. Chapter 1 of each city can be played at two levels.</p></li>
+<li><span class="num">03</span><h3>Missions worth telling</h3><p>A stolen suitcase, a missing recipe book, witnesses who lie: the words you learn help you investigate. In Edinburgh, Coyoacán and Montmartre, chapter 1 can be played at two levels; Istanbul is for people who can already hold a conversation, Stockholm for complete beginners.</p></li>
 <li><span class="num">04</span><h3>A home to furnish</h3><p>An attic, a rooftop room, a caretaker's lodge and its courtyard. Each object recalls who gave it and the sentence that earned it. Characters modelled with Meshy, ElevenLabs voices.</p></li>
 </ol>
 </div>
@@ -88,7 +91,7 @@
 <div class="corps">
 <div class="etapes">
 <div><p class="quand">November 2026</p><p>First prototype, in Edinburgh</p></div>
-<div><p class="quand">December 2026</p><p>New version: three cities, first chapters playable</p></div>
+<div><p class="quand">December 2026</p><p>New version: five cities, first chapters playable</p></div>
 <div><p class="quand">Next</p><p>Chapters 2 and 3 of each city</p></div>
 </div>
 <div class="actions">

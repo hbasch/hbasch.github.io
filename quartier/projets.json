@@ -282,32 +282,32 @@
    "fr": {
     "titre": "Chatterville",
     "infos": "Jeu · three.js, Blender",
-    "description": "Apprendre une langue en vivant une histoire dans une ville : l'anglais à Édimbourg, l'espagnol à Coyoacán, le français à Montmartre. Le chapitre 1 de chaque ville est jouable."
+    "description": "Apprendre une langue en vivant une histoire dans une ville : l'anglais à Édimbourg, l'espagnol à Coyoacán, le français à Montmartre, le turc à Istanbul, le suédois à Stockholm. Le chapitre 1 de chaque ville est jouable."
    },
    "en": {
     "titre": "Chatterville",
     "infos": "Game · three.js, Blender",
-    "description": "Learn a language by living a story in a city: English in Edinburgh, Spanish in Coyoacán, French in Montmartre. Chapter 1 of each city is playable."
+    "description": "Learn a language by living a story in a city: English in Edinburgh, Spanish in Coyoacán, French in Montmartre, Turkish in Istanbul, Swedish in Stockholm. Chapter 1 of each city is playable."
    },
    "de": {
     "titre": "Chatterville",
     "infos": "Spiel · three.js, Blender",
-    "description": "Eine Sprache lernen, indem man in einer Stadt eine Geschichte erlebt: Englisch in Edinburgh, Spanisch in Coyoacán, Französisch in Montmartre. Kapitel 1 jeder Stadt ist spielbar."
+    "description": "Eine Sprache lernen, indem man in einer Stadt eine Geschichte erlebt: Englisch in Edinburgh, Spanisch in Coyoacán, Französisch in Montmartre, Türkisch in Istanbul, Schwedisch in Stockholm. Kapitel 1 jeder Stadt ist spielbar."
    },
    "tr": {
     "titre": "Chatterville",
     "infos": "Oyun · three.js, Blender",
-    "description": "Bir şehirde bir hikâye yaşayarak dil öğrenmek: Edinburgh'da İngilizce, Coyoacán'da İspanyolca, Montmartre'da Fransızca. Her şehrin 1. bölümü oynanabilir."
+    "description": "Bir şehirde bir hikâye yaşayarak dil öğrenmek: Edinburgh'da İngilizce, Coyoacán'da İspanyolca, Montmartre'da Fransızca, İstanbul'da Türkçe, Stockholm'de İsveççe. Her şehrin 1. bölümü oynanabilir."
    },
    "pl": {
     "titre": "Chatterville",
     "infos": "Gra · three.js, Blender",
-    "description": "Nauka języka przez przeżywanie historii w mieście: angielski w Edynburgu, hiszpański w Coyoacán, francuski na Montmartrze. Rozdział 1 każdego miasta jest już grywalny."
+    "description": "Nauka języka przez przeżywanie historii w mieście: angielski w Edynburgu, hiszpański w Coyoacán, francuski na Montmartrze, turecki w Stambule, szwedzki w Sztokholmie. Rozdział 1 każdego miasta jest już grywalny."
    },
    "yi": {
     "titre": "Chatterville",
     "infos": "שפּיל · three.js, Blender",
-    "description": "לערנען אַ שפּראַך דורך איבערלעבן אַ געשיכטע אין אַ שטאָט: ענגליש אין עדינבורג, שפּאַניש אין Coyoacán, פֿראַנצייזיש אין מאָנמאַרטער. קאַפּיטל 1 פֿון יעדער שטאָט קען מען שוין שפּילן."
+    "description": "לערנען אַ שפּראַך דורך איבערלעבן אַ געשיכטע אין אַ שטאָט: ענגליש אין עדינבורג, שפּאַניש אין Coyoacán, פֿראַנצייזיש אין מאָנמאַרטער, טערקיש אין איסטאַנבול, שוועדיש אין שטאָקהאָלם. קאַפּיטל 1 פֿון יעדער שטאָט קען מען שוין שפּילן."
    }
   },
   "phare": 2
@@ -316,37 +316,42 @@
   "lieu": "jeux",
   "annee": "",
   "image": "/img/maquis-camp.jpg",
-  "liens": [],
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/maquis-jeu/camp/"
+   }
+  ],
   "textes": {
    "fr": {
     "titre": "Maquis",
     "infos": "Jeu · three.js, Blender, LiDAR IGN",
-    "description": "Vercors, 1943. Deux inconnus quittent leur famille pour le maquis : la cuisine du départ, le camp dans la neige, le convoi, le parachutage, l'arrivée des Allemands. Environ 35 minutes, seul ou à deux."
+    "description": "Vercors, 1943. Deux inconnus quittent leur famille pour le maquis : la cuisine du départ, le camp dans la neige, le convoi, le parachutage, l'arrivée des Allemands. Environ 35 minutes, seul ou à deux. Sur ordinateur (30 Mo à charger)."
    },
    "en": {
     "titre": "Maquis",
     "infos": "Game · three.js, Blender, IGN LiDAR",
-    "description": "Vercors, 1943. Two strangers leave their families for the maquis: the kitchen on the day they leave, the camp in the snow, the convoy, the parachute drop, the arrival of the Germans. About 35 minutes, alone or with a partner."
+    "description": "Vercors, 1943. Two strangers leave their families for the maquis: the kitchen on the day they leave, the camp in the snow, the convoy, the parachute drop, the arrival of the Germans. About 35 minutes, alone or with a partner. On a computer (30 MB to load)."
    },
    "de": {
     "titre": "Maquis",
     "infos": "Spiel · three.js, Blender, IGN-LiDAR",
-    "description": "Vercors, 1943. Zwei Unbekannte verlassen ihre Familien und gehen in den Maquis: die Küche beim Abschied, das Lager im Schnee, der Konvoi, der Fallschirmabwurf, die Ankunft der Deutschen. Etwa 35 Minuten, allein oder zu zweit."
+    "description": "Vercors, 1943. Zwei Unbekannte verlassen ihre Familien und gehen in den Maquis: die Küche beim Abschied, das Lager im Schnee, der Konvoi, der Fallschirmabwurf, die Ankunft der Deutschen. Etwa 35 Minuten, allein oder zu zweit. Am Computer (30 MB zu laden)."
    },
    "tr": {
     "titre": "Maquis",
     "infos": "Oyun · three.js, Blender, IGN LiDAR",
-    "description": "Vercors, 1943. İki yabancı, maki için ailelerinden ayrılır: ayrılık günündeki mutfak, karın içindeki kamp, konvoy, paraşütle atılan malzeme, Almanların gelişi. Yaklaşık 35 dakika, tek başına ya da iki kişi."
+    "description": "Vercors, 1943. İki yabancı, maki için ailelerinden ayrılır: ayrılık günündeki mutfak, karın içindeki kamp, konvoy, paraşütle atılan malzeme, Almanların gelişi. Yaklaşık 35 dakika, tek başına ya da iki kişi. Bilgisayarda (30 MB yüklenir)."
    },
    "pl": {
     "titre": "Maquis",
     "infos": "Gra · three.js, Blender, LiDAR IGN",
-    "description": "Vercors, 1943. Dwoje nieznajomych opuszcza rodziny i idzie do maquis: kuchnia w dniu odejścia, obóz w śniegu, konwój, zrzut, nadejście Niemców. Około 35 minut, samemu lub we dwoje."
+    "description": "Vercors, 1943. Dwoje nieznajomych opuszcza rodziny i idzie do maquis: kuchnia w dniu odejścia, obóz w śniegu, konwój, zrzut, nadejście Niemców. Około 35 minut, samemu lub we dwoje. Na komputerze (30 MB do pobrania)."
    },
    "yi": {
     "titre": "Maquis",
     "infos": "שפּיל · three.js, Blender, IGN LiDAR",
-    "description": "ווערקאָר, 1943. צוויי פֿרעמדע פֿאַרלאָזן זייערע משפּחות און גייען אין מאַקי: די קיך בײַם געזעגענען זיך, דער לאַגער אין שניי, דער קאָנוווי, דער פּאַראַשוט־אַראָפּוואָרף, דאָס אָנקומען פֿון די דײַטשן. אַרום 35 מינוט, אַליין אָדער אין צווייען."
+    "description": "ווערקאָר, 1943. צוויי פֿרעמדע פֿאַרלאָזן זייערע משפּחות און גייען אין מאַקי: די קיך בײַם געזעגענען זיך, דער לאַגער אין שניי, דער קאָנוווי, דער פּאַראַשוט־אַראָפּוואָרף, דאָס אָנקומען פֿון די דײַטשן. אַרום 35 מינוט, אַליין אָדער אין צווייען. אויפֿן קאָמפּיוטער (30 מעגאַבייט)."
    }
   },
   "phare": 1
@@ -705,7 +710,7 @@
  {
   "lieu": "films",
   "annee": "2016",
-  "image": "https://i.ytimg.com/vi/4JqGpn01SxY/hqdefault.jpg",
+  "image": "https://i.ytimg.com/vi/4JqGpn01SxY/maxresdefault.jpg",
   "zoom": 1.36,
   "liens": [
    {

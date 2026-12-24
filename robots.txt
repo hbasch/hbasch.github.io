@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /quartier/gabarit.html
+Disallow: /mediator/source/
+Disallow: /tes-ou/source/
+Disallow: /maquis/
+
+Sitemap: https://hadrienbasch.com/sitemap.xml

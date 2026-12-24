@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chatterville · Hadrien Basch</title>
-<meta name="description" content="Chatterville : un jeu pour apprendre une langue en vivant une histoire dans une ville, à Édimbourg, Coyoacán ou Montmartre.">
+<meta name="description" content="Chatterville : un jeu pour apprendre une langue en vivant une histoire dans une ville, de Montmartre à Istanbul.">
 <meta property="og:title" content="Chatterville · Hadrien Basch">
-<meta property="og:description" content="Apprendre une langue en vivant une histoire à Édimbourg, Coyoacán ou Montmartre.">
+<meta property="og:description" content="Apprendre une langue en vivant une histoire de Montmartre à Istanbul.">
 <meta property="og:image" content="https://hadrienbasch.com/img/chatterville-edimbourg.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f5c46'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23fff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..900&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/polices/red-hat-display-latin.woff2">
+<link rel="stylesheet" href="/polices/polices.css">
 <link rel="stylesheet" href="../style.css?v=33">
 <link rel="stylesheet" href="/pages.css?v=1">
 <script>(function(){var r=document.documentElement;try{var p=new URLSearchParams(location.search).get('palette')||localStorage.getItem('palette');if(p){localStorage.setItem('palette',p)}r.dataset.palette=p==='nuit'?'nuit':'jour'}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.theme');if(!b)return;var p=r.dataset.palette;var n=(!p||p==='nuit')?'jour':'nuit';r.dataset.palette=n;try{localStorage.setItem('palette',n)}catch(e){}})})()</script>
@@ -35,7 +34,7 @@
 <p class="fil"><span><a href="../">Portfolio</a> / Chatterville</span><span>Jeu pour apprendre une langue</span></p>
 <h1 class="projet-titre">Chatterville</h1>
 <div class="chapeau">
-<p class="lede">Un jeu pour apprendre une langue en vivant une histoire dans une ville : l'anglais à Édimbourg, l'espagnol à Coyoacán, le français à Montmartre. On joue dans le navigateur, sur téléphone ou ordinateur.</p>
+<p class="lede">Un jeu pour apprendre une langue en vivant une histoire dans une ville : l'anglais à Édimbourg, l'espagnol à Coyoacán, le français à Montmartre, le turc à Istanbul et le suédois à Stockholm. On joue dans le navigateur, sur téléphone ou ordinateur.</p>
 <dl class="fiche">
 <div><dt>Rôle</dt><dd>Fondateur : design, code, 3D</dd></div>
 <div><dt>Année</dt><dd>2026</dd></div>
@@ -62,14 +61,18 @@
 <figure><img src="../img/chatterville-coyoacan.jpg" alt="La place de Coyoacán, avec son kiosque et ses cactus, dessinée au trait" loading="lazy"><figcaption>Coyoacán, en espagnol : couleurs vives et contours à l'encre.</figcaption></figure>
 <figure><img src="../img/chatterville-montmartre.jpg" alt="La place de Montmartre, avec la fontaine, l'escalier et la colonne d'affiches" loading="lazy"><figcaption>Montmartre, en français : une image façon gouache.</figcaption></figure>
 </div>
+<div class="paire">
+<figure><img src="../img/chatterville-istanbul.jpg" alt="La place de Kuzguncuk à Istanbul, avec son grand platane et ses maisons de bois" loading="lazy"><figcaption>Istanbul, en turc : le quartier de Kuzguncuk, à la gouache.</figcaption></figure>
+<figure><img src="../img/chatterville-stockholm.jpg" alt="La grande place de la vieille ville de Stockholm sous la neige" loading="lazy"><figcaption>Stockholm, en suédois : la vieille ville en maquette.</figcaption></figure>
+</div>
 
 <section class="bloc">
 <h2>Ce que j'ai construit</h2>
 <div class="corps">
 <ol class="points">
-<li><span class="num">01</span><h3>Trois villes, trois styles</h3><p>Une maquette pour Édimbourg, une affiche pour Coyoacán, une gouache pour Montmartre. La lumière du jour et du soir est calculée d'avance dans Blender, puis affichée avec three.js.</p></li>
+<li><span class="num">01</span><h3>Cinq villes, trois styles</h3><p>Une maquette pour Édimbourg et Stockholm, une affiche pour Coyoacán, une gouache pour Montmartre et Istanbul. La lumière du jour et du soir est calculée d'avance dans Blender, puis affichée avec three.js.</p></li>
 <li><span class="num">02</span><h3>La voix au centre</h3><p>Une reconnaissance vocale indulgente, qui accepte les sons proches et relance l'écoute quand une phrase n'est pas finie. On peut aussi répondre en touchant.</p></li>
-<li><span class="num">03</span><h3>Des missions à raconter</h3><p>Valise volée, cahier de recettes disparu, témoins qui mentent : les mots appris servent à mener l'enquête. Le chapitre 1 de chaque ville se joue en deux niveaux.</p></li>
+<li><span class="num">03</span><h3>Des missions à raconter</h3><p>Valise volée, cahier de recettes disparu, témoins qui mentent : les mots appris servent à mener l'enquête. À Édimbourg, Coyoacán et Montmartre, le chapitre 1 se joue en deux niveaux ; Istanbul s'adresse à ceux qui tiennent déjà une conversation, Stockholm à ceux qui partent de zéro.</p></li>
 <li><span class="num">04</span><h3>Une maison à meubler</h3><p>Un grenier, une chambre sur le toit, une loge et sa cour. Chaque objet rappelle qui l'a donné et la phrase qui l'a fait gagner. Personnages modélisés avec Meshy, voix ElevenLabs.</p></li>
 </ol>
 </div>
@@ -88,7 +91,7 @@
 <div class="corps">
 <div class="etapes">
 <div><p class="quand">Novembre 2026</p><p>Premier prototype, à Édimbourg</p></div>
-<div><p class="quand">Décembre 2026</p><p>Nouvelle version : trois villes, chapitres 1 jouables</p></div>
+<div><p class="quand">Décembre 2026</p><p>Nouvelle version : cinq villes, chapitres 1 jouables</p></div>
 <div><p class="quand">Ensuite</p><p>Chapitres 2 et 3 de chaque ville</p></div>
 </div>
 <div class="actions">
