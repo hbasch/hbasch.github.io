@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Carrefour, un jeu sur la Commune de Paris</title>
+<meta name="description" content="Paris, 1871. Réveille ton quartier, vote au club, lis les affiches. Un jeu court en théâtre de papier, découpé dans des images du XIXe siècle. Seul ou de 4 à 30 personnes.">
+<link rel="canonical" href="https://hadrienbasch.com/le-carrefour/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le Carrefour, un jeu sur la Commune de Paris">
+<meta property="og:description" content="Paris, 1871. Réveille ton quartier, vote au club, lis les affiches. Un jeu court en théâtre de papier, découpé dans des images du XIXe siècle. Seul ou de 4 à 30 personnes.">
+<meta property="og:url" content="https://hadrienbasch.com/le-carrefour/">
+<meta property="og:image" content="https://hadrienbasch.com/le-carrefour/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7b0f22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23fdfbf5'/%3E%3Cpath d='M17 8v50' stroke='%231d1a16' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M19 11c12-6 20 6 34 0v25c-14 6-22-6-34 0z' fill='%23b3261e'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/rideau.webp?v=fea14c">
+<link rel="preload" as="image" href="img/titre.webp?v=af7fff">
+<link rel="modulepreload" href="lib/three-0.160.0.module.min.js">
+<style>
+@font-face{font-family:"Playfair Display";font-weight:400 900;font-display:swap;src:url(lib/playfair-display.woff2) format("woff2")}
+:root{--paper:#f3ead8;--ink:#1d1a16;--red:#b3261e;--ochre:#d9a441;--shade:rgba(20,16,12,.78)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#141210;color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none}
+#date{position:absolute;left:14px;top:14px;background:var(--ink);color:var(--paper);padding:7px 12px;
+  border-radius:4px;font-size:14px;letter-spacing:.04em}
+#mute{position:absolute;right:14px;top:14px;pointer-events:auto;background:var(--shade);color:var(--paper);
+  border:0;border-radius:4px;padding:7px 11px;font-size:13px}
+#style{position:absolute;left:14px;bottom:14px;pointer-events:auto;background:var(--paper);color:var(--ink);
+  border:0;border-radius:4px;padding:9px 13px;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#style span{font-weight:400;opacity:.7}
+#goal{position:absolute;left:50%;top:58px;transform:translateX(-50%);width:min(92vw,520px);text-align:center;
+  background:var(--paper);border-radius:6px;padding:10px 14px 12px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#goal b{display:block;font-size:17px;line-height:1.25}
+#goal span{display:block;font-size:13.5px;opacity:.75;margin-top:3px}
+#bar{height:8px;background:#d8ccb4;border-radius:4px;margin-top:9px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--red)}
+#vote{display:flex;gap:8px;margin-top:9px}
+#vote div{flex:1;border-radius:5px;padding:6px 6px 7px;font-size:13px;line-height:1.2;color:#fff;border:3px solid transparent}
+#vote div b{font-size:22px;display:block}
+#vA{background:var(--red)} #vB{background:#a9761c}
+#vote div.me{border-color:var(--ink)}
+@media (min-width:940px){#goal{top:14px}}
+
+#args{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;width:min(94vw,620px);pointer-events:auto}
+#args button{flex:1;background:var(--paper);color:var(--ink);border:0;border-bottom:4px solid var(--red);border-radius:6px;padding:11px 10px;font-size:15px;line-height:1.25;min-height:58px}
+#args.B button{border-color:var(--ochre)}
+#args button:disabled{opacity:.45;cursor:default}
+@media (max-width:1060px){#style{bottom:92px}}
+/* panneaux : séance, Paris, bilan */
+.pan{position:fixed;inset:0;background:rgba(15,12,9,.82);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto;z-index:5}
+.pan>div{background:var(--paper);border-radius:8px;border-top:5px solid var(--red);width:min(94vw,560px);max-height:94vh;overflow:auto;padding:18px 20px}
+.pan h2{margin:0 0 8px;font-size:26px;line-height:1.1}
+.pan p{margin:0 0 12px;font-size:16px;line-height:1.42}
+.pan button{background:var(--ink);color:var(--paper);border:0;border-radius:5px;padding:11px 18px;font-size:16px;font-weight:600;min-height:44px}
+.pan button.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.pan button:disabled{opacity:.4;cursor:default}
+.pan input{font:inherit;font-size:17px;padding:10px 12px;border:2px solid var(--ink);border-radius:5px;background:#fff;color:var(--ink);min-width:0;width:100%}
+.row{display:flex;gap:8px;margin:0 0 12px;align-items:center}
+.row>*{flex:1}
+#mcode{font-size:46px;letter-spacing:.18em;font-weight:900;text-align:center}
+#mwho{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+#mwho li{background:#e2d6bd;border-radius:4px;padding:5px 10px;font-size:15px}
+#merr{color:var(--red);font-weight:600;margin:10px 0 0;font-size:15px}
+#merr:empty{display:none}
+#arrs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 14px}
+#arrs button{padding:9px 0;background:#e2d6bd;color:var(--ink);font-size:15px}
+#arrs button.me{background:var(--red);color:#fff}
+.duel{display:flex;height:46px;border-radius:5px;overflow:hidden;color:#fff;font-weight:700;font-size:15px;margin:4px 0 6px}
+.duel i{font-style:normal;display:flex;align-items:center;padding:0 10px;min-width:0;white-space:nowrap;overflow:hidden}
+.duel .a{background:var(--red)}.duel .b{background:#96660f;justify-content:flex-end}
+.leg{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:14px}
+.leg span:last-child{text-align:right}
+#bil table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35;margin-bottom:14px}
+#bil td,#bil th{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid #cdbf9f}
+#bil th{font-size:13px}
+.src{font-size:13px;opacity:.75}
+/* cartes de récit */
+#card{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(94vw,560px);background:var(--paper);
+  border-radius:8px;padding:16px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);border-top:5px solid var(--red)}
+#card .k{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:6px}
+#card p{margin:0 0 14px;font-size:19px;line-height:1.38}
+#card button,#title button,#poster button{background:var(--ink);color:var(--paper);border:0;border-radius:5px;
+  padding:11px 22px;font-size:16px;font-weight:600}
+#card button{float:right}
+#card button:hover,#title button:hover,#poster button:hover{background:var(--red)}
+
+.arch{margin:0 0 12px}
+.arch img{display:block;max-width:100%;max-height:min(40vh,380px);margin:0 auto;border:1px solid #b9aa88;background:#fff}
+.arch figcaption{font-size:13px;text-align:center;margin-top:5px}
+.arch a{color:inherit}
+#card{max-height:92vh;overflow:auto}
+#vraie{color:var(--paper);margin:0}
+#vraie img{max-height:62vh}
+#vraie:not([hidden])+.affiche{display:none}
+/* écran titre */
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;background:#7b0f22 center bottom/cover no-repeat;color:var(--ink);overflow:auto}
+#title .page{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,60px);margin:auto;background:#fdfbf5;padding:clamp(14px,3vh,30px) clamp(16px,4vw,54px);border-radius:3px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
+#title img{width:auto;height:min(68vh,600px);max-width:40vw;object-fit:contain}
+#title .txt{display:flex;flex-direction:column;align-items:center;max-width:480px}
+@media (max-width:760px){#title .page{flex-direction:column;gap:12px}#title img{height:34vh;max-width:76vw}}
+#title h1{font-size:clamp(44px,7.4vw,92px);margin:0;line-height:.95;font-weight:900;letter-spacing:.01em}
+#title .sub{font-size:clamp(15px,2.6vw,20px);letter-spacing:.22em;text-transform:uppercase;margin:14px 0 26px;color:var(--red)}
+#title p{max-width:440px;font-size:17px;line-height:1.45;margin:0 0 26px;opacity:.92}
+#title button{background:var(--red);font-size:19px;padding:14px 40px}
+#title button:hover{background:#d2382f}
+#title button:disabled{opacity:.45;cursor:default}
+#title small{margin-top:18px;opacity:.6;font-size:13px}
+
+/* affiche */
+#poster{position:fixed;inset:0;background:rgba(15,12,9,.8);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:14px;padding:18px;overflow:auto}
+.affiche{background:#fbf8ef;width:min(92vw,430px);padding:22px 24px 20px;text-align:center;color:#111;
+  box-shadow:0 14px 50px rgba(0,0,0,.6);transform:rotate(-.6deg)}
+.affiche .t1{font-size:15px;letter-spacing:.2em;font-weight:700}
+.affiche .t2{font-size:11.5px;letter-spacing:.22em;margin:5px 0 12px}
+.affiche .t3{font-size:clamp(26px,7vw,38px);font-weight:900;line-height:1;border-top:3px double #111;border-bottom:3px double #111;padding:10px 0}
+.affiche .t4{font-size:20px;font-weight:700;letter-spacing:.3em;margin:14px 0 8px}
+.affiche p{font-size:18px;line-height:1.45;text-align:left;margin:0 0 12px}
+.affiche .sig{font-size:13px;text-align:right;font-style:italic}
+#clair{background:var(--paper);width:min(92vw,430px);border-radius:6px;padding:12px 14px;font-size:16px;line-height:1.4;
+  border-left:5px solid var(--red)}
+#clair b{color:var(--red);text-transform:uppercase;font-size:12.5px;letter-spacing:.12em;display:block;margin-bottom:3px}
+
+/* rideau de scène : « Rideau pour le devant de théâtre », Haguenthal, vers 1870 */
+#fade{position:fixed;inset:0;background:#7b0f22 center bottom/cover no-repeat;transform:translateY(-103%);pointer-events:none;
+  transition:transform .55s cubic-bezier(.45,0,.3,1);box-shadow:0 8px 36px rgba(0,0,0,.6)}
+#fade.on{transform:none}
+#attente{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);background:#fdfbf5;color:var(--ink);padding:14px 28px;font-size:22px;font-weight:700;white-space:nowrap;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+#fade.net{transition:none}
+#cadre i{position:fixed;pointer-events:none;transition:transform .7s cubic-bezier(.3,0,.3,1);filter:drop-shadow(0 5px 9px rgba(0,0,0,.5))}
+#cadre .h{top:0;left:0;right:0;height:clamp(58px,12.5vh,118px);background:center bottom/auto clamp(150px,31vh,300px) repeat-x;transform:translateY(-120%)}
+#cadre .g,#cadre .d{top:0;bottom:0;width:clamp(16px,4.6vw,84px);background:left bottom/auto 118% no-repeat}
+#cadre .g{left:0;transform:translateX(-130%)}
+#cadre .d{right:0;transform:translateX(130%) scaleX(-1)}
+.recit #cadre .h,.recit #cadre .g{transform:none}
+.recit #cadre .d{transform:scaleX(-1)}
+[hidden]{display:none!important}
+#fade,#title{background-image:url(img/rideau.webp?v=fea14c)}
+</style>
+</head>
+<body>
+<noscript><p style="position:fixed;inset:0;z-index:9;display:grid;place-content:center;background:#fdfbf5;font-size:18px">Ce jeu a besoin de JavaScript.</p></noscript>
+<canvas id="c"></canvas>
+
+<div id="cadre"><i class="h"></i><i class="g"></i><i class="d"></i></div>
+<div id="hud">
+  <div id="date" hidden></div>
+  <button id="mute" aria-label="Couper ou remettre le son">Son : oui</button>
+  <button id="style" aria-label="Changer de style graphique"><span>Style :</span> Théâtre de papier</button>
+  <div id="goal" hidden>
+    <b id="goalT"></b><span id="goalS"></span>
+    <div id="bar" hidden><i></i></div>
+    <div id="vote" hidden>
+      <div id="vA"><span></span><b>0</b></div>
+      <div id="vB"><span></span><b>0</b></div>
+    </div>
+  </div>
+  <div id="args" hidden><button></button><button></button></div>
+</div>
+
+<div id="card" hidden>
+  <figure class="arch" hidden></figure>
+  <div class="k"></div>
+  <p></p>
+  <button id="next">Continuer</button>
+</div>
+
+<div id="poster" hidden>
+  <figure class="arch" id="vraie" hidden></figure>
+  <div class="affiche serif">
+    <div class="t1">RÉPUBLIQUE FRANÇAISE</div>
+    <div class="t2">LIBERTÉ · ÉGALITÉ · FRATERNITÉ</div>
+    <div class="t3">COMMUNE DE PARIS</div>
+    <div class="t4">DÉCRET</div>
+    <p>Art. 1<sup>er</sup>. Remise générale est faite aux locataires des termes d'octobre 1870, janvier et avril 1871.</p>
+    <div class="sig">Paris, le 29 mars 1871. La Commune de Paris.</div>
+  </div>
+  <div id="clair"><b>En clair</b>Trois trimestres de loyer effacés pour tous les locataires de Paris. La Commune a été proclamée la veille : c'est l'un de ses tout premiers décrets.</div>
+  <button id="posterClose">Fermer</button>
+</div>
+
+<div id="title"><div class="page"><img id="timg" src="img/titre.webp?v=af7fff" width="677" height="820" alt="Femme au drapeau rouge sur une barricade, gravure de Bertall"><div class="txt">
+  <h1 class="serif">Le Carrefour</h1>
+  <div class="sub">Paris, 1871 · prototype</div>
+  <p>Tu habites un carrefour de Belleville. Dans 72 jours, tout sera fini. D'ici là, tout est à inventer.</p>
+  <button id="play" disabled>Jouer seul</button>
+  <button id="multi" disabled style="margin-top:12px;background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:17px;padding:11px 26px">Tenir séance à plusieurs</button>
+  <small>Clique ou touche l'écran pour te déplacer. À plusieurs : 4 à 30 personnes.</small>
+  <p style="margin:16px 0 0;font-size:14px">Un jeu de <a href="/" style="color:inherit">Hadrien Basch</a></p>
+  <button id="src" style="margin-top:10px;background:none;color:var(--ink);font-size:14px;font-weight:400;text-decoration:underline;padding:8px">D'où viennent les images</button>
+</div></div></div>
+
+<div id="sources" class="pan" hidden><div><h2 class="serif">D'où viennent les images</h2>
+<p><b>Le théâtre de papier</b> est un vrai jeu du XIXe siècle : on achetait des planches imprimées, on les collait sur du carton, on les découpait et on jouait en famille. Le rideau rouge vient d'une de ces planches, vendue vers 1870 par l'imagerie Haguenthal, à Pont-à-Mousson.</p>
+<p><b>Les immeubles</b> sont de vraies maisons de Paris, peintes à l'aquarelle par Jules Gaildrau, rue Galande et rue Pagevin. Attention : elles datent des années 1880, et ce n'est pas Belleville. Le même Gaildrau avait dessiné les canons du 18 mars 1871 pour « L'Illustration ».</p>
+<p><b>Les personnages</b> sont découpés dans « Les Communeux, 1871 » de Bertall, un dessinateur hostile à la Commune. Ses planches se moquent des gens qu'elles montrent. Ici, on leur rend un rôle. Les soldats de l'armée sont une planche recoloriée : il ne les a pas dessinés.</p>
+<p><b>Les chevaux</b> viennent d'une gravure d'Alphonse de Neuville sur le siège de Paris, <b>les canons</b> d'une photo de 1877.</p>
+<p><b>Les affiches</b> sont les vraies, collées sur les murs du jeu à partir de leur date. <b>Les photos</b> sont de Bruno Braquehais, l'un des rares à avoir photographié la Commune de l'intérieur, et du musée Carnavalet.</p>
+<p class="src">Gallica / BnF, musée Carnavalet, bibliothèques de Metz, Bibliothèque du Congrès, via Wikimedia Commons. Domaine public ou CC0.</p>
+<button id="srcok">Fermer</button></div></div>
+
+<div id="paris" class="pan" hidden><div>
+  <h2 class="serif">Et dans tout Paris ?</h2>
+  <div id="pq"><p>D'autres ont joué cette scène avant toi. Choisis ton arrondissement : ta voix y sera comptée, et tu verras la leur.</p>
+    <div id="arrs"></div></div>
+  <div id="pr" hidden></div>
+  <button id="pok" disabled>Déposer ma voix</button>
+</div></div>
+
+<div id="seance" class="pan" hidden><div>
+  <div id="m1"><h2 class="serif">Tenir séance</h2>
+    <p>Un club de 4 à 30 personnes, trois décisions à prendre ensemble. Une personne crée la séance et donne le code aux autres.</p>
+    <div class="row"><input id="mnom" maxlength="14" placeholder="Ton prénom" aria-label="Ton prénom" autocomplete="off"></div>
+    <div class="row"><button id="mcreer">Créer une séance</button></div>
+    <div class="row"><input id="mcd" maxlength="4" placeholder="Code" aria-label="Code de la séance" autocomplete="off" style="text-transform:uppercase"><button id="mjoin">Rejoindre</button></div></div>
+  <div id="m2" hidden><p style="text-align:center;margin:0">Code de la séance</p><div id="mcode" class="serif"></div>
+    <p id="mnb"></p><ul id="mwho"></ul>
+    <div class="row"><button id="mlien" class="alt">Copier le lien d'invitation</button></div>
+    <div class="row"><button id="mgo">Ouvrir la séance</button></div></div>
+  <button id="mquit" class="alt">Retour</button><p id="merr" role="status"></p>
+</div></div>
+
+<div id="bilan" class="pan" hidden><div id="bil"></div></div>
+
+<div id="fade"><span id="attente" class="serif" role="status" hidden>On installe le décor…</span></div>
+
+<!-- archives : personnages découpés, façades et documents (dossier img/) -->
+<script>const IMG = {"c_cantiniere": "img/c_cantiniere.webp?v=0735ef", "c_colonel": "img/c_colonel.webp?v=bd5872", "c_dame": "img/c_dame.webp?v=6d89cc", "c_deleguee": "img/c_deleguee.webp?v=178594", "c_enfant": "img/c_enfant.webp?v=53f5b4", "c_etat": "img/c_etat.webp?v=73be1d", "c_federe": "img/c_federe.webp?v=5418b6", "c_femme": "img/c_femme.webp?v=b37818", "c_garibaldien": "img/c_garibaldien.webp?v=6def7e", "c_general": "img/c_general.webp?v=a84f9c", "c_ligne": "img/c_ligne.webp?v=839059", "c_mobile": "img/c_mobile.webp?v=da40ae", "c_orateur": "img/c_orateur.webp?v=cbec0c", "c_oratrice": "img/c_oratrice.webp?v=f8d451", "c_pointeur": "img/c_pointeur.webp?v=dea3ea", "c_queteuse": "img/c_queteuse.webp?v=1fb221", "c_vengeur": "img/c_vengeur.webp?v=46e476", "c_zouave": "img/c_zouave.webp?v=d20f43", "canons": "img/canons.webp?v=0a39bc", "elections": "img/elections.webp?v=a1deef", "n41": "img/n41.webp?v=e9832f", "n42": "img/n42.webp?v=039370", "assemblee": "img/assemblee.webp?v=014440", "barricade": "img/barricade.webp?v=55640e", "barricades": "img/barricades.webp?v=92655e", "ecole": "img/ecole.webp?v=e310f7", "ouvrieres": "img/ouvrieres.webp?v=d5e790", "titre": "img/titre.webp?v=af7fff", "c_citoyenne": "img/c_citoyenne.webp?v=28a464", "c_membre": "img/c_membre.webp?v=5623f3", "c_delegue": "img/c_delegue.webp?v=8674e3", "c_colonelle": "img/c_colonelle.webp?v=c8d82b", "c_chale": "img/c_chale.webp?v=dc60e5", "rideau": "img/rideau.webp?v=fea14c", "d_g15": "img/d_g15.webp?v=747f89", "d_g15_m": "img/d_g15_m.webp?v=1dbbe8", "d_g18": "img/d_g18.webp?v=3b40d3", "d_g18_m": "img/d_g18_m.webp?v=c04beb", "d_g2": "img/d_g2.webp?v=4a15fb", "d_g2_m": "img/d_g2_m.webp?v=4dd7b8", "d_g30": "img/d_g30.webp?v=438ad5", "d_g30_m": "img/d_g30_m.webp?v=d8f271", "d_ciel": "img/d_ciel.webp?v=cc798b", "d_fond": "img/d_fond.webp?v=7356e5", "d_paves": "img/d_paves.webp?v=daca51", "d_lampe": "img/d_lampe.webp?v=5dd040", "d_lampe_m": "img/d_lampe_m.webp?v=5fb0ad", "d_battant": "img/d_battant.webp?v=d405cb", "campement": "img/campement.webp?v=2765b3", "d_canon": "img/d_canon.webp?v=2b3a43", "d_chevaux": "img/d_chevaux.webp?v=72c94f"};</script>
+<script type="module">
+import * as THREE from './lib/three-0.160.0.module.min.js';
+
+/* ---------- petits outils ---------- */
+const $ = id => document.getElementById(id);
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .9, ...o });
+
+const net = (m, code = .5) => { if (m.isSpriteMaterial) { m.transparent = true; m.blending = THREE.NoBlending; } m.alphaTest = .5; m.toneMapped = false; m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace(/}\s*$/, 'gl_FragColor.a = ' + code + '; }'); }; m.customProgramCacheKey = () => 'net' + code; return m; };   // le canal alpha dit au filtre ce que c'est : 0,35 texte ou repère, 0,5 décor, 0,75 personnage
+
+/* ---------- son (synthèse, pas de fichier) ---------- */
+let ac = null, muted = false;
+function audio() {
+  if (muted) return null;
+  try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; }
+  return ac;
+}
+function tone(f, dur, type = 'sine', vol = .15, when = 0) {
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + when;
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+}
+const sfx = {
+  knock() { for (let i = 0; i < 3; i++) tone(130, .09, 'triangle', .35, i * .17); },
+  ding() { tone(784, .3, 'sine', .12); tone(1175, .35, 'sine', .07, .06); },
+  bell() { for (let k = 0; k < 3; k++) [392, 587, 784, 1176].forEach((f, i) => tone(f, 1.6, 'sine', .11 / (i + 1), k * .55)); },
+  tick() { tone(660, .06, 'square', .05); },
+  step() { tone(90, .05, 'triangle', .06); },
+  cheer() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .5, 'triangle', .1, i * .09)); },
+  paper() { tone(300, .08, 'sawtooth', .04); tone(420, .1, 'sawtooth', .03, .06); }
+};
+$('mute').onclick = () => { muted = !muted; $('mute').textContent = 'Son : ' + (muted ? 'non' : 'oui'); };
+
+/* ---------- scène ---------- */
+const canvas = $('c');
+const renderer = (() => {
+  try { return new THREE.WebGLRenderer({ canvas, antialias: true }); }
+  catch (e) { const m = document.createElement('p'); m.textContent = 'Ce navigateur n\'affiche pas la 3D. Essaie avec une version à jour de Firefox, Chrome, Edge ou Safari.'; $('play').before(m); throw e; }
+})();
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe8b89c);
+scene.fog = new THREE.Fog(0xe8b89c, 50, 120);
+const camera = new THREE.PerspectiveCamera(40, 1, .5, 300);
+const hemi = new THREE.HemisphereLight(0xffd2b0, 0x5d5048, 1.1); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffb27a, 2.2);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -42, right: 42, top: 42, bottom: -42, near: 1, far: 140 });
+sun.shadow.bias = -.0006; sun.shadow.normalBias = .04;
+scene.add(sun, sun.target);
+
+function box(w, h, d, mat, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m;
+}
+function cyl(rt, rb, h, mat, x = 0, y = 0, z = 0, seg = 12) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+  m.position.set(x, y, z); m.castShadow = true; return m;
+}
+
+/* ---------- papier découpé ----------
+   Personnages : « Les Communeux » de Bertall (1871). Une plaque de papier debout, toujours tournée vers la caméra.
+   Le canal alpha à 0,5 dit au filtre de ne pas y toucher. */
+const cutCache = {}, cuts = new Set(), cutTint = new THREE.Color(1, 1, 1); let jour = 1;
+function cutMat(k) {
+  if (cutCache[k]) return cutCache[k];
+  const t = new THREE.TextureLoader().load(IMG[k], x => { cutCache[k].ratio = x.image.width / x.image.height; cuts.forEach(c => { if (c.material === cutCache[k]) size(c); }); });
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const m = new THREE.MeshBasicMaterial({ map: t, alphaTest: .5, side: THREE.DoubleSide, toneMapped: false, fog: false });
+  m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a = .75;'); };
+  m.color.copy(cutTint); return cutCache[k] = m;
+}
+const TAILLE = { enfant: .8, oratrice: 1.13, cantiniere: 1.02, dame: .96, femme: .95, deleguee: .96, queteuse: .96, citoyenne: .97, chale: .95, colonelle: .98 }, HAUT = 3.15;
+function size(c) { const r = c.material.ratio || .5, h = HAUT * (TAILLE[c.userData.name] || 1); c.scale.set(h * r * (c.userData.dir || 1), h, 1); }
+const cutGeo = new THREE.PlaneGeometry(1, 1); cutGeo.translate(0, .5, 0);
+function setCut(g, name) {
+  let c = g.userData.cut;
+  if (!c) { c = new THREE.Mesh(cutGeo, cutMat('c_' + name)); c.castShadow = true; c.rotation.order = 'YXZ'; c.userData.root = g; g.userData.cut = c; g.userData.body.add(c); cuts.add(c); }
+  c.material = cutMat('c_' + name); c.userData.name = name; size(c);
+}
+const TOUS = ['federe', 'queteuse', 'garibaldien', 'deleguee', 'membre', 'femme', 'pointeur', 'colonelle', 'vengeur', 'citoyenne', 'zouave', 'dame', 'colonel', 'chale', 'enfant', 'general', 'delegue', 'etat', 'orateur', 'mobile', 'cantiniere'];
+let sac = [];
+const tire = () => { if (!sac.length) sac = TOUS.filter(n => n !== 'cantiniere').sort(() => Math.random() - .5); return sac.pop(); };
+
+/* ---------- décor : un théâtre de papier ----------
+   De vraies maisons de Paris peintes à l'aquarelle par Jules Gaildrau (rue Galande, 1888, musée Carnavalet), découpées et
+   dressées comme des châssis de théâtre. À côté de chaque image, un masque dit où sont les vitres, pour les allumer une par une. */
+const tex = (k, couleur = true) => { const t = new THREE.TextureLoader().load(IMG[k]); if (couleur) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+// peint par-dessus sans toucher au canal alpha, qui sert de repère au filtre
+const calque = (m, lueur) => Object.assign(m, { transparent: true, depthWrite: false, toneMapped: false, fog: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor,
+  blendDst: lueur ? THREE.OneFactor : THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
+const AIR = { teinte: { value: new THREE.Color(1, 1, 1) }, loin: { value: new THREE.Color(1, 1, 1) }, bas: { value: new THREE.Color(1, 1, 1) }, haut: { value: new THREE.Color(1, 1, 1) } };
+const texCache = {}, chargee = (k, c) => texCache[k] ||= tex(k, c);
+const NOIR = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); NOIR.needsUpdate = true;
+const vitres = [];           // toutes les feuilles qui ont des fenêtres
+function papierPeint(k, { pale = 0, bornes = [2, 2] } = {}) {
+  const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide,
+    uniforms: { tA: { value: chargee(k) }, tM: { value: IMG[k + '_m'] ? chargee(k + '_m', false) : NOIR }, uTeinte: AIR.teinte, uLoin: AIR.loin, uPale: { value: pale },
+      uB: { value: new THREE.Vector2(...bornes) }, uAllume: { value: new THREE.Vector3() } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `uniform sampler2D tA, tM; uniform vec3 uTeinte, uLoin, uAllume; uniform float uPale; uniform vec2 uB; varying vec2 vUv;
+void main(){
+  vec4 c = texture2D(tA, vUv); if (c.a < .5) discard;
+  vec3 m = texture2D(tM, vUv).rgb; float L = pow(dot(c.rgb, vec3(.3, .6, .1)), .4545);
+  float part = vUv.x < uB.x ? uAllume.x : vUv.x < uB.y ? uAllume.y : uAllume.z;                 // une valeur par maison
+  float on = smoothstep(0., .05, part - m.g) * smoothstep(.02, .5, m.r) * mix(.7, 1., m.r);     // chaque fenêtre a son propre seuil
+  vec3 o = mix(mix(c.rgb * uTeinte, uLoin, uPale), pow(vec3(.94, .69, .32) * (.34 + .72 * L), vec3(2.2)), on * .94);
+  gl_FragColor = vec4(o, .5);
+}` });
+  if (IMG[k + '_m']) vitres.push(m); return m;
+}
+function feuille(mat, W, H, u0 = 0, u1 = 1) {    // plaque de papier debout, origine en bas à gauche
+  const w = W * (u1 - u0), g = new THREE.PlaneGeometry(w, H); g.translate(w / 2, H / 2, 0);
+  const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, lerp(u0, u1, uv.getX(i)));
+  return new THREE.Mesh(g, mat);
+}
+const E = 1.06;              // échelle des maisons
+const MAISONS = { g15: [17.8, 19.017, .3368, .6244], g18: [20.772, 21.22, .4094, .6036], g2: [16.324, 22.381, .3676, .6915], g30: [18.844, 18.756, .3106, .6453] };
+function dresse(k, x, z, ry = 0, { u0 = 0, u1 = 1, pale = 0, droite = false } = {}) {
+  const [w, h, b1, b2] = MAISONS[k], W = w * E, mat = papierPeint('d_' + k, { pale, bornes: [b1, b2] }), m = feuille(mat, W, h * E, u0, u1);
+  if (droite) x -= W * (u1 - u0);               // x donne alors le bord droit
+  m.position.set(x, 0, z); m.rotation.y = ry; scene.add(m);
+  const c = Math.cos(ry), s = Math.sin(ry);
+  return { mat, ry, W, au: (u, d = 0) => new THREE.Vector3(x + c * (u - u0) * W + s * d, 0, z - s * (u - u0) * W + c * d) };
+}
+const RUE = 3.9, FOND = -14, COIN = 15.8, PENTE = .27;       // demi-largeur de la rue, mur du fond, coins de la place, ouverture des côtés
+const bordX = z => COIN + (z - FOND) * PENTE;                  // le mur de côté, selon la profondeur
+const biais = Math.atan2(1, PENTE);
+const F = {
+  n19: dresse('g15', -RUE, FOND, 0, { droite: true }),
+  boulon: dresse('g18', RUE, FOND),
+  milan: dresse('g2', -bordX(FOND + MAISONS.g2[0] * E * Math.sin(biais)), FOND + MAISONS.g2[0] * E * Math.sin(biais), biais),
+  foi: dresse('g30', COIN, FOND + .3, -biais)
+};
+// la rue qui descend : des coulisses de plus en plus pâles, puis une toile peinte
+dresse('g2', -RUE + .1, -25, 0, { u0: .6915, droite: true, pale: .16 }); dresse('g30', RUE - .1, -25, 0, { u1: .3106, pale: .16 });
+dresse('g15', -RUE + .3, -37, 0, { u0: .3368, u1: .6244, droite: true, pale: .3 }); dresse('g2', RUE - .3, -37, 0, { u1: .3676, pale: .3 });
+{ const m = feuille(papierPeint('d_fond', { pale: .34 }), 9.6, 24); m.position.set(-4.8, 0, -49); scene.add(m); }
+/* le ciel de la même série d'aquarelles, teinté selon l'heure */
+{ const m = new THREE.ShaderMaterial({ depthWrite: false, uniforms: { tA: { value: chargee('d_ciel') }, uBas: AIR.bas, uHaut: AIR.haut },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: 'uniform sampler2D tA; uniform vec3 uBas, uHaut; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tA, vUv).rgb * 1.75 * mix(uBas, uHaut, smoothstep(.12, .62, vUv.y)), .5); }' });
+  const c = new THREE.Mesh(new THREE.PlaneGeometry(190, 58.4), m); c.position.set(0, 22, -95); c.renderOrder = -5; scene.add(c); }
+
+/* sol : les pavés de la rue Pagevin, repris de l'aquarelle ; trottoirs */
+{ const t = tex('d_paves'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(28, 18);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(252, 162), net(new THREE.MeshLambertMaterial({ map: t }))); m.rotation.x = -Math.PI / 2; m.position.z = -10; m.receiveShadow = true; scene.add(m);
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#c3b9a6'; x.fillRect(0, 0, 256, 64);
+  for (let i = 0; i < 900; i++) { x.fillStyle = Math.random() < .5 ? 'rgba(90,78,62,.07)' : 'rgba(255,250,235,.1)'; x.fillRect(Math.random() * 256, Math.random() * 64, rand(2, 16), rand(1, 4)); }
+  x.fillStyle = 'rgba(70,58,46,.5)'; x.fillRect(0, 0, 1.5, 64); x.fillRect(128, 0, 1.5, 64); x.fillStyle = '#6d6253'; x.fillRect(0, 60, 256, 4);
+  const tt = new THREE.CanvasTexture(c); tt.colorSpace = THREE.SRGBColorSpace; tt.wrapS = THREE.RepeatWrapping; tt.anisotropy = 8;
+  const mt = net(new THREE.MeshLambertMaterial({ map: tt, side: THREE.DoubleSide }));
+  const bande = (a, b, na, nb) => {   // du mur (a, b) vers la chaussée (na, nb)
+    if ((b.x - a.x) * (na.z - a.z) - (b.z - a.z) * (na.x - a.x) < 0) [a, b, na, nb] = [b, a, nb, na];      // toujours la bonne face vers le haut
+    const g = new THREE.BufferGeometry(), L = a.distanceTo(b) / 3;
+    g.setAttribute('position', new THREE.Float32BufferAttribute([a, b, nb, na].flatMap(p => [p.x, .02, p.z]), 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, L, 1, L, 0, 0, 0], 2)); g.setIndex([0, 2, 1, 0, 3, 2]);
+    const m = new THREE.Mesh(g, mt); m.receiveShadow = true; scene.add(m);
+  };
+  const V = (x, z) => new THREE.Vector3(x, 0, z), T = 1.7;
+  for (const s of [-1, 1]) {
+    bande(V(s * RUE, FOND), V(s * COIN, FOND), V(s * (RUE - .9), FOND + T), V(s * (bordX(FOND + T) - T), FOND + T));
+    bande(V(s * COIN, FOND), V(s * bordX(14), 14), V(s * (bordX(FOND + T) - T), FOND + T), V(s * (bordX(14) - T), 14));
+    bande(V(s * RUE, FOND), V(s * RUE, -49), V(s * (RUE - .9), FOND + T), V(s * (RUE - .9), -49));
+  } }
+
+/* lueurs du gaz : un dégradé additif, posé au sol ou autour d'une lanterne */
+const lueurs = [], lueurTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
+  g.addColorStop(0, 'rgba(255,196,104,.95)'); g.addColorStop(.35, 'rgba(255,170,74,.38)'); g.addColorStop(1, 'rgba(255,150,50,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+function lueur(x, y, z, w, h, sol, force, liste = lueurs) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), calque(new THREE.MeshBasicMaterial({ map: lueurTex, opacity: force }), true)); if (sol) m.rotation.x = -Math.PI / 2;
+  m.position.set(x, y, z); m.renderOrder = 3; m.userData.force = force; scene.add(m); liste?.push(m); return m;
+}
+/* réverbères, découpés dans la même planche */
+const lampMat = papierPeint('d_lampe');
+[[-11.9, -12.5], [12.1, -12.5]].forEach(([x, z]) => { const m = feuille(lampMat, .72, 5.2); m.position.set(x - .36, 0, z); scene.add(m); lueur(x, 4.55, z + .05, 5, 5, false, .5); lueur(x, .05, z + .4, 11, 8, true, .34); });
+lueur(-RUE - .9, 4.5, FOND + .2, 4.4, 4.4, false, .42); lueur(RUE + 2.7, 4.6, FOND + .2, 4.4, 4.4, false, .42);
+
+/* ---------- les portes où frapper : un battant de papier qui s'ouvre, puis la maison s'allume fenêtre par fenêtre ---------- */
+const doors = [];
+function porte(f, i, u, l, h, peint) {
+  l *= E; h *= E; const g = new THREE.Group(), stand = f.au(u, 1.6); g.position.copy(f.au(u, .05)); g.rotation.y = f.ry; scene.add(g);
+  const jourPorte = new THREE.Mesh(new THREE.PlaneGeometry(l, h), net(new THREE.MeshBasicMaterial({ color: 0xffcf78 }))); jourPorte.position.set(0, h / 2, 0); g.add(jourPorte);
+  const gond = new THREE.Group(); gond.position.set(-l / 2, 0, .04); g.add(gond);
+  const b = feuille(peint ? f.mat : papierPeint('d_battant'), l, h); if (peint) { const uv = b.geometry.attributes.uv, du = l / f.W / 2, v = h / peint; for (let k = 0; k < 4; k++) uv.setXY(k, uv.getX(k) ? u + du : u - du, uv.getY(k) ? v : 0); }
+  gond.add(b);
+  const marker = new THREE.Group(); marker.position.copy(stand); scene.add(marker);
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.55), net(new THREE.MeshBasicMaterial({ color: 0xe8a800, fog: false }), .35)); gem.position.y = 4.4; marker.add(gem);
+  const spot = new THREE.Mesh(new THREE.RingGeometry(.75, 1.0, 32), net(new THREE.MeshBasicMaterial({ color: 0xe8a800 }), .35)); spot.rotation.x = -Math.PI / 2; spot.position.y = .06; marker.add(spot);
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(4, 6, 4), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(stand.x, 3, stand.z); scene.add(hit);
+  const flaque = lueur(stand.x, .055, stand.z, 6, 5, true, .5, null); flaque.visible = false;
+  doors.push({ stand, gond, jourPorte, flaque, marker, hit, f, i, state: 'asleep', k: 0 });
+}
+porte(F.milan, 1, .5909, .72, 3.3); porte(F.milan, 2, .8239, 1.3, 2.98); porte(F.n19, 2, .7316, .87, 2.9);
+porte(F.boulon, 0, .257, 1.26, 2.5, MAISONS.g18[1] * E); porte(F.foi, 0, .2799, .82, 2.46); porte(F.foi, 1, .4435, .88, 2.4);
+const pieces = ['x', 'y', 'z'];
+function ferme(d) { d.gond.rotation.y = 0; d.jourPorte.visible = d.flaque.visible = false; d.marker.visible = false; }
+
+/* ---------- les canons de 7, d'après une photo de 1877 (BnF) ---------- */
+const CANON = new THREE.Vector3(0, 0, -4);
+{ const m = cutMat('d_canon'); m.side = THREE.DoubleSide;
+  [[-1.5, -6, .1], [1.2, -4.1, -.08], [-.9, -2.2, .06]].forEach(([x, z, r]) => { const c = feuille(m, 5.3, 2.69); c.position.set(-2.65, 0, 0); c.castShadow = true; const g = new THREE.Group(); g.add(c); g.position.set(x, 0, z); g.rotation.y = r; scene.add(g); }); }
+
+/* ---------- personnages ---------- */
+function person(name) {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body); g.userData.body = body; setCut(g, name); g.scale.setScalar(1.25); return g;
+}
+class Actor {
+  constructor(mesh, speed = 4) { this.m = mesh; this.speed = speed; this.target = null; this.t = Math.random() * 10; this.jump = 0; this.moving = false; scene.add(mesh); }
+  get p() { return this.m.position; }
+  go(x, z) { this.target = new THREE.Vector3(x, 0, z); }
+  look(x, z) { this.m.rotation.y = Math.atan2(x - this.p.x, z - this.p.z); }
+  update(dt) {
+    this.t += dt; let moving = false;
+    if (this.target) {
+      const dx = this.target.x - this.p.x, dz = this.target.z - this.p.z, d = Math.hypot(dx, dz);
+      if (d < .08) this.target = null;
+      else {
+        const s = Math.min(d, this.speed * dt); this.p.x += dx / d * s; this.p.z += dz / d * s; moving = true;
+        let a = Math.atan2(dx, dz) - this.m.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); this.m.rotation.y += a * Math.min(1, dt * 14);
+      }
+    }
+    const b = this.m.userData.body; let y = moving ? Math.abs(Math.sin(this.t * 11)) * .12 : 0;
+    if (this.jump > 0) { this.jump -= dt; y += Math.abs(Math.sin(this.t * 9)) * .5; }
+    b.position.y = y; this.m.userData.cut.userData.roulis = moving ? Math.sin(this.t * 11) * .055 : 0; this.moving = moving;
+  }
+  remove() { scene.remove(this.m); if (this.m.userData.cut) cuts.delete(this.m.userData.cut); }
+}
+
+/* le joueur : la cantinière, et un anneau au sol pour la repérer */
+const player = new Actor(person('cantiniere'), 7);
+{
+  const ring = new THREE.Mesh(new THREE.RingGeometry(.62, .8, 32), calque(new THREE.MeshBasicMaterial({ color: 0xffffff, opacity: .9 })));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = .06; player.m.add(ring);
+  // une flèche au-dessus de la tête, pour ne pas se perdre dans la foule
+  const f = new THREE.Shape([[-.29, .4], [.29, .4], [0, 0]].map(p => new THREE.Vector2(...p))), g = new THREE.Shape([[-.5, .52], [.5, .52], [0, -.2]].map(p => new THREE.Vector2(...p)));
+  const fl = player.fleche = new THREE.Group(); [[g, 0xfff6e4, 8], [f, 0xb3261e, 9]].forEach(([h, c, o]) => { const m = new THREE.Mesh(new THREE.ShapeGeometry(h), net(new THREE.MeshBasicMaterial({ color: c, fog: false, depthTest: false, side: THREE.DoubleSide }), .35)); m.renderOrder = o; fl.add(m); }); scene.add(fl);
+}
+const clickRing = new THREE.Mesh(new THREE.RingGeometry(.3, .42, 28), calque(new THREE.MeshBasicMaterial({ color: 0xffffff, opacity: 0 })));
+clickRing.rotation.x = -Math.PI / 2; clickRing.position.y = .05; scene.add(clickRing);
+
+/* soldats de ligne : pantalon garance, capote bleu gris. Leur fusil, dessiné, se retournera la crosse en l'air */
+const soldiers = [], fusilMat = (() => {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 512; const x = c.getContext('2d'); x.lineJoin = x.lineCap = 'round';
+  const trace = () => { x.beginPath(); x.moveTo(32, 14); x.lineTo(33, 330); x.stroke(); x.beginPath(); x.moveTo(35, 150); x.lineTo(35, 350); x.lineTo(28, 392); x.lineTo(24, 494); x.lineTo(46, 494); x.lineTo(43, 392); x.lineTo(41, 350); x.lineTo(40, 150); x.closePath(); };
+  x.strokeStyle = x.fillStyle = '#f0e6d2'; x.lineWidth = 17; trace(); x.stroke(); x.fill();
+  x.strokeStyle = '#4b4d52'; x.lineWidth = 6; trace(); x.strokeStyle = '#1f1712'; x.lineWidth = 3; x.fillStyle = '#7d5230'; x.fill(); x.stroke();
+  x.fillStyle = '#c9a24b'; x.fillRect(30, 176, 13, 7); x.fillRect(30, 262, 13, 7); x.fillStyle = '#3a3c40'; x.fillRect(27, 338, 20, 9);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return net(new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide, fog: false }), .75);
+})();
+function soldier(x, z, a) {
+  const g = person('ligne'), axe = new THREE.Group(), r = new THREE.Mesh(new THREE.PlaneGeometry(.26, 2.1), fusilMat); r.castShadow = true; r.position.set(.62, 1.45, .06); axe.add(r); g.userData.body.add(axe);
+  g.userData.fusil = { axe, r }; g.position.set(x, 0, z); g.rotation.y = a;
+  const s = new Actor(g, 3); soldiers.push(s); return s;
+}
+/* les chevaux qui viennent chercher les canons : gravure d'Alphonse de Neuville, siège de Paris */
+const cart = new THREE.Group(), chevaux = feuille(cutMat('d_chevaux'), 6.7, 4.9); chevaux.position.x = -3.35; chevaux.castShadow = true; cart.add(chevaux); scene.add(cart);
+
+/* panneaux de texte dans le décor */
+function textSprite(lines, bg) {
+  const w = 640, h = 200, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  x.fillStyle = bg; x.beginPath(); const r = 20;
+  x.moveTo(r, 4); x.arcTo(w - 4, 4, w - 4, h - 4, r); x.arcTo(w - 4, h - 4, 4, h - 4, r); x.arcTo(4, h - 4, 4, 4, r); x.arcTo(4, 4, w - 4, 4, r); x.fill();
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '700 52px Georgia, serif'; x.fillText(lines[0], w / 2, 72);
+  x.font = '400 32px Georgia, serif'; x.fillText(lines[1], w / 2, 138);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(net(new THREE.SpriteMaterial({ map: t, fog: false, depthTest: false }), .35)); s.scale.set(7, 2.19, 1); s.renderOrder = 10; return s;
+}
+
+/* ---------- archives : documents de 1871, domaine public ou CC0, trouvés sur Wikimedia Commons ---------- */
+const ARCHIVES = {
+  canons: { page: "https://commons.wikimedia.org/wiki/File:Battery_of_the_Montmartre_Hills_WDL1246.png", leg: "Batterie de la butte Montmartre, photo de Bruno Braquehais, 1870-1871" },
+  campement: { page: "https://commons.wikimedia.org/wiki/File:Campement_de_Gardes_nationaux_au_bas_de_la_Butte_Montmartre._18_mars_1871._PH4142-169(1).jpg", leg: "Gardes nationaux au pied de la butte Montmartre, photo du 18 mars 1871. Musée Carnavalet" },
+  elections: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris,_Comit%C3%A9_Central,_%C3%89lections_%C3%A0_la_Commune,_25_mars_1871.jpg", leg: "Affiche du Comité central pour les élections, 25 mars 1871" },
+  n41: { page: "https://commons.wikimedia.org/wiki/File:REPUBLIQUE_FRANCAISE_N%C2%B0_41_LIBERTE_-_EGALITE_-_FRATERNITE_N%C2%B0_41_COMMUNE_DE_PARIS_LA_COMMUNE_DE_PARIS,_Consid%C3%A9rant_qu,_AFF5648.jpg", leg: "Affiche n° 41 de la Commune, mars 1871. Musée Carnavalet" },
+  assemblee: { page: "https://commons.wikimedia.org/wiki/File:S%C3%A9ance_secr%C3%A8te_de_la_Commune_(Van_Elven,_1871).jpg", leg: "« Séance secrète de la Commune », Pierre Tetar van Elven, 1871" },
+  barricade: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris_barricade_de_la_rue_de_Castiglione.jpg", leg: "Barricade de la rue de Castiglione, photo de Bruno Braquehais, 1871" }
+};
+function archive(box, k) {
+  box.hidden = true; box.replaceChildren(); const a = ARCHIVES[k]; if (!a) return;
+  const i = new Image(), f = document.createElement('figcaption'), l = document.createElement('a');
+  i.alt = a.leg; l.textContent = a.leg; l.href = a.page; l.target = '_blank'; l.rel = 'noopener'; f.append(l);
+  i.onload = () => { if (i.parentNode === box) box.hidden = false; }; box.append(i, f); i.src = IMG[k];
+}
+
+/* ---------- les trois débats ---------- */
+const DEBATS = [
+  { id: 'd1', date: '18 mars 1871 · le soir', q: 'Paris n\'a plus de gouvernement. Que faire ?',
+    A: { n: 'Marcher sur Versailles', s: 'maintenant, tant qu\'ils fuient', do: 'marcher sur Versailles', arg: ['Leur armée est en déroute !', 'Demain, il sera trop tard.'] },
+    B: { n: 'Élire une Commune', s: 'd\'abord, pour décider ensemble', do: 'élire une Commune', arg: ['Sans vote, on est qui ?', 'Pas de guerre entre Français.'] },
+    court: 'Élections le 26 mars.', img: 'elections',
+    vrai: 'Le Comité central de la garde nationale, qui tient l\'Hôtel de Ville, choisit les élections. Paris vote le 26 mars. Pendant ce temps, Versailles refait son armée.' },
+  { id: 'd2', date: 'Avril 1871 · le soir', q: 'La Banque de France est dans Paris, coffres pleins. La Commune manque d\'argent. On fait quoi ?',
+    A: { n: 'Prendre la Banque', s: 'c\'est l\'argent du pays', do: 'prendre la Banque', arg: ['Elle finance Versailles !', 'Et la solde des gardes ?'] },
+    B: { n: 'Négocier avec elle', s: 'sinon la monnaie s\'écroule', do: 'négocier avec la Banque', arg: ['Un billet sans confiance ne vaut rien.', 'On n\'est pas des voleurs.'] },
+    court: 'La Commune négocie, sans prendre la Banque.',
+    vrai: 'La Commune négocie et obtient moins de 20 millions de francs. Dans le même temps, la Banque en fournit plus de 250 à Versailles.' },
+  { id: 'd3', date: '1er mai 1871 · le soir', q: 'Versailles bombarde Paris. Faut-il confier tous les pouvoirs à cinq personnes, un Comité de salut public ?',
+    A: { n: 'Créer le Comité', s: 'il faut aller vite', do: 'créer le Comité de salut public', arg: ['Sous les obus, on ne débat pas.', 'Cinq têtes, une décision.'] },
+    B: { n: 'Refuser', s: 'on ne donne pas tous les pouvoirs', do: 'refuser le Comité', arg: ['C\'est une dictature.', 'On a élu une assemblée !'] },
+    court: 'Comité créé, 45 voix contre 23.', img: 'assemblee',
+    vrai: 'La Commune vote pour, par 45 voix contre 23. La minorité proteste publiquement. L\'assemblée reste divisée jusqu\'à la fin.' }
+];
+let D = DEBATS[0];
+
+/* ---------- vote différé : où sont rangées les voix ----------
+   SUPA rempli : base Supabase, tout le monde vote. Sinon, base de l'artifact (personnes connectées). Sinon, cet appareil seulement.
+   On n'affiche jamais de voix inventées. */
+const SUPA = { url: '', key: '' };
+const jget = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const VOTES = {
+  arr: jget('carrefour-arr', 0), mine: jget('carrefour-voix', {}),
+  async store() {
+    if (SUPA.url) return 'supa';
+    if (this._db === undefined) this._db = (async () => {
+      if (!window.claude?.use) return null;
+      const t = sleep(6000).then(() => null);
+      const [db, user] = await Promise.all([Promise.race([window.claude.use('db'), t]), Promise.race([window.claude.use('user'), t])]);
+      if (!db || !user) return null;
+      const id = await Promise.race([user.id(), t]); return id ? { db, id } : null;
+    })().catch(() => null);
+    this.base = await this._db; return this.base ? 'db' : 'local';
+  },
+  async rest(path, body) {
+    const r = await fetch(SUPA.url + '/rest/v1/' + path, { method: 'POST', headers: { apikey: SUPA.key, Authorization: 'Bearer ' + SUPA.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(body) });
+    if (!r.ok && r.status !== 409) throw new Error('vote ' + r.status);
+    return r.status === 200 ? r.json() : null;
+  },
+  // la première voix compte ; rejouer ne la change pas
+  async cast(d, side) {
+    if (!side) return; const k = await this.store();
+    if (!this.mine[d]) { this.mine[d] = side; jset('carrefour-voix', this.mine); }
+    if (k === 'supa') {
+      let v = jget('carrefour-qui', ''); if (!v) { v = crypto.randomUUID(); jset('carrefour-qui', v); }
+      await this.rest('voix', { votant: v, debat: d, camp: this.mine[d], arr: this.arr });
+    } else if (k === 'db') await this.base.db.doc('votes/' + this.base.id).set({ arr: this.arr, ...this.mine });
+  },
+  async tally(d) {
+    const k = await this.store(); let rows = [];
+    if (k === 'supa') rows = await this.rest('rpc/compte', { d });
+    else if (k === 'db') { const q = await this.base.db.collection('votes').get(); rows = q.docs.map(x => x.data()).filter(x => x && (x[d] === 'A' || x[d] === 'B')).map(x => ({ arr: +x.arr, camp: x[d], n: 1 })); }
+    else if (this.mine[d]) rows = [{ arr: this.arr, camp: this.mine[d], n: 1 }];
+    const T = { k, paris: { A: 0, B: 0 }, mien: { A: 0, B: 0 } };
+    for (const r of rows || []) if (r.camp === 'A' || r.camp === 'B') { const n = +r.n || 0; T.paris[r.camp] += n; if (+r.arr === this.arr) T.mien[r.camp] += n; }
+    return T;
+  }
+};
+const ord = n => n === 1 ? '1er' : n + 'e';
+function duel(title, c) {
+  const n = c.A + c.B, w = document.createElement('div'), p = document.createElement('p'); p.innerHTML = '<b></b>'; p.style.margin = '0';
+  p.firstChild.textContent = title + ' · ' + n + (n > 1 ? ' voix' : ' voix'); w.append(p);
+  const b = document.createElement('div'); b.className = 'duel'; const pa = n ? c.A / n * 100 : 50;
+  for (const [k, v] of [['a', pa], ['b', 100 - pa]]) { const i = document.createElement('i'); i.className = k; i.style.width = v + '%'; if (v > 12 && n) i.textContent = Math.round(v) + ' %'; b.append(i); }
+  const l = document.createElement('div'); l.className = 'leg'; for (const k of ['A', 'B']) { const x = document.createElement('span'); x.textContent = D[k].n + ' : ' + c[k]; l.append(x); }
+  w.append(b, l); return w;
+}
+async function paris(side) {
+  if (!side || await VOTES.store() === 'local') return;      // tant que le décompte commun n'est pas branché, on ne promet rien
+  const ok = $('pok'), pr = $('pr'); pr.hidden = true; pr.replaceChildren(); $('paris').hidden = false;
+  if (!VOTES.arr) {
+    $('pq').hidden = false; ok.textContent = 'Déposer ma voix'; ok.disabled = true;
+    $('arrs').replaceChildren(...Array.from({ length: 20 }, (_, i) => { const b = document.createElement('button'); b.textContent = ord(i + 1);
+      b.onclick = () => { sfx.tick(); VOTES.arr = i + 1; ok.disabled = false; $('arrs').querySelectorAll('button').forEach(x => x.classList.toggle('me', x === b)); }; return b; }));
+    await new Promise(r => { ok.onclick = r; }); jset('carrefour-arr', VOTES.arr);
+  }
+  $('pq').hidden = true; pr.hidden = false; pr.textContent = 'On compte les voix…'; ok.disabled = true; ok.textContent = 'Continuer';
+  try {
+    await VOTES.cast(D.id, side); const T = await VOTES.tally(D.id); pr.replaceChildren();
+    const n = T.paris.A + T.paris.B, p = document.createElement('p');
+    if (n <= 1) p.textContent = 'Tu es la première voix de Paris sur cette question. Les suivantes s\'ajouteront ici.';
+    else p.textContent = VOTES.mine[D.id] !== side ? 'Ta toute première voix reste celle qui compte.' : 'Voici ce que les vraies personnes qui ont joué avant toi ont choisi.';
+    pr.append(p);
+    pr.append(duel('Le ' + ord(VOTES.arr) + ' arrondissement', T.mien)); if (n > T.mien.A + T.mien.B) pr.append(duel('Tout Paris', T.paris));
+  } catch (e) { pr.textContent = 'Le décompte de Paris ne répond pas. Ta voix est gardée ici, la partie continue.'; }
+  ok.disabled = false; await new Promise(r => { ok.onclick = r; }); $('paris').hidden = true;
+}
+
+/* ---------- état du jeu ---------- */
+const S = { mode: 'title', input: false, t: 0, woken: 0, frat: false, step: 'title' };
+const WAKE_T = 50, VOTE_T = 22;
+const ZONE = { A: new THREE.Vector3(-8.2, 0, 4.5), B: new THREE.Vector3(8.2, 0, 4.5) }, ZONE_R = 4.8;
+let neighbors = [];
+const caisseMat = net(new THREE.MeshLambertMaterial({ map: chargee('d_battant'), color: 0xffe2c0 }));
+const dyn = new THREE.Group(); scene.add(dyn);   // objets propres à une scène (caisses, affiche...)
+let poster = null, orators = [];
+
+let resolver = null;
+const until = () => new Promise(r => { resolver = r; });
+const fire = v => { const r = resolver; resolver = null; if (r) r(v); };
+
+/* l'heure qu'il est : la teinte du papier, le ciel, la lumière au sol */
+const H = {
+  froid: { t: 0x8f92b4, b: 0xd9a08e, o: 0x8d86a0, h: 0x5a6796, hs: 0x9aa0c8, hg: 0x6a6472, hi: 1.55, sc: 0xffb58a, si: .5, sp: [26, 14, 20], c: 0xeee8ee, l: 1 },
+  chaud: { t: 0xffe6c6, b: 0xffc48c, o: 0xf0cfae, h: 0xb9c6de, hs: 0xffe4c4, hg: 0x8a7a68, hi: 1.7, sc: 0xffc58a, si: 2.6, sp: [24, 17, 26], c: 0xfff4e4, l: 0 },
+  night: { t: 0x64729f, b: 0x34437a, o: 0x2c3a68, h: 0x1b2550, hs: 0x5f73b4, hg: 0x1a1d2c, hi: 1.05, sc: 0x9fb4ff, si: .45, sp: [-16, 28, 20], c: 0xfbf4ef, l: 1 },
+  day: { t: 0xffffff, b: 0xf6efe0, o: 0xe6e4da, h: 0xd3e2ee, hs: 0xf2f4ff, hg: 0x8d8272, hi: 1.75, sc: 0xfff0d2, si: 2.3, sp: [18, 32, 24], c: 0xffffff, l: 0 }
+}, melC = new THREE.Color();
+function heure(a, b = a, k = 0) {
+  const C = (cible, n) => cible.setHex(a[n]).lerp(melC.setHex(b[n]), k), N = n => lerp(a[n], b[n], k);
+  C(AIR.teinte.value, 't'); C(AIR.bas.value, 'b'); C(AIR.loin.value, 'o'); C(AIR.haut.value, 'h'); C(hemi.color, 'hs'); C(hemi.groundColor, 'hg'); C(sun.color, 'sc'); C(cutTint, 'c');
+  scene.background.copy(AIR.haut.value); scene.fog.color.copy(AIR.loin.value).multiplyScalar(.9); hemi.intensity = N('hi'); sun.intensity = N('si');
+  sun.position.set(...a.sp.map((v, i) => lerp(v, b.sp[i], k))); sun.target.position.set(0, 0, -6);
+  Object.values(cutCache).forEach(x => x.color.copy(cutTint)); fusilMat.color.copy(cutTint);
+  const l = N('l'); lampMat.uniforms.uAllume.value.setScalar(l); lueurs.forEach(o => { o.visible = l > .02; o.material.opacity = o.userData.force * l; });
+}
+function mood(m) {
+  heure(m === 'dawn' ? H.froid : H[m]); jour = m === 'night' ? 0 : 1; S.aube = 0;
+  vitres.forEach(v => { if (v !== lampMat) { if (m === 'night') v.uniforms.uAllume.value.set(rand(.68, .9), rand(.68, .9), rand(.68, .9)); else v.uniforms.uAllume.value.setScalar(0); } });
+}
+const murs = [];
+function placarde(k, f, u, y, w) {   // affiche collée sur une façade
+  const g = new THREE.PlaneGeometry(1, 1), m = new THREE.Mesh(g, papierPeint(k)), i = new Image(), p = f.au(u, .07); m.visible = false;
+  i.onload = () => { m.scale.set(w, w * i.height / i.width, 1); m.userData.ok = true; if (m.userData.on) m.visible = true; }; i.src = IMG[k];
+  m.position.set(p.x, y, p.z); m.rotation.set(0, f.ry, rand(-.025, .025), 'YXZ'); scene.add(m); murs.push({ k, m }); return m;
+}
+// les murs se couvrent au fil des semaines, chaque affiche à partir de sa vraie date
+placarde('elections', F.n19, .885, 1.8, 1.45); placarde('n42', F.boulon, .1, 1.9, 2.3); placarde('barricades', F.boulon, .462, 1.8, 1.6); placarde('ecole', F.n19, .56, 1.8, 1.7);
+const colle = (...l) => murs.forEach(({ k, m }) => { m.userData.on = l.includes(k); m.visible = !!(m.userData.on && m.userData.ok); });
+function clearDyn() { while (dyn.children.length) dyn.remove(dyn.children[0]); orators.forEach(o => o.remove()); orators = []; poster = null; }
+function spawnNeighbor(x, z) {
+  const a = new Actor(person(tire()), rand(3.4, 4.4));
+  a.p.set(x, 0, z); a.side = null; a.decideAt = 0; neighbors.push(a); return a;
+}
+function ensureNeighbors() { while (neighbors.length < 12) spawnNeighbor(rand(-6, 6), rand(2, 9)); }
+// autour des canons : à gauche, à droite, et derrière, en travers de la rue. Le devant reste ouvert pour qu'on voie la scène
+const CERCLE = [[-5.9, -5.6], [5.9, -5.6], [-3.2, -9.4], [3.2, -9.4], [-6.9, -3.2], [6.9, -3.2], [0, -9.9], [-5.8, -.9], [5.8, -.9], [-8.2, -5.2], [8.2, -5.2], [1.6, -10.6]];
+function slot(i) { return CERCLE[i % 12]; }
+
+/* --- scène 1 : le réveil du quartier --- */
+function setupWake() {
+  setCut(player.m, 'cantiniere');
+  clearDyn(); colle(); mood('dawn'); setDate('18 mars 1871 · 5 h du matin');
+  neighbors.forEach(n => n.remove()); neighbors = [];
+  soldiers.forEach(s => s.remove()); soldiers.length = 0;
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + .5; soldier(CANON.x + Math.sin(a) * 3.5, CANON.z + Math.cos(a) * 3.5, a); }
+  doors.forEach(d => { ferme(d); d.state = 'asleep'; d.marker.visible = true; }); vue(true);
+  cart.visible = true; cart.position.set(0, 0, -46); cart.rotation.y = 0; soldiers.forEach(s => { s.m.userData.cut.userData.dir = s.p.x > 0 ? -1 : 1; });
+  player.p.set(0, 0, 8.5); player.target = null; player.m.rotation.y = Math.PI;
+  S.woken = 0; S.frat = false; S.t = 0; S.mode = 'idle';
+}
+function startWake() {
+  S.t = 0; S.mode = 'wake'; S.input = true;
+  setGoal('Réveille les voisins avant l\'arrivée des chevaux', 'Clique sur une porte qui brille · portes : 0 / 6', 'bar');
+}
+function wakeDoor(d) {
+  d.state = 'awake'; d.marker.visible = false; d.jourPorte.visible = d.flaque.visible = true; sfx.ding();
+  for (let k = 0; k < 2; k++) {
+    const n = spawnNeighbor(d.stand.x + rand(-.5, .5), d.stand.z + rand(-.5, .5));
+    const [sx, sz] = slot(neighbors.length - 1); n.go(sx, sz);
+  }
+  S.woken++; $('goalS').textContent = 'Clique sur une porte qui brille · portes : ' + S.woken + ' / 6';
+}
+function fraternize() {
+  S.mode = 'frat'; S.frat = true; S.input = false; player.target = null; setGoal(null); sfx.bell();
+  neighbors.forEach(n => { n.jump = 2.4; });
+  setTimeout(sfx.cheer, 700);
+}
+
+/* --- scène 2 : le club, on vote avec ses pieds --- */
+function setupClub() {
+  clearDyn(); colle(...{ d1: [], d2: ['elections', 'n42', 'barricades'], d3: ['elections', 'n42', 'barricades', 'ecole'] }[D.id]); mood('night'); setDate(D.date);
+  soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false;
+  doors.forEach(ferme); vue(true);
+  if (NET.on) { neighbors.forEach(n => n.remove()); neighbors = []; } else ensureNeighbors();
+  // quatre voisins têtus (deux ou trois par camp selon la soirée), les autres écoutent
+  const tetus = Math.random() < .5 ? ['A', 'A', 'A', 'B', 'B'] : ['A', 'A', 'B', 'B', 'B'];
+  neighbors.forEach((n, i) => { n.p.set(rand(-3.2, 3.2), 0, rand(2.5, 9)); n.target = null; n.side = null; n.tetu = tetus[i] || null; n.decideAt = n.tetu ? rand(3, 9) : rand(7, 20); n.speed = rand(3, 4); n.jump = 0; n.look(0, 0); });
+  const spec = { A: { c: 0xc0392b, lines: [D.A.n, D.A.s], look: 'orateur' },
+                 B: { c: 0xd9a441, lines: [D.B.n, D.B.s], look: 'oratrice' } };
+  for (const k of ['A', 'B']) {
+    const z = ZONE[k], s = spec[k], sx = Math.sign(z.x);
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(ZONE_R, 48), calque(new THREE.MeshBasicMaterial({ color: s.c, opacity: .42 })));
+    disc.rotation.x = -Math.PI / 2; disc.position.set(z.x, .03, z.z); dyn.add(disc);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(ZONE_R - .2, ZONE_R, 64), net(new THREE.MeshBasicMaterial({ color: s.c, fog: false }), .35));
+    ring.rotation.x = -Math.PI / 2; ring.position.set(z.x, .04, z.z); dyn.add(ring);
+    const ox = z.x + sx * 2.6, oz = z.z - 3.6;
+    dyn.add(box(1.5, .8, 1.1, caisseMat, ox, .4, oz));
+    const o = new Actor(person(s.look), 0); o.p.set(ox, .8, oz); o.look(0, 8); orators.push(o);
+    const sp = textSprite(s.lines, k === 'A' ? '#b3261e' : '#a9761c'); sp.position.set(z.x, 6.5, z.z - 3); sp.userData.camp = k; dyn.add(sp);
+    const l = new THREE.PointLight(0xffb066, 90, 30, 2); l.position.set(z.x, 4.5, z.z - 1); dyn.add(l);
+  }
+  player.p.set(0, 0, 10.5); player.target = null; player.m.rotation.y = Math.PI;
+  S.mode = 'idle'; S.t = 0;
+}
+// on se range en quinconce, comme pour une photo de groupe : chacun garde son visage visible
+const RANGS = [[-.9, 0], [.9, 0], [-1.8, -2.1], [0, -2.3], [1.8, -2.1], [-2.7, -.1], [2.7, -.1], [-1.8, 2.1], [0, 2.3], [1.8, 2.1], [-3.5, 1.7], [3.5, 1.7], [-3.6, -1.8], [3.6, -1.8]];
+function placeLibre(n) {
+  const c = ZONE[n.side], pris = new Set(neighbors.filter(o => o !== n && o.side === n.side).map(o => o.rang));
+  const libre = RANGS.map((r, i) => ({ i, x: c.x + r[0], z: c.z + r[1] })).filter(o => !pris.has(o.i) && !(Math.abs(o.x - player.p.x) < 1.4 && Math.abs(o.z - player.p.z) < 2.4));
+  const o = libre[Math.floor(Math.random() * Math.min(5, libre.length))] || { i: -1, x: c.x, z: c.z }; n.rang = o.i; return [o.x + rand(-.15, .15), o.z + rand(-.2, .2)];
+}
+/* foule serrée : à l'écran, chacun s'écarte un peu pour ne cacher personne. La vraie position, celle qui compte pour le vote, ne bouge pas */
+function desserre(dt) {
+  const L = [player, ...neighbors]; for (const a of L) { a.ox = (a.ox || 0) * (1 - Math.min(1, dt * 1.2)); }
+  // on ne se décale que de côté : c'est ce qui dégage un visage. Personne ne reste planté devant le joueur
+  for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+    const a = L[i], b = L[j], dx = a.p.x + a.ox - b.p.x - b.ox, dz = a.p.z - b.p.z; if (Math.abs(dz) > 4) continue;
+    const place = i ? 1.4 * (1 - Math.abs(dz) / 4.4) : dz < .3 ? 2 : 1.1, manque = place - Math.abs(dx); if (manque <= 0) continue;
+    const f = manque * Math.min(.45, dt * 8) * (dx > 0 || dx === 0 && j % 2 ? 1 : -1); if (i) { a.ox += f / 2; b.ox -= f / 2; } else b.ox -= f;
+  }
+  for (const a of neighbors) { a.ox = clamp(a.ox, -2, 2); const t = a.m.rotation.y, c = Math.cos(t), s = Math.sin(t), q = a.m.userData.body.position; q.x = a.ox * c / 1.25; q.z = a.ox * s / 1.25; }
+}
+function sideAt(p) {
+  for (const k of ['A', 'B']) if (Math.hypot(p.x - ZONE[k].x, p.z - ZONE[k].z) < ZONE_R + .3) return k;
+  return null;
+}
+const playerSide = () => sideAt(player.p), voteT = () => NET.on ? NET.dur : VOTE_T;
+function startVote() {
+  S.t = 0; S.mode = 'vote'; S.input = true; S.lastTick = 99;
+  setGoal('Choisis ton camp avant la fin du débat', 'Va te placer dans le cercle que tu soutiens', 'bar', 'vote');
+  $('vA').firstElementChild.textContent = D.A.n; $('vB').firstElementChild.textContent = D.B.n; S.arg = 0; S.argSide = undefined;
+}
+/* arguments : une phrase au-dessus de la tête. Seul, elle fait pencher l'indécis le plus proche. À plusieurs, tout le monde la lit. */
+const bulles = [];
+function bulle(actor, text, side, dure = 3.4) {
+  bulles.filter(b => b.a === actor).forEach(b => { b.t = 0; });
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.height = 92; x.font = '600 40px Georgia, serif'; c.width = Math.ceil(x.measureText(text).width) + 48;
+  x.fillStyle = '#f3ead8'; x.fillRect(0, 0, c.width, 92); x.fillStyle = side === 'A' ? '#b3261e' : '#a9761c'; x.fillRect(0, 82, c.width, 10);
+  x.fillStyle = '#1d1a16'; x.font = '600 40px Georgia, serif'; x.textBaseline = 'middle'; x.fillText(text, 24, 42);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(net(new THREE.SpriteMaterial({ map: t, fog: false, depthTest: false }), .35)); s.scale.set(c.width / 78, 92 / 78, 1); s.renderOrder = 12; scene.add(s);
+  bulles.push({ s, a: actor, t: dure });
+}
+function argue(i) {
+  const side = playerSide(); if (S.mode !== 'vote' || !side || S.arg > 0) return;
+  S.arg = 4; sfx.paper(); bulle(player, D[side].arg[i], side);
+  if (NET.on) return NET.say(side, i);
+  const n = neighbors.filter(n => !n.side && !n.tetu).sort((a, b) => a.p.distanceTo(player.p) - b.p.distanceTo(player.p))[0];
+  if (n) { n.jump = .5; if (Math.random() < .6) { n.pousse = side; n.decideAt = S.t + .8; } }
+}
+[...$('args').children].forEach((b, i) => { b.onclick = () => argue(i); });
+
+/* --- scène 3 : l'affiche du matin --- */
+const POSTER_U = .105, POSTER_STAND = F.boulon.au(POSTER_U, 1.7);
+function setupPoster() {
+  clearDyn(); colle('elections'); mood('day'); setDate('29 mars 1871 · le matin');
+  soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false;
+  doors.forEach(ferme); vue(true);
+  ensureNeighbors();
+  neighbors.forEach((n, i) => {
+    n.jump = 0; n.target = null; n.speed = 1.8;
+    if (i < 3) { n.p.set(POSTER_STAND.x + [-2.5, 2.3, 3.9][i], 0, POSTER_STAND.z + [.5, .2, .9][i]); n.look(POSTER_STAND.x, -14); n.reader = true; }
+    else { do n.p.set(rand(-12, 12), 0, rand(0, 9.5)); while (Math.hypot(n.p.x + 3, n.p.z - 8.6) < 3.4); n.reader = false; n.m.rotation.y = rand(0, 6.28); }
+  });
+  poster = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.21), papierPeint('n41')); const pp = F.boulon.au(POSTER_U, .08);
+  poster.position.set(pp.x, 2.15, pp.z); dyn.add(poster);
+  const mk = new THREE.Mesh(new THREE.OctahedronGeometry(.42), net(new THREE.MeshBasicMaterial({ color: 0xe8a800, fog: false }), .35));
+  mk.position.set(POSTER_STAND.x, 4.6, POSTER_STAND.z); mk.userData.marker = true; dyn.add(mk);
+  player.p.set(-3, 0, 8.6); player.target = null; player.m.rotation.y = Math.PI;
+  S.mode = 'idle';
+}
+function startPoster() { S.mode = 'poster'; S.input = true; setGoal('Une affiche vient d\'être collée', 'Va la lire, au coin de la rue'); }
+
+/* ---------- interface ---------- */
+function setDate(t) { $('date').textContent = t; $('date').hidden = !t; }
+function setGoal(t, s = '', ...extra) {
+  $('goal').hidden = !t; if (!t) return;
+  $('goalT').textContent = t; $('goalS').textContent = s;
+  $('bar').hidden = !extra.includes('bar'); $('vote').hidden = !extra.includes('vote');
+  $('bar').firstElementChild.style.width = '0%';
+}
+function say(cards) {
+  return new Promise(res => {
+    let i = 0; const c = $('card'); S.input = false; player.target = null;
+    const show = () => { archive(c.querySelector('.arch'), cards[i].img); c.querySelector('.k').textContent = cards[i].k || ''; c.querySelector('p').textContent = cards[i].t; $('next').textContent = cards[i].b || 'Continuer'; c.hidden = false; sfx.paper(); };
+    $('next').onclick = () => { audio(); i++; if (i < cards.length) show(); else { c.hidden = true; res(); } };
+    show();
+  });
+}
+// tout le décor et toute la troupe se chargent dès l'écran titre ; les documents des cartes ensuite
+const pret = new Promise(r => { THREE.DefaultLoadingManager.onLoad = r; setTimeout(r, 20000); });
+[...TOUS, 'ligne', 'oratrice'].forEach(n => cutMat('c_' + n)); chargee('n41');
+pret.then(() => Object.keys(ARCHIVES).forEach(k => { new Image().src = IMG[k]; }));
+// entre deux scènes, le rideau tombe et se relève
+async function fade(fn) { const f = $('fade').classList; if (!f.contains('on')) { f.remove('net'); f.add('on'); await sleep(620); } fn();
+  const t = setTimeout(() => { $('attente').hidden = false; }, 600); await pret; clearTimeout(t); $('attente').hidden = true; await sleep(170); f.remove('net', 'on'); await sleep(480); }
+function rideau(ferme) { const f = $('fade'); f.classList.add('net'); f.classList.toggle('on', ferme); void f.offsetWidth; }     // d'un coup, sans mouvement
+for (const e of [$('fade'), $('title'), ...$('cadre').children]) e.style.backgroundImage = 'url(' + IMG.rideau + ')';
+
+$('timg').src = IMG.titre; $('src').onclick = () => { $('sources').hidden = false; }; $('srcok').onclick = () => { $('sources').hidden = true; };
+
+/* ---------- déroulé ---------- */
+async function run(step) {
+  for (;;) {
+    S.step = step;
+    if (step === 'title') {
+      setupWake(); S.mode = 'title'; rideau(false);
+      $('play').disabled = $('multi').disabled = false;
+      const seul = await new Promise(r => { $('play').onclick = () => { audio(); r(true); }; $('multi').onclick = () => { audio(); r(false); }; if (codeLien()) r(false); });
+      rideau(true); $('title').hidden = true;
+      if (!seul) { await seance(); $('title').hidden = false; continue; }
+      sfx.knock(); await sleep(900);          // les trois coups
+      step = 'wake'; continue;
+    }
+    if (step === 'wake') {
+      $('title').hidden = true;
+      await fade(setupWake);
+      await say([
+        { k: 'Belleville, 18 mars 1871', img: 'canons', t: 'Tu habites ce carrefour. Les canons sur la place, c\'est le quartier qui les a payés pendant le siège de Paris.' },
+        { t: 'Cette nuit, l\'armée est venue les prendre. Mais les chevaux pour les emmener sont en retard.', b: 'Réveiller le quartier' }
+      ]);
+      for (;;) {
+        startWake();
+        if (await until()) break;
+        await say([{ k: 'Trop tard', t: 'Les chevaux sont attelés, les canons s\'en vont. On reprend à l\'aube.', b: 'Réessayer' }]);
+        await fade(setupWake);
+      }
+      await sleep(2600);
+      await say([
+        { t: 'Tout le quartier entoure les soldats. Personne ne tire. Ils lèvent la crosse en l\'air : ils refusent d\'obéir.' },
+        { k: 'En vrai', img: 'campement', t: 'Ce matin-là, à Montmartre, les soldats fraternisent avec la foule. Le soir, le gouvernement a fui à Versailles. Paris est seul.' }
+      ]);
+      step = 'club'; continue;
+    }
+    if (step === 'club' || step === 'banque' || step === 'salut') {
+      $('title').hidden = true; D = DEBATS[{ club: 0, banque: 1, salut: 2 }[step]];
+      await fade(setupClub);
+      await say(step === 'club' ? [
+        { k: 'Le soir même, au club du quartier', t: D.q + ' Deux voisins montent sur une caisse, chacun avec son idée.' },
+        { t: 'Ici, on vote avec ses pieds. Place-toi du côté que tu soutiens, puis lance tes arguments aux indécis. Certains ne changeront jamais d\'avis.', b: 'Voter' }
+      ] : [{ k: step === 'banque' ? 'Deuxième débat' : 'Dernier débat', t: D.q, b: 'Voter' }]);
+      startVote();
+      const r = await until(); setGoal(null);
+      S.res = S.res || {}; S.res[D.id] = { a: r.a, b: r.b };
+      const win = r.a > r.b ? 'A' : 'B';
+      const you = !r.side ? 'Tu ne t\'es placé nulle part : abstention.' : r.side === win ? 'Tu étais dans la majorité.' : 'Tu étais en minorité : la décision s\'applique quand même.';
+      const verdict = r.a === r.b
+        ? 'Égalité parfaite : ' + r.a + ' voix partout. ' + (r.side ? 'Il manquait une voix à convaincre.' : 'Tu ne t\'es placé nulle part, et ta voix aurait tranché.')
+        : 'Ton club choisit : ' + D[win].do + ' (' + Math.max(r.a, r.b) + ' voix contre ' + Math.min(r.a, r.b) + '). ' + you;
+      await say([{ k: 'Résultat du vote', t: verdict }]);
+      await paris(r.side);
+      await say([
+        ...(step === 'club' ? [{ t: 'Le club envoie un délégué porter son choix à l\'Hôtel de Ville. Il défend la décision du groupe, pas son avis à lui : c\'est le mandat impératif.' }] : []),
+        { k: 'En vrai', t: D.vrai, img: D.img }
+      ]);
+      if (step === 'salut') { await bilan(S.res); S.res = {}; }
+      step = { club: 'poster', banque: 'salut', salut: 'wake' }[step]; continue;
+    }
+    if (step === 'poster') {
+      $('title').hidden = true;
+      await fade(setupPoster);
+      startPoster(); await until(); setGoal(null); S.input = false; player.target = null;
+      sfx.paper(); archive($('vraie'), 'n41'); $('poster').hidden = false;
+      await new Promise(r => { $('posterClose').onclick = r; });
+      $('poster').hidden = true; sfx.cheer();
+      neighbors.forEach(n => { n.jump = 2.2; n.target = null; });
+      await sleep(2000);
+      await say([{ t: 'Le jour on agit, le soir on décide, le matin on lit l\'affiche. Les semaines passent, et les décisions deviennent plus dures.' }]);
+      step = 'banque'; continue;
+    }
+  }
+}
+
+async function bilan(res, titre) {
+  const b = $('bil'); b.innerHTML = '<h2 class="serif"></h2><table><thead><tr><th>La question</th><th>Vous</th><th>En vrai</th></tr></thead><tbody></tbody></table><figure class="arch"></figure><p></p><button>Terminer</button>';
+  b.querySelector('h2').textContent = titre || 'Ton club et la Commune';
+  for (const d of DEBATS) { const r = res[d.id]; if (!r) continue; const tr = document.createElement('tr');
+    for (const t of [d.date.split(' ·')[0], r.a === r.b ? 'Égalité, ' + r.a + ' partout' : (r.a > r.b ? d.A.n : d.B.n) + ', ' + Math.max(r.a, r.b) + ' contre ' + Math.min(r.a, r.b), d.court]) { const td = document.createElement('td'); td.textContent = t; tr.append(td); }
+    b.querySelector('tbody').append(tr); }
+  b.querySelector('p').textContent = 'La Commune a duré 72 jours. L\'armée de Versailles entre dans Paris le 21 mai 1871 ; la dernière barricade tombe le 28, après une semaine de massacres.';
+  archive(b.querySelector('.arch'), 'barricade'); $('bilan').hidden = false; await new Promise(r => { b.querySelector('button').onclick = r; }); $('bilan').hidden = true;
+}
+
+/* ---------- séance à plusieurs : les navigateurs se parlent directement (WebRTC) ----------
+   PeerJS, serveur public de rendez-vous, sert seulement à se trouver avec le code. La personne qui crée la séance fait le relais et le décompte. */
+const MAXP = 30, PREFIX = 'le-carrefour-1-', PS = /^(localhost|127\.)/.test(location.hostname) && +new URLSearchParams(location.search).get('ps');
+const netName = v => String(v || '').normalize('NFC').replace(/[^\p{L}\p{N} '-]/gu, '').trim().slice(0, 14);
+const codeLien = () => { const c = location.hash.slice(1).toUpperCase(); return /^[A-Z]{4}$/.test(c) ? c : ''; };
+const NET = {
+  on: false, isHost: false, dur: 45, me: 0, P: new Map(), t: 0, n: 0, links: new Map(),
+  async peer(id) {
+    if (!window.Peer) await import('./lib/peerjs-1.5.4.min.js');
+    const o = PS ? { host: 'localhost', port: PS, path: '/', secure: false } : {};
+    return new Promise((ok, ko) => { const p = id ? new window.Peer(id, o) : new window.Peer(o), t = setTimeout(() => { p.destroy(); ko({ type: 'server-error' }); }, 15000);
+      p.on('open', () => { clearTimeout(t); ok(p); }); p.on('error', e => { clearTimeout(t); ko(e); }); });
+  },
+  add(id, name) {   // un autre joueur : un voisin du décor, piloté par le réseau
+    const v = { id, name, x: rand(-3, 3), z: rand(3, 9) }; this.P.set(id, v); return v;
+  },
+  spawn() {
+    for (const [id, v] of this.P) if (id !== this.me && !v.a) {
+      v.a = new Actor(person(TOUS[id % TOUS.length]), 7.5);
+      v.a.p.set(v.x, 0, v.z); v.a.net = true; neighbors.push(v.a); this.tag(v.a, v.name);
+    }
+  },
+  tag(a, name) {
+    const c = document.createElement('canvas'); c.width = 320; c.height = 60; const x = c.getContext('2d'); x.font = '600 38px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.lineWidth = 8; x.strokeStyle = '#141210'; x.strokeText(name, 160, 30); x.fillStyle = '#f3ead8'; x.fillText(name, 160, 30);
+    const s = new THREE.Sprite(net(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), fog: false, depthTest: false }), .35)); const q = this.P.size > 12 ? .74 : 1; s.scale.set(3 * q, .56 * q, 1); s.position.y = 3.35; s.renderOrder = 11; a.m.userData.body.add(s);
+  },
+  drop(id) { const v = this.P.get(id); if (!v) return; if (v.a) { v.a.remove(); neighbors = neighbors.filter(n => n !== v.a); } this.P.delete(id); },
+  all(m, but) { for (const [id, c] of this.links) if (id !== but && c.open) c.send(m); },
+  send(m) { if (this.isHost) this.all(m); else if (this.up?.open) this.up.send(m); },
+  say(side, i) { this.send({ t: 'arg', id: this.me, s: side, i }); },
+  heard(m, from) {
+    const id = this.isHost ? from : m.id, v = this.P.get(id); if (!v?.a || !D[m.s]?.arg[m.i]) return;
+    if (this.isHost) { const now = performance.now(); if (now - (v.last || 0) < 2500) return; v.last = now; this.all({ t: 'arg', id, s: m.s, i: m.i }, id); }
+    bulle(v.a, D[m.s].arg[m.i], m.s); sfx.paper();
+  },
+  tick(dt) {
+    if (!this.on || (this.t += dt) < .12) return; this.t = 0;
+    const r = v => Math.round(v * 20) / 20;
+    if (this.isHost) { const me = this.P.get(0); me.x = player.p.x; me.z = player.p.z; this.all({ t: 'w', p: [...this.P].map(([id, v]) => [id, r(v.x), r(v.z)]), T: r(S.t) }); }
+    else this.send({ t: 'm', x: r(player.p.x), z: r(player.p.z) });
+  },
+  place(id, x, z) { const v = this.P.get(id); if (!v || !isFinite(x) || !isFinite(z)) return; [v.x, v.z] = dedans(x, z); if (v.a) { if (v.a.p.distanceTo(new THREE.Vector3(v.x, 0, v.z)) > 6) v.a.p.set(v.x, 0, v.z); else v.a.go(v.x, v.z); } },
+  close() { this.on = false; this.shut = true; clearInterval(this.iv); this.pr?.destroy(); this.pr = this.up = null; this.links.clear(); this.P.forEach((v, id) => this.drop(id)); this.P.clear(); neighbors = []; }
+};
+const WHY = { 'peer-unavailable': 'Aucune séance avec ce code. Vérifie-le, et que la page de la personne qui l\'a créée est toujours ouverte.', 'server-error': 'Le serveur de rendez-vous ne répond pas. Réessaie dans un instant.', network: 'Pas de réseau, ou serveur de rendez-vous injoignable.', plein: 'Cette séance est complète (30 personnes).', lance: 'La séance a déjà commencé. Attends la prochaine.', fini: 'La personne qui a créé la séance l\'a quittée.' };
+async function seance() {
+  const err = t => { $('merr').textContent = t || ''; };
+  $('seance').hidden = false; $('m1').hidden = false; $('m2').hidden = true; err(''); $('mcd').value = codeLien(); $('mnom').value = jget('carrefour-nom', '');
+  const dansClaude = !!window.claude?.use; $('mcreer').disabled = $('mjoin').disabled = dansClaude;
+  if (dansClaude) err('Cette page d\'aperçu bloque les liaisons entre joueurs. Le mode à plusieurs marche avec le fichier du jeu ou sur un site web.');
+  let end; const done = new Promise(r => { end = r; }); $('mquit').onclick = () => end();
+  NET.shut = false; NET.isHost = false; let phase = null, started = false;
+  const who = () => { $('mwho').replaceChildren(...[...NET.P.values()].map(v => { const l = document.createElement('li'); l.textContent = v.name; return l; })); const n = NET.P.size;
+    $('mnb').textContent = NET.isHost ? n + ' sur 30. ' + (n < 2 ? 'Envoie le lien aux autres, ou donne-leur le code.' : n < 4 ? 'Jouable dès 2, mais le débat prend vraiment à partir de 4.' : 'Vous êtes assez pour débattre.') : n + ' personnes. La séance s\'ouvre quand son hôte la lance.'; $('mgo').hidden = !NET.isHost; $('mgo').disabled = n < 2; };
+  const lobby = code => { $('m1').hidden = true; $('m2').hidden = false; $('mcode').textContent = code; who();
+    const b = $('mlien'), url = location.origin + location.pathname + '#' + code; b.parentNode.hidden = !/^http/.test(location.protocol);
+    b.onclick = async () => {
+      if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: 'Le Carrefour', text: 'Rejoins la séance ' + code, url }); } catch (e) {} return; }
+      try { await navigator.clipboard.writeText(url); b.textContent = 'Lien copié, envoie-le'; } catch (e) { b.textContent = url; }
+      setTimeout(() => { b.textContent = 'Copier le lien d\'invitation'; }, 6000);
+    }; };
+  const lost = why => { if (NET.shut || NET.isHost) return; $('card').hidden = true; end(why); };
+
+  /* une étape de la séance, jouée à l'identique chez tout le monde */
+  const etape = async m => {
+    if (m.ph === 'q') {
+      $('seance').hidden = true; $('bilan').hidden = true; $('card').hidden = true; $('fade').classList.remove('net', 'on'); D = DEBATS[m.d]; NET.on = true; NET.dur = m.dur;
+      if (!m.rejoue) { setupClub(); NET.P.forEach(v => { v.a = null; }); NET.spawn(); setCut(player.m, TOUS[NET.me % TOUS.length]); player.p.set(rand(-3, 3), 0, rand(7, 11)); }   // égalité : chacun garde sa place
+      startVote(); S.input = true;
+      setGoal(m.rejoue ? 'Égalité ! Encore ' + m.dur + ' secondes pour convaincre' : D.q, '', 'bar', 'vote');
+    } else if (m.ph === 'r') {
+      const side = playerSide(); S.mode = 'idle'; S.input = false; player.target = null; setGoal(null); $('args').hidden = true; sfx.bell();
+      const win = m.a > m.b ? 'A' : 'B', you = !side ? 'Tu t\'es abstenu.' : m.a === m.b ? '' : side === win ? 'Tu étais dans la majorité.' : 'Tu étais en minorité : la décision s\'applique quand même.';
+      const v = m.a === m.b ? 'Toujours égalité, ' + m.a + ' partout. La question reste ouverte.' : 'Le club choisit : ' + D[win].do + ', ' + Math.max(m.a, m.b) + ' voix contre ' + Math.min(m.a, m.b) + '. ' + you;
+      await say([{ k: 'Résultat du vote', t: v }, { k: 'En vrai', t: D.vrai, img: D.img, b: NET.isHost ? (m.d < 2 ? 'Débat suivant' : 'Voir le bilan') : 'D\'accord' }]);
+      if (NET.isHost) fire2(); else if (!NET.shut) setGoal('On attend la suite', 'L\'hôte lance le débat suivant');
+    } else if (m.ph === 'fin') { setGoal(null); $('card').hidden = true; await bilan(m.res, 'Votre club et la Commune'); end(); }
+  };
+  let r2 = null; const fire2 = () => { const f = r2; r2 = null; f?.(); };
+  const conduire = async () => {   // l'hôte mène les trois débats
+    const res = {}; started = true;
+    for (let d = 0; d < 3 && !NET.shut; d++) {
+      let r, rejoue = false;
+      for (;;) {
+        const m = { t: 'ph', ph: 'q', d, dur: rejoue ? 15 : 45, rejoue }; NET.all(m); etape(m);
+        r = await until(); if (NET.shut) return; if (r.a === r.b && !rejoue) { rejoue = true; continue; } break;
+      }
+      res[DEBATS[d].id] = { a: r.a, b: r.b }; const m = { t: 'ph', ph: 'r', d, a: r.a, b: r.b }; NET.all(m);
+      await new Promise(f => { r2 = f; etape(m); });
+    }
+    if (NET.shut) return; const m = { t: 'ph', ph: 'fin', res }; NET.all(m); etape(m);
+  };
+  const busy = b => { $('mcreer').disabled = $('mjoin').disabled = b; };
+  const nom = () => { const n = netName($('mnom').value); if (!n) { err('Écris ton prénom d\'abord.'); $('mnom').focus(); return ''; } jset('carrefour-nom', n); return n; };
+
+  $('mcreer').onclick = async () => {
+    const n = nom(); if (!n) return; busy(true); err('Ouverture de la séance…');
+    try {
+      const code = Array.from(crypto.getRandomValues(new Uint32Array(4)), v => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[v % 24]).join('');
+      const pr = NET.pr = await NET.peer(PREFIX + code); if (NET.shut) return pr.destroy();
+      NET.isHost = true; NET.me = 0; NET.n = 0; NET.P.clear(); NET.add(0, n); err(''); lobby(code);
+      pr.on('error', () => {}); pr.on('disconnected', () => { if (!NET.shut) setTimeout(() => { if (!NET.shut && !pr.destroyed) pr.reconnect(); }, 1500); });
+      pr.on('connection', c => { let id = 0;
+        c.on('data', m => { if (!m || typeof m !== 'object') return;
+          if (!id) { if (m.t !== 'hello') return; const no = started ? 'lance' : NET.P.size >= MAXP ? 'plein' : ''; if (no) { c.send({ t: 'non', w: no }); setTimeout(() => c.close(), 800); return; }
+            id = ++NET.n; NET.links.set(id, c); NET.add(id, netName(m.name) || 'Invité'); c.seen = performance.now(); c.send({ t: 'toi', id, code }); NET.all({ t: 'qui', l: [...NET.P].map(([i, v]) => [i, v.name]) }); who(); return; }
+          c.seen = performance.now(); if (m.t === 'm') NET.place(id, +m.x, +m.z); else if (m.t === 'arg') NET.heard(m, id); });
+        const bye = () => { if (!id || !NET.links.delete(id)) return; NET.drop(id); NET.all({ t: 'qui', l: [...NET.P].map(([i, v]) => [i, v.name]) }); who(); }; c.on('close', bye); c.on('error', bye); c.bye = bye; });
+      NET.iv = setInterval(() => { NET.all({ t: 'p' }); for (const c of [...NET.links.values()]) if (performance.now() - c.seen > 20000) { c.close(); c.bye(); } }, 4000);
+    } catch (e) { busy(false); err(WHY[e?.type] || 'La séance n\'a pas pu s\'ouvrir. Réessaie.'); }
+  };
+  $('mjoin').onclick = async () => {
+    const n = nom(), code = $('mcd').value.toUpperCase().replace(/[^A-Z]/g, ''); if (!n) return; if (code.length !== 4) return err('Le code fait quatre lettres.');
+    busy(true); err('Connexion…'); let ok = false; const rate = w => { if (ok) return; clearTimeout(to); busy(false); NET.pr?.destroy(); err(WHY[w] || 'La connexion n\'a pas abouti. Certains réseaux (école, entreprise, 4G) bloquent les liaisons directes : essayez sur le même wifi.'); };
+    const to = setTimeout(() => rate(''), 25000);
+    try {
+      const pr = NET.pr = await NET.peer(); if (NET.shut) return pr.destroy(); pr.on('error', e => rate(e?.type));
+      const c = NET.up = pr.connect(PREFIX + code, { reliable: true, serialization: 'json' });
+      c.on('open', () => c.send({ t: 'hello', name: n }));
+      c.on('data', m => { if (!m || typeof m !== 'object') return; NET.vu = performance.now();
+        if (m.t === 'non') return rate(m.w);
+        if (m.t === 'toi') { ok = true; clearTimeout(to); NET.me = m.id; err(''); lobby(code); NET.vu = performance.now(); NET.iv = setInterval(() => { if (c.open) c.send({ t: 'p' }); if (performance.now() - NET.vu > 14000) lost('fini'); }, 4000); }
+        else if (m.t === 'qui') { const L = new Map(m.l); for (const id of [...NET.P.keys()]) if (!L.has(id)) NET.drop(id); for (const [id, v] of L) if (!NET.P.has(id)) NET.add(id, netName(v) || 'Invité'); who(); }
+        else if (m.t === 'w') { if (S.mode === 'vote' && Math.abs(S.t - m.T) > 1.5) S.t = +m.T || S.t; for (const [id, x, z] of m.p) if (id !== NET.me) NET.place(id, +x, +z); }
+        else if (m.t === 'arg') NET.heard(m); else if (m.t === 'ph') etape(m); });
+      c.on('close', () => ok ? lost('fini') : rate('')); c.on('error', () => ok ? lost('fini') : rate(''));
+    } catch (e) { rate(e?.type); }
+  };
+  $('mgo').onclick = conduire;
+  const why = await done;
+  NET.close(); fire(null); S.mode = 'idle'; S.input = false; setGoal(null); $('args').hidden = true; $('bilan').hidden = true; if (codeLien()) history.replaceState(null, '', location.pathname + location.search);
+  if (why) { $('seance').hidden = false; $('m1').hidden = true; $('m2').hidden = true; err(WHY[why]); await new Promise(r => { $('mquit').onclick = r; }); }
+  $('seance').hidden = true;
+}
+
+/* ---------- commandes ---------- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitP = new THREE.Vector3();
+const dedans = (x, z) => { z = clamp(z, -12.5, 11.5); const b = bordX(z) - 1.4; return [clamp(x, -b, b), z]; };   // la place s'ouvre vers le public
+canvas.addEventListener('pointerdown', e => {
+  audio(); if (!S.input) return;
+  const r = canvas.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  let tx = null, tz = null;
+  if (S.mode === 'wake') {
+    const h = ray.intersectObjects(doors.filter(d => d.state === 'asleep').map(d => d.hit))[0];
+    if (h) { const d = doors.find(d => d.hit === h.object); tx = d.stand.x; tz = d.stand.z; }
+  }
+  if (tx === null) {
+    // la caméra est basse : cliquer sur quelqu'un, c'est aller le voir ; cliquer sur la pancarte d'un camp, c'est le rejoindre
+    const but = S.mode === 'vote' ? ray.intersectObjects(dyn.children.filter(o => o.userData.camp))[0] : null;
+    const qui = but ? null : ray.intersectObjects([...cuts].filter(c => c.userData.root !== player.m && c.userData.root.parent))[0];
+    if (but) { const z = ZONE[but.object.userData.camp]; tx = z.x + rand(-1, 1); tz = z.z + rand(-.5, 1.5); }
+    else if (qui) { const r = qui.object.userData.root.position; tx = r.x + (r.x > player.p.x ? -.9 : .9); tz = r.z + .7; }
+    else if (ray.ray.intersectPlane(groundPlane, hitP)) { tx = hitP.x; tz = hitP.z; }
+    else { const o = ray.ray.origin, d = ray.ray.direction; tx = o.x + d.x * (-12 - o.z) / d.z; tz = -12; }
+    [tx, tz] = dedans(tx, tz);
+    if (S.mode === 'wake') for (const d of doors) if (d.state === 'asleep' && Math.hypot(tx - d.stand.x, tz - d.stand.z) < 2.6) { tx = d.stand.x; tz = d.stand.z; }
+    if (S.mode === 'poster' && Math.hypot(tx - POSTER_STAND.x, tz - POSTER_STAND.z) < 3) { tx = POSTER_STAND.x; tz = POSTER_STAND.z; }
+  }
+  if (tx === null) return;
+  player.go(tx, tz); clickRing.position.set(tx, .05, tz); clickRing.material.opacity = .9; clickRing.scale.setScalar(1);
+});
+const keys = {};
+addEventListener('keydown', e => { if (e.target.tagName !== 'INPUT') keys[e.key.toLowerCase()] = true; });
+addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+/* ---------- styles graphiques : un filtre plein écran appliqué à l'image ---------- */
+const STYLES = ['Théâtre de papier', 'Gravure', 'Affiche', 'Collodion', 'Lithographie'];
+let style = 0;
+const floatOK = renderer.capabilities.isWebGL2 && (renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'));
+const rt = new THREE.WebGLRenderTarget(4, 4, { type: floatOK ? THREE.HalfFloatType : THREE.UnsignedByteType, samples: 4 });
+const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const postMat = new THREE.ShaderMaterial({
+  uniforms: { tD: { value: rt.texture }, uRes: { value: new THREE.Vector2(4, 4) }, uMode: { value: 0 }, uTime: { value: 0 }, uJour: { value: 1 } },
+  depthTest: false, depthWrite: false, toneMapped: false,
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: `
+precision highp float;
+uniform sampler2D tD; uniform vec2 uRes; uniform int uMode; uniform float uTime; uniform float uJour; varying vec2 vUv;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+vec3 disp(vec2 uv){ vec3 c = texture2D(tD, uv).rgb * 1.05;
+  c = clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14), 0., 1.); return pow(c, vec3(1./2.2)); }
+float lum(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
+// hachures : des traits parallèles dont l'épaisseur suit la quantité d'encre voulue
+float hatch(vec2 p, float ang, float period, float cover){
+  float s = fract(dot(p, vec2(cos(ang), sin(ang))) / period); float tri = abs(s-.5)*2.;
+  return (1. - smoothstep(cover-.14, cover+.14, tri)) * step(.02, cover); }
+void main(){
+  float k = uRes.y / 720.; vec2 px = gl_FragCoord.xy / k; vec2 t = 1.25 * k / uRes;
+  vec4 raw = texture2D(tD, vUv);
+  if (raw.a < .82 && (uMode == 5 || raw.a < .4)) { gl_FragColor = vec4(pow(clamp(raw.rgb, 0., 1.), vec3(1./2.2)), 1.); return; }
+  bool fig = raw.a > .68 && raw.a < .82;
+  vec3 c = disp(vUv); float L = lum(c);
+  float a00 = lum(disp(vUv+t*vec2(-1, 1))), a10 = lum(disp(vUv+t*vec2(0, 1))), a20 = lum(disp(vUv+t*vec2(1, 1)));
+  float a01 = lum(disp(vUv+t*vec2(-1, 0))), a21 = lum(disp(vUv+t*vec2(1, 0)));
+  float a02 = lum(disp(vUv+t*vec2(-1,-1))), a12 = lum(disp(vUv+t*vec2(0,-1))), a22 = lum(disp(vUv+t*vec2(1,-1)));
+  float gx = a20+2.*a21+a22-a00-2.*a01-a02, gy = a00+2.*a10+a20-a02-2.*a12-a22;
+  float edge = smoothstep(.16, .5, length(vec2(gx, gy)));
+  float red = smoothstep(.56, .72, (c.r-max(c.g, c.b))/max(c.r, .001)) * smoothstep(.2, .38, c.r);   // seuls les vrais rouges (képis, foulards, drapeaux) restent en couleur
+  float grain = noise(px*.9);
+  vec3 paper = vec3(.94, .90, .80) * (.95 + .07*noise(px*.3)) - .025*noise(px*vec2(.07, .7));
+  vec3 ink = vec3(.11, .09, .08), rouge = vec3(.72, .13, .10), o;
+  float clair = mix(smoothstep(.03, .60, L), L, uJour);       // la nuit, le dessin s'éclaircit pour rester lisible
+  float d = 1. - (uMode < 3 ? clair : L);
+  if (uMode == 1) {                      // gravure de presse : noir, papier, et le rouge seul en couleur
+    float h1 = hatch(px, .6, 5., smoothstep(.22, .78, d)*.72);
+    float h2 = hatch(px, -.78, 5., smoothstep(.5, .92, d)*.7);
+    float h3 = hatch(px, 1.57, 3.4, smoothstep(.78, 1., d)*.85);
+    float I = clamp(max(max(h1, h2), max(h3, edge)) * (.82 + .3*grain), 0., 1.);
+    o = mix(paper, ink, I);
+    o = mix(o, mix(rouge, ink, max(h2, edge)*.55), red);
+    if (fig) o = mix(mix(ink, paper + .05, smoothstep(.26, .60, L)), rouge * smoothstep(.0, .42, L) * 1.25, red);
+  } else if (uMode == 2) {               // affiche : aplats noirs, trame de points, rouge plein
+    vec2 f = fract(mat2(.707, -.707, .707, .707) * px / 6.5) - .5;
+    float dots = 1. - smoothstep(-.06, .06, length(f) - d*.62);
+    float I = max(step(.74, d), max(dots*step(.36, d), edge));
+    float wear = smoothstep(.12, .36, noise(px*.45) + .3*noise(px*2.3));
+    o = mix(vec3(.96, .93, .86)*(.96+.05*noise(px*.3)), ink, I*wear);
+    o = mix(o, rouge*1.12, red*wear);
+    if (fig) o = mix(mix(ink, vec3(.97, .94, .87), smoothstep(.36, .50, L)), rouge * 1.12 * smoothstep(.05, .30, L), red);
+  } else if (uMode == 3) {               // collodion : la photo de 1871, sépia, floue sur les bords
+    vec3 b = (c + disp(vUv+t*2.*vec2(1,0)) + disp(vUv-t*2.*vec2(1,0)) + disp(vUv+t*2.*vec2(0,1)) + disp(vUv-t*2.*vec2(0,1))) / 5.;
+    float g = pow(smoothstep(.03, .92, lum(b)), .9);
+    vec2 v = vUv - .5; float vig = smoothstep(.82, .22, length(v*vec2(1., 1.12)));
+    g = g*mix(.3, 1., vig) + (hash(px + fract(uTime)*91.) - .5)*.07;
+    o = mix(vec3(.12, .085, .055), vec3(.96, .89, .74), clamp(g, 0., 1.));
+    o *= .9 + .14*noise(vUv*5. + 3.);
+    o += .1*step(.9965, hash(vec2(floor(px.x*.5), 7.))) * step(.45, noise(vec2(px.y*.012, floor(px.x*.5))));
+  } else if (uMode == 5) {              // fond d'album : papier, trait brun, lavis très pâle, pour laisser la couleur aux personnages
+    float nuit = 1. - uJour; float g = smoothstep(.0, .95, L);
+    vec3 lavis = mix(vec3(g), c, .45);
+    vec3 pap = mix(paper + .05, vec3(.60, .62, .70) * (.95 + .07*noise(px*.3)), nuit);
+    o = pap * mix(vec3(1.), .42 + .72*lavis, mix(.62, .9, nuit));
+    o = mix(o, vec3(1., .84, .50), nuit * smoothstep(.74, .9, L));      // fenêtres et lampes allumées
+    o = mix(o, vec3(.27, .20, .15), edge * .55);
+    o = mix(o, vec3(.27, .20, .15), hatch(px, .7, 4.6, smoothstep(.62, 1., d)*.45) * .22);
+  } else {                                // lithographie coloriée : contour brun, couleurs en aplats pâles
+    vec3 q = mix(vec3(L), c, 1.3); q = floor(clamp(q, 0., 1.)*5. + .5) / 5.;
+    o = mix(q, vec3(.94, .90, .80), .3) * (paper + .07);
+    float sh = hatch(px, .7, 4.6, smoothstep(.55, .95, d)*.6);
+    o = mix(o, vec3(.2, .14, .1), max(edge*(fig ? .35 : .8), fig ? 0. : sh*.4));
+  }
+  gl_FragColor = vec4(o, 1.);
+}`
+});
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+function draw() {
+  renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null);
+  postMat.uniforms.uMode.value = style || 5; postMat.uniforms.uJour.value = jour; postMat.uniforms.uTime.value = performance.now() / 1000;
+  renderer.render(postScene, postCam);
+}
+function setStyle(i) {
+  style = ((i % STYLES.length) + STYLES.length) % STYLES.length;
+  $('style').innerHTML = '<span>Style :</span> ' + STYLES[style];
+  try { localStorage.setItem('carrefour-style', String(style)); } catch (e) {}
+}
+$('style').onclick = () => { audio(); sfx.paper(); setStyle(style + 1); };
+try { const v = parseInt(localStorage.getItem('carrefour-style'), 10); if (v > 0 && v < STYLES.length) setStyle(v); } catch (e) {}
+
+/* ---------- boucle ---------- */
+let camX = 0, stepT = 0;
+// hauteur, recul, hauteur visée, profondeur visée, demi-champ vertical, demi-champ horizontal minimal, suivi du joueur
+const VUES = {
+  large: [11, 50, 6.4, -8, .262, .4, .12],     // tout le théâtre, pendant le récit
+  jeu: [11.4, 40, 3.8, -4, .226, .335, .32],     // on marche dans le quartier
+  vote: [11, 40, 3.3, -1, .208, .33, .16],    // au club, plus près des visages
+  foule: [8.6, 37, 3.4, -4, .176, .26, .15]        // la fraternisation
+};
+let cam = VUES.large.slice(), camSaute = true;
+function vue(d) { camSaute = d; }
+function cadre(dt) {
+  const V = VUES[{ wake: 'jeu', poster: 'jeu', vote: 'vote', frat: 'foule' }[S.mode] || 'large'], k = camSaute ? 1 : 1 - Math.exp(-dt * 2.4);
+  cam = cam.map((v, i) => lerp(v, V[i], k));
+  // écran étroit : caméra un peu plus haute, champ élargi, et on suit davantage le joueur
+  const a = camera.aspect, t = clamp(1.5 - a, 0, 1), p = clamp((1 - a) * 2, 0, 1), [y, z, ly, lz, v, h, f] = cam;
+  const demi = a > 1.8 ? Math.min(v, .45 / a) : Math.max(v, h * (1 - .36 * p) / a);
+  const tx = S.mode === 'title' ? Math.sin(performance.now() / 4000) * 3 : clamp(player.p.x * lerp(f, .72, p), -10, 10);
+  camX = lerp(camX, tx, camSaute ? 1 : Math.min(1, dt * 3)); camSaute = false;
+  camera.fov = Math.atan(demi) * 360 / Math.PI; camera.updateProjectionMatrix();
+  camera.position.set(camX, y * (1 + .8 * t), z * (1 - .1 * t)); camera.lookAt(camX * .9, lerp(ly, ly * .7, t), lz);
+  const recit = V === VUES.large && !NET.on; if (recit !== S.recit) { S.recit = recit; document.body.classList.toggle('recit', recit); }   // le rideau relevé encadre le récit
+  return Math.atan2(camera.position.y - ly, camera.position.z - lz);      // inclinaison, pour que les plaques de papier penchent un peu vers nous
+}
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  const db = renderer.getDrawingBufferSize(new THREE.Vector2());
+  rt.setSize(db.x, db.y); postMat.uniforms.uRes.value.copy(db);
+}
+addEventListener('resize', resize); resize();
+
+function update(dt) {
+  // clavier (bonus) : flèches, ZQSD ou WASD
+  if (S.input) {
+    const kx = (keys['arrowright'] || keys['d'] ? 1 : 0) - (keys['arrowleft'] || keys['q'] || keys['a'] ? 1 : 0);
+    const kz = (keys['arrowdown'] || keys['s'] ? 1 : 0) - (keys['arrowup'] || keys['z'] || keys['w'] ? 1 : 0);
+    if (kx || kz) player.go(...dedans(player.p.x + kx * 1.5, player.p.z + kz * 1.5));
+  }
+  player.update(dt);
+  // on ne traverse pas les canons
+  { const dx = player.p.x - CANON.x, dz = player.p.z - CANON.z, d = Math.hypot(dx, dz), R = soldiers.length ? 4.4 : 3.6;
+    if (d < R && d > .001) { player.p.x = CANON.x + dx / d * R; player.p.z = CANON.z + dz / d * R; } }
+  if (player.moving) { stepT -= dt; if (stepT <= 0) { sfx.step(); stepT = .28; } }
+  neighbors.forEach(n => n.update(dt)); desserre(dt); soldiers.forEach(s => s.update(dt)); orators.forEach(o => { o.t += dt; o.m.userData.cut.userData.roulis = Math.sin(o.t * 3) * .07; });
+
+  if (S.mode === 'wake') {
+    S.t += dt; const f = Math.min(1, S.t / WAKE_T);
+    cart.position.z = lerp(-46, -11.5, f); $('bar').firstElementChild.style.width = (f * 100) + '%';
+    for (const d of doors) {
+      if (d.state === 'asleep' && Math.hypot(player.p.x - d.stand.x, player.p.z - d.stand.z) < 1.3) { d.state = 'knock'; d.k = .75; player.target = null; player.look(d.marker.position.x * 1.2, d.marker.position.z * 1.2); sfx.knock(); bulle({ p: d.stand }, 'Toc ! Toc ! Toc !', 'A', 1.1); }
+      if (d.state === 'knock') { d.k -= dt; d.gond.rotation.y = -Math.abs(Math.sin(d.k * 26)) * .16; if (d.k <= 0) wakeDoor(d); }
+    }
+    if (S.woken >= 6) { fraternize(); fire(true); }
+    else if (f >= 1) { S.mode = 'idle'; S.input = false; setGoal(null); fire(false); }
+  }
+  if (S.mode === 'wake' || S.mode === 'frat') {
+    const moving = S.mode === 'wake';
+    if (S.frat) { cart.rotation.y = Math.min(Math.PI, cart.rotation.y + dt * 1.6); if (cart.rotation.y >= Math.PI) cart.position.z -= dt * 5; }
+    if (moving || S.frat) { const p = performance.now() / 260; chevaux.rotation.z = Math.sin(p) * .022; chevaux.position.y = Math.abs(Math.sin(p)) * .1; }   // au pas, comme une marionnette
+    soldiers.forEach(({ m }) => { const { axe, r } = m.userData.fusil, k = Math.min(1, dt * 4); axe.rotation.y = -m.rotation.y; r.rotation.z = lerp(r.rotation.z, S.frat ? Math.PI : 0, k); r.position.y = lerp(r.position.y, S.frat ? 2.35 : 1.45, k); });
+    // le jour se lève à mesure que le quartier se réveille
+    const vise = S.frat ? 1 : S.woken / 6 * .55; if (Math.abs(vise - S.aube) > .002) { S.aube = lerp(S.aube, vise, Math.min(1, dt * 1.1)); heure(H.froid, H.chaud, S.aube); }
+    doors.forEach(d => { if (d.state !== 'awake') return; const u = d.f.mat.uniforms.uAllume.value, p = pieces[d.i]; u[p] = Math.min(1.05, u[p] + dt * .9); d.gond.rotation.y = lerp(d.gond.rotation.y, -1.95, Math.min(1, dt * 5)); });
+  }
+  if (S.mode === 'vote') {
+    S.t += dt; const left = voteT() - S.t, ps = playerSide();
+    if (!NET.on) for (const n of neighbors) {
+      if (!n.side && S.t >= n.decideAt) {
+        const pA = ps === 'A' ? .56 : ps === 'B' ? .44 : .5;      // ta présence compte un peu, tes arguments beaucoup plus
+        n.side = n.pousse || n.tetu || (Math.random() < pA ? 'A' : 'B'); n.pousse = null;
+        n.go(...placeLibre(n));
+      } else if (!n.side && !n.target && Math.random() < dt * .4) n.go(clamp(n.p.x + rand(-1.5, 1.5), -3.4, 3.4), clamp(n.p.z + rand(-1.5, 1.5), 2, 9.5));
+    }
+    if (NET.on) neighbors.forEach(n => { n.side = sideAt(n.p); });
+    if (S.arg > 0) S.arg -= dt;
+    if (ps !== S.argSide) { S.argSide = ps; $('args').hidden = !ps; if (ps) { $('args').className = ps; [...$('args').children].forEach((e, i) => { e.textContent = D[ps].arg[i].replace(/ ([?!:;])/g, '\u00a0$1'); }); } }
+    [...$('args').children].forEach(e => { e.disabled = S.arg > 0; });
+    const a = neighbors.filter(n => n.side === 'A').length + (ps === 'A' ? 1 : 0), b = neighbors.filter(n => n.side === 'B').length + (ps === 'B' ? 1 : 0);
+    $('vA').lastElementChild.textContent = a; $('vB').lastElementChild.textContent = b;
+    $('vA').classList.toggle('me', ps === 'A'); $('vB').classList.toggle('me', ps === 'B');
+    $('goalS').textContent = ps ? (NET.on ? 'Donne tes arguments. Tu peux encore changer de camp.' : 'Lance un argument pour convaincre un indécis') : 'Va te placer dans le cercle que tu soutiens';
+    $('bar').firstElementChild.style.width = (Math.min(1, S.t / voteT()) * 100) + '%';
+    if (left < 5 && Math.ceil(left) < S.lastTick) { S.lastTick = Math.ceil(left); sfx.tick(); }
+    if (left <= 0 && !(NET.on && !NET.isHost)) {
+      if (!NET.on) neighbors.forEach(n => { if (!n.side) n.side = Math.random() < .5 ? 'A' : 'B'; });
+      const fa = neighbors.filter(n => n.side === 'A').length + (ps === 'A' ? 1 : 0), fb = neighbors.filter(n => n.side === 'B').length + (ps === 'B' ? 1 : 0);
+      S.mode = 'idle'; S.input = false; player.target = null; sfx.bell(); $('args').hidden = true;
+      fire({ a: fa, b: fb, side: ps });
+    }
+  }
+  if (S.mode === 'poster') {
+    neighbors.forEach(n => { if (!n.reader && !n.target && Math.random() < dt * .25) n.go(clamp(n.p.x + rand(-4, 4), -11, 11), clamp(n.p.z + rand(-4, 4), 1, 11.5)); });
+    if (Math.hypot(player.p.x - POSTER_STAND.x, player.p.z - POSTER_STAND.z) < 1.4) { S.mode = 'idle'; player.look(POSTER_STAND.x, -14); fire(true); }
+  }
+  for (let i = bulles.length - 1; i >= 0; i--) { const b = bulles[i]; b.t -= dt; if (b.t <= 0) { scene.remove(b.s); b.s.material.map.dispose(); b.s.material.dispose(); bulles.splice(i, 1); } else b.s.position.set(b.a.p.x + (b.a.ox || 0), 5, b.a.p.z); }
+  NET.tick(dt);
+  const pench = cadre(dt);
+  // les plaques de papier font face à la caméra et se retournent selon le sens de marche
+  cuts.forEach(c => { const r = c.userData.root, v = Math.sin(r.rotation.y); if (Math.abs(v) > .35 && (r !== player.m || player.moving) && !r.userData.fusil) c.userData.dir = v > 0 ? -1 : 1;
+    c.rotation.set(-pench * .55, -r.rotation.y, (c.userData.roulis || 0) * (c.userData.dir || 1)); c.scale.x = Math.abs(c.scale.x) * (c.userData.dir || 1); });
+  // repères qui flottent
+  player.fleche.visible = S.mode === 'vote' || S.mode === 'poster'; player.fleche.position.set(player.p.x, 4.25 + Math.sin(performance.now() / 260) * .12, player.p.z);
+  const now = performance.now() / 1000;
+  doors.forEach(d => { if (d.marker.visible) { const g = d.marker.children[0]; g.position.y = 4.4 + Math.sin(now * 3) * .25; g.rotation.y = now * 2; d.marker.children[1].scale.setScalar(1 + Math.sin(now * 3) * .08); } });
+  dyn.children.forEach(o => { if (o.userData.marker) { o.position.y = 4.6 + Math.sin(now * 3) * .25; o.rotation.y = now * 2; } });
+  if (clickRing.material.opacity > 0) { clickRing.material.opacity = Math.max(0, clickRing.material.opacity - dt * 2); clickRing.scale.setScalar(clickRing.scale.x + dt * 2); }
+}
+const G = { paused: false, S, player, doors, get neighbors() { return neighbors; }, update, fire,
+  setStyle, render() { draw(); }, tick(dt, n = 1) { for (let i = 0; i < n; i++) update(dt); draw(); } };
+window.__g = G;
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (!G.paused) { update(dt); draw(); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+// onglet caché pendant une séance : la partie continue de tourner pour les autres
+setInterval(() => { if (!document.hidden || !NET.on || G.paused) return; const now = performance.now(); let d = Math.min(2, (now - last) / 1000); last = now; while (d > 0) { update(Math.min(.05, d)); d -= .05; } }, 250);
+
+/* reprise à la bonne scène si la page est rechargée par une nouvelle version */
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ step: S.step }));
+const boot = d => run(['wake', 'club', 'poster', 'banque', 'salut'].includes(d?.step) ? d.step : 'title');
+if (hot?.ready) hot.ready(boot); else boot(hot?.data ?? {});
+</script>
+</body>
+</html>
