@@ -33,6 +33,6 @@ export const son={
   coup:T(t=>{note(t,120,.12,.5,'triangle',52);souffle(t,520,.8,.002,.08,.35);},2.6),
   grave:T((t,d=3)=>{note(t,55,d,.28,'sine',41);note(t,110.7,d*.8,.06,'sine',82);},1.3),
 };
-son.papier=V(['papier0','papier1','papier2'],.62,son.papier);son.bois=V(['bois0','bois1','bois2'],.7,son.bois);son.metal=V(['metal0','metal1'],.55,son.metal);son.coup=V(['coup'],.9,son.coup);son.ouvre=V(['ouvre'],.75,son.ouvre);son.ferme=V(['ferme'],.8,son.ferme);
+son.papier=V(['papier0','papier1','papier2','fiche0','fiche1','fiche2','fiche3'],.62,son.papier);son.bois=V(['bois0','bois1','bois2'],.7,son.bois);son.metal=V(['metal0','metal1'],.55,son.metal);son.coup=V(['coup'],.9,son.coup);son.ouvre=V(['ouvre'],.75,son.ouvre);son.ferme=V(['ferme'],.8,son.ferme);
 for(const [n,g] of [['tic',.5],['chaise',.7],['lampe',.7],['plume',.5],['crayon',.5],['goutte',.8]]){const s=son[n];son[n]=V([n],g,s);}
 son.eau=V(['eau0','eau1'],.9,son.eau);son.grave=(f=>()=>{if(!A||muet)return;P?vrai('grave',.6):f();})(son.grave);

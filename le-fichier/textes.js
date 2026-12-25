@@ -65,4 +65,4 @@ export const sources=`<div class="lire"><h2>Sources</h2>
 <p>À la fin, si tu allumes ta caméra, l'image est calculée dans ton navigateur. Elle n'est ni envoyée, ni gardée.</p>
 <h3>Le caractère</h3>
 <p>Old Standard, d'Alexey Kryukov, sous licence libre OFL. Il ressemble à celui des formulaires de la police.</p>
-<p>Les sons sont de vrais enregistrements du domaine public (Kenney, rubberduck, fauxpress, et les cloches de Notre-Dame par Mxsmanic). Ils sont récents, pas d'époque.</p></div>`;
+<p>La plupart des sons sont de vrais enregistrements du domaine public (Kenney, rubberduck, fauxpress, et les cloches de Notre-Dame par Mxsmanic). Ils sont récents, pas d'époque. L'obturateur et les fiches qu'on feuillette sont générés avec ElevenLabs.</p></div>`;
