@@ -13,7 +13,8 @@ async function charge(){try{const [p,b]=await Promise.all([fetch('sons.json').th
   const x=B.getChannelData(0),k=B.sampleRate;let i=0;while(i<k*.3&&Math.abs(x[i])<.01)i++;const d=Math.max(0,Math.min(.08,i/k)-.006);for(const n in p)p[n][0]+=d;P=p;lieu();}catch(e){P=null;}}
 function vrai(n,v=1,vit=1,boucle=false,quand=0){const [o,d]=P[n],s=A.createBufferSource(),g=A.createGain();s.buffer=B;s.playbackRate.value=vit;g.gain.value=v;s.connect(g);g.connect(M);if(boucle){s.loop=true;s.loopStart=o;s.loopEnd=o+d;s.start(A.currentTime+quand,o);}else s.start(A.currentTime+quand,o,d);}
 // l'atelier : une horloge, et de temps en temps les cloches de Notre-Dame, à trois cents mètres
-function lieu(){vrai('horloge',.07,1,true);const c=()=>{if(P&&!document.hidden)vrai('cloches',.22);setTimeout(c,(70+Math.random()*60)*1000);};setTimeout(c,12000);}
+function lieu(){let n=0,av=-1;const b=()=>{let k;do k=Math.random()*4|0;while(k===av);av=k;const v=.035*Math.max(0,1-n/220);if(P&&!muet&&A.state==='running'&&v>.002)vrai('horloge'+k,v*(.8+Math.random()*.3),n%2?1.05:.97);n++;if(v>.002)setTimeout(b,331);};setTimeout(b,1500);setTimeout(()=>{if(P&&!muet)vrai('cloches',.2);},25000);}
+document.addEventListener('visibilitychange',()=>{if(A)document.hidden?A.suspend():A.resume();});
 const V=(noms,g,secours)=>(v=1)=>{if(!A||muet)return;if(!P)return secours(v);const n=noms[Math.random()*noms.length|0];vrai(n,g*(typeof v==='number'?v:1),.93+Math.random()*.14);};
 // chaque bruit a son propre volume, réglé d'après sa crête mesurée
 const T=(f,k=1)=>(...a)=>{if(!A||muet)return;S=A.createGain();S.gain.value=k;S.connect(M);f(A.currentTime+.005,...a);};

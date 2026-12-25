@@ -317,6 +317,7 @@ html,body{font-family:var(--t);font-synthesis:none}
 <p><b>Les chevaux</b> viennent d'une gravure d'Alphonse de Neuville sur le siège de Paris, <b>les canons</b> d'une photo de 1877. <b>Les pavés</b> de la barricade sont découpés un par un dans une photo de 1871, prise à l'entrée du faubourg du Temple.</p>
 <p><b>Les affiches</b> sont les vraies, collées sur les murs du jeu à partir de leur date. <b>Les photos</b> sont de Bruno Braquehais, l'un des rares à avoir photographié la Commune de l'intérieur, et du musée Carnavalet.</p>
 <p class="src">Gallica / BnF, musée Carnavalet, bibliothèques de Metz, Bibliothèque du Congrès, via Wikimedia Commons. Domaine public ou CC0.</p>
+<p class="src">Les sons ne datent pas de 1871. Les cloches sont celles de Notre-Dame, enregistrées par Mxsmanic. Les pas viennent de RutgerMuller, les portes et le papier de Kenney et rubberduck : domaine public. La foule, la troupe, le tambour, le canon et les pavés sont générés avec ElevenLabs.</p>
 <button id="srcok">Fermer</button></div></div>
 
 <div id="paris" class="pan" hidden><div>
@@ -364,30 +365,33 @@ const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 
 
 const net = (m, code = .5) => { if (m.isSpriteMaterial) { m.transparent = true; m.blending = THREE.NoBlending; } m.alphaTest = .5; m.toneMapped = false; m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace(/}\s*$/, 'gl_FragColor.a = ' + code + '; }'); }; m.customProgramCacheKey = () => 'net' + code; return m; };   // le canal alpha dit au filtre ce que c'est : 0,35 texte ou repère, 0,5 décor, 0,75 personnage
 
-/* ---------- son (synthèse, pas de fichier) ---------- */
-let ac = null, muted = false;
+/* ---------- son : une planche d'enregistrements (son/sons.mp3) et la liste des positions (son/sons.json) ---------- */
+let ac = null, muted = false, banc = null, places = null, sortie = null;
 function audio() {
   if (muted) return null;
-  try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; }
+  try { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); sortie = ac.createGain(); sortie.gain.value = .9; sortie.connect(ac.destination); chargeSons(); } if (ac.state === 'suspended' && !document.hidden) ac.resume(); } catch (e) { ac = null; }
   return ac;
 }
-function tone(f, dur, type = 'sine', vol = .15, when = 0) {
-  const a = audio(); if (!a) return;
-  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + when;
-  o.type = type; o.frequency.value = f;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+async function chargeSons() {
+  try {
+    const [p, b] = await Promise.all([fetch('son/sons.json').then(r => r.json()), fetch('son/sons.mp3').then(r => r.arrayBuffer())]); banc = await ac.decodeAudioData(b);
+    const x = banc.getChannelData(0), k = banc.sampleRate; let i = 0; while (i < k * .3 && Math.abs(x[i]) < .01) i++; const d = Math.max(0, Math.min(.08, i / k) - .006); for (const n in p) p[n][0] += d; places = p;   // le mp3 ajoute un petit blanc au début
+  } catch (e) { places = null; }
 }
+function joue(n, vol = .6, { vit = 1, bas = 0, when = 0 } = {}) {
+  const a = audio(); if (!a || !places || !places[n]) return;
+  const [o, d] = places[n], s = a.createBufferSource(), g = a.createGain(); s.buffer = banc; s.playbackRate.value = vit * (.97 + Math.random() * .06); g.gain.value = vol; s.connect(g);
+  if (bas) { const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = bas; g.connect(f).connect(sortie); } else g.connect(sortie);
+  s.start(a.currentTime + when, o, d);
+}
+let pasN = 0, loinT = 0;
 const sfx = {
-  knock() { for (let i = 0; i < 3; i++) tone(130, .09, 'triangle', .35, i * .17); },
-  ding() { tone(784, .3, 'sine', .12); tone(1175, .35, 'sine', .07, .06); },
-  bell() { for (let k = 0; k < 3; k++) [392, 587, 784, 1176].forEach((f, i) => tone(f, 1.6, 'sine', .11 / (i + 1), k * .55)); },
-  tick() { tone(660, .06, 'square', .05); },
-  step() { tone(90, .05, 'triangle', .06); },
-  cheer() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .5, 'triangle', .1, i * .09)); },
-  paper() { tone(300, .08, 'sawtooth', .04); tone(420, .1, 'sawtooth', .03, .06); }
+  knock() { joue('toc', .8); }, trois() { joue('trois', .9); }, ding() { joue('porte', .7); }, bell() { joue('tocsin', .7); }, tick() { joue('bois', .5); },
+  step() { joue('pas' + pasN++ % 6, .16); }, cheer() { joue('foule', .6); }, paper() { joue('papier', .6); }, pave(v = .5) { joue('pave', v, { vit: .9 + Math.random() * .25 }); }, tambour() { joue('tambour', .5); }, salle() { joue('salle', .45); }, canon(v = .4) { joue('canon', v, { bas: 900 }); },
+  troupe(f) { joue('troupe' + pasN++ % 6, .06 + f * .7, { bas: 380 + f * f * 4200 }); }       // f : 0 loin, 1 dans la rue
 };
-$('mute').onclick = () => { muted = !muted; $('mute').textContent = 'Son : ' + (muted ? 'non' : 'oui'); };
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : muted || ac.resume(); });
+$('mute').onclick = () => { muted = !muted; if (ac) muted ? ac.suspend() : ac.resume(); $('mute').textContent = 'Son : ' + (muted ? 'non' : 'oui'); };
 
 /* ---------- scène ---------- */
 const canvas = $('c');
@@ -941,7 +945,7 @@ function sideAt(p) {
 }
 const playerSide = () => sideAt(player.p), voteT = () => NET.on ? NET.dur : VOTE_T;
 function startVote() {
-  S.t = 0; S.mode = 'vote'; S.input = true; S.lastTick = 99;
+  sfx.salle(); S.t = 0; S.mode = 'vote'; S.input = true; S.lastTick = 99;
   setGoal('Choisis ton camp avant la fin du débat', 'Va te placer dans le cercle que tu soutiens', 'bar', 'vote');
   $('vA').firstElementChild.textContent = D.A.n; $('vB').firstElementChild.textContent = D.B.n; S.arg = 0; S.argSide = undefined;
 }
@@ -996,7 +1000,7 @@ const barricade = new THREE.Group(), pierres = [], chute = []; barricade.visible
 const drapeau = (() => { const g = new THREE.Group(), sh = new THREE.Shape([[0, 0], [1.9, .1], [1.55, .62], [1.95, 1.15], [0, 1.3]].map(p => new THREE.Vector2(...p))), bord = new THREE.Shape([[-.07, -.08], [2.06, .02], [1.68, .62], [2.1, 1.24], [-.07, 1.39]].map(p => new THREE.Vector2(...p)));
   const M2 = c => net(new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, fog: false }), .75), hampe = new THREE.Mesh(new THREE.PlaneGeometry(.13, 3.6), M2(0x3a2c20)), toile = g.toile = new THREE.Group(); hampe.position.y = 1.8; g.add(hampe);
   const a = new THREE.Mesh(new THREE.ShapeGeometry(bord), M2(0xf0e6d2)), b = new THREE.Mesh(new THREE.ShapeGeometry(sh), M2(0xa8231c)); b.position.z = .02; toile.add(a, b); toile.position.set(.07, 2.15, .01); g.add(toile); g.position.set(.5, 3.7, BARRE_Z - .2); g.visible = false; barricade.add(g); return g; })();
-function empile(n) { n = Math.min(PLEIN, Math.floor(n)); pierres.forEach((m, i) => { const v = i < n; if (v && !m.visible && S.mode === 'barre') { m.userData.tombe = 1.6 + (i % 3) * .5; tone(95 + (i % 4) * 12, .09, 'triangle', .16); } m.visible = v; }); if (n >= PLEIN && !drapeau.visible) { drapeau.visible = true; drapeau.monte = S.mode === 'barre' ? 0 : 1; } if (n < PLEIN) drapeau.visible = false; }
+function empile(n) { n = Math.min(PLEIN, Math.floor(n)); pierres.forEach((m, i) => { const v = i < n; if (v && !m.visible && S.mode === 'barre') { m.userData.tombe = 1.6 + (i % 3) * .5; sfx.pave(.4); } m.visible = v; }); if (n >= PLEIN && !drapeau.visible) { drapeau.visible = true; drapeau.monte = S.mode === 'barre' ? 0 : 1; } if (n < PLEIN) drapeau.visible = false; }
 const sol = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); for (let i = 0; i < 420; i++) { const a = Math.random() * 6.28, r = 58 * Math.sqrt(Math.random()); x.fillStyle = pick(['rgba(74,56,40,.55)', 'rgba(96,74,52,.5)', 'rgba(52,40,30,.5)']); x.beginPath(); x.arc(64 + Math.cos(a) * r, 64 + Math.sin(a) * r, rand(3, 8), 0, 7); x.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 const gemme = (x, y, z, t = .42) => { const m = new THREE.Mesh(new THREE.OctahedronGeometry(t), net(new THREE.MeshBasicMaterial({ color: 0xe8a800, fog: false }), .35)); m.position.set(x, y, z); m.userData.marker = y; dyn.add(m); return m; };
 function finDeRue() { soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false; doors.forEach(ferme); range(true); S.barre = true; barricade.visible = true; vue(true); }
@@ -1013,13 +1017,14 @@ function setupBarricade() {
     if (n.macon) n.p.set(t.x + rand(-3, 3), 0, t.z + rand(-3, 2)); else n.p.set([-7.6, 7.6, -6.2, 6.4, -9.2, 9][i - 6] ?? 0, 0, [-10.8, -10.6, -9, -9.2, -5, -4.6][i - 6] ?? 3); n.look(0, BARRE_Z); });
   if (!NET.on) player.p.set(0, 0, 9.4); player.target = null; player.m.rotation.y = Math.PI;
 }
-function startBarricade() { S.t = 0; S.mode = 'barre'; S.input = true; S.crie = 3; setGoal('Construis la barricade avec tes voisins', 'Prends un pavé sur un tas', 'bar'); }
+function startBarricade() { sfx.tambour(); loinT = 7; S.t = 0; S.mode = 'barre'; S.input = true; S.crie = 3; setGoal('Construis la barricade avec tes voisins', 'Prends un pavé sur un tas', 'bar'); }
 const aLaBarre = p => p.z < -10.3 && Math.abs(p.x) < 6.6, auTas = p => tas.find(t => Math.hypot(p.x - t.x, p.z - t.z) < 1.9);
 function barreTick(dt) {
+  if ((loinT -= dt) <= 0) { loinT = 8 + Math.random() * 9; sfx.canon(.25 + Math.random() * .2); }
   S.t += dt; const T = NET.on ? NET.dur : BARRE_T, chef = !NET.on || NET.isHost;
   for (const a of [player, ...neighbors]) {
     const moi = a === player;
-    if (!a.porte && auTas(a.p) && (moi || a.net || !a.target)) { a.porte = true; if (moi) sfx.paper(); if (!moi && !a.net) a.go(rand(-4.6, 4.6), -11.2); }
+    if (!a.porte && auTas(a.p) && (moi || a.net || !a.target)) { a.porte = true; if (moi) sfx.pave(.35); if (!moi && !a.net) a.go(rand(-4.6, 4.6), -11.2); }
     else if (a.porte && aLaBarre(a.p) && (moi || a.net || !a.target)) { a.porte = false; if (chef) S.paves = Math.min(PLEIN, S.paves + (NET.on ? clamp(PLEIN / (NET.P.size * 5), .3, 3) : moi ? 3 : 1)); if (!moi && !a.net) { const t = pick(tas); a.go(t.x + rand(-1, 1), t.z + rand(-.6, .8)); } }
     else if (!moi && !a.net && a.macon && !a.target) { const t = pick(tas); a.go(...(a.porte ? [rand(-4.6, 4.6), -11.2] : [t.x + rand(-1, 1), t.z + rand(-.6, .8)])); }
   }
@@ -1042,7 +1047,7 @@ function setupFin() {
 function startFin() { S.t = 0; S.pas = 0; S.mode = 'fin'; S.input = true; soldiers.forEach(s => s.go(s.p.x, s.p.z + 24)); setGoal(NET.on ? 'Rester sur la barricade, ou se cacher ?' : 'Cache tes voisins avant l\'arrivée des soldats', NET.on ? 'Chacun décide pour soi. Une porte ouverte est un abri.' : 'Va aux portes encore ouvertes', 'bar'); }
 function finTick(dt) {
   S.t += dt; const T = NET.on ? NET.dur : FIN_T, f = Math.min(1, S.t / T); $('bar').firstElementChild.style.width = f * 100 + '%';
-  if ((S.pas -= dt) <= 0) { S.pas = .62; tone(62, .16, 'triangle', .05 + f * .2); tone(48, .2, 'sine', .04 + f * .16, .05); }        // le pas de la troupe, de plus en plus proche
+  if ((S.pas -= dt) <= 0) { S.pas = .62; sfx.troupe(Math.max(0, Math.min(1, f))); }        // le pas de la troupe, de plus en plus proche
   if (NET.on) { for (const a of [player, ...neighbors]) a.m.visible = !(doors.some(d => Math.hypot(a.p.x - d.stand.x, a.p.z - d.stand.z) < 1.5) && !a.target); }
   else {
     for (const d of doors) {
@@ -1113,7 +1118,7 @@ async function run(step) {
       rideau(true); $('title').hidden = true;
       if (!seul) { await seance(); $('title').hidden = false; continue; }
       await contexte('Commencer'); audio();
-      sfx.knock(); await sleep(900);          // les trois coups
+      sfx.trois(); await sleep(1700);          // les trois coups
       step = 'wake'; continue;
     }
     if (step === 'wake') {
