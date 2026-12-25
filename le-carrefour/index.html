@@ -514,8 +514,9 @@ function textSprite(lines, bg) {
   x.fillStyle = bg; x.beginPath(); const r = 20;
   x.moveTo(r, 4); x.arcTo(w - 4, 4, w - 4, h - 4, r); x.arcTo(w - 4, h - 4, 4, h - 4, r); x.arcTo(4, h - 4, 4, 4, r); x.arcTo(4, 4, w - 4, 4, r); x.fill();
   x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = '700 52px Georgia, serif'; x.fillText(lines[0], w / 2, 72);
-  x.font = '400 32px Georgia, serif'; x.fillText(lines[1], w / 2, 138);
+  // le texte se réduit s'il est trop large : les polices n'ont pas la même chasse d'un ordinateur à l'autre
+  const ecris = (t, y, px, f) => { x.font = f.replace('%', px); const l = x.measureText(t).width; if (l > w - 76) x.font = f.replace('%', Math.floor(px * (w - 76) / l)); x.fillText(t, w / 2, y); };
+  ecris(lines[0], 74, 58, '800 %px "Playfair Display", Georgia, serif'); ecris(lines[1], 140, 32, '400 %px Georgia, "Playfair Display", serif');
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(net(new THREE.SpriteMaterial({ map: t, fog: false, depthTest: false }), .35)); s.scale.set(7, 2.19, 1); s.renderOrder = 10; return s;
 }
@@ -750,7 +751,8 @@ function desserre(dt) {
   for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
     const a = L[i], b = L[j], dx = a.p.x + a.ox - b.p.x - b.ox, dz = a.p.z - b.p.z; if (Math.abs(dz) > 4) continue;
     const place = i ? 1.4 * (1 - Math.abs(dz) / 4.4) : dz < .3 ? 2 : 1.1, manque = place - Math.abs(dx); if (manque <= 0) continue;
-    const f = manque * Math.min(.45, dt * 8) * (dx > 0 || dx === 0 && j % 2 ? 1 : -1); if (i) { a.ox += f / 2; b.ox -= f / 2; } else b.ox -= f;
+    const vrai = a.p.x - b.p.x, cote = Math.abs(vrai) > .5 ? vrai : dx || j % 2 - .5;      // de quel côté : la vraie position décide, sinon un passant reste coincé devant
+    const f = manque * Math.min(.45, dt * 8) * Math.sign(cote); if (i) { a.ox += f / 2; b.ox -= f / 2; } else b.ox -= f;
   }
   for (const a of neighbors) { a.ox = clamp(a.ox, -2, 2); const t = a.m.rotation.y, c = Math.cos(t), s = Math.sin(t), q = a.m.userData.body.position; q.x = a.ox * c / 1.25; q.z = a.ox * s / 1.25; }
 }
@@ -822,7 +824,7 @@ function say(cards) {
   });
 }
 // tout le décor et toute la troupe se chargent dès l'écran titre ; les documents des cartes ensuite
-const pret = new Promise(r => { THREE.DefaultLoadingManager.onLoad = r; setTimeout(r, 20000); });
+const pret = Promise.all([new Promise(r => { THREE.DefaultLoadingManager.onLoad = r; setTimeout(r, 20000); }), document.fonts?.load('800 58px "Playfair Display"').catch(() => {})]);
 [...TOUS, 'ligne', 'oratrice'].forEach(n => cutMat('c_' + n)); chargee('n41');
 pret.then(() => Object.keys(ARCHIVES).forEach(k => { new Image().src = IMG[k]; }));
 // entre deux scènes, le rideau tombe et se relève
