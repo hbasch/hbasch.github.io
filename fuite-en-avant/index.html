@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Fuite en avant</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Le barrage a cédé. Un train en carton, de l'eau derrière, et quelqu'un à bord qui a une bouée. De 1 à 10 joueurs, avec chat vocal de proximité.">
+<meta property="og:title" content="Fuite en avant"><meta property="og:description" content="Le barrage a cédé. Vous êtes en carton, dans un train en carton, et l'un de vous a une bouée."><meta property="og:type" content="website"><meta property="og:url" content="https://hadrienbasch.com/fuite-en-avant/"><meta property="og:image" content="https://hadrienbasch.com/fuite-en-avant/apercu.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#1a3550">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 26Q2 6 20 5q9 0 9 7-3-4-8-3-6 2-5 9 1 5 7 5v5H2z' fill='%231f6f78' stroke='%232b2a3a' stroke-width='2' stroke-linejoin='round'/><path d='M20 5q9 0 9 7-3-4-8-3' fill='none' stroke='%23f6ecd4' stroke-width='3' stroke-linecap='round'/></svg>">
+<link rel="preload" href="./v-1798186562/titre.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style-1798186562.css">
+</head><body>
+<canvas id="c"></canvas><div id="flou"></div><div id="vignette"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-feu"><path d="M16 3q1 6 6 10 5 4 4 9-1 7-10 7T6 22q-1-6 5-9 1 3 3 3 3-6 2-13z" class="p"/></g>
+<g id="i-peau"><path d="M16 6q-1 8-11 13 1 4 5 4 4-1 6-5 1 6 4 8 4 0 5-3-3-3-5-8 3 2 8 1 1-2 0-3-7-1-10-8z" class="p"/></g>
+<g id="i-oeil"><path d="M3 16q13-17 26 0-13 17-26 0z" class="p"/><circle cx="16" cy="16" r="4"/></g>
+<g id="i-ext"><path d="M11 12h10v14q0 3-3 3h-4q-3 0-3-3z" class="p"/><path d="M16 12V7M12 7h10M12 7q-6 1-6 10"/></g>
+<g id="i-micro"><rect x="12" y="4" width="8" height="14" rx="4" class="p"/><path d="M7 15q0 8 9 8t9-8M16 23v5"/></g>
+<g id="i-muet"><rect x="12" y="4" width="8" height="14" rx="4" class="p"/><path d="M7 15q0 8 9 8t9-8M16 23v5"/><path d="M5 4 27 28" stroke="#c8472f" stroke-width="4"/></g>
+<g id="i-fuite"><path d="M3 10h12v12H3z" class="p"/><path d="M19 16h9M18 10l7-5M18 22l7 5"/></g>
+<g id="i-scotch"><circle cx="15" cy="15" r="11" class="p"/><circle cx="15" cy="15" r="4"/><path d="M26 15v12h-9"/></g>
+<g id="i-charbon"><path d="m4 24 4-9 8-2 4 6-3 8H7z" class="p"/><path d="m16 13 4-7 8 2 1 9-9 2"/></g>
+<g id="i-braise"><path d="M4 28V15q0-11 12-11t12 11v13z"/><path d="M16 11q1 4 4 7t-1 8h-6q-4-3-1-8 1 2 2 2 2-4 2-9z" class="p"/></g>
+<g id="i-sifflet"><path d="M3 11h17v4q8 0 8 7t-8 7-8-7v-3H3z" class="p"/><path d="M24 9l4-5M18 7V3"/></g>
+<g id="i-soupape"><circle cx="16" cy="13" r="9" class="p"/><path d="M16 4v18M7 13h18M16 22v7M10 29h12"/></g>
+<g id="i-levier"><path d="M5 28h22M10 28l9-19"/><circle cx="21" cy="7" r="4.5" class="p"/></g>
+<g id="i-vague"><path d="M3 27Q3 7 19 6q9 0 9 8-3-5-8-4-6 2-5 9 1 5 8 5v3z" class="p"/></g>
+<g id="i-bouee"><circle cx="16" cy="17" r="12" class="p"/><circle cx="16" cy="17" r="5"/><path d="m8 9 4 4M24 9l-4 4M8 25l4-4M24 25l-4-4"/></g>
+<g id="i-dehors"><path d="M5 5h15v22H5z" class="p"/><path d="M14 16h14m-6-6 6 6-6 6"/></g>
+<g id="i-fuir"><path d="M4 16h22M17 6l10 10-10 10" stroke-width="5"/></g>
+<g id="i-vache"><path d="M8 12q8-5 16 0l-2 12q-6 6-12 0z" class="p"/><path d="M8 12 3 9M24 12l5-3M9 9 7 4M23 9l2-5M13 23h.1M19 23h.1M12 16h.1M20 16h.1"/></g>
+<g id="i-gare"><path d="M4 28V14L16 5l12 9v14z" class="p"/><path d="M12 28v-8h8v8"/></g>
+<g id="i-radio"><path d="M5 12h22v15H5z" class="p"/><path d="m8 12 14-8"/><circle cx="12" cy="19" r="3.5"/><path d="M20 17h4M20 22h4"/></g>
+</defs></svg>
+
+<div id="hud" hidden>
+  <div id="haut"><div id="ligne"><div class="flot"><svg viewBox="0 0 60 60" preserveAspectRatio="none"><path d="M0 60V22Q4 8 22 5 46 2 54 24q3 9-2 15 0-13-10-16-12-2-13 11 0 14 14 26z" class="b"/><path d="M4 22Q9 10 23 8q22-2 28 17" class="m"/></svg></div><div class="ecart"><b id="dist"></b><small id="sens"></small></div><div id="rame"></div><div class="voie"><i></i></div><div class="but"><svg viewBox="0 0 32 32"><use href="#i-gare"/></svg><b id="reste"></b></div></div>
+  <div id="jauges"><span>Foyer</span><div class="jg" id="foyer"><i></i></div><b id="vit"></b><div class="jg" id="vapeur"><i></i><u></u></div><span>Vapeur</span></div>
+  <div id="vache" hidden><svg viewBox="0 0 32 32"><use href="#i-vache"/></svg><div><b>Vache sur la voie</b>Sifflet, à la locomotive</div><em id="vm"></em></div></div>
+  <div id="fil"></div>
+  <div id="viseur"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" class="f"/><circle cx="32" cy="32" r="25" class="a" id="anneau"/></svg><i></i></div>
+  <div id="invite"></div><div id="main"></div>
+  <div id="guides"></div><div id="noms"></div>
+  <div id="sabo" hidden></div><div id="oeil" hidden><svg viewBox="0 0 32 32"><use href="#i-oeil"/></svg>On te voit</div>
+  <div id="bas"><div id="voix"></div><div id="tenu"></div></div>
+</div>
+<div id="eau" hidden><svg viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 160V96Q60 20 150 34q70 14 84 62 8-60 90-82 100-16 142 60 10-50 86-64 104-14 150 64 10-54 92-66 98-10 138 62 14-56 96-58 92 4 126 72 6-36 46-54V160z"/><path d="M0 98Q60 22 150 36q70 14 84 62 8-60 90-82 100-16 142 60 10-50 86-64 104-14 150 64 10-54 92-66 98-10 138 62 14-56 96-58 92 4 126 72 6-36 46-54" class="m"/></svg><i></i></div>
+<div id="iris" hidden></div>
+<div id="annonce" hidden><i><svg viewBox="0 0 32 32"><use href="#i-radio"/></svg></i><p></p></div>
+<div id="grand" hidden></div>
+<div id="reunion" hidden></div>
+<div id="dits" hidden></div><form id="ecrit" hidden><input maxlength="90" autocomplete="off" placeholder="Écris, puis Entrée" aria-label="Message"></form>
+<div id="salon" hidden></div>
+<div id="tactile" hidden><div id="manche"><i></i></div><button data-t="clic">Agir</button><button data-t="e">Prendre</button><button data-t="lance">Lancer</button><button data-t="peau" hidden>Peau</button></div>
+
+<main id="menu">
+  <h1><span>Fuite</span> <span>en</span> <span>avant</span></h1>
+  <p class="accroche">Le barrage a cédé. Vous êtes en carton, dans un train en carton. L'un de vous a une bouée.</p>
+  <form id="fmenu"><label>Ton prénom<input id="nom" maxlength="12" autocomplete="off" spellcheck="false"></label>
+    <div class="rang"><button type="button" id="creer" class="fort">Créer une partie</button><button type="button" id="solo">Seul avec des bots</button></div>
+    <div class="rang" id="rejoindre"><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" spellcheck="false" aria-label="Code de la partie"><button type="button" id="cj">Rejoindre</button></div></form>
+  <p class="notes">De 1 à 10 joueurs, chacun sur son écran, de préférence un PC. Des bots complètent l'équipage. <button type="button" class="lien" id="regles">Comment on joue</button></p>
+  <p id="msg" role="status"></p>
+</main>
+<div id="charge"><b>On met le train sous pression</b><i><u></u></i></div>
+<div id="aide" hidden></div><div id="pause" hidden></div><div id="fin" hidden></div>
+<script type="module" src="./jeu-1798186562.js"></script>
+</body></html>
