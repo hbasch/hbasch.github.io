@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Carrefour, un jeu sur la Commune de Paris</title>
-<meta name="description" content="Paris, 1871. Réveille ton quartier, vote au club, lis les affiches. Un jeu court en théâtre de papier, découpé dans des images du XIXe siècle. Seul ou de 4 à 30 personnes.">
+<meta name="description" content="Paris, 1871. Réveille ton quartier, vote au club, bâtis la barricade. Un jeu court en théâtre de papier, découpé dans des images du XIXe siècle. Seul ou de 4 à 30 personnes.">
 <link rel="canonical" href="https://hadrienbasch.com/le-carrefour/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Le Carrefour, un jeu sur la Commune de Paris">
-<meta property="og:description" content="Paris, 1871. Réveille ton quartier, vote au club, lis les affiches. Un jeu court en théâtre de papier, découpé dans des images du XIXe siècle. Seul ou de 4 à 30 personnes.">
+<meta property="og:description" content="Paris, 1871. Réveille ton quartier, vote au club, bâtis la barricade. Un jeu court en théâtre de papier, découpé dans des images du XIXe siècle. Seul ou de 4 à 30 personnes.">
 <meta property="og:url" content="https://hadrienbasch.com/le-carrefour/">
 <meta property="og:image" content="https://hadrienbasch.com/le-carrefour/partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -211,6 +211,18 @@ html,body{font-family:var(--t);font-synthesis:none}
 #title{justify-content:flex-start}
 @media (max-width:1060px){#style{bottom:112px}}
 @media (max-width:760px){#title img{height:27vh}#title .txt p{font-size:18.5px}#card p{font-size:19.5px}#card .k{font-size:24px}#goalT{font-size:19px}#args button{font-size:16.5px;padding:9px 8px}#title .txt p{margin-bottom:18px}#date,#mute,#style{font-size:16px;padding:8px 11px}}
+#contexte>div{width:min(96vw,1120px);max-height:97vh}
+.frise{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin:0 0 12px}
+.frise section{display:grid;grid-template-columns:172px 1fr;gap:14px;align-items:start}
+.frise .arch{margin:0}.frise .arch img{width:172px;height:132px;object-fit:cover;object-position:50% 22%}.frise .arch figcaption{display:none}
+.frise .zoom::after{content:"+";right:4px;bottom:4px;padding:2px 9px}
+.frise h3{font:400 21px/1.1 var(--a);margin:0 0 5px}
+.pan .frise p,.pan .camps p{font-size:17.5px;line-height:1.32;margin:0}
+.camps{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;border-top:2px solid var(--ink);padding-top:11px;margin-bottom:14px}
+#ctxok{display:block;margin:0 auto;position:sticky;bottom:0}
+.lien{background:none!important;color:var(--ink)!important;box-shadow:none!important;text-decoration:underline;font-size:17px!important;font-weight:400!important;padding:8px 12px!important}
+.pan h2{text-wrap:balance}
+@media (max-width:860px){#ctxok{position:static}.frise,.camps{grid-template-columns:1fr}.frise section{grid-template-columns:108px 1fr;gap:11px}.frise .arch img{width:108px;height:104px}.pan .frise p,.pan .camps p{font-size:17px}.pan h2{font-size:27px}}
 [hidden]{display:none!important}
 #fade,#title{background-image:url(img/rideau.webp?v=fea14c)}
 :root{--papier:url(img/papier.webp?v=ec83d0);--filet:url(img/filet.webp?v=531424)}
@@ -265,14 +277,25 @@ html,body{font-family:var(--t);font-synthesis:none}
   <button id="multi" disabled style="margin-top:12px;background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:17px;padding:11px 26px">Tenir séance à plusieurs</button>
   <small>Clique ou touche l'écran pour te déplacer. À plusieurs : 4 à 30 personnes.</small>
   <p style="margin:16px 0 0;font-size:17px">Un jeu de <a href="/" style="color:inherit">Hadrien Basch</a></p>
-  <button id="src" style="margin-top:10px;background:none;color:var(--ink);font-size:14px;font-weight:400;text-decoration:underline;padding:8px">D'où viennent les images</button>
+  <div style="margin-top:8px"><button id="ctx" class="lien">Le contexte</button><button id="src" class="lien">D'où viennent les images</button></div>
 </div></div></div>
+
+<div id="contexte" class="pan" hidden><div><h2 class="serif">Comment on en arrive là</h2>
+<div class="frise">
+  <section><figure class="arch" data-k="empire"></figure><div><h3 class="serif">1870 · La guerre</h3><p>L'empereur Napoléon III attaque la Prusse et perd en quelques semaines. Le 4 septembre, Paris proclame la République.</p></div></section>
+  <section><figure class="arch" data-k="queue"></figure><div><h3 class="serif">L'hiver · Le siège</h3><p>Les Prussiens encerclent Paris pendant plus de quatre mois. On a faim, on a froid. Les habitants prennent les armes : c'est la garde nationale. Elle paie même ses canons.</p></div></section>
+  <section><figure class="arch" data-k="thiers"></figure><div><h3 class="serif">Début 1871 · La rupture</h3><p>La France élit une Assemblée surtout monarchiste, qui veut la paix. Paris, républicain, se sent trahi. L'Assemblée coupe la paie des gardes nationaux et choisit de siéger à Versailles.</p></div></section>
+  <section><figure class="arch" data-k="canons"></figure><div><h3 class="serif">18 mars 1871 · Les canons</h3><p>Avant l'aube, Adolphe Thiers, le chef du gouvernement, envoie l'armée reprendre les canons de Paris. C'est là que tu arrives.</p></div></section>
+</div>
+<div class="camps"><p><b>À Paris, la Commune.</b> L'assemblée de la ville, élue le 26 mars 1871 par les hommes seulement. Ses défenseurs sont les gardes nationaux, ouvriers et artisans pour beaucoup.</p>
+<p><b>À Versailles, le gouvernement.</b> Thiers, l'Assemblée nationale et l'armée. À Paris, on les appelle « les Versaillais ».</p></div>
+<button id="ctxok">Commencer</button></div></div>
 
 <div id="sources" class="pan" hidden><div><h2 class="serif">D'où viennent les images</h2>
 <p><b>Le théâtre de papier</b> est un vrai jeu du XIXe siècle : on achetait des planches imprimées, on les collait sur du carton, on les découpait et on jouait en famille. Le rideau rouge vient d'une de ces planches, vendue vers 1870 par l'imagerie Haguenthal, à Pont-à-Mousson. Le papier et le cadre de ces fenêtres viennent de la même planche, et le filet noir d'une affiche de la Commune du 29 mars 1871.</p>
 <p><b>Les immeubles</b> sont de vraies maisons de Paris, peintes à l'aquarelle par Jules Gaildrau, rue Galande et rue Pagevin. Attention : elles datent des années 1880, et ce n'est pas Belleville. Le même Gaildrau avait dessiné les canons du 18 mars 1871 pour « L'Illustration ».</p>
 <p><b>Les personnages</b> sont découpés dans « Les Communeux, 1871 » de Bertall, un dessinateur hostile à la Commune. Ses planches se moquent des gens qu'elles montrent. Ici, on leur rend un rôle. Les soldats de l'armée sont une planche recoloriée : il ne les a pas dessinés.</p>
-<p><b>Les chevaux</b> viennent d'une gravure d'Alphonse de Neuville sur le siège de Paris, <b>les canons</b> d'une photo de 1877.</p>
+<p><b>Les chevaux</b> viennent d'une gravure d'Alphonse de Neuville sur le siège de Paris, <b>les canons</b> d'une photo de 1877. <b>Les pavés</b> de la barricade sont découpés un par un dans une photo de 1871, prise à l'entrée du faubourg du Temple.</p>
 <p><b>Les affiches</b> sont les vraies, collées sur les murs du jeu à partir de leur date. <b>Les photos</b> sont de Bruno Braquehais, l'un des rares à avoir photographié la Commune de l'intérieur, et du musée Carnavalet.</p>
 <p class="src">Gallica / BnF, musée Carnavalet, bibliothèques de Metz, Bibliothèque du Congrès, via Wikimedia Commons. Domaine public ou CC0.</p>
 <button id="srcok">Fermer</button></div></div>
@@ -287,7 +310,7 @@ html,body{font-family:var(--t);font-synthesis:none}
 
 <div id="seance" class="pan" hidden><div>
   <div id="m1"><h2 class="serif">Tenir séance</h2>
-    <p>Un club de 4 à 30 personnes, trois décisions à prendre ensemble. Une personne crée la séance et donne le code aux autres.</p>
+    <p>Un club de 4 à 30 personnes : trois décisions à prendre ensemble, une barricade à bâtir, une dernière nuit. Une personne crée la séance et donne le code aux autres.</p>
     <div class="row"><input id="mnom" maxlength="14" placeholder="Ton prénom" aria-label="Ton prénom" autocomplete="off"></div>
     <div class="row"><button id="mcreer">Créer une séance</button></div>
     <div class="row"><input id="mcd" maxlength="4" placeholder="Code" aria-label="Code de la séance" autocomplete="off" style="text-transform:uppercase"><button id="mjoin">Rejoindre</button></div></div>
@@ -295,6 +318,7 @@ html,body{font-family:var(--t);font-synthesis:none}
     <p id="mnb"></p><ul id="mwho"></ul>
     <div class="row"><button id="mlien" class="alt">Copier le lien d'invitation</button></div>
     <div class="row"><button id="mgo">Ouvrir la séance</button></div></div>
+  <button id="mctx" class="lien" style="display:block;margin:0 auto 6px">Lire le contexte en attendant</button>
   <button id="mquit" class="alt">Retour</button><p id="merr" role="status"></p>
 </div></div>
 
@@ -306,7 +330,7 @@ html,body{font-family:var(--t);font-synthesis:none}
 <div id="fade"><span id="attente" class="serif" role="status" hidden>On installe le décor…</span></div>
 
 <!-- archives : personnages découpés, façades et documents (dossier img/) -->
-<script>const IMG = {"c_cantiniere": "img/c_cantiniere.webp?v=0735ef", "c_colonel": "img/c_colonel.webp?v=bd5872", "c_dame": "img/c_dame.webp?v=6d89cc", "c_deleguee": "img/c_deleguee.webp?v=178594", "c_enfant": "img/c_enfant.webp?v=53f5b4", "c_etat": "img/c_etat.webp?v=73be1d", "c_federe": "img/c_federe.webp?v=5418b6", "c_femme": "img/c_femme.webp?v=b37818", "c_garibaldien": "img/c_garibaldien.webp?v=6def7e", "c_general": "img/c_general.webp?v=a84f9c", "c_ligne": "img/c_ligne.webp?v=839059", "c_mobile": "img/c_mobile.webp?v=da40ae", "c_orateur": "img/c_orateur.webp?v=cbec0c", "c_oratrice": "img/c_oratrice.webp?v=f8d451", "c_pointeur": "img/c_pointeur.webp?v=dea3ea", "c_queteuse": "img/c_queteuse.webp?v=1fb221", "c_vengeur": "img/c_vengeur.webp?v=46e476", "c_zouave": "img/c_zouave.webp?v=d20f43", "canons": "img/canons.webp?v=0a39bc", "elections": "img/elections.webp?v=a1deef", "n41": "img/n41.webp?v=e9832f", "n42": "img/n42.webp?v=039370", "assemblee": "img/assemblee.webp?v=014440", "barricade": "img/barricade.webp?v=55640e", "barricades": "img/barricades.webp?v=92655e", "ecole": "img/ecole.webp?v=e310f7", "ouvrieres": "img/ouvrieres.webp?v=d5e790", "titre": "img/titre.webp?v=af7fff", "c_citoyenne": "img/c_citoyenne.webp?v=28a464", "c_membre": "img/c_membre.webp?v=5623f3", "c_delegue": "img/c_delegue.webp?v=8674e3", "c_colonelle": "img/c_colonelle.webp?v=c8d82b", "c_chale": "img/c_chale.webp?v=dc60e5", "rideau": "img/rideau.webp?v=fea14c", "campement": "img/campement.webp?v=2765b3", "d_g15": "img/d_g15.webp?v=747f89", "d_g15_m": "img/d_g15_m.webp?v=1dbbe8", "d_g18": "img/d_g18.webp?v=3b40d3", "d_g18_m": "img/d_g18_m.webp?v=c04beb", "d_g2": "img/d_g2.webp?v=4a15fb", "d_g2_m": "img/d_g2_m.webp?v=4dd7b8", "d_g30": "img/d_g30.webp?v=438ad5", "d_g30_m": "img/d_g30_m.webp?v=d8f271", "d_ciel": "img/d_ciel.webp?v=cc798b", "d_fond": "img/d_fond.webp?v=7356e5", "d_paves": "img/d_paves.webp?v=daca51", "d_lampe": "img/d_lampe.webp?v=5dd040", "d_lampe_m": "img/d_lampe_m.webp?v=5fb0ad", "d_battant": "img/d_battant.webp?v=d405cb", "papier": "img/papier.webp?v=ec83d0", "filet": "img/filet.webp?v=531424", "d_canon": "img/d_canon.webp?v=2b3a43", "d_chevaux": "img/d_chevaux.webp?v=72c94f"};</script>
+<script>const IMG = {"c_cantiniere": "img/c_cantiniere.webp?v=5ac234", "c_colonel": "img/c_colonel.webp?v=557c9c", "c_dame": "img/c_dame.webp?v=773736", "c_deleguee": "img/c_deleguee.webp?v=afd8c4", "c_enfant": "img/c_enfant.webp?v=df8477", "c_etat": "img/c_etat.webp?v=292cb1", "c_federe": "img/c_federe.webp?v=bf237a", "c_femme": "img/c_femme.webp?v=6082e1", "c_garibaldien": "img/c_garibaldien.webp?v=30cd63", "c_general": "img/c_general.webp?v=19980d", "c_ligne": "img/c_ligne.webp?v=eeb1b4", "c_mobile": "img/c_mobile.webp?v=4e47b3", "c_orateur": "img/c_orateur.webp?v=3d9340", "c_oratrice": "img/c_oratrice.webp?v=5053e3", "c_pointeur": "img/c_pointeur.webp?v=65c3c3", "c_queteuse": "img/c_queteuse.webp?v=a4d198", "c_vengeur": "img/c_vengeur.webp?v=40dd0a", "c_zouave": "img/c_zouave.webp?v=f66b5c", "canons": "img/canons.webp?v=0a39bc", "elections": "img/elections.webp?v=a1deef", "n41": "img/n41.webp?v=e9832f", "n42": "img/n42.webp?v=039370", "assemblee": "img/assemblee.webp?v=014440", "barricade": "img/barricade.webp?v=55640e", "barricades": "img/barricades.webp?v=92655e", "ecole": "img/ecole.webp?v=e310f7", "ouvrieres": "img/ouvrieres.webp?v=d5e790", "titre": "img/titre.webp?v=af7fff", "c_citoyenne": "img/c_citoyenne.webp?v=feb428", "c_membre": "img/c_membre.webp?v=7898ab", "c_delegue": "img/c_delegue.webp?v=0699d0", "c_colonelle": "img/c_colonelle.webp?v=4468cd", "c_chale": "img/c_chale.webp?v=9f5b6f", "rideau": "img/rideau.webp?v=fea14c", "campement": "img/campement.webp?v=2765b3", "d_g15": "img/d_g15.webp?v=747f89", "d_g15_m": "img/d_g15_m.webp?v=1dbbe8", "d_g18": "img/d_g18.webp?v=3b40d3", "d_g18_m": "img/d_g18_m.webp?v=c04beb", "d_g2": "img/d_g2.webp?v=4a15fb", "d_g2_m": "img/d_g2_m.webp?v=4dd7b8", "d_g30": "img/d_g30.webp?v=438ad5", "d_g30_m": "img/d_g30_m.webp?v=d8f271", "d_ciel": "img/d_ciel.webp?v=cc798b", "d_fond": "img/d_fond.webp?v=7356e5", "d_paves": "img/d_paves.webp?v=daca51", "d_lampe": "img/d_lampe.webp?v=5dd040", "d_lampe_m": "img/d_lampe_m.webp?v=5fb0ad", "d_battant": "img/d_battant.webp?v=d405cb", "papier": "img/papier.webp?v=ec83d0", "filet": "img/filet.webp?v=531424", "d_canon": "img/d_canon.webp?v=2b3a43", "d_chevaux": "img/d_chevaux.webp?v=72c94f", "d_pave": "img/d_pave.webp?v=c4be26", "empire": "img/empire.webp?v=66dbca", "queue": "img/queue.webp?v=0761a2", "thiers": "img/thiers.webp?v=fcbe00", "menil": "img/menil.webp?v=db2758", "amandiers": "img/amandiers.webp?v=cefbb1"}, PANTINS = {"cantiniere":[["r",0.0075,0.0048,0.2792,0.4133,-0.0082,-0.0087,0.1484,0.3652,0.069,0.2826,-0.02],["l",0.2906,0.038,0.5358,0.4133,-0.1408,0.0304,0.0005,0.3739,-0.069,0.2903,-0.01],["t",0.0075,0.4204,0.7208,0.9952,-0.1908,0.2761,0.2201,0.8022,0.0,0.0,0.0],["h",0.5472,0.1568,0.8943,0.4133,-0.1103,0.7674,0.0897,1.0022,0.0228,0.79,0.012],["a",0.7321,0.5629,0.9698,0.9952,-0.169,0.3913,-0.0321,0.787,-0.091,0.73,0.02]],"colonel":[["r",0.0099,0.0044,0.2228,0.3267,0.0315,0.0109,0.125,0.3261,0.0815,0.243,-0.02],["l",0.2376,0.02,0.5446,0.3267,-0.1707,-0.0065,-0.0359,0.2935,-0.0815,0.21,-0.01],["t",0.0099,0.3333,0.9307,0.9956,-0.1815,0.2065,0.2228,0.8543,0.0,0.0,0.0],["h",0.5594,0.1311,0.9505,0.3267,-0.0728,0.8109,0.0989,1.0022,0.0047,0.835,0.012]],"enfant":[["r",0.0035,0.0088,0.164,0.9912,-0.0174,-0.0087,0.1804,0.4783,0.087,0.395,-0.02],["l",0.5961,0.1535,0.7707,0.9912,-0.2022,0.063,0.013,0.4783,-0.087,0.395,-0.01],["t",0.1693,0.0921,0.5908,0.9912,-0.237,0.3913,0.2826,0.837,0.0,0.0,0.0],["h",0.776,0.5877,0.9929,0.9912,-0.0978,0.8022,0.1696,1.0022,-0.0029,0.825,0.012]],"etat":[["r",0.0094,0.004,0.4151,0.4574,-0.0935,-0.0087,0.0935,0.4891,0.0,0.405,-0.02],["l",0.0094,0.004,0.4151,0.4574,-0.0935,-0.0087,0.0935,0.4891,0.0,0.405,-0.01],["t",0.0094,0.4634,0.9906,0.996,-0.1891,0.2522,0.263,0.837,0.0,0.0,0.0],["h",0.4292,0.2713,0.8726,0.4574,-0.0935,0.7978,0.1109,1.0022,0.0121,0.82,0.012]],"federe":[["r",0.0088,0.0038,0.2819,0.3779,-0.0005,-0.0065,0.1342,0.4196,0.0679,0.3316,-0.02],["l",0.2952,0.0363,0.6079,0.3779,-0.1527,0.0043,0.0016,0.3935,-0.0679,0.31,-0.01],["t",0.0088,0.3836,0.9383,0.9962,-0.2375,0.3043,0.2212,1.0022,0.0,0.0,0.0],["h",0.6211,0.271,0.9736,0.3779,-0.0962,0.8217,0.0777,0.9435,-0.0199,0.845,0.012]],"garibaldien":[["r",0.4232,0.0202,0.5964,0.9919,-0.0125,-0.0087,0.1984,0.513,0.0603,0.43,-0.02],["l",0.6018,0.0364,0.7018,0.9919,-0.119,0.0,0.0027,0.513,-0.0603,0.43,-0.01],["t",0.0036,0.0081,0.4179,0.9919,-0.2973,0.2739,0.2071,0.8022,0.0,0.0,0.0],["h",0.7071,0.5547,0.9768,0.9919,-0.2147,0.7674,0.1136,1.0022,0.0023,0.79,0.012]],"general":[["r",0.5839,0.1645,0.7655,0.9913,-0.0054,0.0391,0.1663,0.4543,0.0533,0.3692,-0.02],["l",0.4506,0.1082,0.577,0.9913,-0.1163,-0.0087,0.0033,0.4348,-0.0533,0.352,-0.01],["t",0.0046,0.0087,0.4437,0.9913,-0.2293,0.3478,0.1859,0.8413,0.0,0.0,0.0],["h",0.7724,0.6017,0.9816,0.9913,-0.0902,0.8065,0.1076,1.0022,0.0072,0.83,0.012]],"ligne":[["r",0.0093,0.1587,0.3472,0.5444,-0.0239,-0.0087,0.1348,0.4826,0.0554,0.3994,-0.02],["l",0.3611,0.1945,0.7546,0.5444,-0.1848,0.0348,0.0,0.4804,-0.0554,0.3961,-0.01],["t",0.0093,0.5495,0.9907,0.9966,-0.187,0.3913,0.2739,0.9609,0.0,0.0,0.0],["h",0.0093,0.0034,0.4583,0.1536,-0.0957,0.8109,0.1152,1.0022,0.0181,0.835,0.012]],"orateur":[["r",0.658,0.5273,0.8851,0.9952,0.0005,-0.0043,0.1723,0.4239,0.0549,0.34,-0.02],["l",0.0057,0.0048,0.2471,0.4418,-0.1755,0.0239,0.0071,0.4239,-0.0549,0.34,-0.01],["t",0.0057,0.4489,0.6494,0.9952,-0.2125,0.337,0.2745,0.837,0.0,0.0,0.0],["h",0.6408,0.2233,0.9684,0.4418,-0.0842,0.8022,0.1636,1.0022,0.0264,0.825,0.012],["a",0.2557,0.0831,0.6322,0.4418,-0.3386,0.487,-0.0538,0.8152,-0.0837,0.74,0.02]],"pointeur":[["r",0.4475,0.1743,0.8311,0.5164,0.0005,0.0109,0.1832,0.463,0.0755,0.38,-0.02],["l",0.0091,0.1595,0.4338,0.5164,-0.1864,-0.0087,0.0158,0.463,-0.0755,0.38,-0.01],["t",0.0091,0.5214,0.9909,0.9967,-0.219,0.3413,0.2484,0.9696,0.0,0.0,0.0],["h",0.0091,0.0033,0.379,0.1546,-0.0842,0.8022,0.0918,1.0022,0.0022,0.825,0.012]],"vengeur":[["r",0.3795,0.0424,0.6786,0.4586,-0.0158,0.0348,0.1299,0.5043,0.0592,0.42,-0.02],["l",0.0089,0.0039,0.3661,0.4586,-0.1658,-0.0087,0.0082,0.5043,-0.0592,0.42,-0.01],["t",0.0089,0.4644,0.9375,0.9961,-0.2418,0.337,0.2103,0.937,0.0,0.0,0.0],["h",0.692,0.289,0.9777,0.4586,-0.0484,0.8109,0.0908,1.0022,0.0201,0.835,0.012]],"zouave":[["r",0.4464,0.568,0.9554,0.9963,-0.0076,0.0065,0.2402,0.513,0.0728,0.43,-0.02],["l",0.0089,0.557,0.433,0.9963,-0.1946,-0.0065,0.012,0.513,-0.0728,0.43,-0.01],["t",0.0089,0.171,0.8839,0.5515,-0.2185,0.4261,0.2076,0.8761,0.0,0.0,0.0],["h",0.0089,0.0037,0.4554,0.1654,-0.1293,0.8109,0.088,1.0022,0.0018,0.835,0.012]],"membre":[["r",0.173,0.1047,0.3042,0.9922,-0.0197,0.0423,0.1072,0.4827,0.0476,0.4,-0.02],["l",0.004,0.0078,0.167,0.9922,-0.1466,-0.0058,0.0111,0.4827,-0.0476,0.4,-0.01],["t",0.3101,0.1124,0.7535,0.9922,-0.2139,0.3981,0.2149,0.8346,0.0,0.0,0.0],["h",0.7594,0.5504,0.9821,0.9922,-0.1082,0.7827,0.1072,1.0019,0.0072,0.805,0.012]],"delegue":[["r",0.2575,0.0519,0.5579,0.3752,-0.0173,0.0404,0.1173,0.3519,0.0433,0.27,-0.02],["l",0.0086,0.004,0.2446,0.3752,-0.0962,-0.0077,0.0096,0.35,-0.0433,0.2696,-0.01],["t",0.0086,0.3812,0.9914,0.996,-0.225,0.2635,0.2154,0.8558,0.0,0.0,0.0],["h",0.5708,0.1896,0.9828,0.3752,-0.0942,0.8231,0.0904,1.0019,-0.009,0.845,0.012]],"colonelle":[["r",0.008,0.0041,0.2351,0.4735,0.0005,-0.0077,0.1101,0.4346,0.0524,0.352,-0.02],["l",0.247,0.0408,0.5139,0.4735,-0.1207,0.0269,0.0082,0.4346,-0.0524,0.352,-0.01],["t",0.008,0.4796,0.9442,0.9959,-0.213,0.35,0.2389,0.8365,0.0,0.0,0.0],["h",0.5259,0.2612,0.9681,0.4735,-0.1014,0.8019,0.112,1.0019,0.0131,0.825,0.012]],"dame":[["j",0.0106,0.4522,0.9048,0.9963,-0.1935,-0.0087,0.1739,0.6348,0.0,0.55,-0.02],["t",0.0106,0.1746,0.9894,0.4467,-0.1609,0.5478,0.2413,0.8696,0.0,0.0,0.0],["h",0.0106,0.0037,0.418,0.1691,-0.0348,0.8065,0.1326,1.0022,0.0441,0.83,0.012]],"deleguee":[["j",0.0109,0.5186,0.8033,0.9965,-0.15,-0.0087,0.1652,0.5783,0.0,0.495,-0.02],["t",0.0109,0.1965,0.9891,0.5133,-0.213,0.4174,0.1761,0.8065,0.0,0.0,0.0],["h",0.0109,0.0035,0.541,0.1912,-0.1174,0.7717,0.0935,1.0022,-0.0182,0.795,0.012]],"femme":[["j",0.0077,0.3215,0.8538,0.9958,-0.2,-0.0087,0.2783,0.6935,0.0,0.61,-0.02],["t",0.0077,0.0042,0.6462,0.3152,-0.1696,0.6065,0.1913,0.9304,0.0,0.0,0.0],["h",0.6577,0.1232,0.9846,0.3152,-0.1326,0.8022,0.0522,1.0022,-0.0254,0.825,0.012]],"oratrice":[["j",0.0087,0.515,0.7316,0.9965,-0.113,-0.0087,0.25,0.5848,0.0,0.5,-0.02],["t",0.0087,0.231,0.6667,0.5097,-0.2217,0.4565,0.1087,0.8,0.0,0.0,0.0],["h",0.6667,0.0811,0.9827,0.2257,-0.2196,0.7022,-0.0609,0.8804,-0.1182,0.725,0.012],["a",0.6797,0.2346,0.9654,0.5097,-0.1022,0.6696,0.0413,1.0087,-0.013,0.72,0.02],["b",0.0087,0.0035,0.6537,0.2257,-0.4457,0.463,-0.1217,0.737,-0.1657,0.67,0.02]],"queteuse":[["j",0.009,0.5009,0.9321,0.9962,-0.2196,-0.0087,0.2239,0.563,0.0,0.48,-0.02],["t",0.009,0.1789,0.9367,0.4953,-0.2304,0.4761,0.2152,0.8413,0.0,0.0,0.0],["h",0.009,0.0038,0.4977,0.1733,-0.1217,0.8065,0.113,1.0022,-0.0013,0.83,0.012],["a",0.5113,0.0471,0.9548,0.1733,-0.3348,0.6174,-0.1217,0.763,-0.1366,0.675,0.02]],"citoyenne":[["j",0.0107,0.4237,0.9893,0.9969,-0.2231,-0.0058,0.1288,0.7019,0.0,0.62,-0.02],["t",0.0107,0.1698,0.9144,0.419,-0.1192,0.5288,0.2058,0.8365,0.0,0.0,0.0],["h",0.0107,0.0031,0.5989,0.1651,-0.0962,0.8019,0.1154,1.0019,0.0152,0.825,0.012]],"chale":[["j",0.0105,0.5429,0.8105,0.9967,-0.15,-0.0077,0.1423,0.5212,0.0,0.44,-0.02],["t",0.0105,0.1617,0.9895,0.538,-0.2442,0.4365,0.1135,0.875,0.0,0.0,0.0],["h",0.0105,0.0033,0.5421,0.1568,-0.1481,0.8231,0.0462,1.0019,-0.0587,0.845,0.012]],"mobile":[["r",0.0093,0.1587,0.3472,0.5444,-0.0239,-0.0087,0.1348,0.4826,0.0554,0.3994,-0.02],["l",0.3611,0.1945,0.7546,0.5444,-0.1848,0.0348,0.0,0.4804,-0.0554,0.3961,-0.01],["t",0.0093,0.5495,0.9907,0.9966,-0.187,0.3913,0.2739,0.9609,0.0,0.0,0.0],["h",0.0093,0.0034,0.4583,0.1536,-0.0957,0.8109,0.1152,1.0022,0.0181,0.835,0.012]]};</script>
 <script type="module">
 import * as THREE from './lib/three-0.160.0.module.min.js';
 
@@ -382,19 +406,37 @@ function cyl(rt, rb, h, mat, x = 0, y = 0, z = 0, seg = 12) {
 const cutCache = {}, cuts = new Set(), cutTint = new THREE.Color(1, 1, 1); let jour = 1;
 function cutMat(k) {
   if (cutCache[k]) return cutCache[k];
-  const t = new THREE.TextureLoader().load(IMG[k], x => { cutCache[k].ratio = x.image.width / x.image.height; cuts.forEach(c => { if (c.material === cutCache[k]) size(c); }); });
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const t = new THREE.TextureLoader().load(IMG[k]); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const m = new THREE.MeshBasicMaterial({ map: t, alphaTest: .5, side: THREE.DoubleSide, toneMapped: false, fog: false });
   m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a = .75;'); };
   m.color.copy(cutTint); return cutCache[k] = m;
 }
 const TAILLE = { enfant: .8, oratrice: 1.13, cantiniere: 1.02, dame: .96, femme: .95, deleguee: .96, queteuse: .96, citoyenne: .97, chale: .95, colonelle: .98 }, HAUT = 3.15;
-function size(c) { const r = c.material.ratio || .5, h = HAUT * (TAILLE[c.userData.name] || 1); c.scale.set(h * r * (c.userData.dir || 1), h, 1); }
-const cutGeo = new THREE.PlaneGeometry(1, 1); cutGeo.translate(0, .5, 0);
+/* Des pantins : chaque figure est coupée en tronc (t), tête (h), jambes (l, r) ou jupe (j) et bras (a, b), articulés comme les jouets
+   en papier du XIXe siècle. PANTINS donne, pour chaque pièce, sa place dans l'image, sa place dans le corps (hauteur 1) et son pivot. */
+const moules = {};
+const moule = n => moules[n] ||= PANTINS[n].map(([k, u0, v0, u1, v1, x0, y0, x1, y1, px, py, z]) => {
+  const g = new THREE.PlaneGeometry(x1 - x0, y1 - y0); g.translate((x0 + x1) / 2 - px, (y0 + y1) / 2 - py, 0); [[u0, v1], [u1, v1], [u0, v0], [u1, v0]].forEach((c, i) => g.attributes.uv.setXY(i, ...c)); return { k, g, px, py, z }; });
+function paveGeo(i, w = 1, h = .88) { const g = new THREE.PlaneGeometry(w, h), c = i % 4, l = Math.floor(i / 4) % 3; [[0, 1], [1, 1], [0, 0], [1, 0]].forEach(([u, v], k) => g.attributes.uv.setXY(k, (c + u) / 4, 1 - (l + 1 - v) / 3)); return g; }
+const paves12 = Array.from({ length: 12 }, (_, i) => paveGeo(i));
 function setCut(g, name) {
   let c = g.userData.cut;
-  if (!c) { c = new THREE.Mesh(cutGeo, cutMat('c_' + name)); c.castShadow = true; c.rotation.order = 'YXZ'; c.userData.root = g; g.userData.cut = c; g.userData.body.add(c); cuts.add(c); }
-  c.material = cutMat('c_' + name); c.userData.name = name; size(c);
+  if (!c) { c = new THREE.Group(); c.rotation.order = 'YXZ'; c.userData.root = g; g.userData.cut = c; g.userData.body.add(c); cuts.add(c); }
+  c.clear(); const h = HAUT * (TAILLE[name] || 1), os = c.userData.os = {}; c.userData.name = name; c.userData.h = h; c.scale.set(h, h, 1);
+  for (const { k, g: geo, px, py, z } of moule(name)) { const m = new THREE.Mesh(geo, cutMat('c_' + name)); m.position.set(px, py, z); m.castShadow = true; m.userData.root = g; os[k] = m; c.add(m); }
+  const p = os.pave = new THREE.Mesh(paves12[name.length % 12], cutMat('d_pave')); p.scale.set(.27, .27, 1); p.position.set(-.13, .5, .03); p.visible = false; p.userData.root = g; c.add(p);
+}
+/* le mouvement : tout part de quelques rotations autour des attaches */
+function anime(a, dt) {
+  const c = a.m.userData.cut, o = c.userData.os, n = c.userData.name, m = a.marche, t = a.t, s = Math.sin(a.ph), saut = Math.max(0, a.saut), v = (k, x, q = 12) => { if (o[k]) o[k].rotation.z = lerp(o[k].rotation.z, x, Math.min(1, dt * q)); };
+  v('l', s * .4 * m - saut * .34, 30); v('r', -s * .4 * m + saut * .34, 30); v('j', s * .085 * m + Math.sin(t * 1.3) * .012 + saut * .08, 24);
+  v('h', Math.sin(t * .9) * .03 + Math.sin(a.ph * 2) * .035 * m + a.parle * Math.sin(t * 6.5) * .06 + saut * .1);
+  let A = Math.sin(t * 1.1) * .03 - s * .3 * m, B = Math.sin(t * .8) * .03;
+  if (n === 'cantiniere') { if (a.porte) A = -.62; else if (a.toque > 0) A = -1.75 + Math.sin(t * 34) * .22; else if (a.jump > 0) A = -2.3 + Math.sin(t * 12) * .25; else if (a.parle > .1) A = -1.1 + Math.sin(t * 5) * .22; else A -= .06; }
+  else if (n === 'orateur') A += a.parle * (Math.sin(t * 2.3) * .2 - .1); else if (n === 'oratrice') { A += a.parle * Math.sin(t * 4.2) * .13; B += a.parle * Math.sin(t * 2.1 + 1) * .2; }
+  else if (n === 'queteuse') A += Math.max(0, Math.sin(t * .7)) * Math.sin(t * 19) * .07;       // elle fait tinter le tronc
+  v('a', A); v('b', B); o.pave.visible = !!a.porte; o.pave.rotation.z = s * .08 * m;
+  c.userData.roulis = s * (o.j ? .05 : .028) * m + a.parle * Math.sin(t * 2.7) * .025;
 }
 const TOUS = ['federe', 'queteuse', 'garibaldien', 'deleguee', 'membre', 'femme', 'pointeur', 'colonelle', 'vengeur', 'citoyenne', 'zouave', 'dame', 'colonel', 'chale', 'enfant', 'general', 'delegue', 'etat', 'orateur', 'mobile', 'cantiniere'];
 let sac = [];
@@ -517,16 +559,17 @@ const pieces = ['x', 'y', 'z'];
 function ferme(d) { d.gond.rotation.y = 0; d.jourPorte.visible = d.flaque.visible = false; d.marker.visible = false; }
 
 /* ---------- les canons de 7, d'après une photo de 1877 (BnF) ---------- */
-const CANON = new THREE.Vector3(0, 0, -4);
+const CANON = new THREE.Vector3(0, 0, -4), canons = [];
 { const m = cutMat('d_canon'); m.side = THREE.DoubleSide;
-  [[-1.5, -6, .1], [1.2, -4.1, -.08], [-.9, -2.2, .06]].forEach(([x, z, r]) => { const c = feuille(m, 5.3, 2.69); c.position.set(-2.65, 0, 0); c.castShadow = true; const g = new THREE.Group(); g.add(c); g.position.set(x, 0, z); g.rotation.y = r; scene.add(g); }); }
+  [[-1.5, -6, .1], [1.2, -4.1, -.08], [-.9, -2.2, .06]].forEach(([x, z, r]) => { const c = feuille(m, 5.3, 2.69); c.position.set(-2.65, 0, 0); c.castShadow = true; const g = new THREE.Group(); g.add(c); g.position.set(x, 0, z); g.rotation.y = r; scene.add(g); canons.push({ g, x, z }); }); }
+function range(cote) { canons.forEach(({ g, x, z }, i) => { g.visible = !cote || i < 2; g.position.set(cote ? [-10.6, 10.6][i] ?? 0 : x, 0, cote ? -8.6 : z); }); }     // pour la barricade, on pousse les canons sur les côtés
 
 /* ---------- personnages ---------- */
 function person(name) {
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body); g.userData.body = body; setCut(g, name); g.scale.setScalar(1.25); return g;
 }
 class Actor {
-  constructor(mesh, speed = 4) { this.m = mesh; this.speed = speed; this.target = null; this.t = Math.random() * 10; this.jump = 0; this.moving = false; scene.add(mesh); }
+  constructor(mesh, speed = 4) { this.m = mesh; this.speed = speed; this.target = null; this.t = Math.random() * 10; this.jump = this.saut = this.marche = this.ph = this.parle = this.toque = 0; this.moving = this.porte = false; scene.add(mesh); }
   get p() { return this.m.position; }
   go(x, z) { this.target = new THREE.Vector3(x, 0, z); }
   look(x, z) { this.m.rotation.y = Math.atan2(x - this.p.x, z - this.p.z); }
@@ -540,9 +583,11 @@ class Actor {
         let a = Math.atan2(dx, dz) - this.m.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); this.m.rotation.y += a * Math.min(1, dt * 14);
       }
     }
-    const b = this.m.userData.body; let y = moving ? Math.abs(Math.sin(this.t * 11)) * .12 : 0;
-    if (this.jump > 0) { this.jump -= dt; y += Math.abs(Math.sin(this.t * 9)) * .5; }
-    b.position.y = y; this.m.userData.cut.userData.roulis = moving ? Math.sin(this.t * 11) * .055 : 0; this.moving = moving;
+    this.marche = lerp(this.marche, moving ? 1 : 0, Math.min(1, dt * 11)); if (moving) this.ph += dt * (4.2 + this.speed * .85);
+    if (this.toque > 0) this.toque -= dt; if (this.parle > 0 && !this.orateur) this.parle = Math.max(0, this.parle - dt * .5);
+    let y = Math.abs(Math.sin(this.ph)) * .13 * this.marche; this.saut = 0;
+    if (this.jump > 0) { this.jump -= dt; this.saut = Math.abs(Math.sin(this.t * 7.5)); y += this.saut * .55; }
+    this.m.userData.body.position.y = y; this.moving = moving; anime(this, dt);
   }
   remove() { scene.remove(this.m); if (this.m.userData.cut) cuts.delete(this.m.userData.cut); }
 }
@@ -600,10 +645,15 @@ const ARCHIVES = {
   n42: { page: "https://commons.wikimedia.org/wiki/File:REPUBLIQUE_FRANCAISE_N%C2%B0_42_LIBERTE_-_EGALITE_-_FRATERNITE_N%C2%B0_42_COMMUNE_DE_PARIS_La_Commune_de_Paris_DECRETE_1%C2%B0_La,_AFF5651.jpg", leg: "Affiche n° 42 de la Commune, 1871. Musée Carnavalet" },
   barricades: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris_affiche_sur_le_travail_aux_barricades.jpg", leg: "Affiche de la Commune sur le travail aux barricades, 1871" },
   ecole: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris_affiche_du_28_avril_1871_sur_les_fournitures_scolaires.jpg", leg: "Affiche sur les fournitures scolaires, 28 avril 1871" },
+  empire: { page: "https://commons.wikimedia.org/wiki/File:JulesDidierJacquesGuiaudAbolitionEmpire4septembre1870.JPG", leg: "4 septembre 1870, la fin de l'Empire. Tableau de Jules Didier et Jacques Guiaud. Musée Carnavalet" },
+  queue: { page: "https://commons.wikimedia.org/wiki/File:Cl%C3%A9ment-Auguste_Andrieux_-_La_queue_%C3%A0_la_boucherie_en_1871_-_P1939_-_Mus%C3%A9e_Carnavalet.jpg", leg: "« La queue à la boucherie », Clément-Auguste Andrieux. Musée Carnavalet" },
+  thiers: { page: "https://commons.wikimedia.org/wiki/File:Portrait_officiel_d%27Adolphe_Thiers.jpg", leg: "Adolphe Thiers, portrait officiel, 1871" },
+  menil: { page: "https://commons.wikimedia.org/wiki/File:Barricade_de_la_Chauss%C3%A9e_M%C3%A9nilmontant,_18_mars_1871._PH4142-172.jpg", leg: "Barricade de la chaussée Ménilmontant, 18 mars 1871. Musée Carnavalet" },
+  amandiers: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris_barricade_rue_des_Amandiers.jpg", leg: "Barricade de la rue des Amandiers, à Ménilmontant, 1871. Bibliothèque historique de la Ville de Paris" },
   titre: { page: "https://commons.wikimedia.org/wiki/File:Bertall_Communeux_1871_-_La_Barricade_(cropped).png", leg: "« La Barricade », Bertall, « Les Communeux », 1871" }
 };
 /* loupe : molette, deux doigts, boutons ou double-clic pour zoomer, glisser pour se déplacer. HD : versions fines, chargées seulement à l'ouverture */
-const HD = {"assemblee": "img/hd/assemblee.webp?v=c4e72a", "barricade": "img/hd/barricade.webp?v=56c06f", "barricades": "img/hd/barricades.webp?v=89e10d", "campement": "img/hd/campement.webp?v=3dcd93", "canons": "img/hd/canons.webp?v=44e501", "ecole": "img/hd/ecole.webp?v=d04eec", "elections": "img/hd/elections.webp?v=d8e5d6", "n41": "img/hd/n41.webp?v=2cb228", "n42": "img/hd/n42.webp?v=c2fb3c", "titre": "img/hd/titre.webp?v=fb3d6e"};
+const HD = {"amandiers": "img/hd/amandiers.webp?v=138564", "assemblee": "img/hd/assemblee.webp?v=c4e72a", "barricade": "img/hd/barricade.webp?v=56c06f", "barricades": "img/hd/barricades.webp?v=89e10d", "campement": "img/hd/campement.webp?v=3dcd93", "canons": "img/hd/canons.webp?v=44e501", "ecole": "img/hd/ecole.webp?v=d04eec", "elections": "img/hd/elections.webp?v=d8e5d6", "empire": "img/hd/empire.webp?v=e34caf", "menil": "img/hd/menil.webp?v=c7266b", "n41": "img/hd/n41.webp?v=2cb228", "n42": "img/hd/n42.webp?v=c2fb3c", "queue": "img/hd/queue.webp?v=c28dd6", "thiers": "img/hd/thiers.webp?v=6be054", "titre": "img/hd/titre.webp?v=fb3d6e"};
 const LOUPE = (() => {
   const L = $('loupe'), im = L.querySelector('img'), [moins, plus, fermer] = L.querySelectorAll('button'), P = new Map();
   let w = 1, h = 1, z = 1, min = 1, x = 0, y = 0, ecart = 0, avant = null, n = 0, bas = 0;
@@ -793,7 +843,7 @@ function slot(i) { return CERCLE[i % 12]; }
 
 /* --- scène 1 : le réveil du quartier --- */
 function setupWake() {
-  setCut(player.m, 'cantiniere');
+  setCut(player.m, 'cantiniere'); rangeTout();
   clearDyn(); colle(); mood('dawn'); setDate('18 mars 1871 · 5 h du matin');
   neighbors.forEach(n => n.remove()); neighbors = [];
   soldiers.forEach(s => s.remove()); soldiers.length = 0;
@@ -823,13 +873,13 @@ function fraternize() {
 
 /* --- scène 2 : le club, on vote avec ses pieds --- */
 function setupClub() {
-  clearDyn(); colle(...{ d1: [], d2: ['elections', 'n42', 'barricades'], d3: ['elections', 'n42', 'barricades', 'ecole'] }[D.id]); mood('night'); setDate(D.date);
+  rangeTout(); clearDyn(); colle(...{ d1: [], d2: ['elections', 'n42', 'barricades'], d3: ['elections', 'n42', 'barricades', 'ecole'] }[D.id]); mood('night'); setDate(D.date);
   soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false;
   doors.forEach(ferme); vue(true);
   if (NET.on) { neighbors.forEach(n => n.remove()); neighbors = []; } else ensureNeighbors();
   // quatre voisins têtus (deux ou trois par camp selon la soirée), les autres écoutent
   const tetus = Math.random() < .5 ? ['A', 'A', 'A', 'B', 'B'] : ['A', 'A', 'B', 'B', 'B'];
-  neighbors.forEach((n, i) => { n.p.set(rand(-3.2, 3.2), 0, rand(2.5, 9)); n.target = null; n.side = null; n.tetu = tetus[i] || null; n.decideAt = n.tetu ? rand(3, 9) : rand(7, 20); n.speed = rand(3, 4); n.jump = 0; n.look(0, 0); });
+  neighbors.forEach((n, i) => { n.m.visible = true; n.p.set(rand(-3.2, 3.2), 0, rand(2.5, 9)); n.target = null; n.side = null; n.tetu = tetus[i] || null; n.decideAt = n.tetu ? rand(3, 9) : rand(7, 20); n.speed = rand(3, 4); n.jump = 0; n.look(0, 0); });
   const spec = { A: { c: 0xc0392b, lines: [D.A.n, D.A.s], look: 'orateur' },
                  B: { c: 0xd9a441, lines: [D.B.n, D.B.s], look: 'oratrice' } };
   for (const k of ['A', 'B']) {
@@ -838,9 +888,9 @@ function setupClub() {
     disc.rotation.x = -Math.PI / 2; disc.position.set(z.x, .03, z.z); dyn.add(disc);
     const ring = new THREE.Mesh(new THREE.RingGeometry(ZONE_R - .2, ZONE_R, 64), net(new THREE.MeshBasicMaterial({ color: s.c, fog: false }), .35));
     ring.rotation.x = -Math.PI / 2; ring.position.set(z.x, .04, z.z); dyn.add(ring);
-    const ox = z.x + sx * 2.6, oz = z.z - 3.6;
+    const ox = z.x + sx * (k === 'B' ? 3.7 : 2.6), oz = z.z - 3.6;
     dyn.add(box(1.5, .8, 1.1, caisseMat, ox, .4, oz));
-    const o = new Actor(person(s.look), 0); o.p.set(ox, .8, oz); o.look(0, 8); orators.push(o);
+    const o = new Actor(person(s.look), 0); o.p.set(ox, .8, oz); o.look(0, 8); o.orateur = true; o.parle = 1; orators.push(o);
     const sp = textSprite(s.lines, k === 'A' ? '#b3261e' : '#a9761c'); sp.position.set(z.x, 6.5, z.z - 3); sp.userData.camp = k; dyn.add(sp);
     const l = new THREE.PointLight(0xffb066, 90, 30, 2); l.position.set(z.x, 4.5, z.z - 1); dyn.add(l);
   }
@@ -885,7 +935,7 @@ function bulle(actor, text, side, dure = 3.4) {
   x.fillStyle = '#1d1a16'; x.font = '700 42px "Old Standard TT", Georgia, serif'; x.textBaseline = 'middle'; x.fillText(text, 24, 42);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(net(new THREE.SpriteMaterial({ map: t, fog: false, depthTest: false }), .35)); s.scale.set(c.width / 78, 92 / 78, 1); s.renderOrder = 12; scene.add(s);
-  bulles.push({ s, a: actor, t: dure });
+  bulles.push({ s, a: actor, t: dure }); if (actor.m) actor.parle = 1;
 }
 function argue(i) {
   const side = playerSide(); if (S.mode !== 'vote' || !side || S.arg > 0) return;
@@ -899,7 +949,7 @@ function argue(i) {
 /* --- scène 3 : l'affiche du matin --- */
 const POSTER_U = .105, POSTER_STAND = F.boulon.au(POSTER_U, 1.7);
 function setupPoster() {
-  clearDyn(); colle('elections'); mood('day'); setDate('29 mars 1871 · le matin');
+  rangeTout(); clearDyn(); colle('elections'); mood('day'); setDate('29 mars 1871 · le matin');
   soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false;
   doors.forEach(ferme); vue(true);
   ensureNeighbors();
@@ -911,11 +961,89 @@ function setupPoster() {
   poster = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.21), papierPeint('n41')); const pp = F.boulon.au(POSTER_U, .08);
   poster.position.set(pp.x, 2.15, pp.z); dyn.add(poster);
   const mk = new THREE.Mesh(new THREE.OctahedronGeometry(.42), net(new THREE.MeshBasicMaterial({ color: 0xe8a800, fog: false }), .35));
-  mk.position.set(POSTER_STAND.x, 4.6, POSTER_STAND.z); mk.userData.marker = true; dyn.add(mk);
+  mk.position.set(POSTER_STAND.x, 4.6, POSTER_STAND.z); mk.userData.marker = 4.6; dyn.add(mk);
   player.p.set(-3, 0, 8.6); player.target = null; player.m.rotation.y = Math.PI;
   S.mode = 'idle';
 }
 function startPoster() { S.mode = 'poster'; S.input = true; setGoal('Une affiche vient d\'être collée', 'Va la lire, au coin de la rue'); }
+
+/* --- scène 6 : la barricade. Les pavés sont découpés dans une photo de la barricade du faubourg du Temple, 1871 --- */
+const BARRE_Z = -12.7, RANGEES = [11, 10, 10, 9, 8], PLEIN = 48, BARRE_T = 48, tas = [[-8.6, 1.6], [8.6, 1.6], [0, 6.4]].map(([x, z]) => new THREE.Vector3(x, 0, z));
+const barricade = new THREE.Group(), pierres = [], chute = []; barricade.visible = false; scene.add(barricade);
+{ let r = 0, c = 0; for (let i = 0; i < PLEIN; i++) {
+    const m = new THREE.Mesh(paves12[(i * 7 + r * 5) % 12], cutMat('d_pave')), y = .4 + r * .83, ord = (c % 2 ? (c + 1) / 2 : -c / 2) - (RANGEES[r] % 2 ? 0 : .5);      // chaque rang part du milieu
+    m.position.set(ord * 1.02 + Math.sin(i * 9.1) * .07, y, BARRE_Z + (i % 3) * .012 - r * .04); m.rotation.z = Math.sin(i * 5.3) * .06; m.userData.y = y; m.castShadow = true; m.visible = false; barricade.add(m); pierres.push(m);
+    if (++c >= RANGEES[r]) { r++; c = 0; } } }
+const drapeau = (() => { const g = new THREE.Group(), sh = new THREE.Shape([[0, 0], [1.9, .1], [1.55, .62], [1.95, 1.15], [0, 1.3]].map(p => new THREE.Vector2(...p))), bord = new THREE.Shape([[-.07, -.08], [2.06, .02], [1.68, .62], [2.1, 1.24], [-.07, 1.39]].map(p => new THREE.Vector2(...p)));
+  const M2 = c => net(new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, fog: false }), .75), hampe = new THREE.Mesh(new THREE.PlaneGeometry(.13, 3.6), M2(0x3a2c20)), toile = g.toile = new THREE.Group(); hampe.position.y = 1.8; g.add(hampe);
+  const a = new THREE.Mesh(new THREE.ShapeGeometry(bord), M2(0xf0e6d2)), b = new THREE.Mesh(new THREE.ShapeGeometry(sh), M2(0xa8231c)); b.position.z = .02; toile.add(a, b); toile.position.set(.07, 2.15, .01); g.add(toile); g.position.set(.5, 3.7, BARRE_Z - .2); g.visible = false; barricade.add(g); return g; })();
+function empile(n) { n = Math.min(PLEIN, Math.floor(n)); pierres.forEach((m, i) => { const v = i < n; if (v && !m.visible && S.mode === 'barre') { m.userData.tombe = 1.6 + (i % 3) * .5; tone(95 + (i % 4) * 12, .09, 'triangle', .16); } m.visible = v; }); if (n >= PLEIN && !drapeau.visible) { drapeau.visible = true; drapeau.monte = S.mode === 'barre' ? 0 : 1; } if (n < PLEIN) drapeau.visible = false; }
+const sol = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); for (let i = 0; i < 420; i++) { const a = Math.random() * 6.28, r = 58 * Math.sqrt(Math.random()); x.fillStyle = pick(['rgba(74,56,40,.55)', 'rgba(96,74,52,.5)', 'rgba(52,40,30,.5)']); x.beginPath(); x.arc(64 + Math.cos(a) * r, 64 + Math.sin(a) * r, rand(3, 8), 0, 7); x.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const gemme = (x, y, z, t = .42) => { const m = new THREE.Mesh(new THREE.OctahedronGeometry(t), net(new THREE.MeshBasicMaterial({ color: 0xe8a800, fog: false }), .35)); m.position.set(x, y, z); m.userData.marker = y; dyn.add(m); return m; };
+function finDeRue() { soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false; doors.forEach(ferme); range(true); S.barre = true; barricade.visible = true; vue(true); }
+function setupBarricade() {
+  clearDyn(); colle('elections', 'n42', 'barricades', 'ecole'); mood('day'); setDate('23 mai 1871'); finDeRue(); if (!NET.on) ensureNeighbors();
+  S.paves = 0; empile(0); S.t = 0; S.mode = 'idle'; S.reperes = [];
+  for (const p of tas) {
+    const trou = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3.6), calque(new THREE.MeshBasicMaterial({ map: sol }))); trou.rotation.x = -Math.PI / 2; trou.position.set(p.x, .045, p.z); dyn.add(trou);
+    [[-.95, .4, 0], [.1, .4, .03], [1.1, .4, 0], [-.4, 1.2, -.03], [.62, 1.2, -.02]].forEach(([x, y, z], i) => { const m = new THREE.Mesh(paves12[(i * 5 + Math.round(p.x)) % 12 & 11], cutMat('d_pave')); m.position.set(p.x + x, y, p.z - .5 + z); m.rotation.z = Math.sin(i * 7 + p.x) * .16; m.castShadow = true; dyn.add(m); });
+    S.reperes.push(gemme(p.x, 3.3, p.z - .4));
+  }
+  S.repereB = gemme(0, 5.9, BARRE_Z + .6, .55); S.repereB.visible = false; player.porte = false;
+  neighbors.forEach((n, i) => { n.porte = false; n.jump = 0; n.m.visible = true; n.target = null; if (NET.on) return; n.speed = rand(3, 3.7); n.macon = i < 6; const t = tas[i % 3];
+    if (n.macon) n.p.set(t.x + rand(-3, 3), 0, t.z + rand(-3, 2)); else n.p.set([-7.6, 7.6, -6.2, 6.4, -9.2, 9][i - 6] ?? 0, 0, [-10.8, -10.6, -9, -9.2, -5, -4.6][i - 6] ?? 3); n.look(0, BARRE_Z); });
+  if (!NET.on) player.p.set(0, 0, 9.4); player.target = null; player.m.rotation.y = Math.PI;
+}
+function startBarricade() { S.t = 0; S.mode = 'barre'; S.input = true; S.crie = 3; setGoal('Construis la barricade avec tes voisins', 'Prends un pavé sur un tas', 'bar'); }
+const aLaBarre = p => p.z < -10.3 && Math.abs(p.x) < 6.6, auTas = p => tas.find(t => Math.hypot(p.x - t.x, p.z - t.z) < 1.9);
+function barreTick(dt) {
+  S.t += dt; const T = NET.on ? NET.dur : BARRE_T, chef = !NET.on || NET.isHost;
+  for (const a of [player, ...neighbors]) {
+    const moi = a === player;
+    if (!a.porte && auTas(a.p) && (moi || a.net || !a.target)) { a.porte = true; if (moi) sfx.paper(); if (!moi && !a.net) a.go(rand(-4.6, 4.6), -11.2); }
+    else if (a.porte && aLaBarre(a.p) && (moi || a.net || !a.target)) { a.porte = false; if (chef) S.paves = Math.min(PLEIN, S.paves + (NET.on ? clamp(PLEIN / (NET.P.size * 5), .3, 3) : moi ? 3 : 1)); if (!moi && !a.net) { const t = pick(tas); a.go(t.x + rand(-1, 1), t.z + rand(-.6, .8)); } }
+    else if (!moi && !a.net && a.macon && !a.target) { const t = pick(tas); a.go(...(a.porte ? [rand(-4.6, 4.6), -11.2] : [t.x + rand(-1, 1), t.z + rand(-.6, .8)])); }
+  }
+  empile(S.paves); S.reperes.forEach(r => { r.visible = !player.porte; }); S.repereB.visible = player.porte;
+  $('goalS').textContent = (player.porte ? 'Porte-le à la barricade' : 'Prends un pavé sur un tas') + ' · ' + Math.floor(S.paves) + ' / ' + PLEIN; $('bar').firstElementChild.style.width = Math.min(1, S.t / T) * 100 + '%';
+  if (!NET.on && (S.crie -= dt) < 0) { S.crie = rand(5, 8); bulle(pick(neighbors), pick(['Un pavé, citoyenne !', 'Plus haut !', 'Passe-moi celui-là !', 'Encore un rang !']), 'A', 2.2); }
+  if (chef && (S.paves >= PLEIN - .01 || S.t >= T)) { S.mode = 'idle'; S.input = false; player.target = null; player.porte = false; S.reperes.forEach(r => { r.visible = false; }); S.repereB.visible = false; neighbors.forEach(n => { n.porte = false; n.target = null; if (S.paves >= PLEIN - .01) n.jump = 2; }); if (S.paves >= PLEIN - .01) sfx.cheer(); setGoal(null); fire(Math.floor(S.paves + .01)); }
+}
+
+/* --- scène 7 : la dernière nuit. Le premier matin, on frappait aux portes pour réveiller ; ici, pour cacher --- */
+const FIN_T = 32;
+function setupFin() {
+  clearDyn(); colle('elections', 'n42', 'barricades', 'ecole'); mood('night'); setDate('27 mai 1871 · la nuit'); finDeRue(); canons.forEach(c => { c.g.visible = false; }); if (!NET.on) ensureNeighbors();
+  vitres.forEach(v => { if (v !== lampMat) v.uniforms.uAllume.value.setScalar(.34); }); S.mode = 'idle'; S.t = 0; S.caches = 0; empile(S.paves || 40);
+  doors.forEach(d => { d.state = 'refuge'; d.marker.visible = d.jourPorte.visible = d.flaque.visible = true; d.gond.rotation.y = -1.95; d.f.mat.uniforms.uAllume.value[pieces[d.i]] = .95; });
+  for (let i = 0; i < 9; i++) { const s = soldier((i % 3 - 1) * 2 + rand(-.2, .2), -40 - Math.floor(i / 3) * 3.2, 0); s.speed = 24 / (NET.on ? 30 : FIN_T); s.m.userData.cut.userData.dir = i % 2 ? 1 : -1; }
+  neighbors.forEach((n, i) => { n.porte = false; n.jump = 0; n.refuge = null; n.m.visible = true; n.target = null; if (NET.on) return; n.speed = rand(6, 7); n.p.set((i % 6 - 2.5) * 1.75 + rand(-.2, .2), 0, -10.6 + Math.floor(i / 6) * 2.5); n.look(0, 8); });
+  if (!NET.on) player.p.set(0, 0, -4.5); player.m.visible = true; player.porte = false; player.target = null; player.m.rotation.y = 0;
+}
+function startFin() { S.t = 0; S.pas = 0; S.mode = 'fin'; S.input = true; soldiers.forEach(s => s.go(s.p.x, s.p.z + 24)); setGoal(NET.on ? 'Rester sur la barricade, ou se cacher ?' : 'Cache tes voisins avant l\'arrivée des soldats', NET.on ? 'Chacun décide pour soi. Une porte ouverte est un abri.' : 'Va aux portes encore ouvertes', 'bar'); }
+function finTick(dt) {
+  S.t += dt; const T = NET.on ? NET.dur : FIN_T, f = Math.min(1, S.t / T); $('bar').firstElementChild.style.width = f * 100 + '%';
+  if ((S.pas -= dt) <= 0) { S.pas = .62; tone(62, .16, 'triangle', .05 + f * .2); tone(48, .2, 'sine', .04 + f * .16, .05); }        // le pas de la troupe, de plus en plus proche
+  if (NET.on) { for (const a of [player, ...neighbors]) a.m.visible = !(doors.some(d => Math.hypot(a.p.x - d.stand.x, a.p.z - d.stand.z) < 1.5) && !a.target); }
+  else {
+    for (const d of doors) {
+      if (d.state === 'refuge' && Math.hypot(player.p.x - d.stand.x, player.p.z - d.stand.z) < 1.6) {
+        d.state = 'appel'; d.marker.visible = false; bulle({ p: d.stand }, 'Vite, entrez !', 'B', 1.8); sfx.ding();
+        neighbors.filter(n => !n.refuge).sort((a, b) => a.p.distanceTo(d.stand) - b.p.distanceTo(d.stand)).slice(0, 2).forEach((n, i) => { n.refuge = d; n.go(d.stand.x + (i ? .5 : -.5), d.stand.z); });
+      }
+      if (d.state === 'appel') { const L = neighbors.filter(n => n.refuge === d); L.forEach(n => { if (!n.target && n.m.visible) { n.m.visible = false; S.caches++; } }); if (L.every(n => !n.m.visible)) { d.state = 'close'; sfx.step(); } }
+    }
+    $('goalS').textContent = 'Va aux portes encore ouvertes · cachés : ' + S.caches + ' / ' + neighbors.length;
+  }
+  if ((!NET.on && doors.every(d => d.state === 'close')) || (f >= 1 && (!NET.on || NET.isHost))) { const caches = [player, ...neighbors].filter(a => !a.m.visible).length; S.mode = 'eteint'; S.input = false; player.target = null; setGoal(null); fire({ caches, restes: neighbors.length + 1 - caches }); }
+}
+const batBarricade = dt => {     // ce qui bouge tout seul : pavés qui tombent en place, drapeau, portes, fenêtres
+  pierres.forEach(m => { if (m.userData.tombe > 0) m.userData.tombe = Math.max(0, m.userData.tombe - dt * 9); m.position.y = m.userData.y + (m.userData.tombe || 0); });
+  if (drapeau.visible) { drapeau.monte = Math.min(1, drapeau.monte + dt * 1.4); drapeau.scale.setScalar(Math.max(.01, drapeau.monte)); const t = performance.now() / 420; drapeau.toile.rotation.y = Math.sin(t) * .32; drapeau.toile.scale.x = 1 + Math.sin(t * 1.7) * .05; }
+  if (S.mode === 'fin' || S.mode === 'eteint') doors.forEach(d => { if (d.state === 'close' || S.mode === 'eteint') { d.gond.rotation.y = lerp(d.gond.rotation.y, 0, Math.min(1, dt * 7)); if (d.gond.rotation.y > -.08) d.jourPorte.visible = d.flaque.visible = false; d.marker.visible = false; const u = d.f.mat.uniforms.uAllume.value, p = pieces[d.i]; u[p] = Math.max(0, u[p] - dt * .7); } });
+  if (S.mode === 'eteint') { vitres.forEach(v => { const u = v.uniforms.uAllume.value; for (const p of pieces) u[p] = Math.max(0, u[p] - dt * .3); }); lueurs.forEach(o => { o.material.opacity = Math.max(0, o.material.opacity - dt * .22); }); }
+};
+function rangeTout() { S.barre = false; barricade.visible = false; range(false); player.m.visible = true; player.porte = false; doors.forEach(d => { d.gond.rotation.y = 0; }); }
 
 /* ---------- interface ---------- */
 function setDate(t) { $('date').textContent = t; $('date').hidden = !t; }
@@ -944,18 +1072,22 @@ function rideau(ferme) { const f = $('fade'); f.classList.add('net'); f.classLis
 for (const k of ['papier', 'filet']) document.documentElement.style.setProperty('--' + k, 'url("' + new URL(IMG[k], document.baseURI) + '")');
 for (const e of [$('fade'), $('title'), ...$('cadre').children]) e.style.backgroundImage = 'url(' + IMG.rideau + ')';
 
-$('timg').src = IMG.titre; zoomable($('timg'), 'titre'); $('src').onclick = () => { $('sources').hidden = false; }; $('srcok').onclick = () => { $('sources').hidden = true; };
+$('timg').src = IMG.titre; zoomable($('timg'), 'titre'); const frise = [...document.querySelectorAll('.frise .arch')];
+function contexte(b) { frise.forEach(f => { if (!f.firstChild) archive(f, f.dataset.k); }); $('ctxok').textContent = b; $('contexte').hidden = false; $('contexte').firstElementChild.scrollTop = 0; $('ctxok').focus({ preventScroll: true }); return new Promise(r => { $('ctxok').onclick = () => { $('contexte').hidden = true; r(); }; }); }
+$('ctx').onclick = $('mctx').onclick = () => contexte('Fermer');
+$('src').onclick = () => { $('sources').hidden = false; }; $('srcok').onclick = () => { $('sources').hidden = true; };
 
 /* ---------- déroulé ---------- */
 async function run(step) {
   for (;;) {
     S.step = step;
     if (step === 'title') {
-      setupWake(); S.mode = 'title'; rideau(false);
+      setupWake(); setDate(''); S.mode = 'title'; $('title').hidden = false; rideau(false);
       $('play').disabled = $('multi').disabled = false;
       const seul = await new Promise(r => { $('play').onclick = () => { audio(); r(true); }; $('multi').onclick = () => { audio(); r(false); }; if (codeLien()) r(false); });
       rideau(true); $('title').hidden = true;
       if (!seul) { await seance(); $('title').hidden = false; continue; }
+      await contexte('Commencer'); audio();
       sfx.knock(); await sleep(900);          // les trois coups
       step = 'wake'; continue;
     }
@@ -1000,8 +1132,23 @@ async function run(step) {
         ...(step === 'club' ? [{ t: 'Le club envoie un délégué porter son choix à l\'Hôtel de Ville. Il défend la décision du groupe, pas son avis à lui : c\'est le mandat impératif.' }] : []),
         { k: 'En vrai', t: D.vrai, img: D.img }
       ]);
-      if (step === 'salut') { await bilan(S.res); S.res = {}; }
-      step = { club: 'poster', banque: 'salut', salut: 'wake' }[step]; continue;
+      step = { club: 'poster', banque: 'salut', salut: 'barricade' }[step]; continue;
+    }
+    if (step === 'barricade') {
+      $('title').hidden = true; await fade(setupBarricade);
+      await say([{ k: 'La semaine sanglante', img: 'barricades', t: 'L\'armée de Versailles est entrée dans Paris le 21 mai, par l\'ouest. Elle reprend la ville rue par rue. À Belleville, on arrache les pavés pour barrer la rue.', b: 'Au travail' }]);
+      startBarricade(); const n = await until(); await sleep(n >= PLEIN ? 2400 : 700);
+      await say([{ t: n >= PLEIN ? 'La barricade ferme la rue. Vous l\'avez montée ensemble, pavé par pavé. Maintenant, on attend.' : 'Le temps manque. La barricade s\'arrête à ' + n + ' pavés. Il faudra faire avec.' },
+        { k: 'En vrai', img: 'menil', t: 'Environ 900 barricades sont dressées dans Paris. Celle-ci, photographiée dès le 18 mars, barrait la chaussée de Ménilmontant, tout près d\'ici. L\'armée les prend l\'une après l\'autre.' }]);
+      step = 'fin'; continue;
+    }
+    if (step === 'fin') {
+      $('title').hidden = true; await fade(setupFin);
+      await say([{ k: 'La dernière nuit', t: 'Belleville est l\'un des derniers quartiers à tenir. Les soldats remontent la rue. Cette fois, personne ne lève la crosse en l\'air.' },
+        { t: 'Le premier matin, tu as frappé aux portes pour réveiller tes voisins. Retourne à chaque porte, pour les cacher.', b: 'Courir' }]);
+      startFin(); const r = await until(), c = r.caches; await sleep(3600);
+      await say([{ t: c >= 12 ? 'Tes douze voisins sont cachés. Les fenêtres s\'éteignent une à une.' : c ? c + ' voisins sur 12 ont pu se cacher. Les autres sont restés dehors.' : 'Personne n\'a eu le temps de se cacher.' }, ...epilogue]);
+      S.res = S.res || {}; await bilan(S.res); S.res = {}; step = 'title'; await fade(() => {}).catch(() => {}); continue;
     }
     if (step === 'poster') {
       $('title').hidden = true;
@@ -1018,19 +1165,22 @@ async function run(step) {
   }
 }
 
+const epilogue = [
+  { k: 'En vrai', img: 'amandiers', t: 'La dernière barricade tombe le dimanche 28 mai 1871. En une semaine, l\'armée a fusillé en masse, y compris des prisonniers. Les historiens estiment entre 6 000 et 20 000 morts. La Commune, elle, a fait fusiller une centaine d\'otages.' },
+  { k: 'Ce qui reste', t: 'Près de 40 000 personnes sont arrêtées, des milliers sont déportées. L\'amnistie n\'arrive qu\'en 1880. Mais l\'école gratuite et laïque, la séparation de l\'Église et de l\'État, la Commune les avait voulues. La République les votera, entre 1881 et 1905.' }];
 async function bilan(res, titre) {
   const b = $('bil'); b.innerHTML = '<h2 class="serif"></h2><table><thead><tr><th>La question</th><th>Vous</th><th>En vrai</th></tr></thead><tbody></tbody></table><figure class="arch"></figure><p></p><button>Terminer</button>';
   b.querySelector('h2').textContent = titre || 'Ton club et la Commune';
   for (const d of DEBATS) { const r = res[d.id]; if (!r) continue; const tr = document.createElement('tr');
     for (const t of [d.date.split(' ·')[0], r.a === r.b ? 'Égalité, ' + r.a + ' partout' : (r.a > r.b ? d.A.n : d.B.n) + ', ' + Math.max(r.a, r.b) + ' contre ' + Math.min(r.a, r.b), d.court]) { const td = document.createElement('td'); td.textContent = t; tr.append(td); }
     b.querySelector('tbody').append(tr); }
-  b.querySelector('p').textContent = 'La Commune a duré 72 jours. L\'armée de Versailles entre dans Paris le 21 mai 1871 ; la dernière barricade tombe le 28, après une semaine de massacres.';
+  b.querySelector('p').textContent = 'Tout cela a tenu en 72 jours, du 18 mars au 28 mai 1871.';
   archive(b.querySelector('.arch'), 'barricade'); $('bilan').hidden = false; await new Promise(r => { b.querySelector('button').onclick = r; }); $('bilan').hidden = true;
 }
 
 /* ---------- séance à plusieurs : les navigateurs se parlent directement (WebRTC) ----------
    PeerJS, serveur public de rendez-vous, sert seulement à se trouver avec le code. La personne qui crée la séance fait le relais et le décompte. */
-const MAXP = 30, PREFIX = 'le-carrefour-1-', PS = /^(localhost|127\.)/.test(location.hostname) && +new URLSearchParams(location.search).get('ps');
+const MAXP = 30, PREFIX = 'le-carrefour-2-', PS = /^(localhost|127\.)/.test(location.hostname) && +new URLSearchParams(location.search).get('ps');
 const netName = v => String(v || '').normalize('NFC').replace(/[^\p{L}\p{N} '-]/gu, '').trim().slice(0, 14);
 const codeLien = () => { const c = location.hash.slice(1).toUpperCase(); return /^[A-Z]{4}$/.test(c) ? c : ''; };
 const NET = {
@@ -1067,7 +1217,7 @@ const NET = {
   tick(dt) {
     if (!this.on || (this.t += dt) < .12) return; this.t = 0;
     const r = v => Math.round(v * 20) / 20;
-    if (this.isHost) { const me = this.P.get(0); me.x = player.p.x; me.z = player.p.z; this.all({ t: 'w', p: [...this.P].map(([id, v]) => [id, r(v.x), r(v.z)]), T: r(S.t) }); }
+    if (this.isHost) { const me = this.P.get(0); me.x = player.p.x; me.z = player.p.z; this.all({ t: 'w', p: [...this.P].map(([id, v]) => [id, r(v.x), r(v.z)]), T: r(S.t), b: S.mode === 'barre' ? r(S.paves) : 0 }); }
     else this.send({ t: 'm', x: r(player.p.x), z: r(player.p.z) });
   },
   place(id, x, z) { const v = this.P.get(id); if (!v || !isFinite(x) || !isFinite(z)) return; [v.x, v.z] = dedans(x, z); if (v.a) { if (v.a.p.distanceTo(new THREE.Vector3(v.x, 0, v.z)) > 6) v.a.p.set(v.x, 0, v.z); else v.a.go(v.x, v.z); } },
@@ -1092,6 +1242,7 @@ async function seance() {
     }; };
   const lost = why => { if (NET.shut || NET.isHost) return; $('card').hidden = true; end(why); };
 
+  const attend = () => { if (NET.isHost) fire2(); else if (!NET.shut) setGoal('On attend la suite', 'L\'hôte lance la suite'); };
   /* une étape de la séance, jouée à l'identique chez tout le monde */
   const etape = async m => {
     if (m.ph === 'q') {
@@ -1103,12 +1254,20 @@ async function seance() {
       const side = playerSide(); S.mode = 'idle'; S.input = false; player.target = null; setGoal(null); $('args').hidden = true; sfx.bell();
       const win = m.a > m.b ? 'A' : 'B', you = !side ? 'Tu t\'es abstenu.' : m.a === m.b ? '' : side === win ? 'Tu étais dans la majorité.' : 'Tu étais en minorité : la décision s\'applique quand même.';
       const v = m.a === m.b ? 'Toujours égalité, ' + m.a + ' partout. La question reste ouverte.' : 'Le club choisit : ' + D[win].do + ', ' + Math.max(m.a, m.b) + ' voix contre ' + Math.min(m.a, m.b) + '. ' + you;
-      await say([{ k: 'Résultat du vote', t: v }, { k: 'En vrai', t: D.vrai, img: D.img, b: NET.isHost ? (m.d < 2 ? 'Débat suivant' : 'Voir le bilan') : 'D\'accord' }]);
-      if (NET.isHost) fire2(); else if (!NET.shut) setGoal('On attend la suite', 'L\'hôte lance le débat suivant');
+      await say([{ k: 'Résultat du vote', t: v }, { k: 'En vrai', t: D.vrai, img: D.img, b: NET.isHost ? (m.d < 2 ? 'Débat suivant' : 'La suite') : 'D\'accord' }]);
+      attend();
+    } else if (m.ph === 'b' || m.ph === 'f') {
+      setGoal(null); $('card').hidden = true; NET.dur = m.dur; const b = m.ph === 'b'; await fade(b ? setupBarricade : setupFin); if (NET.shut) return; (b ? startBarricade : startFin)();
+    } else if (m.ph === 'br') {
+      S.mode = 'idle'; S.input = false; player.target = null; player.porte = false; setGoal(null); S.paves = m.n; empile(m.n); if (m.n >= PLEIN) { sfx.cheer(); [player, ...neighbors].forEach(a => { a.jump = 2; }); await sleep(1800); }
+      await say([{ k: 'La barricade', img: 'menil', t: (m.n >= PLEIN ? 'Vous l\'avez montée ensemble, pavé par pavé. ' : 'Elle s\'arrête à ' + m.n + ' pavés. Il faudra faire avec. ') + 'Environ 900 barricades sont dressées dans Paris. L\'armée les prend l\'une après l\'autre.', b: NET.isHost ? 'La dernière nuit' : 'D\'accord' }]); attend();
+    } else if (m.ph === 'fr') {
+      const moi = player.m.visible; S.mode = 'eteint'; S.input = false; player.target = null; setGoal(null); await sleep(3200);
+      await say([{ k: 'La dernière nuit', t: m.restes + (m.restes > 1 ? ' sont restés' : ' est resté') + ' sur la place, ' + m.caches + (m.caches > 1 ? ' se sont cachés' : ' s\'est caché') + '. Cette fois, on n\'a pas voté : ' + (moi ? 'tu es resté' : 'tu t\'es caché') + ', et chacun a décidé pour soi.' }, ...epilogue]); attend();
     } else if (m.ph === 'fin') { setGoal(null); $('card').hidden = true; await bilan(m.res, 'Votre club et la Commune'); end(); }
   };
   let r2 = null; const fire2 = () => { const f = r2; r2 = null; f?.(); };
-  const conduire = async () => {   // l'hôte mène les trois débats
+  const conduire = async () => {   // l'hôte mène les trois débats, la barricade et la dernière nuit
     const res = {}; started = true;
     for (let d = 0; d < 3 && !NET.shut; d++) {
       let r, rejoue = false;
@@ -1119,6 +1278,8 @@ async function seance() {
       res[DEBATS[d].id] = { a: r.a, b: r.b }; const m = { t: 'ph', ph: 'r', d, a: r.a, b: r.b }; NET.all(m);
       await new Promise(f => { r2 = f; etape(m); });
     }
+    const passe = async (ph, dur, fin) => { const m = { t: 'ph', ph, dur }; NET.all(m); etape(m); const r = await until(); if (NET.shut) return; const n = { t: 'ph', ph: fin, ...(ph === 'b' ? { n: r } : r) }; NET.all(n); await new Promise(f => { r2 = f; etape(n); }); };
+    if (!NET.shut) await passe('b', 45, 'br'); if (!NET.shut) await passe('f', 30, 'fr');
     if (NET.shut) return; const m = { t: 'ph', ph: 'fin', res }; NET.all(m); etape(m);
   };
   const busy = b => { $('mcreer').disabled = $('mjoin').disabled = b; };
@@ -1152,7 +1313,7 @@ async function seance() {
         if (m.t === 'non') return rate(m.w);
         if (m.t === 'toi') { ok = true; clearTimeout(to); NET.me = m.id; err(''); lobby(code); NET.vu = performance.now(); NET.iv = setInterval(() => { if (c.open) c.send({ t: 'p' }); if (performance.now() - NET.vu > 14000) lost('fini'); }, 4000); }
         else if (m.t === 'qui') { const L = new Map(m.l); for (const id of [...NET.P.keys()]) if (!L.has(id)) NET.drop(id); for (const [id, v] of L) if (!NET.P.has(id)) NET.add(id, netName(v) || 'Invité'); who(); }
-        else if (m.t === 'w') { if (S.mode === 'vote' && Math.abs(S.t - m.T) > 1.5) S.t = +m.T || S.t; for (const [id, x, z] of m.p) if (id !== NET.me) NET.place(id, +x, +z); }
+        else if (m.t === 'w') { if (['vote', 'barre', 'fin'].includes(S.mode) && Math.abs(S.t - m.T) > 1.5) S.t = +m.T || S.t; if (S.mode === 'barre' && +m.b > S.paves) S.paves = Math.min(PLEIN, +m.b); for (const [id, x, z] of m.p) if (id !== NET.me) NET.place(id, +x, +z); }
         else if (m.t === 'arg') NET.heard(m); else if (m.t === 'ph') etape(m); });
       c.on('close', () => ok ? lost('fini') : rate('')); c.on('error', () => ok ? lost('fini') : rate(''));
     } catch (e) { rate(e?.type); }
@@ -1166,29 +1327,30 @@ async function seance() {
 
 /* ---------- commandes ---------- */
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitP = new THREE.Vector3();
-const dedans = (x, z) => { z = clamp(z, -12.5, 11.5); const b = bordX(z) - 1.4; return [clamp(x, -b, b), z]; };   // la place s'ouvre vers le public
+const dedans = (x, z) => { z = clamp(z, S.barre && Math.abs(x) < 7.5 ? -11.4 : -12.5, 11.5); const b = bordX(z) - 1.4; return [clamp(x, -b, b), z]; };   // la place s'ouvre vers le public
 canvas.addEventListener('pointerdown', e => {
   audio(); if (!S.input) return;
   const r = canvas.getBoundingClientRect();
   ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
-  const vus = ray.intersectObjects([...murs.map(o => o.m).filter(m => m.visible), ...[...cuts].filter(c => c.userData.root.parent)])[0], mur = vus && murs.find(o => o.m === vus.object);
+  const vus = ray.intersectObjects([...murs.map(o => o.m).filter(m => m.visible), ...[...cuts].filter(c => c.userData.root.parent && c.userData.root.visible)]).find(h => h.object.visible), mur = vus && murs.find(o => o.m === vus.object);
   if (mur) return LOUPE.ouvre(mur.k);       // cliquer sur une affiche du mur, c'est la lire
   let tx = null, tz = null;
-  if (S.mode === 'wake') {
-    const h = ray.intersectObjects(doors.filter(d => d.state === 'asleep').map(d => d.hit))[0];
+  if (S.mode === 'wake' || S.mode === 'fin') {
+    const h = ray.intersectObjects(doors.filter(d => d.state === 'asleep' || d.state === 'refuge').map(d => d.hit))[0];
     if (h) { const d = doors.find(d => d.hit === h.object); tx = d.stand.x; tz = d.stand.z; }
   }
   if (tx === null) {
     // la caméra est basse : cliquer sur quelqu'un, c'est aller le voir ; cliquer sur la pancarte d'un camp, c'est le rejoindre
-    const but = S.mode === 'vote' ? ray.intersectObjects(dyn.children.filter(o => o.userData.camp))[0] : null;
-    const qui = but ? null : ray.intersectObjects([...cuts].filter(c => c.userData.root !== player.m && c.userData.root.parent))[0];
+    const seul = S.mode === 'barre' || S.mode === 'fin', but = S.mode === 'vote' ? ray.intersectObjects(dyn.children.filter(o => o.userData.camp))[0] : null;
+    const qui = but || seul ? null : ray.intersectObjects([...cuts].filter(c => c.userData.root !== player.m && c.userData.root.parent && c.userData.root.visible)).find(h => h.object.visible);
     if (but) { const z = ZONE[but.object.userData.camp]; tx = z.x + rand(-1, 1); tz = z.z + rand(-.5, 1.5); }
     else if (qui) { const r = qui.object.userData.root.position; tx = r.x + (r.x > player.p.x ? -.9 : .9); tz = r.z + .7; }
     else if (ray.ray.intersectPlane(groundPlane, hitP)) { tx = hitP.x; tz = hitP.z; }
     else { const o = ray.ray.origin, d = ray.ray.direction; tx = o.x + d.x * (-12 - o.z) / d.z; tz = -12; }
     [tx, tz] = dedans(tx, tz);
-    if (S.mode === 'wake') for (const d of doors) if (d.state === 'asleep' && Math.hypot(tx - d.stand.x, tz - d.stand.z) < 2.6) { tx = d.stand.x; tz = d.stand.z; }
+    if (S.mode === 'barre') { if (player.porte && tz < -5) { tx = clamp(tx, -5, 5); tz = -11.2; } else { const t = tas.find(t => Math.hypot(tx - t.x, tz - t.z) < 3); if (t) { tx = t.x; tz = t.z; } } }
+    if (S.mode === 'wake' || S.mode === 'fin') for (const d of doors) if ((d.state === 'asleep' || d.state === 'refuge') && Math.hypot(tx - d.stand.x, tz - d.stand.z) < 2.6) { tx = d.stand.x; tz = d.stand.z; }
     if (S.mode === 'poster' && Math.hypot(tx - POSTER_STAND.x, tz - POSTER_STAND.z) < 3) { tx = POSTER_STAND.x; tz = POSTER_STAND.z; }
   }
   if (tx === null) return;
@@ -1305,7 +1467,7 @@ const VUES = {
 let cam = VUES.large.slice(), camSaute = true;
 function vue(d) { camSaute = d; }
 function cadre(dt) {
-  const V = VUES[{ wake: 'jeu', poster: 'jeu', vote: 'vote', frat: 'foule' }[S.mode] || 'large'], k = camSaute ? 1 : 1 - Math.exp(-dt * 2.4);
+  const V = VUES[{ wake: 'jeu', poster: 'jeu', barre: 'jeu', fin: 'jeu', vote: 'vote', frat: 'foule' }[S.mode] || 'large'], k = camSaute ? 1 : 1 - Math.exp(-dt * 2.4);
   cam = cam.map((v, i) => lerp(v, V[i], k));
   // écran étroit : caméra un peu plus haute, champ élargi, et on suit davantage le joueur
   const a = camera.aspect, t = clamp(1.5 - a, 0, 1), p = clamp((1 - a) * 2, 0, 1), [y, z, ly, lz, v, h, f] = cam;
@@ -1334,16 +1496,16 @@ function update(dt) {
   }
   player.update(dt);
   // on ne traverse pas les canons
-  { const dx = player.p.x - CANON.x, dz = player.p.z - CANON.z, d = Math.hypot(dx, dz), R = soldiers.length ? 4.4 : 3.6;
+  if (!S.barre) { const dx = player.p.x - CANON.x, dz = player.p.z - CANON.z, d = Math.hypot(dx, dz), R = soldiers.length ? 4.4 : 3.6;
     if (d < R && d > .001) { player.p.x = CANON.x + dx / d * R; player.p.z = CANON.z + dz / d * R; } }
   if (player.moving) { stepT -= dt; if (stepT <= 0) { sfx.step(); stepT = .28; } }
-  neighbors.forEach(n => n.update(dt)); desserre(dt); soldiers.forEach(s => s.update(dt)); orators.forEach(o => { o.t += dt; o.m.userData.cut.userData.roulis = Math.sin(o.t * 3) * .07; });
+  neighbors.forEach(n => n.update(dt)); desserre(dt); soldiers.forEach(s => s.update(dt)); orators.forEach(o => o.update(dt));
 
   if (S.mode === 'wake') {
     S.t += dt; const f = Math.min(1, S.t / WAKE_T);
     cart.position.z = lerp(-46, -11.5, f); $('bar').firstElementChild.style.width = (f * 100) + '%';
     for (const d of doors) {
-      if (d.state === 'asleep' && Math.hypot(player.p.x - d.stand.x, player.p.z - d.stand.z) < 1.3) { d.state = 'knock'; d.k = .75; player.target = null; player.look(d.marker.position.x * 1.2, d.marker.position.z * 1.2); sfx.knock(); bulle({ p: d.stand }, 'Toc ! Toc ! Toc !', 'A', 1.1); }
+      if (d.state === 'asleep' && Math.hypot(player.p.x - d.stand.x, player.p.z - d.stand.z) < 1.3) { d.state = 'knock'; d.k = .75; player.target = null; player.look(d.marker.position.x * 1.2, d.marker.position.z * 1.2); player.toque = .75; sfx.knock(); bulle({ p: d.stand }, 'Toc ! Toc ! Toc !', 'A', 1.1); }
       if (d.state === 'knock') { d.k -= dt; d.gond.rotation.y = -Math.abs(Math.sin(d.k * 26)) * .16; if (d.k <= 0) wakeDoor(d); }
     }
     if (S.woken >= 6) { fraternize(); fire(true); }
@@ -1389,16 +1551,18 @@ function update(dt) {
     if (Math.hypot(player.p.x - POSTER_STAND.x, player.p.z - POSTER_STAND.z) < 1.4) { S.mode = 'idle'; player.look(POSTER_STAND.x, -14); fire(true); }
   }
   for (let i = bulles.length - 1; i >= 0; i--) { const b = bulles[i]; b.t -= dt; if (b.t <= 0) { scene.remove(b.s); b.s.material.map.dispose(); b.s.material.dispose(); bulles.splice(i, 1); } else b.s.position.set(b.a.p.x + (b.a.ox || 0), 5, b.a.p.z); }
+  if (S.mode === 'barre') barreTick(dt); if (S.mode === 'fin') finTick(dt); if (S.barre) batBarricade(dt);
   NET.tick(dt);
   const pench = cadre(dt);
   // les plaques de papier font face à la caméra et se retournent selon le sens de marche
   cuts.forEach(c => { const r = c.userData.root, v = Math.sin(r.rotation.y); if (Math.abs(v) > .35 && (r !== player.m || player.moving) && !r.userData.fusil) c.userData.dir = v > 0 ? -1 : 1;
-    c.rotation.set(-pench * .55, -r.rotation.y, (c.userData.roulis || 0) * (c.userData.dir || 1)); c.scale.x = Math.abs(c.scale.x) * (c.userData.dir || 1); });
+    c.rotation.set(-pench * .55, -r.rotation.y, (c.userData.roulis || 0) * (c.userData.dir || 1));
+    const d = c.userData.dir || 1, f = c.userData.face = clamp((c.userData.face ?? d) + d * dt * 9, -1, 1); c.scale.x = c.userData.h * (f < 0 ? -1 : 1) * Math.max(.07, Math.abs(f)); });      // le papier pivote, il ne saute pas d'un côté à l'autre
   // repères qui flottent
-  player.fleche.visible = S.mode === 'vote' || S.mode === 'poster'; player.fleche.position.set(player.p.x, 4.25 + Math.sin(performance.now() / 260) * .12, player.p.z);
+  player.fleche.visible = player.m.visible && ['vote', 'poster', 'barre', 'fin'].includes(S.mode); player.fleche.position.set(player.p.x, 4.25 + Math.sin(performance.now() / 260) * .12, player.p.z);
   const now = performance.now() / 1000;
   doors.forEach(d => { if (d.marker.visible) { const g = d.marker.children[0]; g.position.y = 4.4 + Math.sin(now * 3) * .25; g.rotation.y = now * 2; d.marker.children[1].scale.setScalar(1 + Math.sin(now * 3) * .08); } });
-  dyn.children.forEach(o => { if (o.userData.marker) { o.position.y = 4.6 + Math.sin(now * 3) * .25; o.rotation.y = now * 2; } });
+  dyn.children.forEach(o => { if (o.userData.marker) { o.position.y = o.userData.marker + Math.sin(now * 3) * .25; o.rotation.y = now * 2; } });
   if (clickRing.material.opacity > 0) { clickRing.material.opacity = Math.max(0, clickRing.material.opacity - dt * 2); clickRing.scale.setScalar(clickRing.scale.x + dt * 2); }
 }
 const G = { paused: false, S, player, doors, get neighbors() { return neighbors; }, update, fire, loupe: LOUPE, murs, camera,
@@ -1417,7 +1581,7 @@ setInterval(() => { if (!document.hidden || !NET.on || G.paused) return; const n
 /* reprise à la bonne scène si la page est rechargée par une nouvelle version */
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ step: S.step }));
-const boot = d => run(['wake', 'club', 'poster', 'banque', 'salut'].includes(d?.step) ? d.step : 'title');
+const boot = d => run(['wake', 'club', 'poster', 'banque', 'salut', 'barricade', 'fin'].includes(d?.step) ? d.step : 'title');
 if (hot?.ready) hot.ready(boot); else boot(hot?.data ?? {});
 </script>
 </body>
