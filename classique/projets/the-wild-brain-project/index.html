@@ -39,6 +39,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nom{font-size:22px;font-weight:850;letter-spacing:-.035em;text-decoration:none;white-space:nowrap}
 .tete nav{display:flex;align-items:center;gap:6px 26px;margin-left:auto;font-weight:700}
 .tete nav a{white-space:nowrap}.tete nav a:not(.bt){text-decoration:none;padding:10px 0}.tete nav a:not(.bt):hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.q3{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;background:#121a40;color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}[data-palette=nuit] .q3{background:#fff;color:#111}.q3:hover,[data-palette=nuit] .q3:hover{background:var(--or);color:#111}
 .outils{display:flex;align-items:center;gap:6px}.lg{display:flex}.lg a{display:grid;place-items:center;min-width:40px;min-height:44px;font-weight:700;text-decoration:none;color:var(--doux)}.lg a[aria-current]{color:var(--encre);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .theme{display:grid;place-items:center;width:44px;height:44px}.soleil,[data-palette=nuit] .lune{display:none}[data-palette=nuit] .soleil{display:block}
 /* ouverture */
@@ -98,8 +99,9 @@ dl{margin-top:28px;max-width:40em}dl div{display:grid;grid-template-columns:8em 
 .plus{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:clamp(40px,5vw,80px)}.plus img{width:100%;height:100%;object-fit:cover;grid-column:span 6}.p1 img{grid-column:1/-1}.p3 img:first-child{grid-column:1/-1;max-height:88vh}
 .enc{margin-top:clamp(56px,7vw,120px)}.enc h2{padding:0 var(--m);margin-bottom:clamp(20px,2.4vw,36px)}.enc .bts{padding:18px var(--m) 0}
 @media (max-width:1200px){.gr{grid-template-columns:repeat(3,1fr)}.moi{grid-template-columns:1fr 1fr}.moi h2{grid-column:1/-1}}
-@media (max-width:900px){.tete .pt{display:none}}
+@media (max-width:900px){.tete{column-gap:16px}.tete nav{column-gap:16px}.tete .pt{display:none}.q3,.tete .bt{padding:0 14px}}
 @media (max-width:760px){
+.tete{flex-wrap:wrap}.q3{order:9;flex-basis:100%;min-height:44px;margin-top:8px}
 .tete{gap:2px;padding-top:12px;padding-bottom:12px}.nom{font-size:19px;margin-right:auto}.tete nav{order:3;margin:0 0 0 4px}.tete nav a:not(.bt){display:none}.tete .bt{padding:0 14px}.outils{gap:0}.lg a{min-width:34px}
 .mur,.m9,.m6{grid-template-columns:1fr}.t,.gd,.m9 .t:nth-child(n){grid-column:auto;grid-row:auto;aspect-ratio:16/9}.gd .ens{padding:9px 16px 10px}.gd .ens b{font-size:22px}.gd .ens span{font-size:15px}
 .gr{grid-template-columns:1fr 1fr}.v b{font-size:17px}.v .m{font-size:14px}.act{font-size:13px;padding:4px 8px 5px}
@@ -119,6 +121,7 @@ dl{margin-top:28px;max-width:40em}dl div{display:grid;grid-template-columns:8em 
 <a class="evite" href="#projets">Aller aux projets</a>
 <header class="tete"><a class="nom" href="/classique/">Hadrien Basch</a>
 <nav aria-label="Navigation principale"><a href="/classique/#projets">Projets</a><a class="pt" href="/classique/#moi">Qui je suis</a><a class="pt" href="/cv/Hadrien-Basch-CV.pdf">Mon CV</a><a class="bt" href="mailto:hadrienbasch@gmail.com">M&#x27;écrire</a></nav>
+<a class="q3" href="/">Le quartier en 3D</a>
 <div class="outils"><span class="lg" role="group" aria-label="Langue"><a href="/classique/projets/the-wild-brain-project/" lang="fr" hreflang="fr" aria-current=true>FR</a><a href="/classique/en/projects/the-wild-brain-project/" lang="en" hreflang="en">EN</a></span><button type="button" class="theme" data-j="Passer en mode nuit" data-n="Passer en mode jour" aria-label="Passer en mode nuit"><svg class="lune" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="soleil" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.200" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
 <main>
 <article class="pr" id="projets" style="--c:#ffbe98;--e:#111"><div class="media"><span class="im" style=""><img src="https://cdnb.artstation.com/p/assets/images/images/012/904/107/medium/hadrien-basch-brain-4.jpg?1537117110" srcset="https://cdnb.artstation.com/p/assets/images/images/012/904/107/small/hadrien-basch-brain-4.jpg?1537117110 800w, https://cdnb.artstation.com/p/assets/images/images/012/904/107/medium/hadrien-basch-brain-4.jpg?1537117110 1600w" sizes="100vw" width="1280" height="720" alt="The Wild Brain Project" fetchpriority="high" decoding="async"></span></div>

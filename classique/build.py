@@ -92,6 +92,7 @@ def page(l,titre,desc,ici,corps,og,classe,autre,ld=''):
 <a class="evite" href="#projets">{e(t['evite'])}</a>
 <header class="tete"><a class="nom" href="{h}">Hadrien Basch</a>
 <nav aria-label="{e(t['navl'])}"><a href="{h}#projets">{e(n[0])}</a><a class="pt" href="{h}#moi">{e(n[1])}</a><a class="pt" href="{t['cv']}">{e(n[2])}</a><a class="bt" href="{MAIL}">{e(n[3])}</a></nav>
+<a class="q3" href="/{'' if l=='fr' else 'en/'}">{e(t['q3'])}</a>
 <div class="outils"><span class="lg" role="group" aria-label="{e(t['langue'])}">{lg}</span><button type="button" class="theme" data-j="{e(t['jn'][0])}" data-n="{e(t['jn'][1])}" aria-label="{e(t['jn'][0])}">{ICONE}</button></div></header>
 <main>
 {corps}
