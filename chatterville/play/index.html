@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Chatterville</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Learn a language by living a story in a town: Edinburgh, Coyoacán, Montmartre, Istanbul or Stockholm.">
+<meta property="og:title" content="Chatterville">
+<meta property="og:description" content="Learn a language by living a story in a town.">
+<meta property="og:image" content="https://hadrienbasch.com/img/chatterville-edimbourg.jpg">
+<meta property="og:url" content="https://hadrienbasch.com/chatterville/play/">
+<meta name="robots" content="noindex">
+<style>html{background:#f6ecd8}body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;font:18px system-ui,sans-serif;color:#4a3526}#panne{display:none}button{font:inherit;padding:.6em 1.2em;border:0;border-radius:99px;background:#1f5c46;color:#fff}</style>
+</head><body>
+<!-- Adresse courte du jeu. Les fichiers restent dans le dépôt petite-ville (dossier nouveau/) : cette page prend son index.html
+     à chaque visite et l'affiche ici, donc rien n'est à recopier quand le jeu change. -->
+<b>Chatterville</b>
+<div id="panne"><p>The game did not load. Check your connection.</p><button onclick="location.reload()">Try again</button></div>
+<noscript><p>Chatterville needs JavaScript.</p></noscript>
+<script>
+(async () => {
+  const JEU = '/petite-ville/nouveau/';
+  let page;
+  for (let n = 0; n < 3 && !page; n++) {
+    try { const r = await fetch(JEU, { cache: n ? 'reload' : 'default' }); if (r.ok) page = await r.text(); } catch (e) { /* on redemande */ }
+    if (!page) await new Promise(s => setTimeout(s, 500 * (n + 1)));
+  }
+  if (!page || !/<head>/i.test(page)) { document.getElementById('panne').style.display = 'block'; return; }
+  document.open(); document.write(page.replace(/<head>/i, `<head><base href="${JEU}">`)); document.close();
+})();
+</script></body></html>

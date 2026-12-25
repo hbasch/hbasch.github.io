@@ -107,7 +107,7 @@ for l,t in T.items():
 <div class="large">
 <div class="villes">
 {''.join(f'<figure><img src="{H}img/chatterville-{n}.jpg" width="1280" height="720" alt="{e(c)}, Chatterville" loading="lazy"><figcaption>{e(c)}</figcaption></figure>{chr(10)}' for n,c in t['villes'])}</div>
-<div class="actions"><a class="bouton" href="https://hadrienbasch.com/petite-ville/nouveau/">{e(t['jouer'])}</a></div>
+<div class="actions"><a class="bouton" href="https://hadrienbasch.com/chatterville/play/">{e(t['jouer'])}</a></div>
 </div>
 
 {bloc(t['s3'])}

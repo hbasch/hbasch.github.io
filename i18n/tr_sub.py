@@ -51,7 +51,7 @@ CHAT = [
 ('<div><dt>Statut</dt><dd>Chapitres 1 jouables</dd></div>', '<div><dt>Status</dt><dd>First chapters playable</dd></div>'),
 ('<div><dt>Plateforme</dt><dd>Navigateur, téléphone et ordinateur</dd></div>', '<div><dt>Platform</dt><dd>Browser, phone and computer</dd></div>'),
 ('<div><dt>Technologies</dt>', '<div><dt>Tech</dt>'),
-('<div><dt>Lien</dt><dd><a href="https://hadrienbasch.com/petite-ville/nouveau/">Essayer le jeu ↗</a></dd></div>', '<div><dt>Link</dt><dd><a href="https://hadrienbasch.com/petite-ville/nouveau/">Try the game ↗</a></dd></div>'),
+('<div><dt>Lien</dt><dd><a href="https://hadrienbasch.com/chatterville/play/">Essayer le jeu ↗</a></dd></div>', '<div><dt>Link</dt><dd><a href="https://hadrienbasch.com/chatterville/play/">Try the game ↗</a></dd></div>'),
 ('alt="La place d\'Édimbourg dans Chatterville, avec sa fontaine, ses boutiques et le château au fond"', 'alt="The Edinburgh square in Chatterville, with its fountain, shops and the castle in the background"'),
 ('<h2>Le constat</h2>', '<h2>The problem</h2>'),
 ("<p>Les applis de langues font surtout lire et toucher l'écran. Or on apprend une langue en la parlant, et parler à voix haute devant une machine reste gênant.</p>", '<p>Language apps mostly make you read and tap the screen. Yet you learn a language by speaking it, and speaking out loud to a machine still feels awkward.</p>'),
