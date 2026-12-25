@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le Rocher, Hadrien Basch</title>
 <meta name="description" content="Un observatoire du paysage en bois brûlé, halte sur le sentier GR2013 au-dessus de l&#x27;étang de Berre.">
-<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://hadrienbasch.com/classique/projets/le-rocher/">
 <link rel="alternate" hreflang="fr" href="https://hadrienbasch.com/classique/projets/le-rocher/">
 <link rel="alternate" hreflang="en" href="https://hadrienbasch.com/classique/en/projects/le-rocher/">
 <meta property="og:type" content="website">
@@ -16,8 +16,10 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23fff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/polices/red-hat-display-latin.woff2">
-<link rel="stylesheet" href="/polices/polices.css">
-<style>:root{--fond:#fff;--encre:#111;--doux:#575757;--ligne:#d4d4d4;--creux:#efefed;--or:#ffc56b;--m:clamp(16px,3.2vw,56px);color-scheme:light}
+<style>@font-face{font-family:"Red Hat Display";font-weight:300 900;font-display:swap;src:url(/polices/red-hat-display-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Red Hat Display";font-weight:300 900;font-display:swap;src:url(/polices/red-hat-display-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Sans Hebrew";font-weight:100 900;font-display:swap;src:url(/polices/noto-sans-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root{--fond:#fff;--encre:#111;--doux:#575757;--ligne:#d4d4d4;--creux:#efefed;--or:#ffc56b;--m:clamp(16px,3.2vw,56px);color-scheme:light}
 [data-palette=nuit]{--fond:#121a40;--encre:#fff;--doux:#b4bcdd;--ligne:#3a4681;--creux:#1a2454;color-scheme:dark}
 @view-transition{navigation:auto}
 ::view-transition-old(media),::view-transition-new(media){height:100%;object-fit:cover;overflow:clip}
@@ -42,7 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ouverture */
 .ouv{padding:clamp(24px,4.4vw,72px) var(--m) clamp(20px,2.4vw,36px)}
 .ouv h1{font-size:clamp(40px,8.1vw,148px);line-height:.93;letter-spacing:-.05em}
-.dispo{margin-top:clamp(14px,1.6vw,24px);font-size:clamp(17px,1.5vw,22px);font-weight:650}
+.avant{margin-top:clamp(14px,1.6vw,24px);font-size:clamp(17px,1.5vw,22px);font-weight:650}
 .temps{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:clamp(26px,3.6vw,56px)}
 .temps h2{font-size:clamp(22px,2.1vw,32px);line-height:1.1}
 .puces{display:flex;flex-wrap:wrap;gap:6px}
@@ -90,6 +92,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pr .tx{display:grid;grid-template-columns:1fr 1fr;gap:22px clamp(24px,4vw,72px);padding:clamp(26px,3.4vw,56px) var(--m) 0}
 .pr .m{margin-top:14px;font-size:18px;font-weight:650;color:var(--doux)}
 .pr h1{font-size:clamp(38px,5.6vw,98px);line-height:.95;letter-spacing:-.05em;overflow-wrap:break-word}
+.att{margin-top:14px;font-weight:750}
 .lede{font-size:clamp(19px,1.6vw,25px);line-height:1.45;font-weight:600;max-width:32em}.de .bts{margin-top:24px}
 dl{margin-top:28px;max-width:40em}dl div{display:grid;grid-template-columns:8em 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--ligne)}dt{color:var(--doux)}dd{margin:0;font-weight:700}
 .plus{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:clamp(40px,5vw,80px)}.plus img{width:100%;height:100%;object-fit:cover;grid-column:span 6}.p1 img{grid-column:1/-1}.p3 img:first-child{grid-column:1/-1;max-height:88vh}
@@ -110,20 +113,20 @@ dl{margin-top:28px;max-width:40em}dl div{display:grid;grid-template-columns:8em 
 @media (max-width:420px){.tete{padding-left:12px;padding-right:12px}.nom{font-size:17px}.tete .bt{padding:0 11px;font-size:15px}.theme{width:38px}.lg a{min-width:30px;font-size:15px}}
 </style>
 <script>try{if((new URLSearchParams(location.search).get('palette')||localStorage.getItem('palette'))==='nuit')document.documentElement.dataset.palette='nuit'}catch(e){}</script>
-<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/classique/*"},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/classique/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="pj">
 <a class="evite" href="#projets">Aller aux projets</a>
 <header class="tete"><a class="nom" href="/classique/">Hadrien Basch</a>
-<nav aria-label="Navigation principale"><a href="/classique/#projets">Projets</a><a class="pt" href="/direction-creative/">Direction créative</a><a class="pt" href="/cv/Hadrien-Basch-CV.pdf">Mon CV</a><a class="bt" href="mailto:hadrienbasch@gmail.com">M&#x27;écrire</a></nav>
+<nav aria-label="Navigation principale"><a href="/classique/#projets">Projets</a><a class="pt" href="/classique/#moi">Qui je suis</a><a class="pt" href="/cv/Hadrien-Basch-CV.pdf">Mon CV</a><a class="bt" href="mailto:hadrienbasch@gmail.com">M&#x27;écrire</a></nav>
 <div class="outils"><span class="lg" role="group" aria-label="Langue"><a href="/classique/projets/le-rocher/" lang="fr" hreflang="fr" aria-current=true>FR</a><a href="/classique/en/projects/le-rocher/" lang="en" hreflang="en">EN</a></span><button type="button" class="theme" data-j="Passer en mode nuit" data-n="Passer en mode jour" aria-label="Passer en mode nuit"><svg class="lune" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="soleil" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.200" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
 <main>
-<article class="pr" id="projets" style="--c:#c22f2a;--e:#fff"><div class="media"><button type="button" class="lire" data-src="https://www.youtube-nocookie.com/embed/R3zpHF0QqX0?autoplay=1&amp;rel=0&amp;hl=fr" data-t="Le Rocher"><span class="im"><img src="https://i.ytimg.com/vi/R3zpHF0QqX0/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/R3zpHF0QqX0/mqdefault.jpg 320w, https://i.ytimg.com/vi/R3zpHF0QqX0/maxresdefault.jpg 1280w" sizes="100vw" width="1280" height="720" alt="Le Rocher" fetchpriority="high" decoding="async"></span><span class="ens gros"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 3.500v17l14-8.500z" fill="currentColor"/></svg><b>Regarder, 2 min 23</b></span></button></div>
+<article class="pr" id="projets" style="--c:#f4b9b3;--e:#111"><div class="media"><button type="button" class="lire" data-src="https://www.youtube-nocookie.com/embed/R3zpHF0QqX0?autoplay=1&amp;rel=0&amp;hl=fr" data-t="Le Rocher"><span class="im" style=""><img src="https://i.ytimg.com/vi_webp/R3zpHF0QqX0/maxresdefault.webp" srcset="https://i.ytimg.com/vi_webp/R3zpHF0QqX0/mqdefault.webp 320w, https://i.ytimg.com/vi_webp/R3zpHF0QqX0/maxresdefault.webp 1280w" sizes="100vw" width="1280" height="720" alt="Le Rocher" fetchpriority="high" decoding="async"></span><span class="ens gros"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 3.500v17l14-8.500z" fill="currentColor"/></svg><b>Regarder, 2 min 23</b></span></button></div>
 <div class="tx"><div><h1>Le Rocher</h1><p class="m">Film, Plateau de l&#x27;Arbois, GR2013</p></div><div class="de"><p class="lede">Un observatoire du paysage en bois brûlé, halte sur le sentier GR2013 au-dessus de l&#x27;étang de Berre.</p><p class="bts"><a class="bt" href="https://www.youtube.com/watch?v=R3zpHF0QqX0">Voir sur YouTube</a></p><dl><div><dt>Année</dt><dd>2019</dd></div><div><dt>Durée</dt><dd>2 min 23</dd></div></dl></div></div>
 </article>
-<section class="enc"><h2>Encore un peu de temps ?</h2><div class="mur m3e"><a class="t" href="/classique/projets/skyrocket/" style="--c:#ea7a35;--e:#111"><span class="im"><img src="https://i.ytimg.com/vi/GZOjgimFPNU/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/GZOjgimFPNU/mqdefault.jpg 320w, https://i.ytimg.com/vi/GZOjgimFPNU/maxresdefault.jpg 1280w" sizes="(max-width:760px) 100vw, 34vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span class="ens"><i>Une minute</i><b>Skyrocket</b> <span>Regarder, 25 s</span></span></a><a class="t" href="/classique/projets/tout-reste-a-construire/" style="--c:#c22f2a;--e:#fff"><span class="im"><img src="https://i.ytimg.com/vi/dxxrtKJYgIA/maxresdefault.jpg" srcset="https://i.ytimg.com/vi/dxxrtKJYgIA/mqdefault.jpg 320w, https://i.ytimg.com/vi/dxxrtKJYgIA/maxresdefault.jpg 1280w" sizes="(max-width:760px) 100vw, 34vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span class="ens"><i>Un peu plus</i><b>Tout reste à construire</b> <span>Regarder, 45 min</span></span></a><a class="t" href="/classique/projets/rangement-express/" style="--c:#2b4fd8;--e:#fff"><span class="im"><img src="/img/rangement-express.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span class="ens"><i>Envie de jouer</i><b>Rangement Express</b> <span>Jouer</span></span></a></div><p class="bts"><a class="bt c" href="/classique/#tous">Tous les projets</a></p></section>
+<section class="enc"><h2>Encore un peu de temps ?</h2><div class="mur m3e"><a class="t" href="/classique/projets/nyc-deer/" style="--c:#ffbe98;--e:#111"><span class="im"><img src="https://i.ytimg.com/vi_webp/ay5hkpCiPp8/maxresdefault.webp" srcset="https://i.ytimg.com/vi_webp/ay5hkpCiPp8/mqdefault.webp 320w, https://i.ytimg.com/vi_webp/ay5hkpCiPp8/maxresdefault.webp 1280w" sizes="(max-width:760px) 100vw, 34vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span class="ens"><i>Une minute</i><b>NYC Deer</b> <span>Regarder, 10 s</span></span></a><a class="t" href="/classique/projets/tout-reste-a-construire/" style="--c:#f4b9b3;--e:#111"><span class="im"><img src="https://i.ytimg.com/vi_webp/dxxrtKJYgIA/maxresdefault.webp" srcset="https://i.ytimg.com/vi_webp/dxxrtKJYgIA/mqdefault.webp 320w, https://i.ytimg.com/vi_webp/dxxrtKJYgIA/maxresdefault.webp 1280w" sizes="(max-width:760px) 100vw, 34vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span class="ens"><i>Un peu plus</i><b>Tout reste à construire</b> <span>Regarder, 45 min</span></span></a><a class="t" href="/classique/projets/maquis/" style="--c:#adc3e6;--e:#111"><span class="im"><img src="/classique/i/maquis-camp-960-e14073.webp" srcset="/classique/i/maquis-camp-400-e14073.webp 400w, /classique/i/maquis-camp-640-e14073.webp 640w, /classique/i/maquis-camp-960-e14073.webp 960w, /classique/i/maquis-camp-1280-e14073.webp 1280w" sizes="(max-width:760px) 100vw, 34vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span class="ens"><i>Envie de jouer</i><b>Maquis</b> <span>Jouer, 35 min</span></span></a></div><p class="bts"><a class="bt c" href="/classique/#tous">Tous les projets</a></p></section>
 </main>
-<footer class="fin"><h2>Une équipe à renforcer, une idée à mettre en image ?</h2><p>Écris-moi, je réponds sous quelques jours.</p>
+<footer class="fin"><h2>Une question sur un jeu, une idée à partager ?</h2><p>Écris-moi, je réponds sous quelques jours.</p>
 <p class="bts"><a class="bt" href="mailto:hadrienbasch@gmail.com">hadrienbasch@gmail.com</a><a class="bt c" href="/cv/Hadrien-Basch-CV.pdf">Mon CV</a><a class="bt c" href="https://www.linkedin.com/in/hadrien-basch-390b62192/">LinkedIn</a><a class="bt c" href="https://www.artstation.com/hbasch">ArtStation</a></p>
 <p class="pied">© 2026 Hadrien Basch</p></footer>
 <script>(()=>{const R=document.documentElement,$$=(s,d=document)=>[...d.querySelectorAll(s)];

@@ -34,7 +34,6 @@ Dézoomer jusqu'au bout, Échap ou le bouton noir font un pas en arrière : sall
 
 ## Page « Directeur créatif »
 
-`python3 i18n/direction.py` écrit `/direction-creative/` et `/en/creative-direction/` (après `i18n/build.py`). Les textes et la liste des images sont en haut du fichier.
 
 ## Le reste
 

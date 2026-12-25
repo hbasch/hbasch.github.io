@@ -1,10 +1,9 @@
 SAB = [
-('<a href="/direction-creative/">Direction créative</a>', '<a href="/en/creative-direction/">Creative direction</a>'),
 ('<html lang="fr">','<html lang="en">'),
 ('content="Sabotage : un jeu historique sur la Résistance française. On incarne une femme à Paris entre 1940 et 1944. Unreal Engine."','content="Sabotage: a historical game about the French Resistance. You play a woman in Paris between 1940 and 1944. Unreal Engine."'),
 ('content="Un jeu historique sur la Résistance française, à Paris entre 1940 et 1944."','content="A historical game about the French Resistance, in Paris between 1940 and 1944."'),
 ('aria-label="Navigation principale"','aria-label="Main navigation"'),
-('>Projets</a>','>Projects</a>'),('>À propos</a>','>About</a>'),
+('>Projets</a>','>Projects</a>'),('/classique/#','/classique/en/#'),('>À propos</a>','>About</a>'),
 ('<a href="../cv/Hadrien-Basch-CV.pdf">CV</a>','<a href="../cv/Hadrien-Basch-Resume-EN.pdf">Resume</a>'),
 ('<p class="laureat">Lauréat de l\'aide à l\'écriture du FAJV (CNC)</p>','<p class="laureat">Writing grant laureate, FAJV (CNC)</p>'),
 ('<p class="lede">Paris occupé, Montmartre. On incarne Suzanne, serveuse dans le café-épicerie de son oncle, qui glisse peu à peu vers la Résistance. Un jeu narratif à la première personne où l\'on déduit à qui se fier à partir de ce que l\'on observe.</p>','<p class="lede">Occupied Paris, Montmartre. You play Suzanne, a waitress in her uncle\'s café-grocery, who slowly drifts into the Resistance. A first-person narrative game where you work out whom to trust from what you observe.</p>'),
@@ -13,7 +12,7 @@ SAB = [
 ('<div><dt>Genre</dt><dd>Jeu narratif à la première personne</dd></div>','<div><dt>Genre</dt><dd>First-person narrative game</dd></div>'),
 ('<div><dt>Époque</dt><dd>Paris, 1939-1944</dd></div>','<div><dt>Period</dt><dd>Paris, 1939-1944</dd></div>'),
 ('<div><dt>Soutien</dt><dd>Lauréat de l\'aide à l\'écriture du FAJV (CNC)</dd></div>','<div><dt>Support</dt><dd>Writing grant from the FAJV, French National Centre for Cinema (CNC)</dd></div>'),
-('>Tester le prototype ↗</a>','>Try the prototype ↗</a>'),
+('Une version à jouer dans le navigateur est en préparation.','A version to play in the browser is in the works.'),
 ('alt="Une femme en robe à carreaux lit une affiche de propagande dans une rue de Paris en plein soleil"','alt="A woman in a checked dress reads a propaganda poster in a sunlit Paris street"'),
 ('<h2>Le jeu</h2>','<h2>The game</h2>'),
 ('<p>Aider ? Qui, et pourquoi ? Que faire ? Suis-je prête à risquer ma vie pour porter une valise ? Comment sauver mon frère, retenu au commissariat par la police française pour avoir griffonné sur une affiche allemande ?</p>','<p>Help? Who, and why? What should I do? Am I ready to risk my life to carry a suitcase? How do I save my brother, held at the police station by the French police for scribbling on a German poster?</p>'),
@@ -36,12 +35,11 @@ SAB = [
 ('aria-label="Liens externes"','aria-label="External links"'),
 ]
 CHAT = [
-('<a href="/direction-creative/">Direction créative</a>', '<a href="/en/creative-direction/">Creative direction</a>'),
 ('<html lang="fr">', '<html lang="en">'),
 ('content="Chatterville : un jeu pour apprendre une langue en vivant une histoire dans une ville, de Montmartre à Istanbul."', 'content="Chatterville: a game for learning a language by living a story in a city, from Montmartre to Istanbul."'),
 ('content="Apprendre une langue en vivant une histoire de Montmartre à Istanbul."', 'content="Learn a language by living a story from Montmartre to Istanbul."'),
 ('aria-label="Navigation principale"', 'aria-label="Main navigation"'),
-('>Projets</a>', '>Projects</a>'),
+('>Projets</a>', '>Projects</a>'),('/classique/#','/classique/en/#'),
 ('>À propos</a>', '>About</a>'),
 ('<a href="../cv/Hadrien-Basch-CV.pdf">CV</a>', '<a href="../cv/Hadrien-Basch-Resume-EN.pdf">Resume</a>'),
 ('<span>Jeu pour apprendre une langue</span></p>', '<span>A game for learning a language</span></p>'),
@@ -83,11 +81,10 @@ CHAT = [
 ('aria-label="Liens externes"', 'aria-label="External links"'),
 ]
 CONTACT = [
-('<a href="/direction-creative/">Direction créative</a>', '<a href="/en/creative-direction/">Creative direction</a>'),
 ('<html lang="fr">','<html lang="en">'),
 ('content="Écrire à Hadrien Basch : formulaire de contact et adresse mail."','content="Write to Hadrien Basch: contact form and email address."'),
 ('aria-label="Navigation principale"','aria-label="Main navigation"'),
-('>Projets</a>','>Projects</a>'),('>À propos</a>','>About</a>'),
+('>Projets</a>','>Projects</a>'),('/classique/#','/classique/en/#'),('>À propos</a>','>About</a>'),
 ('<a href="cv/Hadrien-Basch-CV.pdf">CV</a>','<a href="../cv/Hadrien-Basch-Resume-EN.pdf">Resume</a>'),
 ('<p class="lede">Un projet, une mission, une question : écris-moi, je réponds sous quelques jours.</p>','<p class="lede">A project, a job, a question: write to me, I reply within a few days.</p>'),
 ('<div><dt>Mail</dt>','<div><dt>Email</dt>'),

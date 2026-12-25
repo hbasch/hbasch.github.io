@@ -1,28 +1,42 @@
 """Version classique du site : l'accueil et une page par projet. Lancer : python3 classique/build.py
-Textes des projets : quartier/projets.json. Durées, choix et textes de la page : donnees.py. Pour la mettre à la racine : BASE='/' et TEST=False."""
-import json,os,html,re,sys
+Textes des projets : quartier/projets.json. Durées, choix et textes de la page : donnees.py."""
+import json,os,html,re,sys,io,base64,hashlib,glob
 ICI=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(ICI)+'/'
 sys.path[:0]=[ICI,R+'quartier'];sys.dont_write_bytecode=True
 import donnees as D
 from PIL import Image
-BASE,TEST='/classique/',True
+BASE='/classique/';FAITES=set()
 LG=('fr','en');SITE='https://hadrienbasch.com';VERSION='1'
 e=lambda s:html.escape(s,quote=True)
 S=json.load(open(R+'quartier/projets.json',encoding='utf-8'));LIENS={}
-COUL=dict(sabotage=('#1f5c46','#fff'),films=('#c22f2a','#fff'),jeux=('#2b4fd8','#fff'),rien=('#f5b91f','#111'),unreal=('#ea7a35','#111'),outils=('#f09ab8','#111'))
+COUL=dict(sabotage=('#b9cdb8','#111'),films=('#f4b9b3','#111'),jeux=('#adc3e6','#111'),rien=('#f6dc94','#111'),unreal=('#ffbe98','#111'),outils=('#d8c3e4','#111'))  # les mêmes que dans quartier/scene.js
 CAT=dict(sabotage='jeux',rien='jeux');MAIL='mailto:hadrienbasch@gmail.com';LI='https://www.linkedin.com/in/hadrien-basch-390b62192/'
 def insec(s,l):return re.sub(r' ([:;?!»])','\u00a0\\1',re.sub(r'« ','«\u00a0',s)) if l=='fr' else s
 def taille(f):
     with Image.open(R+f.lstrip('/')) as i:return i.size
+def reduit(f,w,q=74):
+    """une image du site en webp à la bonne largeur, refaite seulement si l'original change"""
+    o=R+f.lstrip('/');h=hashlib.md5(open(o,'rb').read()).hexdigest()[:6];n=re.sub(r'^img-','',os.path.splitext(f.strip('/'))[0].replace('/','-'))
+    c=f'{ch("fr")}i/{n}-{w}-{h}.webp';FAITES.add(R+c[1:])
+    if not os.path.exists(R+c[1:]):
+        os.makedirs(R+ch('fr')[1:]+'i',exist_ok=True)
+        with Image.open(o) as i:i.convert('RGB').resize((w,round(i.height*w/i.width)),Image.LANCZOS).save(R+c[1:],quality=q,method=6)
+    return c
 def image(u):
     """(adresse par défaut, liste des tailles)"""
-    n=os.path.splitext(u.split('?')[0].strip('/').replace('/','-').replace('img-','',1))[0]
     if u.startswith('/'):
-        o=u.split('?')[0];w=taille(o)[0];g=f'/img/g/{n}.webp'
-        return u,(f'{g} {taille(g)[0]}w, {u} {w}w' if os.path.exists(R+g[1:]) and w>1120 else '')
-    if 'ytimg' in u:return u,f"{re.sub(r'/[a-z0-9]+.jpg$','/mqdefault.jpg',u)} 320w, {u} 1280w"
+        o=u.split('?')[0];w=taille(o)[0];t=[x for x in(400,640,960,1280,1600) if x<w]+([w] if w<1600 else [])
+        return reduit(o,next((x for x in t if x>=960),t[-1])),', '.join(f'{reduit(o,x)} {x}w' for x in t)
+    if 'ytimg' in u:
+        g=u.replace('/vi/','/vi_webp/').replace('.jpg','.webp');return g,f"{re.sub(r'/[a-z0-9]+.webp$','/mqdefault.webp',g)} 320w, {g} 1280w"
     if 'artstation' in u:return u.replace('/large/','/medium/'),f"{u.replace('/large/','/small/')} 800w, {u.replace('/large/','/medium/')} 1600w"
     return u,f"{u.replace('-d_1280','-d_640')} 640w, {u} 1280w"
+def flou(u):
+    """l'image en tout petit, écrite dans la page : elle s'affiche avec le texte, avant l'arrivée de la vraie"""
+    if not u.startswith('/'):return ''
+    with Image.open(R+u.split('?')[0][1:]) as i:
+        b=io.BytesIO();i.convert('RGB').resize((20,11),Image.BOX).save(b,'WEBP',quality=30,method=6)
+    return f"background:url(data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}) center/cover"
 def temps(d,l,long=False):
     if not d:return ''
     if d<60:return f'{d}\u00a0s'
@@ -30,22 +44,24 @@ def temps(d,l,long=False):
 def details(m,k,l):
     """« bande-annonce Steam » → « Bande-annonce Steam » ; la durée est déjà sur l'enseigne"""
     m=[q for q in m.split(' · ') if not(k.get('d') and re.fullmatch(r'\d+ min( \d+)?',q))];m=', '.join(m);return insec(m[:1].upper()+m[1:],l)
+existe=lambda q:'si' not in q or os.path.exists(R+q['si'])
 def projets(l):
     o={}
     for p in S:
         x=p['textes'][l];k=D.P[p['textes']['fr']['titre']];t=k.get('court'+('' if l=='fr' else 'en')) or (k.get('court') if l=='fr' or x['titre'].startswith(k.get('court','§')) else None) or x['titre']
-        o[k['s']]=dict(k,t=insec(t,l),complet=insec(x['titre'],l),m=('' if p['lieu']!='films' or x.get('infos','').startswith('Documenta') else 'Film, ')+details(x.get('infos',''),k,l),desc=insec(x.get('description','').rsplit('. ',1)[0]+'.' if k.get('coupe') else x.get('description',''),l),sig=(k.get('sig') or {}).get(l),prix=insec(x.get('mention',''),l),an=p.get('annee',''),lieu=p['lieu'],cat=CAT.get(p['lieu'],p['lieu']),img=p['image'],z=k.get('zoom') or p.get('zoom'),liens=[(q['texte'],q['url'] if l=='fr' else q.get('url_autres_langues',q['url'])) for q in p['liens']])
+        o[k['s']]=dict(k,t=insec(t,l),complet=insec(x['titre'],l),m=('' if p['lieu']!='films' or x.get('infos','').startswith('Documenta') else 'Film, ')+details(x.get('infos',''),k,l),desc=insec(x.get('description','').rsplit('. ',1)[0]+'.' if k.get('coupe') else x.get('description',''),l),sig=(k.get('sig') or {}).get(l),prix=insec(x.get('mention',''),l),an=p.get('annee',''),lieu=p['lieu'],cat=CAT.get(p['lieu'],p['lieu']),img=p['image'],z=k.get('zoom') or p.get('zoom'),liens=[(q['texte'],q['url'] if l=='fr' else q.get('url_autres_langues',q['url'])) for q in p['liens'] if existe(q)],attente='' if all(existe(q) for q in p['liens']) else x.get('attente',''))
     return {s:o[s] for s in D.ORDRE}
 def ch(l):return BASE if l=='fr' else BASE+l+'/'
 def url(l,p):return f"{ch(l)}{'projets' if l=='fr' else 'projects'}/{p['s']}/"
 def img(p,sizes,alt='',lazy=True,prio=False):
     u,ss=image(p['img']);z=f" style=\"scale:{p['z']}\"" if p['z'] else ''
-    return f'<span class="im"><img src="{e(u)}"'+(f' srcset="{e(ss)}" sizes="{sizes}"' if ss else '')+f' width="1280" height="720" alt="{e(alt)}"'+(' loading="lazy"' if lazy else '')+(' fetchpriority="high"' if prio else '')+f' decoding="async"{z}></span>'
+    return f'<span class="im"'+(f' style="{flou(p["img"])}"' if not lazy else '')+f'><img src="{e(u)}"'+(f' srcset="{e(ss)}" sizes="{sizes}"' if ss else '')+f' width="1280" height="720" alt="{e(alt)}"'+(' loading="lazy"' if lazy else '')+(' fetchpriority="high"' if prio else '')+f' decoding="async"{z}></span>'
 def geste(p,t,l):
     if p.get('sig'):return p['sig']
     d=temps(p.get('d'),l);return t['g'][p['g']]+(', '+d if d else '')
 def enseigne(p,l,t,sizes,lazy=True,prio=False,surt='',cls=''):
     c,f=COUL[p['lieu']];return f'<a class="t{cls}" href="{url(l,p)}" style="--c:{c};--e:{f}">{img(p,sizes,lazy=lazy,prio=prio)}<span class="ens">{f"<i>{e(surt)}</i>" if surt else ""}<b>{e(p["t"])}</b> <span>{e(geste(p,t,l))}</span></span></a>'
+POLICES=re.sub(r'/\*.*?\*/\n?','',open(R+'polices/polices.css',encoding='utf-8').read(),flags=re.S)
 CSS=open(ICI+'/style.css',encoding='utf-8').read();JS=open(ICI+'/page.js',encoding='utf-8').read()
 ICONE='<svg class="lune" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="soleil" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.200" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 def page(l,titre,desc,ici,corps,og,classe,autre,ld=''):
@@ -59,7 +75,7 @@ def page(l,titre,desc,ici,corps,og,classe,autre,ld=''):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titre)}</title>
 <meta name="description" content="{e(desc)}">
-{'<meta name="robots" content="noindex,nofollow">' if TEST else f'<link rel="canonical" href="{SITE}{ici}">'}
+<link rel="canonical" href="{SITE}{ici}">
 {alt}<meta property="og:type" content="website">
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(desc)}">
@@ -68,15 +84,14 @@ def page(l,titre,desc,ici,corps,og,classe,autre,ld=''):
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23fff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/polices/red-hat-display-latin.woff2">
-<link rel="stylesheet" href="/polices/polices.css">
-<style>{CSS}</style>
+<style>{POLICES}{CSS}</style>
 <script>try{{if((new URLSearchParams(location.search).get('palette')||localStorage.getItem('palette'))==='nuit')document.documentElement.dataset.palette='nuit'}}catch(e){{}}</script>
-<script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"{BASE}*"}},"eagerness":"moderate"}}]}}</script>
+<script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":"{BASE}*"}},"eagerness":"moderate"}}]}}</script>
 {ld}</head>
 <body class="{classe}">
 <a class="evite" href="#projets">{e(t['evite'])}</a>
 <header class="tete"><a class="nom" href="{h}">Hadrien Basch</a>
-<nav aria-label="{e(t['navl'])}"><a href="{h}#projets">{e(n[0])}</a><a class="pt" href="{t['da']}">{e(n[1])}</a><a class="pt" href="{t['cv']}">{e(n[2])}</a><a class="bt" href="{MAIL}">{e(n[3])}</a></nav>
+<nav aria-label="{e(t['navl'])}"><a href="{h}#projets">{e(n[0])}</a><a class="pt" href="{h}#moi">{e(n[1])}</a><a class="pt" href="{t['cv']}">{e(n[2])}</a><a class="bt" href="{MAIL}">{e(n[3])}</a></nav>
 <div class="outils"><span class="lg" role="group" aria-label="{e(t['langue'])}">{lg}</span><button type="button" class="theme" data-j="{e(t['jn'][0])}" data-n="{e(t['jn'][1])}" aria-label="{e(t['jn'][0])}">{ICONE}</button></div></header>
 <main>
 {corps}
@@ -91,7 +106,7 @@ def page(l,titre,desc,ici,corps,og,classe,autre,ld=''):
 def ecrit(p,s):
     f=R+p.strip('/')+'/index.html';os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)
 for l in LG:
-    t=D.T[l];P=projets(l);L=list(P.values());nb=dict(films=0,jeux=0,unreal=0,outils=0)
+    t=D.T[l];P=projets(l);L=list(P.values());nb=dict(jeux=0,unreal=0,films=0,outils=0)
     for p in L:nb[p['cat']]+=1
     murs=''
     for i,(k,s) in enumerate(D.TEMPS):
@@ -104,15 +119,15 @@ for l in LG:
     puces=''.join(f'<button type="button" aria-pressed="{"true" if not i else "false"}" data-t="{k}">{e(nom(k))}</button>' for i,(k,_) in enumerate(D.TEMPS))
     filtres=f'<button type="button" aria-pressed="true" data-c="">{e(t["tout"])} <span>{len(L)}</span></button>'+''.join(f'<button type="button" aria-pressed="false" data-c="{c}" style="--c:{COUL[c][0]};--e:{COUL[c][1]}">{e(t["cat"][c])} <span>{nb[c]}</span></button>' for c in nb)
     grille=''.join(f'<li data-c="{p["cat"]}"><a class="v" href="{url(l,p)}" style="--c:{COUL[p["lieu"]][0]};--e:{COUL[p["lieu"]][1]}">{img(p,"(max-width:760px) 50vw, (max-width:1200px) 33vw, 25vw")}<span class="act">{e(geste(p,t,l))}</span><b>{e(p["t"])}</b><span class="m">{e(p["m"]+(", "+p["an"] if p["an"] else ""))}</span></a></li>' for p in L)
-    corps=f'''<section class="ouv"><h1>{e(t['h1'][0])}<br>{e(t['h1'][1])}</h1><p class="dispo">{e(t['dispo'])}</p>
+    corps=f'''<section class="ouv"><h1>{e(t['h1'])}</h1><p class="avant">{e(t['avant'])}</p>
 <div class="temps" role="group" aria-labelledby="q"><h2 id="q">{e(insec(t['q'],l))}</h2><div class="puces">{puces}</div></div></section>
 <div id="projets" tabindex="-1" aria-live="polite">
 {murs}</div>
 <section class="tous" id="tous"><div class="hd"><h2>{e(t['tous'])}</h2><div class="puces f">{filtres}</div></div>
 <ul class="gr">{grille}</ul></section>
-<section class="qu"><a href="{'/' if TEST else '/quartier/'}{'' if l=='fr' else 'en/'}"><span class="im"><img src="/img/da/quartier-nuit.webp" width="1120" height="700" loading="lazy" decoding="async" alt="{e(t['qa'])}"></span><span class="tx"><b>{e(t['qt'])}</b><span>{e(insec(t['qp'],l))}</span><span class="bt">{e(t['qb'])}</span></span></a></section>
-<section class="moi" id="moi"><h2>{e(t['moi'])}</h2><div>{''.join(f'<p>{e(insec(x,l))}</p>' for x in t['moip'])}<p class="bts"><a class="bt" href="{t['da']}">{e(t['methode'])}</a><a class="bt c" href="{t['cv']}">{e(t['nav'][2])}</a></p></div><div class="refs"><h3>{e(t['pour'])}</h3><ul>{''.join(f'<li>{e(insec(x,l))}</li>' for x in t['refs'])}</ul></div></section>'''
-    ecrit(ch(l),page(l,t['titre'],t['desc'],ch(l),corps,'/img/da/partage.jpg' if l=='fr' else '/img/da/partage-en.jpg','ac',{q:ch(q) for q in LG}))
+<section class="qu"><a href="/{'' if l=='fr' else 'en/'}"><span class="im"><img src="{image("/img/da/quartier-nuit.webp")[0]}" srcset="{image("/img/da/quartier-nuit.webp")[1]}" sizes="(max-width:760px) 100vw, 60vw" width="1120" height="700" loading="lazy" decoding="async" alt="{e(t['qa'])}"></span><span class="tx"><b>{e(t['qt'])}</b><span>{e(insec(t['qp'],l))}</span><span class="bt">{e(t['qb'])}</span></span></a></section>
+<section class="moi" id="moi"><h2>{e(t['moi'])}</h2><div>{''.join(f'<p>{e(insec(x,l))}</p>' for x in t['moip'])}<p class="bts"><a class="bt" href="{t['cv']}">{e(t['nav'][2])}</a></p></div><div class="refs"><h3>{e(t['pour'])}</h3><ul>{''.join(f'<li>{e(insec(x,l))}</li>' for x in t['refs'])}</ul></div></section>'''
+    ecrit(ch(l),page(l,t['titre'],t['desc'].format(n=len(L)),ch(l),corps,'/img/partage-nuit.jpg?v=2','ac',{q:ch(q) for q in LG}))
     # une page par projet
     autres={q:projets(q) for q in LG}
     court=[p for p in L if p['g']=='r' and p.get('d',0)<=100];longs=[p for p in L if p['g']=='r' and p.get('d',0)>100];jeux=[p for p in L if p['g']=='j']
@@ -135,11 +150,13 @@ for l in LG:
         if p.get('presse'):bt+=f'<a class="bt c" href="{p["presse"]}">{e(t["presse"])}</a>'
         if p.get('affiche'):bt+=f'<a class="bt c" href="/img/{p["affiche"]}">{e(t["affiche"])}</a>'
         fiche=''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in((t['annee'],p['an']),(t['duree'],temps(p.get('d'),l) if p['g']=='r' else ''),(t['prix'],p['prix'])) if b)
-        plus=''.join(f'<img src="/img/{x}" width="{taille("img/"+x)[0]}" height="{taille("img/"+x)[1]}" alt="" loading="lazy" decoding="async">' for x in p.get('plus',[]))
+        plus=''.join(f'<img src="{image("/img/"+x)[0]}" srcset="{image("/img/"+x)[1]}" sizes="(max-width:760px) 100vw, {"100vw" if len(p["plus"])==1 else "50vw"}" width="{taille("img/"+x)[0]}" height="{taille("img/"+x)[1]}" alt="" loading="lazy" decoding="async">' for x in p.get('plus',[]))
         enc=[(t['e1'],suiv(court,p)),(t['e2'],suiv(longs,p)),(t['e3'],suiv(jeux,p))]
         corps=f'''<article class="pr" id="projets" style="--c:{c};--e:{f}">{media}
-<div class="tx"><div><h1>{e(p['complet'])}</h1><p class="m">{e(p['m'])}</p></div><div class="de"><p class="lede">{e(p['desc'])}</p>{f'<p class="bts">{bt}</p>' if bt else ''}<dl>{fiche}</dl></div></div>
+<div class="tx"><div><h1>{e(p['complet'])}</h1><p class="m">{e(p['m'])}</p></div><div class="de"><p class="lede">{e(p['desc'])}</p>{f'<p class="att">{e(p["attente"])}</p>' if p['attente'] else ''}{f'<p class="bts">{bt}</p>' if bt else ''}<dl>{fiche}</dl></div></div>
 {f'<div class="plus p{len(p["plus"])}">{plus}</div>' if plus else ''}</article>
 <section class="enc"><h2>{e(insec(t['encore'],l))}</h2><div class="mur m3e">{''.join(enseigne(q,l,t,'(max-width:760px) 100vw, 34vw',surt=n) for n,q in enc)}</div><p class="bts"><a class="bt c" href="{ch(l)}#tous">{e(t['retour'])}</a></p></section>'''
-        og=image(p['img'])[0];ecrit(url(l,p),page(l,f"{p['complet']}, Hadrien Basch",p['desc'][:300],url(l,p),corps,og,'pj',{q:url(q,autres[q][p['s']]) for q in LG}))
+        og=p['img'].split('?')[0];ecrit(url(l,p),page(l,f"{p['complet']}, Hadrien Basch",p['desc'][:300],url(l,p),corps,og,'pj',{q:url(q,autres[q][p['s']]) for q in LG}))
     print(l,len(L),'projets',nb)
+for f in glob.glob(R+ch('fr')[1:]+'i/*.webp'):
+    if f not in FAITES:os.remove(f)

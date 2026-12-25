@@ -10,8 +10,9 @@
     "url_autres_langues": "/en/sabotage/"
    },
    {
-    "texte": 1,
-    "url": "https://hadrienbasch.com/sabotage-proto/"
+    "texte": 2,
+    "url": "/sabotage/jouer/",
+    "si": "sabotage/jouer/index.html"
    }
   ],
   "textes": {
@@ -19,37 +20,43 @@
     "titre": "Sabotage",
     "infos": "Jeu narratif · Unreal Engine 5",
     "description": "Paris occupé, Montmartre. On incarne Suzanne, serveuse dans le café-épicerie de son oncle, qui glisse peu à peu vers la Résistance. Un jeu à la première personne où l'on déduit à qui se fier à partir de ce que l'on observe.",
-    "mention": "Lauréat de l'aide à l'écriture du FAJV (CNC)"
+    "mention": "Lauréat de l'aide à l'écriture du FAJV (CNC)",
+    "attente": "Une version à jouer dans le navigateur est en préparation."
    },
    "en": {
     "titre": "Sabotage",
     "infos": "Narrative game · Unreal Engine 5",
     "description": "Occupied Paris, Montmartre. You play Suzanne, a waitress in her uncle's café-grocery, who slowly drifts into the Resistance. A first-person game where you work out whom to trust from what you observe.",
-    "mention": "Writing grant laureate, FAJV (CNC)"
+    "mention": "Writing grant laureate, FAJV (CNC)",
+    "attente": "A version to play in the browser is in the works."
    },
    "de": {
     "titre": "Sabotage",
     "infos": "Erzählspiel · Unreal Engine 5",
     "description": "Das besetzte Paris, Montmartre. Man spielt Suzanne, Kellnerin im Café-Laden ihres Onkels, die nach und nach in die Résistance gerät. Ein Spiel in der Ich-Perspektive, in dem man aus dem Beobachteten ableitet, wem man trauen kann.",
-    "mention": "Drehbuchförderung des FAJV (CNC)"
+    "mention": "Drehbuchförderung des FAJV (CNC)",
+    "attente": "Eine Version zum Spielen im Browser ist in Arbeit."
    },
    "tr": {
     "titre": "Sabotage",
     "infos": "Anlatı oyunu · Unreal Engine 5",
     "description": "İşgal altındaki Paris, Montmartre. Amcasının kafe-bakkalında garsonluk yapan ve yavaş yavaş Direniş'e kayan Suzanne'ı oynuyorsunuz. Gözlemlediklerinizden kime güvenebileceğinizi çıkardığınız birinci şahıs bir oyun.",
-    "mention": "FAJV (CNC) senaryo yazım desteği"
+    "mention": "FAJV (CNC) senaryo yazım desteği",
+    "attente": "Tarayıcıda oynanacak bir sürüm hazırlanıyor."
    },
    "pl": {
     "titre": "Sabotage",
     "infos": "Gra narracyjna · Unreal Engine 5",
     "description": "Okupowany Paryż, Montmartre. Grasz jako Suzanne, kelnerka w kawiarni-sklepiku wuja, która powoli wchodzi w ruch oporu. Gra z perspektywy pierwszej osoby, w której na podstawie obserwacji decydujesz, komu zaufać.",
-    "mention": "Laureat stypendium na scenariusz FAJV (CNC)"
+    "mention": "Laureat stypendium na scenariusz FAJV (CNC)",
+    "attente": "Wersja do gry w przeglądarce jest w przygotowaniu."
    },
    "yi": {
     "titre": "Sabotage",
     "infos": "דערציילונג־שפּיל · Unreal Engine 5",
     "description": "דאָס אָקופּירטע פּאַריז, מאָנמאַרטר. מע שפּילט סוזאַן, אַ קעלנערין אין איר פֿעטערס קאַפֿע־קראָם, וואָס ווערט פּאַמעלעך אַרײַנגעצויגן אין דער רעזיסטאַנס. אַ שפּיל אין ערשטן פּערזאָן, וווּ מע דערגייט פֿון דעם וואָס מע זעט, וועמען מע קען געטרויען.",
-    "mention": "לאַורעאַט פֿון דער שרײַב־שטיצע פֿון FAJV (CNC)"
+    "mention": "לאַורעאַט פֿון דער שרײַב־שטיצע פֿון FAJV (CNC)",
+    "attente": "אַ ווערסיע צו שפּילן אינעם בלעטערער ווערט צוגעגרייט."
    }
   }
  },
@@ -222,49 +229,6 @@
     "titre": "Qui arrivera à dépenser ? (ווער וועט עס קענען אויסגעבן?)",
     "infos": "אַרויסרוף · three.js · La Juste Part",
     "description": "דו שפּילסט אַ ביליאָנער און פּרוּווסט פֿאַרענדיקן דאָס יאָר אָרעמער ווי דו האָסט אָנגעהויבן."
-   }
-  }
- },
- {
-  "lieu": "sabotage",
-  "annee": "",
-  "image": "/img/sabotage-proto.jpg",
-  "liens": [
-   {
-    "texte": 2,
-    "url": "https://hadrienbasch.com/sabotage-proto/"
-   }
-  ],
-  "textes": {
-   "fr": {
-    "titre": "Sabotage, prototype jouable",
-    "infos": "Prototype · three.js",
-    "description": "La vertical slice (1939, 1941, 1942) testée dans le navigateur pour régler mécaniques et rythme avant Unreal."
-   },
-   "en": {
-    "titre": "Sabotage, playable prototype",
-    "infos": "Prototype · three.js",
-    "description": "The vertical slice (1939, 1941, 1942), tested in the browser to tune mechanics and pacing before Unreal."
-   },
-   "de": {
-    "titre": "Sabotage, spielbarer Prototyp",
-    "infos": "Prototyp · three.js",
-    "description": "Die Vertical Slice (1939, 1941, 1942), im Browser getestet, um Mechaniken und Rhythmus vor Unreal abzustimmen."
-   },
-   "tr": {
-    "titre": "Sabotage, oynanabilir prototip",
-    "infos": "Prototip · three.js",
-    "description": "Vertical slice (1939, 1941, 1942), Unreal öncesinde mekanikleri ve ritmi ayarlamak için tarayıcıda test edildi."
-   },
-   "pl": {
-    "titre": "Sabotage, grywalny prototyp",
-    "infos": "Prototyp · three.js",
-    "description": "Vertical slice (1939, 1941, 1942) testowany w przeglądarce, by dopracować mechaniki i rytm przed Unreal."
-   },
-   "yi": {
-    "titre": "Sabotage, אַ פּראָטאָטיפּ צו שפּילן",
-    "infos": "פּראָטאָטיפּ · three.js",
-    "description": "די vertical slice (1939, 1941, 1942), אויסגעפּרוּווט אינעם בלעטערער כּדי צו שטימען די מעכאַניק און דעם ריטעם פֿאַר Unreal."
    }
   }
  },
