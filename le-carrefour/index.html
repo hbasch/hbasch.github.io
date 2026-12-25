@@ -21,13 +21,17 @@
 <link rel="preload" as="image" href="img/titre.webp?v=af7fff">
 <link rel="modulepreload" href="lib/three-0.160.0.module.min.js">
 <style>
-@font-face{font-family:"Playfair Display";font-weight:400 900;font-display:swap;src:url(lib/playfair-display.woff2) format("woff2")}
+@font-face{font-family:"Abril Fatface";font-weight:400;font-style:normal;font-display:swap;src:url(lib/abril-fatface-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-style:normal;font-display:swap;src:url(lib/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-style:italic;font-display:swap;src:url(lib/old-standard-tt-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:700;font-style:normal;font-display:swap;src:url(lib/old-standard-tt-latin-700-normal.woff2) format("woff2")}
+
 :root{--paper:#f3ead8;--ink:#1d1a16;--red:#b3261e;--ochre:#d9a441;--shade:rgba(20,16,12,.78)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#141210;color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
-.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+.serif{font-family:"Abril Fatface",Georgia,"Times New Roman",serif}
 button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -97,6 +101,20 @@ button{font:inherit;cursor:pointer}
 #card button:hover,#title button:hover,#poster button:hover{background:var(--red)}
 
 .arch{margin:0 0 12px}
+.zoom{position:relative;display:table;margin:0 auto;cursor:zoom-in}
+.zoom::after{content:"Agrandir";position:absolute;right:8px;bottom:8px;background:var(--ink);color:var(--paper);font:600 14px system-ui,sans-serif;padding:6px 11px;border-radius:4px;pointer-events:none}
+.zoom:hover::after{background:var(--red)}
+.zoom:focus-visible,#loupe :focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+/* loupe : une archive en plein écran */
+#loupe{position:fixed;inset:0;z-index:20;background:#141210;color:var(--paper);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#loupe img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;cursor:grab}
+#loupe img.tire{cursor:grabbing}
+#loupe .bar{position:absolute;right:14px;top:14px;display:flex;gap:8px}
+#loupe button{background:var(--paper);color:var(--ink);border:0;border-radius:5px;min-width:48px;min-height:46px;padding:0 16px;font-size:16px;font-weight:700}
+#loupe button.s{font-size:26px;line-height:1;padding:0}
+#loupe button:hover{background:var(--red);color:#fff}
+#loupe p{position:absolute;left:0;right:0;bottom:0;margin:0;padding:11px 16px;background:rgba(20,18,16,.86);font-size:14px;line-height:1.35;text-align:center}
+#loupe a{color:inherit}
 .arch img{display:block;max-width:100%;max-height:min(40vh,380px);margin:0 auto;border:1px solid #b9aa88;background:#fff}
 .arch figcaption{font-size:13px;text-align:center;margin-top:5px}
 .arch a{color:inherit}
@@ -148,7 +166,54 @@ button{font:inherit;cursor:pointer}
 .recit #cadre .h,.recit #cadre .g{transform:none}
 .recit #cadre .d{transform:scaleX(-1)}
 [hidden]{display:none!important}
+/* ---------- imprimé en 1871 : papier et double cadre de la planche du rideau (Haguenthal), filet d'une affiche de la Commune.
+   Titres en Abril Fatface, dessinée d'après les affiches du XIXe siècle ; texte en Old Standard, d'après les livres de l'époque ---------- */
+:root{--paper:#eaddc4;--t:"Old Standard TT","Times New Roman",serif;--a:"Abril Fatface",Georgia,serif;--cadre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%231d1a16'%3E%3Cpath stroke-width='1.2' d='M6.5 6.5h47v47h-47z'/%3E%3Cpath stroke-width='2.4' d='M11 11h38v38H11z'/%3E%3C/g%3E%3C/svg%3E")}
+html,body{font-family:var(--t);font-synthesis:none}
+#title small,#title p,#goalT{text-wrap:balance}
+.serif,.pan h2,#goalT,#card .k,#vote div b,.duel{font-family:var(--a);font-weight:400}
+#card,.pan>div,#clair,#attente,#title .page{background:var(--paper) var(--papier,none);border:17px solid transparent;border-image:var(--cadre) 17/17px stretch;border-radius:0;box-shadow:0 16px 54px rgba(0,0,0,.6)}
+#card{padding:10px 16px 12px;width:min(94vw,600px)}
+#card .k{font-size:27px;line-height:1.12;letter-spacing:0;text-transform:none;color:var(--ink);text-align:center;margin:2px 0 14px;padding-bottom:24px;background:var(--filet,none) center bottom/min(290px,72%) auto no-repeat}
+#card .k:empty{display:none}
+#card p{font-size:21.5px;line-height:1.34;text-wrap:pretty}
+.pan h2,#bil h2{font-size:32px;text-align:center;padding-bottom:26px;margin-bottom:12px;background:var(--filet,none) center bottom/min(290px,72%) auto no-repeat}
+.pan>div{padding:12px 18px 14px}
+.pan p{font-size:19px;line-height:1.38}
+#card button,#title button,#poster button,.pan button,#loupe button{font-family:var(--t);font-weight:700;font-size:19px;letter-spacing:.02em;border-radius:0}
+#card button,#poster button,.pan button:not(.alt){background:var(--ink);color:#f5ecda;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px #b9a985}
+#card button:hover,#poster button:hover,.pan button:not(.alt):not(:disabled):hover{background:var(--red);box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 4px #f0c9b8}
+.pan button.alt:hover{background:rgba(29,26,22,.1)}
+#arrs button,#arrs button.me{box-shadow:none}
+.pan input{font-family:var(--t);font-size:20px;border-radius:0;background:#fbf5e6;border-width:1.5px}
+#mwho li{border-radius:0;background:rgba(29,26,22,.09);font-size:18px}
+#mcode{font-size:56px}
+#merr{font-size:17px}
+#bil table{font-size:18px}#bil th{font-size:16px;font-style:italic;font-weight:400}#bil td,#bil th{border-color:rgba(29,26,22,.35)}
+.arch figcaption{font-size:16px;font-style:italic}
+.src{font-size:16px!important;opacity:.85}
+.zoom::after{font:700 16px var(--t);border-radius:0}
+#date,#mute,#style{background:var(--paper) var(--papier,none);color:var(--ink);border-radius:0;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4.2px var(--ink),0 4px 14px rgba(0,0,0,.4);font:700 17px/1.2 var(--t);letter-spacing:0;padding:9px 14px}
+#style span{opacity:.85;font-style:italic}
+#goal{background:var(--paper) var(--papier,none);border-radius:0;padding:12px 18px 14px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5.2px var(--ink),0 6px 24px rgba(0,0,0,.45)}
+#goalT{font-size:21px;line-height:1.16}#goalS{font-size:18px;opacity:1}
+#bar{height:7px;border-radius:0;background:rgba(29,26,22,.2)}
+#vote div{border-radius:0;font-size:16.5px;font-weight:700}#vote div b{font-size:27px;line-height:1.05}#vB{background:#8f6312}
+#args button{background:var(--paper) var(--papier,none);border-radius:0;font:700 19px/1.2 var(--t);box-shadow:0 5px 16px rgba(0,0,0,.45)}
+#title .sub{font-weight:700;letter-spacing:.16em}#title p{font-size:20px;line-height:1.36;opacity:1}#title small{font-size:16px;opacity:.85}
+#title #src{font-size:17px!important;font-weight:400}#title h1{letter-spacing:0;line-height:.98}
+#title .page{padding:clamp(6px,2vh,18px) clamp(10px,3vw,40px)}
+#title button#multi:hover{background:rgba(29,26,22,.1)!important}
+#clair{width:min(94vw,470px);font-size:19px}#clair b{font:400 22px var(--a);text-transform:none;letter-spacing:0}
+#attente{white-space:nowrap}
+#loupe p{font-size:18px;font-style:italic;background:#141210}
+#loupe button{background:var(--paper)}
+#title{justify-content:flex-start}
+@media (max-width:1060px){#style{bottom:112px}}
+@media (max-width:760px){#title img{height:27vh}#title .txt p{font-size:18.5px}#card p{font-size:19.5px}#card .k{font-size:24px}#goalT{font-size:19px}#args button{font-size:16.5px;padding:9px 8px}#title .txt p{margin-bottom:18px}#date,#mute,#style{font-size:16px;padding:8px 11px}}
+[hidden]{display:none!important}
 #fade,#title{background-image:url(img/rideau.webp?v=fea14c)}
+:root{--papier:url(img/papier.webp?v=ec83d0);--filet:url(img/filet.webp?v=531424)}
 </style>
 </head>
 <body>
@@ -199,14 +264,14 @@ button{font:inherit;cursor:pointer}
   <button id="play" disabled>Jouer seul</button>
   <button id="multi" disabled style="margin-top:12px;background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:17px;padding:11px 26px">Tenir séance à plusieurs</button>
   <small>Clique ou touche l'écran pour te déplacer. À plusieurs : 4 à 30 personnes.</small>
-  <p style="margin:16px 0 0;font-size:14px">Un jeu de <a href="/" style="color:inherit">Hadrien Basch</a></p>
+  <p style="margin:16px 0 0;font-size:17px">Un jeu de <a href="/" style="color:inherit">Hadrien Basch</a></p>
   <button id="src" style="margin-top:10px;background:none;color:var(--ink);font-size:14px;font-weight:400;text-decoration:underline;padding:8px">D'où viennent les images</button>
 </div></div></div>
 
 <div id="sources" class="pan" hidden><div><h2 class="serif">D'où viennent les images</h2>
-<p><b>Le théâtre de papier</b> est un vrai jeu du XIXe siècle : on achetait des planches imprimées, on les collait sur du carton, on les découpait et on jouait en famille. Le rideau rouge vient d'une de ces planches, vendue vers 1870 par l'imagerie Haguenthal, à Pont-à-Mousson.</p>
-<p><b>Les immeubles</b> sont de vraies maisons de Paris, peintes à l'aquarelle par Jules Gaildrau, rue Galande et rue Pagevin. Attention : elles datent des années 1880, et ce n'est pas Belleville. Le même Gaildrau avait dessiné les canons du 18 mars 1871 pour « L'Illustration ».</p>
-<p><b>Les personnages</b> sont découpés dans « Les Communeux, 1871 » de Bertall, un dessinateur hostile à la Commune. Ses planches se moquent des gens qu'elles montrent. Ici, on leur rend un rôle. Les soldats de l'armée sont une planche recoloriée : il ne les a pas dessinés.</p>
+<p><b>Le théâtre de papier</b> est un vrai jeu du XIXe siècle : on achetait des planches imprimées, on les collait sur du carton, on les découpait et on jouait en famille. Le rideau rouge vient d'une de ces planches, vendue vers 1870 par l'imagerie Haguenthal, à Pont-à-Mousson. Le papier et le cadre de ces fenêtres viennent de la même planche, et le filet noir d'une affiche de la Commune du 29 mars 1871.</p>
+<p><b>Les immeubles</b> sont de vraies maisons de Paris, peintes à l'aquarelle par Jules Gaildrau, rue Galande et rue Pagevin. Attention : elles datent des années 1880, et ce n'est pas Belleville. Le même Gaildrau avait dessiné les canons du 18 mars 1871 pour « L'Illustration ».</p>
+<p><b>Les personnages</b> sont découpés dans « Les Communeux, 1871 » de Bertall, un dessinateur hostile à la Commune. Ses planches se moquent des gens qu'elles montrent. Ici, on leur rend un rôle. Les soldats de l'armée sont une planche recoloriée : il ne les a pas dessinés.</p>
 <p><b>Les chevaux</b> viennent d'une gravure d'Alphonse de Neuville sur le siège de Paris, <b>les canons</b> d'une photo de 1877.</p>
 <p><b>Les affiches</b> sont les vraies, collées sur les murs du jeu à partir de leur date. <b>Les photos</b> sont de Bruno Braquehais, l'un des rares à avoir photographié la Commune de l'intérieur, et du musée Carnavalet.</p>
 <p class="src">Gallica / BnF, musée Carnavalet, bibliothèques de Metz, Bibliothèque du Congrès, via Wikimedia Commons. Domaine public ou CC0.</p>
@@ -235,10 +300,13 @@ button{font:inherit;cursor:pointer}
 
 <div id="bilan" class="pan" hidden><div id="bil"></div></div>
 
+<div id="loupe" role="dialog" aria-modal="true" aria-label="Image agrandie" hidden><img alt="" draggable="false">
+  <div class="bar"><button class="s" aria-label="Dézoomer">−</button><button class="s" aria-label="Zoomer">+</button><button>Fermer</button></div><p></p></div>
+
 <div id="fade"><span id="attente" class="serif" role="status" hidden>On installe le décor…</span></div>
 
 <!-- archives : personnages découpés, façades et documents (dossier img/) -->
-<script>const IMG = {"c_cantiniere": "img/c_cantiniere.webp?v=0735ef", "c_colonel": "img/c_colonel.webp?v=bd5872", "c_dame": "img/c_dame.webp?v=6d89cc", "c_deleguee": "img/c_deleguee.webp?v=178594", "c_enfant": "img/c_enfant.webp?v=53f5b4", "c_etat": "img/c_etat.webp?v=73be1d", "c_federe": "img/c_federe.webp?v=5418b6", "c_femme": "img/c_femme.webp?v=b37818", "c_garibaldien": "img/c_garibaldien.webp?v=6def7e", "c_general": "img/c_general.webp?v=a84f9c", "c_ligne": "img/c_ligne.webp?v=839059", "c_mobile": "img/c_mobile.webp?v=da40ae", "c_orateur": "img/c_orateur.webp?v=cbec0c", "c_oratrice": "img/c_oratrice.webp?v=f8d451", "c_pointeur": "img/c_pointeur.webp?v=dea3ea", "c_queteuse": "img/c_queteuse.webp?v=1fb221", "c_vengeur": "img/c_vengeur.webp?v=46e476", "c_zouave": "img/c_zouave.webp?v=d20f43", "canons": "img/canons.webp?v=0a39bc", "elections": "img/elections.webp?v=a1deef", "n41": "img/n41.webp?v=e9832f", "n42": "img/n42.webp?v=039370", "assemblee": "img/assemblee.webp?v=014440", "barricade": "img/barricade.webp?v=55640e", "barricades": "img/barricades.webp?v=92655e", "ecole": "img/ecole.webp?v=e310f7", "ouvrieres": "img/ouvrieres.webp?v=d5e790", "titre": "img/titre.webp?v=af7fff", "c_citoyenne": "img/c_citoyenne.webp?v=28a464", "c_membre": "img/c_membre.webp?v=5623f3", "c_delegue": "img/c_delegue.webp?v=8674e3", "c_colonelle": "img/c_colonelle.webp?v=c8d82b", "c_chale": "img/c_chale.webp?v=dc60e5", "rideau": "img/rideau.webp?v=fea14c", "d_g15": "img/d_g15.webp?v=747f89", "d_g15_m": "img/d_g15_m.webp?v=1dbbe8", "d_g18": "img/d_g18.webp?v=3b40d3", "d_g18_m": "img/d_g18_m.webp?v=c04beb", "d_g2": "img/d_g2.webp?v=4a15fb", "d_g2_m": "img/d_g2_m.webp?v=4dd7b8", "d_g30": "img/d_g30.webp?v=438ad5", "d_g30_m": "img/d_g30_m.webp?v=d8f271", "d_ciel": "img/d_ciel.webp?v=cc798b", "d_fond": "img/d_fond.webp?v=7356e5", "d_paves": "img/d_paves.webp?v=daca51", "d_lampe": "img/d_lampe.webp?v=5dd040", "d_lampe_m": "img/d_lampe_m.webp?v=5fb0ad", "d_battant": "img/d_battant.webp?v=d405cb", "campement": "img/campement.webp?v=2765b3", "d_canon": "img/d_canon.webp?v=2b3a43", "d_chevaux": "img/d_chevaux.webp?v=72c94f"};</script>
+<script>const IMG = {"c_cantiniere": "img/c_cantiniere.webp?v=0735ef", "c_colonel": "img/c_colonel.webp?v=bd5872", "c_dame": "img/c_dame.webp?v=6d89cc", "c_deleguee": "img/c_deleguee.webp?v=178594", "c_enfant": "img/c_enfant.webp?v=53f5b4", "c_etat": "img/c_etat.webp?v=73be1d", "c_federe": "img/c_federe.webp?v=5418b6", "c_femme": "img/c_femme.webp?v=b37818", "c_garibaldien": "img/c_garibaldien.webp?v=6def7e", "c_general": "img/c_general.webp?v=a84f9c", "c_ligne": "img/c_ligne.webp?v=839059", "c_mobile": "img/c_mobile.webp?v=da40ae", "c_orateur": "img/c_orateur.webp?v=cbec0c", "c_oratrice": "img/c_oratrice.webp?v=f8d451", "c_pointeur": "img/c_pointeur.webp?v=dea3ea", "c_queteuse": "img/c_queteuse.webp?v=1fb221", "c_vengeur": "img/c_vengeur.webp?v=46e476", "c_zouave": "img/c_zouave.webp?v=d20f43", "canons": "img/canons.webp?v=0a39bc", "elections": "img/elections.webp?v=a1deef", "n41": "img/n41.webp?v=e9832f", "n42": "img/n42.webp?v=039370", "assemblee": "img/assemblee.webp?v=014440", "barricade": "img/barricade.webp?v=55640e", "barricades": "img/barricades.webp?v=92655e", "ecole": "img/ecole.webp?v=e310f7", "ouvrieres": "img/ouvrieres.webp?v=d5e790", "titre": "img/titre.webp?v=af7fff", "c_citoyenne": "img/c_citoyenne.webp?v=28a464", "c_membre": "img/c_membre.webp?v=5623f3", "c_delegue": "img/c_delegue.webp?v=8674e3", "c_colonelle": "img/c_colonelle.webp?v=c8d82b", "c_chale": "img/c_chale.webp?v=dc60e5", "rideau": "img/rideau.webp?v=fea14c", "campement": "img/campement.webp?v=2765b3", "d_g15": "img/d_g15.webp?v=747f89", "d_g15_m": "img/d_g15_m.webp?v=1dbbe8", "d_g18": "img/d_g18.webp?v=3b40d3", "d_g18_m": "img/d_g18_m.webp?v=c04beb", "d_g2": "img/d_g2.webp?v=4a15fb", "d_g2_m": "img/d_g2_m.webp?v=4dd7b8", "d_g30": "img/d_g30.webp?v=438ad5", "d_g30_m": "img/d_g30_m.webp?v=d8f271", "d_ciel": "img/d_ciel.webp?v=cc798b", "d_fond": "img/d_fond.webp?v=7356e5", "d_paves": "img/d_paves.webp?v=daca51", "d_lampe": "img/d_lampe.webp?v=5dd040", "d_lampe_m": "img/d_lampe_m.webp?v=5fb0ad", "d_battant": "img/d_battant.webp?v=d405cb", "papier": "img/papier.webp?v=ec83d0", "filet": "img/filet.webp?v=531424", "d_canon": "img/d_canon.webp?v=2b3a43", "d_chevaux": "img/d_chevaux.webp?v=72c94f"};</script>
 <script type="module">
 import * as THREE from './lib/three-0.160.0.module.min.js';
 
@@ -516,7 +584,7 @@ function textSprite(lines, bg) {
   x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
   // le texte se réduit s'il est trop large : les polices n'ont pas la même chasse d'un ordinateur à l'autre
   const ecris = (t, y, px, f) => { x.font = f.replace('%', px); const l = x.measureText(t).width; if (l > w - 76) x.font = f.replace('%', Math.floor(px * (w - 76) / l)); x.fillText(t, w / 2, y); };
-  ecris(lines[0], 74, 58, '800 %px "Playfair Display", Georgia, serif'); ecris(lines[1], 140, 32, '400 %px Georgia, "Playfair Display", serif');
+  ecris(lines[0], 74, 58, '400 %px "Abril Fatface", Georgia, serif'); ecris(lines[1], 140, 32, '700 %px "Old Standard TT", Georgia, serif');
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(net(new THREE.SpriteMaterial({ map: t, fog: false, depthTest: false }), .35)); s.scale.set(7, 2.19, 1); s.renderOrder = 10; return s;
 }
@@ -528,13 +596,55 @@ const ARCHIVES = {
   elections: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris,_Comit%C3%A9_Central,_%C3%89lections_%C3%A0_la_Commune,_25_mars_1871.jpg", leg: "Affiche du Comité central pour les élections, 25 mars 1871" },
   n41: { page: "https://commons.wikimedia.org/wiki/File:REPUBLIQUE_FRANCAISE_N%C2%B0_41_LIBERTE_-_EGALITE_-_FRATERNITE_N%C2%B0_41_COMMUNE_DE_PARIS_LA_COMMUNE_DE_PARIS,_Consid%C3%A9rant_qu,_AFF5648.jpg", leg: "Affiche n° 41 de la Commune, mars 1871. Musée Carnavalet" },
   assemblee: { page: "https://commons.wikimedia.org/wiki/File:S%C3%A9ance_secr%C3%A8te_de_la_Commune_(Van_Elven,_1871).jpg", leg: "« Séance secrète de la Commune », Pierre Tetar van Elven, 1871" },
-  barricade: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris_barricade_de_la_rue_de_Castiglione.jpg", leg: "Barricade de la rue de Castiglione, photo de Bruno Braquehais, 1871" }
+  barricade: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris_barricade_de_la_rue_de_Castiglione.jpg", leg: "Barricade de la rue de Castiglione, photo de Bruno Braquehais, 1871" },
+  n42: { page: "https://commons.wikimedia.org/wiki/File:REPUBLIQUE_FRANCAISE_N%C2%B0_42_LIBERTE_-_EGALITE_-_FRATERNITE_N%C2%B0_42_COMMUNE_DE_PARIS_La_Commune_de_Paris_DECRETE_1%C2%B0_La,_AFF5651.jpg", leg: "Affiche n° 42 de la Commune, 1871. Musée Carnavalet" },
+  barricades: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris_affiche_sur_le_travail_aux_barricades.jpg", leg: "Affiche de la Commune sur le travail aux barricades, 1871" },
+  ecole: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris_affiche_du_28_avril_1871_sur_les_fournitures_scolaires.jpg", leg: "Affiche sur les fournitures scolaires, 28 avril 1871" },
+  titre: { page: "https://commons.wikimedia.org/wiki/File:Bertall_Communeux_1871_-_La_Barricade_(cropped).png", leg: "« La Barricade », Bertall, « Les Communeux », 1871" }
 };
+/* loupe : molette, deux doigts, boutons ou double-clic pour zoomer, glisser pour se déplacer. HD : versions fines, chargées seulement à l'ouverture */
+const HD = {"assemblee": "img/hd/assemblee.webp?v=c4e72a", "barricade": "img/hd/barricade.webp?v=56c06f", "barricades": "img/hd/barricades.webp?v=89e10d", "campement": "img/hd/campement.webp?v=3dcd93", "canons": "img/hd/canons.webp?v=44e501", "ecole": "img/hd/ecole.webp?v=d04eec", "elections": "img/hd/elections.webp?v=d8e5d6", "n41": "img/hd/n41.webp?v=2cb228", "n42": "img/hd/n42.webp?v=c2fb3c", "titre": "img/hd/titre.webp?v=fb3d6e"};
+const LOUPE = (() => {
+  const L = $('loupe'), im = L.querySelector('img'), [moins, plus, fermer] = L.querySelectorAll('button'), P = new Map();
+  let w = 1, h = 1, z = 1, min = 1, x = 0, y = 0, ecart = 0, avant = null, n = 0, bas = 0;
+  const pose = () => {
+    const W = innerWidth, H = innerHeight - bas, a = w * z, b = h * z;       // l'image reste toujours à l'écran
+    x = a <= W ? (W - a) / 2 : clamp(x, W - a, 0); y = b <= H ? (H - b) / 2 : clamp(y, H - b, 0);
+    im.style.width = w + 'px'; im.style.height = h + 'px'; im.style.transform = `translate(${x}px,${y}px) scale(${z})`; moins.disabled = z <= min * 1.01;
+  };
+  const cadrer = () => { bas = L.querySelector('p').offsetHeight; min = Math.min(innerWidth / w, (innerHeight - bas) / h); z = min; pose(); };
+  const zoom = (k, cx = innerWidth / 2, cy = innerHeight / 2) => { const v = clamp(z * k, min, min * 9); x = cx - (cx - x) * v / z; y = cy - (cy - y) * v / z; z = v; pose(); };
+  const ferme = () => { L.hidden = true; P.clear(); n++; im.removeAttribute('src'); avant?.focus?.({ preventScroll: true }); };
+  const ouvre = k => {
+    const a = ARCHIVES[k], moi = ++n; if (!a) return; avant = document.activeElement; im.alt = a.leg;
+    const l = document.createElement('a'); l.textContent = a.leg; l.href = a.page; l.target = '_blank'; l.rel = 'noopener'; L.querySelector('p').replaceChildren(l);
+    const petite = new Image(); petite.onload = () => { if (moi !== n) return; w = petite.naturalWidth; h = petite.naturalHeight; im.src = petite.src; L.hidden = false; cadrer(); fermer.focus({ preventScroll: true });
+      if (HD[k]) { const g = new Image(); g.src = HD[k]; g.decode().then(() => { if (moi !== n) return; const pres = z <= min * 1.01; h = w * g.naturalHeight / g.naturalWidth; im.src = g.src; if (pres) cadrer(); else pose(); }).catch(() => {}); } };
+    petite.src = IMG[k];
+  };
+  L.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-clamp(e.deltaY * (e.deltaMode ? 30 : 1), -240, 240) * .0022), e.clientX, e.clientY); }, { passive: false });
+  L.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; L.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); ecart = 0; im.classList.add('tire'); });
+  L.addEventListener('pointermove', e => {
+    const p = P.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY; x += dx / P.size; y += dy / P.size;
+    if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (ecart) zoom(d / ecart, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); ecart = d; }
+    pose();
+  });
+  for (const t of ['pointerup', 'pointercancel']) L.addEventListener(t, e => { P.delete(e.pointerId); ecart = 0; if (!P.size) im.classList.remove('tire'); });
+  L.addEventListener('dblclick', e => { if (!e.target.closest('button,a')) zoom(z > min * 1.2 ? 0 : 3, e.clientX, e.clientY); });
+  moins.onclick = () => zoom(1 / 1.6); plus.onclick = () => zoom(1.6); fermer.onclick = ferme;
+  addEventListener('resize', () => { if (!L.hidden) cadrer(); });
+  addEventListener('keydown', e => { if (L.hidden) return; if (e.key === 'Tab') { const f = [...L.querySelectorAll('button:not(:disabled),a')], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); }
+    const d = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key];
+    if (e.key === 'Escape') ferme(); else if (e.key === '+' || e.key === '=') zoom(1.6); else if (e.key === '-') zoom(1 / 1.6); else if (d) { x += d[0]; y += d[1]; pose(); e.preventDefault(); } if (e.key !== 'Enter' && e.key !== ' ') e.stopImmediatePropagation(); }, true);
+  return { ouvre, get ouverte() { return !L.hidden; } };
+})();
+function zoomable(img, k) { const d = document.createElement('div'); d.className = 'zoom'; d.tabIndex = 0; d.setAttribute('role', 'button'); d.setAttribute('aria-label', 'Agrandir : ' + ARCHIVES[k].leg); img.replaceWith(d); d.append(img);
+  d.onclick = () => LOUPE.ouvre(k); d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); LOUPE.ouvre(k); } }; return d; }
 function archive(box, k) {
   box.hidden = true; box.replaceChildren(); const a = ARCHIVES[k]; if (!a) return;
   const i = new Image(), f = document.createElement('figcaption'), l = document.createElement('a');
   i.alt = a.leg; l.textContent = a.leg; l.href = a.page; l.target = '_blank'; l.rel = 'noopener'; f.append(l);
-  i.onload = () => { if (i.parentNode === box) box.hidden = false; }; box.append(i, f); i.src = IMG[k];
+  i.onload = () => { if (box.contains(i)) box.hidden = false; }; box.append(i, f); zoomable(i, k); i.src = IMG[k];
 }
 
 /* ---------- les trois débats ---------- */
@@ -770,9 +880,9 @@ function startVote() {
 const bulles = [];
 function bulle(actor, text, side, dure = 3.4) {
   bulles.filter(b => b.a === actor).forEach(b => { b.t = 0; });
-  const c = document.createElement('canvas'), x = c.getContext('2d'); c.height = 92; x.font = '600 40px Georgia, serif'; c.width = Math.ceil(x.measureText(text).width) + 48;
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.height = 92; x.font = '700 42px "Old Standard TT", Georgia, serif'; c.width = Math.ceil(x.measureText(text).width) + 48;
   x.fillStyle = '#f3ead8'; x.fillRect(0, 0, c.width, 92); x.fillStyle = side === 'A' ? '#b3261e' : '#a9761c'; x.fillRect(0, 82, c.width, 10);
-  x.fillStyle = '#1d1a16'; x.font = '600 40px Georgia, serif'; x.textBaseline = 'middle'; x.fillText(text, 24, 42);
+  x.fillStyle = '#1d1a16'; x.font = '700 42px "Old Standard TT", Georgia, serif'; x.textBaseline = 'middle'; x.fillText(text, 24, 42);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(net(new THREE.SpriteMaterial({ map: t, fog: false, depthTest: false }), .35)); s.scale.set(c.width / 78, 92 / 78, 1); s.renderOrder = 12; scene.add(s);
   bulles.push({ s, a: actor, t: dure });
@@ -824,16 +934,17 @@ function say(cards) {
   });
 }
 // tout le décor et toute la troupe se chargent dès l'écran titre ; les documents des cartes ensuite
-const pret = Promise.all([new Promise(r => { THREE.DefaultLoadingManager.onLoad = r; setTimeout(r, 20000); }), document.fonts?.load('800 58px "Playfair Display"').catch(() => {})]);
+const pret = Promise.all([new Promise(r => { THREE.DefaultLoadingManager.onLoad = r; setTimeout(r, 20000); }), ...['58px "Abril Fatface"', '700 40px "Old Standard TT"', '40px "Old Standard TT"'].map(f => document.fonts?.load(f).catch(() => {}))]);
 [...TOUS, 'ligne', 'oratrice'].forEach(n => cutMat('c_' + n)); chargee('n41');
 pret.then(() => Object.keys(ARCHIVES).forEach(k => { new Image().src = IMG[k]; }));
 // entre deux scènes, le rideau tombe et se relève
 async function fade(fn) { const f = $('fade').classList; if (!f.contains('on')) { f.remove('net'); f.add('on'); await sleep(620); } fn();
   const t = setTimeout(() => { $('attente').hidden = false; }, 600); await pret; clearTimeout(t); $('attente').hidden = true; await sleep(170); f.remove('net', 'on'); await sleep(480); }
 function rideau(ferme) { const f = $('fade'); f.classList.add('net'); f.classList.toggle('on', ferme); void f.offsetWidth; }     // d'un coup, sans mouvement
+for (const k of ['papier', 'filet']) document.documentElement.style.setProperty('--' + k, 'url("' + new URL(IMG[k], document.baseURI) + '")');
 for (const e of [$('fade'), $('title'), ...$('cadre').children]) e.style.backgroundImage = 'url(' + IMG.rideau + ')';
 
-$('timg').src = IMG.titre; $('src').onclick = () => { $('sources').hidden = false; }; $('srcok').onclick = () => { $('sources').hidden = true; };
+$('timg').src = IMG.titre; zoomable($('timg'), 'titre'); $('src').onclick = () => { $('sources').hidden = false; }; $('srcok').onclick = () => { $('sources').hidden = true; };
 
 /* ---------- déroulé ---------- */
 async function run(step) {
@@ -940,7 +1051,7 @@ const NET = {
     }
   },
   tag(a, name) {
-    const c = document.createElement('canvas'); c.width = 320; c.height = 60; const x = c.getContext('2d'); x.font = '600 38px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const c = document.createElement('canvas'); c.width = 320; c.height = 60; const x = c.getContext('2d'); x.font = '700 40px "Old Standard TT", Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.lineWidth = 8; x.strokeStyle = '#141210'; x.strokeText(name, 160, 30); x.fillStyle = '#f3ead8'; x.fillText(name, 160, 30);
     const s = new THREE.Sprite(net(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), fog: false, depthTest: false }), .35)); const q = this.P.size > 12 ? .74 : 1; s.scale.set(3 * q, .56 * q, 1); s.position.y = 3.35; s.renderOrder = 11; a.m.userData.body.add(s);
   },
@@ -1061,6 +1172,8 @@ canvas.addEventListener('pointerdown', e => {
   const r = canvas.getBoundingClientRect();
   ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
+  const vus = ray.intersectObjects([...murs.map(o => o.m).filter(m => m.visible), ...[...cuts].filter(c => c.userData.root.parent)])[0], mur = vus && murs.find(o => o.m === vus.object);
+  if (mur) return LOUPE.ouvre(mur.k);       // cliquer sur une affiche du mur, c'est la lire
   let tx = null, tz = null;
   if (S.mode === 'wake') {
     const h = ray.intersectObjects(doors.filter(d => d.state === 'asleep').map(d => d.hit))[0];
@@ -1288,13 +1401,13 @@ function update(dt) {
   dyn.children.forEach(o => { if (o.userData.marker) { o.position.y = 4.6 + Math.sin(now * 3) * .25; o.rotation.y = now * 2; } });
   if (clickRing.material.opacity > 0) { clickRing.material.opacity = Math.max(0, clickRing.material.opacity - dt * 2); clickRing.scale.setScalar(clickRing.scale.x + dt * 2); }
 }
-const G = { paused: false, S, player, doors, get neighbors() { return neighbors; }, update, fire,
+const G = { paused: false, S, player, doors, get neighbors() { return neighbors; }, update, fire, loupe: LOUPE, murs, camera,
   setStyle, render() { draw(); }, tick(dt, n = 1) { for (let i = 0; i < n; i++) update(dt); draw(); } };
 window.__g = G;
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (!G.paused) { update(dt); draw(); }
+  if (!G.paused) { if (!LOUPE.ouverte || NET.on) update(dt); draw(); }      // seul, le temps s'arrête pendant qu'on regarde une image
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
