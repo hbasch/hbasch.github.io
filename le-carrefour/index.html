@@ -198,7 +198,7 @@ html,body{font-family:var(--t);font-synthesis:none}
 #goal{background:var(--paper) var(--papier,none);border-radius:0;padding:12px 18px 14px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5.2px var(--ink),0 6px 24px rgba(0,0,0,.45)}
 #goalT{font-size:21px;line-height:1.16}#goalS{font-size:18px;opacity:1}
 #bar{height:7px;border-radius:0;background:rgba(29,26,22,.2)}
-#vote div{border-radius:0;font-size:16.5px;font-weight:700}#vote div b{font-size:27px;line-height:1.05}#vB{background:#8f6312}
+#vote div{border-radius:0;font-size:16.5px;font-weight:700}#vote div b{font-size:27px;line-height:1.05}#vote div{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}#vA{background:#cf6a55}#vB{background:#d9ac55}
 #args button{background:var(--paper) var(--papier,none);border-radius:0;font:700 19px/1.2 var(--t);box-shadow:0 5px 16px rgba(0,0,0,.45)}
 #title .sub{font-weight:700;letter-spacing:.16em}#title p{font-size:20px;line-height:1.36;opacity:1}#title small{font-size:16px;opacity:.85}
 #title #src{font-size:17px!important;font-weight:400}#title h1{letter-spacing:0;line-height:.98}
@@ -645,17 +645,43 @@ function soldier(x, z, a) {
 const cart = new THREE.Group(), chevaux = feuille(cutMat('d_chevaux'), 6.7, 4.9); chevaux.position.x = -3.35; chevaux.castShadow = true; cart.add(chevaux); scene.add(cart);
 
 /* panneaux de texte dans le décor */
-function textSprite(lines, bg) {
-  const w = 640, h = 200, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
-  x.fillStyle = bg; x.beginPath(); const r = 20;
-  x.moveTo(r, 4); x.arcTo(w - 4, 4, w - 4, h - 4, r); x.arcTo(w - 4, h - 4, 4, h - 4, r); x.arcTo(4, h - 4, 4, 4, r); x.arcTo(4, 4, w - 4, 4, r); x.fill();
-  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  // le texte se réduit s'il est trop large : les polices n'ont pas la même chasse d'un ordinateur à l'autre
-  const ecris = (t, y, px, f) => { x.font = f.replace('%', px); const l = x.measureText(t).width; if (l > w - 76) x.font = f.replace('%', Math.floor(px * (w - 76) / l)); x.fillText(t, w / 2, y); };
-  ecris(lines[0], 74, 58, '400 %px "Abril Fatface", Georgia, serif'); ecris(lines[1], 140, 32, '700 %px "Old Standard TT", Georgia, serif');
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-  const s = new THREE.Sprite(net(new THREE.SpriteMaterial({ map: t, fog: false, depthTest: false }), .35)); s.scale.set(7, 2.19, 1); s.renderOrder = 10; return s;
+/* un écriteau de manif : une affiche imprimée sur papier de couleur, clouée sur des planches, au bout d'une perche.
+   Même main que les personnages : trait d'encre qui tremble, hachures, et le liseré clair laissé par les ciseaux. */
+function ecriteau([titre, sous], camp) {
+  const W = 1024, H = 1240, HB = 520, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  let g = camp === 'A' ? 7 : 23; const al = () => (g = g * 16807 % 2147483647) / 2147483647, j = a => (al() - .5) * 2 * a;
+  const ligne = (x0, y0, x1, y1, a) => { const n = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / 34)); for (let i = 1; i <= n; i++) x.lineTo(x0 + (x1 - x0) * i / n + j(a), y0 + (y1 - y0) * i / n + j(a)); };
+  const forme = (P, a) => { const p = new Path2D(); let [px, py] = P[P.length - 1]; const L = []; for (const [qx, qy] of P) { const n = Math.max(2, Math.round(Math.hypot(qx - px, qy - py) / 40)); for (let i = 1; i <= n; i++) L.push([px + (qx - px) * i / n + j(a), py + (qy - py) * i / n + j(a)]); px = qx; py = qy; } L.forEach((q, i) => i ? p.lineTo(...q) : p.moveTo(...q)); p.closePath(); return p; };
+  x.translate(W / 2, HB / 2 + 24); x.rotate(camp === 'A' ? -.022 : .018); x.translate(-W / 2, -HB / 2); x.lineJoin = x.lineCap = 'round';
+  const perche = forme([[W / 2 - 17, HB - 30], [W / 2 + 17, HB - 30], [W / 2 + 14, H - 60], [W / 2 - 13, H - 60]], 2);
+  const planches = [0, 1, 2].map(i => { const y = 26 + i * 160, d = [[10, 26], [24, 8], [6, 20]][i]; return forme([[30 + d[0], y], [W - 30 - d[1], y + j(5)], [W - 30 - d[1] + j(9), y + 153], [30 + d[0] + j(9), y + 153]], 2.4); });
+  x.strokeStyle = '#efe5d0'; x.lineWidth = 26; for (const p of [perche, ...planches]) x.stroke(p);                      // le liseré du papier découpé
+  const bois = (p, y0, y1, x0, x1, vertical) => { x.save(); x.fillStyle = '#8a6a45'; x.fill(p); x.clip(p); for (let i = 0; i < 60; i++) { x.strokeStyle = al() < .6 ? 'rgba(52,34,18,.38)' : 'rgba(206,172,124,.35)'; x.lineWidth = .8 + al() * 2; x.beginPath(); if (vertical) { const q = x0 + al() * (x1 - x0), a = y0 + al() * (y1 - y0); x.moveTo(q, a); ligne(q, a, q + j(4), a + 60 + al() * 260, 1.2); } else { const q = y0 + al() * (y1 - y0), a = x0 + al() * (x1 - x0); x.moveTo(a, q); ligne(a, q, a + 80 + al() * 320, q + j(5), 1.4); } x.stroke(); } x.restore(); x.strokeStyle = '#1f1712'; x.lineWidth = 5; x.stroke(p); };
+  bois(perche, HB, H, W / 2 - 17, W / 2 + 17, true); planches.forEach((p, i) => bois(p, 26 + i * 160, 180 + i * 160, 30, W - 30));
+  // l'affiche
+  const [a0, a1, b0, b1] = [78, W - 78, 46, HB - 44], af = forme([[a0, b0 + 4], [a1 - 5, b0], [a1, b1 - 38], [a1 - 44, b1 - 3], [a0 + 6, b1]], 3.2), encre = '#1d1612';
+  x.save(); x.shadowColor = 'rgba(20,12,6,.55)'; x.shadowBlur = 9; x.shadowOffsetY = 6; x.fillStyle = camp === 'A' ? '#c9604c' : '#d9ac55'; x.fill(af); x.restore();
+  x.save(); x.clip(af);
+  for (let i = 0; i < 2600; i++) { x.fillStyle = al() < .5 ? 'rgba(60,30,12,.07)' : 'rgba(255,244,220,.10)'; const r = 1 + al() * 5; x.fillRect(a0 + al() * (a1 - a0), b0 + al() * (b1 - b0), r * 2, r); }
+  for (let i = 0; i < 9; i++) { const q = x.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, 'rgba(255,242,214,.22)'); q.addColorStop(1, 'rgba(255,242,214,0)'); x.save(); x.translate(a0 + al() * (a1 - a0), b0 + al() * (b1 - b0)); x.scale(60 + al() * 130, 30 + al() * 80); x.fillStyle = q; x.fillRect(-1, -1, 2, 2); x.restore(); }
+  for (const [px, v] of [[W / 2 + 6, 1], [HB / 2 + 4, 0]]) for (const [d, col] of [[-2, 'rgba(50,24,10,.26)'], [2, 'rgba(255,240,214,.38)']]) { x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); if (v) { x.moveTo(px + d, b0); ligne(px + d, b0, px + d, b1, 1.6); } else { x.moveTo(a0, px + d); ligne(a0, px + d, a1, px + d, 1.6); } x.stroke(); }   // les plis
+  x.strokeStyle = encre; x.lineWidth = 7; x.strokeRect(a0 + 20, b0 + 20, a1 - a0 - 40, b1 - b0 - 42); x.lineWidth = 2; x.strokeRect(a0 + 31, b0 + 31, a1 - a0 - 62, b1 - b0 - 64);
+  // le titre sur deux lignes si besoin, chaque ligne à fond de page, comme un typographe de 1871
+  const L = titre.split(' '); let coupe = 0, mieux = 1e9; for (let i = 1; i < L.length; i++) { const e = Math.abs(L.slice(0, i).join(' ').length - L.slice(i).join(' ').length); if (e < mieux) { mieux = e; coupe = i; } }
+  const T = titre.length > 11 && coupe ? [L.slice(0, coupe).join(' '), L.slice(coupe).join(' ')] : [titre], large = a1 - a0 - 120; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = encre;
+  const met = (t, f, max) => { x.font = f.replace('%', 100); const px = Math.min(max, 100 * large / x.measureText(t).width); x.font = f.replace('%', Math.floor(px)); return px; };
+  const ab = '400 %px "Abril Fatface", Georgia, serif', P = T.map(t => met(t, ab, T.length > 1 ? 142 : 190)), haut = P.reduce((q, v) => q + v * .94, 0), libre = b1 - b0 - 64 - 92; let y = b0 + 36 + (libre - haut) / 2;
+  T.forEach((t, i) => { met(t, ab, T.length > 1 ? 142 : 190); y += P[i] * .94; x.fillText(t, W / 2, y - P[i] * .14); });
+  y = b1 - 108; x.lineWidth = 2.5; x.beginPath(); x.moveTo(W / 2 - 120, y); x.lineTo(W / 2 - 16, y); x.moveTo(W / 2 + 16, y); x.lineTo(W / 2 + 120, y); x.stroke(); x.beginPath(); x.moveTo(W / 2, y - 7); x.lineTo(W / 2 + 9, y); x.lineTo(W / 2, y + 7); x.lineTo(W / 2 - 9, y); x.fill();
+  met(sous, '700 %px "Old Standard TT", Georgia, serif', 50); x.fillText(sous, W / 2, b1 - 54);
+  x.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 700; i++) { x.fillStyle = camp === 'A' ? 'rgba(201,96,76,.5)' : 'rgba(217,172,85,.5)'; x.fillRect(a0 + 40 + al() * (a1 - a0 - 80), b0 + 40 + al() * (b1 - b0 - 80), 1 + al() * 3, 1 + al() * 2); } x.globalCompositeOperation = 'source-over';   // l'encre a mal pris par endroits
+  x.restore(); x.strokeStyle = '#2a1a12'; x.lineWidth = 3; x.stroke(af); x.fillStyle = '#b8472f'; x.save(); x.fillStyle = '#efe2c6'; x.beginPath(); x.moveTo(a1 - 2, b1 - 38); x.lineTo(a1 - 44, b1 - 4); x.lineTo(a1 - 36, b1 - 34); x.closePath(); x.fill(); x.lineWidth = 2.5; x.stroke(); x.restore();   // un coin corné
+  for (const [px, py] of [[a0 + 12, b0 + 14], [a1 - 14, b0 + 12], [a0 + 15, b1 - 13], [W / 2, b0 + 9]]) { x.fillStyle = '#1c1512'; x.beginPath(); x.arc(px, py, 6.5, 0, 7); x.fill(); x.fillStyle = 'rgba(255,240,214,.6)'; x.beginPath(); x.arc(px - 2, py - 2, 2, 0, 7); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const m = net(new THREE.SpriteMaterial({ map: t, fog: false }), .75); m.color.copy(cutTint).lerp(new THREE.Color(1, 1, 1), .45);
+  const sp = new THREE.Sprite(m); sp.center.set(.5, 1 - (24 + HB / 2) / H); sp.scale.set(ECRIT, ECRIT * H / W, 1); return sp;
 }
+const ECRIT = 6.2;
 
 /* ---------- archives : documents de 1871, domaine public ou CC0, trouvés sur Wikimedia Commons ---------- */
 const ARCHIVES = {
@@ -914,7 +940,7 @@ function setupClub() {
     const ox = z.x + sx * (k === 'B' ? 3.7 : 2.6), oz = z.z - 3.6;
     dyn.add(box(1.5, .8, 1.1, caisseMat, ox, .4, oz));
     const o = new Actor(person(s.look), 0); o.p.set(ox, .8, oz); o.look(0, 8); o.orateur = true; o.parle = 1; orators.push(o);
-    const sp = textSprite(s.lines, k === 'A' ? '#b3261e' : '#a9761c'); sp.position.set(z.x, 6.5, z.z - 3); sp.userData.camp = k; dyn.add(sp);
+    const sp = ecriteau(s.lines, k); sp.position.set(z.x, 6.3, z.z - 3.2); sp.userData.camp = k; dyn.add(sp);
     const l = new THREE.PointLight(0xffb066, 90, 30, 2); l.position.set(z.x, 4.5, z.z - 1); dyn.add(l);
   }
   player.p.set(0, 0, 10.5); player.target = null; player.m.rotation.y = Math.PI;
@@ -1372,7 +1398,7 @@ canvas.addEventListener('pointerdown', e => {
   }
   if (tx === null) {
     // la caméra est basse : cliquer sur quelqu'un, c'est aller le voir ; cliquer sur la pancarte d'un camp, c'est le rejoindre
-    const seul = S.mode === 'barre' || S.mode === 'fin', but = S.mode === 'vote' ? ray.intersectObjects(dyn.children.filter(o => o.userData.camp))[0] : null;
+    const seul = S.mode === 'barre' || S.mode === 'fin', but = S.mode === 'vote' ? ray.intersectObjects(dyn.children.filter(o => o.userData.camp)).find(h => h.uv.y > .56) : null;
     const qui = but || seul ? null : ray.intersectObjects([...cuts].filter(c => c.userData.root !== player.m && c.userData.root.parent && c.userData.root.visible)).find(h => h.object.visible);
     if (but) { const z = ZONE[but.object.userData.camp]; tx = z.x + rand(-1, 1); tz = z.z + rand(-.5, 1.5); }
     else if (qui) { const r = qui.object.userData.root.position; tx = r.x + (r.x > player.p.x ? -.9 : .9); tz = r.z + .7; }
@@ -1592,7 +1618,8 @@ function update(dt) {
   player.fleche.visible = player.m.visible && ['vote', 'poster', 'barre', 'fin'].includes(S.mode); player.fleche.position.set(player.p.x, 4.25 + Math.sin(performance.now() / 260) * .12, player.p.z);
   const now = performance.now() / 1000;
   doors.forEach(d => { if (d.marker.visible) { const g = d.marker.children[0]; g.position.y = 4.4 + Math.sin(now * 3) * .25; g.rotation.y = now * 2; d.marker.children[1].scale.setScalar(1 + Math.sin(now * 3) * .08); } });
-  dyn.children.forEach(o => { if (o.userData.marker) { o.position.y = o.userData.marker + Math.sin(now * 3) * .25; o.rotation.y = now * 2; } });
+  // les écriteaux laissent voir l'orateur ; sur un écran étroit, ils se rapprochent pour rester lisibles
+  dyn.children.forEach(o => { if (o.userData.camp) o.position.x = Math.sign(ZONE[o.userData.camp].x) * Math.min(Math.abs(ZONE[o.userData.camp].x) - 1.25, Math.max(3.5, camera.aspect * 10.2)); if (o.userData.marker) { o.position.y = o.userData.marker + Math.sin(now * 3) * .25; o.rotation.y = now * 2; } });
   if (clickRing.material.opacity > 0) { clickRing.material.opacity = Math.max(0, clickRing.material.opacity - dt * 2); clickRing.scale.setScalar(clickRing.scale.x + dt * 2); }
 }
 const G = { paused: false, S, player, doors, get neighbors() { return neighbors; }, update, fire, loupe: LOUPE, murs, camera,
