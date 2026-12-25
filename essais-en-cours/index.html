@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Essais en cours</title>
+<link rel="preload" as="font" type="font/woff2" href="/polices/red-hat-display-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/polices/polices.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:500 18px/1.5 "Red Hat Display",sans-serif;color:#111;background:#fff}
+a{color:inherit}
+header{background:#111;color:#fff}header>div,main{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,48px)}header>div{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(24px,4vw,48px)}
+h1{font-size:clamp(46px,9vw,124px);font-weight:850;letter-spacing:-.05em;line-height:.9}
+header p{margin-top:18px;font-size:clamp(18px,1.7vw,22px)}
+.jeu{display:grid;grid-template-columns:3fr 2fr;gap:clamp(20px,3.4vw,48px);align-items:center;padding:clamp(22px,3.4vw,44px) 0;border-bottom:3px solid #111;text-decoration:none}
+.jeu img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.jeu h2{font-size:clamp(32px,4.2vw,60px);font-weight:850;letter-spacing:-.04em;line-height:.95}
+.lieu{font-weight:700;color:#666;margin-bottom:8px}
+.jeu p+p,.jeu h2+p{margin-top:14px}
+.avec{font-size:16px;color:#555}
+.bt{display:inline-flex;align-items:center;min-height:52px;margin-top:22px;padding:0 24px;background:#ffc56b;color:#111;font-weight:800}
+.jeu:hover .bt,.jeu:focus-visible .bt{background:#111;color:#fff}
+.reste{padding:clamp(24px,3.4vw,44px) 0 clamp(48px,7vw,90px)}
+.reste h2{font-size:clamp(24px,2.6vw,34px);font-weight:850;letter-spacing:-.03em}
+.reste ul{list-style:none;padding:0;margin-top:14px}
+.reste a{display:grid;grid-template-columns:minmax(0,14em) 1fr auto;gap:4px 28px;align-items:baseline;padding:16px 0;border-top:1px solid #ccc;text-decoration:none}
+.reste b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.reste a::after{content:"Ouvrir";font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.reste a:hover b{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #ffb13b;outline-offset:4px}
+@media (max-width:760px){.jeu{grid-template-columns:1fr}.reste a{grid-template-columns:1fr auto}.reste a span{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Essais en cours</h1>
+<p>Des jeux pas finis, à essayer. Tout peut encore changer. Mis à jour le 25 décembre 2026.</p>
+</div></header>
+<main>
+<!-- Pour ajouter un essai : copier un bloc « jeu », mettre l'image en 16/9 dans img/ -->
+<a class="jeu" href="rien-n-a-bouge/">
+<img src="img/rien-n-a-bouge.webp" width="1280" height="720" alt="Une chambre aux murs jaunes, un lit défait, un bureau sous la fenêtre, une lampe orange">
+<div><p class="lieu">Berlin-Est, 1984</p><h2>Rien n'a bougé</h2>
+<p>Tu travailles pour la Stasi. Fouille l'appartement, prends des Polaroids comme repères, trouve les preuves, puis remets tout à sa place avant le retour de l'occupante.</p>
+<p class="avec">Seul, 9 minutes. Sur ordinateur, avec clavier et souris.</p>
+<span class="bt">Entrer dans l'appartement</span></div></a>
+
+<a class="jeu" href="le-carrefour/">
+<img src="img/le-carrefour.webp" width="1280" height="720" alt="Un carrefour de Belleville dessiné, des soldats autour de canons">
+<div><p class="lieu">Paris, 1871</p><h2>Le Carrefour</h2>
+<p>Un carrefour de Belleville pendant les 72 jours de la Commune. Tu réveilles le quartier, tu votes au club, tu lis les affiches.</p>
+<p class="avec">Seul, ou en séance de 4 à 30 personnes. Ordinateur et téléphone.</p>
+<span class="bt">Descendre dans la rue</span></div></a>
+
+<section class="reste"><h2>Déjà en test</h2><ul>
+<li><a href="/coup-de-balai/"><b>Coup de balai</b><span>Une équipe nettoie un musée la nuit, l'un d'eux fait l'inverse. De 1 à 10, avec chat vocal.</span></a></li>
+<li><a href="/vice-cache/"><b>Vice caché</b><span>Un engin bricolé à plusieurs, une grande pente.</span></a></li>
+<li><a href="/feu-vert/"><b>Feu vert</b><span>Une poursuite en voiture, seul ou à plusieurs.</span></a></li>
+</ul></section>
+</main>
+</body>
+</html>
