@@ -411,6 +411,50 @@
  {
   "lieu": "jeux",
   "annee": "",
+  "image": "/img/fuite-en-avant.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/fuite-en-avant/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Fuite en avant",
+    "infos": "Jeu à plusieurs · three.js, Blender",
+    "description": "Le barrage a cédé. Un équipage en carton, dans un train en carton, avec l'eau derrière : enfourner le charbon, scotcher les fuites, siffler les vaches. L'un d'eux a caché une bouée et veut que le train coule. De 1 à 10 joueurs en ligne, avec chat vocal. Prototype."
+   },
+   "en": {
+    "titre": "Fuite en avant (Runaway Train)",
+    "infos": "Multiplayer game · three.js, Blender",
+    "description": "The dam has burst. A cardboard crew in a cardboard train, with the water right behind: shovel the coal, tape the leaks, whistle at the cows. One of them is hiding a lifebuoy and wants the train to sink. 1 to 10 players online, with voice chat. Prototype, in French."
+   },
+   "de": {
+    "titre": "Fuite en avant (Flucht nach vorn)",
+    "infos": "Mehrspielerspiel · three.js, Blender",
+    "description": "Der Damm ist gebrochen. Eine Mannschaft aus Pappe in einem Zug aus Pappe, dahinter das Wasser: Kohle schaufeln, Lecks abkleben, Kühe wegpfeifen. Einer von ihnen versteckt einen Rettungsring und will, dass der Zug untergeht. 1 bis 10 Personen online, mit Sprachchat. Prototyp, auf Französisch."
+   },
+   "tr": {
+    "titre": "Fuite en avant (İleri Kaçış)",
+    "infos": "Çok oyunculu oyun · three.js, Blender",
+    "description": "Baraj yıkıldı. Kartondan bir trende kartondan bir ekip, arkalarında su: kömür atın, sızıntıları bantlayın, ineklere düdük çalın. İçlerinden biri bir can simidi saklıyor ve trenin batmasını istiyor. Çevrim içi 1 ila 10 oyuncu, sesli sohbetle. Prototip, Fransızca."
+   },
+   "pl": {
+    "titre": "Fuite en avant (Ucieczka do przodu)",
+    "infos": "Gra wieloosobowa · three.js, Blender",
+    "description": "Tama pękła. Tekturowa załoga w tekturowym pociągu, a za nią woda: trzeba dorzucać węgla, zaklejać przecieki, gwizdać na krowy. Jedna osoba ukryła koło ratunkowe i chce, żeby pociąg zatonął. Od 1 do 10 graczy online, z czatem głosowym. Prototyp, po francusku."
+   },
+   "yi": {
+    "titre": "Fuite en avant (אַנטלויפֿן פֿאָרויס)",
+    "infos": "שפּיל פֿאַר עטלעכע · three.js, Blender",
+    "description": "די דאַמבע האָט געפּלאַצט. אַ קאַרטאָנענע מאַנשאַפֿט אין אַ קאַרטאָנענער באַן, און דאָס וואַסער פֿון הינטן: מע וואַרפֿט קוילן, מע פֿאַרקלעפּט די לעכער, מע פֿײַפֿט אויף די קי. איינער האָט באַהאַלטן אַ ראַטיר־רינג און וויל אַז די באַן זאָל זינקען. 1 ביז 10 שפּילערס אין דער נעץ, מיט קול־שמועס. פּראָטאָטיפּ, אויף פֿראַנצייזיש."
+   }
+  },
+  "phare": 5
+ },
+ {
+  "lieu": "jeux",
+  "annee": "",
   "image": "/img/tes-ou-foire.jpg",
   "liens": [
    {

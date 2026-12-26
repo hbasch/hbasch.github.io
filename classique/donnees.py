@@ -10,6 +10,7 @@ P={
 'Maquis':dict(s='maquis',g='j',d=2100),
 'Crue':dict(s='crue',g='j'),
 'Le Carrefour':dict(s='le-carrefour',g='j'),
+'Fuite en avant':dict(s='fuite-en-avant',g='j'),
 "T'es où ?":dict(s='tes-ou',g='j'),
 'Rangement Express':dict(s='rangement-express',g='j'),
 'Coup de pouce':dict(s='coup-de-pouce',g='o'),
@@ -50,7 +51,7 @@ TEMPS=[
  ('15',['le-carrefour','crue','tes-ou','plus-rien-a-lire','lekeplass','place-au-chantier']),
  ('60',['maquis','chatterville','rien-de-grave','tout-reste-a-construire','place-garibaldi','lieux-infinis']),
 ]
-ORDRE=['sabotage','rien-de-grave','chatterville','le-carrefour','maquis','crue','tes-ou','strates','pendant-ce-temps','qui-arrivera-a-depenser','svalbard','primal-legacy','allende','nyc-deer','the-last-plant','the-coup','lighthouse','skyrocket','ellis-island','immunotherapy-vr','the-wild-brain-project','midwest','ranhvalur','the-rock','mpl-presquiles','cern','tout-reste-a-construire','lieux-infinis','de-grands-travaux-nous-attendent','plus-rien-a-lire','lekeplass','place-garibaldi','place-au-chantier','la-halle-turbine','le-rocher','les-tables-de-la-plaine','coup-de-pouce','ma-commune-en-clair','objets-a-toucher','rangement-express']
+ORDRE=['sabotage','rien-de-grave','chatterville','le-carrefour','fuite-en-avant','maquis','crue','tes-ou','strates','pendant-ce-temps','qui-arrivera-a-depenser','svalbard','primal-legacy','allende','nyc-deer','the-last-plant','the-coup','lighthouse','skyrocket','ellis-island','immunotherapy-vr','the-wild-brain-project','midwest','ranhvalur','the-rock','mpl-presquiles','cern','tout-reste-a-construire','lieux-infinis','de-grands-travaux-nous-attendent','plus-rien-a-lire','lekeplass','place-garibaldi','place-au-chantier','la-halle-turbine','le-rocher','les-tables-de-la-plaine','coup-de-pouce','ma-commune-en-clair','objets-a-toucher','rangement-express']
 T={
 'fr':dict(titre='Hadrien Basch fabrique des jeux',
  desc="Hadrien Basch fabrique des jeux. {n} projets à jouer ou à regarder : jeux dans le navigateur, cinématiques Unreal Engine, films documentaires.",
