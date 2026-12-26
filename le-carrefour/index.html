@@ -232,17 +232,34 @@ html,body{font-family:var(--t);font-synthesis:none}
 @media (max-width:860px){.acquis{grid-template-columns:1fr;gap:12px}.acquis section{grid-template-columns:62px 1fr}.acquis img{width:62px;height:112px}.pan .acquis p{font-size:17px;margin-bottom:3px}.frise,.camps{grid-template-columns:1fr}.frise section{grid-template-columns:108px 1fr;gap:11px}.frise .arch img{width:108px;height:104px}.pan .frise p,.pan .camps p{font-size:17px}.pan h2{font-size:27px}}
 #date{pointer-events:auto;border:0;cursor:pointer}#date:not(:disabled)::after{content:"";display:inline-block;margin-left:10px;border:6px solid transparent;border-top:8px solid var(--red);border-bottom:0;vertical-align:2px}#date:disabled{cursor:default;opacity:1}
 #dates>div{width:min(96vw,1120px)}
-#dfrise{list-style:none;margin:6px 0 12px;padding:0;display:grid;grid-template-columns:repeat(9,1fr);gap:0;position:relative}
-#dfrise::before{content:"";position:absolute;left:5%;right:5%;top:111px;border-top:2px solid var(--ink)}
+#dfrise{list-style:none;margin:6px 0 12px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px 0;position:relative}
+#dfrise li{position:relative}#dfrise li::before{content:"";position:absolute;left:0;right:0;top:99px;border-top:2px solid var(--ink)}#dfrise li:first-child::before{left:50%}#dfrise li:last-child::before{right:50%}
 .pan #dfrise button{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;background:none;color:var(--ink);box-shadow:none;border:0;padding:0 5px 8px;font:400 16px/1.2 var(--t);text-align:center;cursor:pointer;min-height:0}
-#dfrise img,#dfrise .vide{width:100%;height:92px;object-fit:cover;object-position:50% 25%;display:block;box-shadow:0 0 0 1px var(--ink)}
-#dfrise .pt{width:15px;height:15px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);margin:11px 0 9px;position:relative;flex:none}
+#dfrise img,#dfrise .vide{width:100%;height:80px;object-fit:cover;object-position:50% 25%;display:block;box-shadow:0 0 0 1px var(--ink)}
+#dfrise button{position:relative}#dfrise .pt{width:15px;height:15px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);margin:11px 0 9px;position:relative;flex:none}
 #dfrise .ici .pt{background:var(--red)}
 #dfrise b{font:400 18px/1.1 var(--a);margin-bottom:4px}#dfrise em{color:var(--red);font-weight:700;font-style:normal;font-size:15.5px;margin-top:5px}
 #dfrise button:hover:not(:disabled) img,#dfrise button:focus-visible img{box-shadow:0 0 0 3px var(--red)}
 .pan #dfrise button:disabled{opacity:1;cursor:default;color:#6f6656}#dfrise button:disabled img{filter:grayscale(1);opacity:.28}
 #dok{display:block;margin:0 auto}
-@media (max-width:860px){#dfrise{grid-template-columns:1fr;gap:9px}#dfrise::before{display:none}.pan #dfrise button{display:grid;grid-template-columns:76px 22px 1fr;column-gap:9px;text-align:left;align-items:center;padding:0;justify-items:start}#dfrise img,#dfrise .vide{height:56px}#dfrise .pt{margin:0}#dfrise .tx{display:block}}
+@media (max-width:860px){#dfrise{grid-template-columns:1fr;gap:9px}#dfrise li::before{display:none}.pan #dfrise button{display:grid;grid-template-columns:76px 22px 1fr;column-gap:9px;text-align:left;align-items:center;padding:0;justify-items:start}#dfrise img,#dfrise .vide{height:56px}#dfrise .pt{margin:0}#dfrise .tx{display:block}}
+/* les boutons des panneaux restent sous le doigt, même quand la page déborde */
+.pied{position:sticky;bottom:-14px;margin-bottom:-14px;z-index:2;}
+#ctxsuite,#ctxok,#dok,#srcok,#resok{min-height:50px}
+.pied{display:flex;gap:10px;justify-content:center;background:var(--paper) var(--papier,none);padding:8px 0 16px;border-top:1.5px solid var(--ink)}
+.note+.pied{border-top:0}.pan .note{margin-bottom:4px}
+#bil .arch img{max-height:min(21vh,170px)}#bil .arch{margin-bottom:6px}#bil .arch figcaption{font-size:15px}
+#fg,#fd{position:absolute;top:50%;border:22px solid transparent;filter:drop-shadow(0 0 2px #1d1a16) drop-shadow(0 2px 5px rgba(0,0,0,.6));animation:bat .8s ease-in-out infinite alternate}
+#fg{left:-10px;border-right-color:#e8a800}#fd{right:-10px;border-left-color:#e8a800}
+@keyframes bat{to{transform:scale(1.25)}}
+#ressources{z-index:7}#ressources>div{width:min(96vw,980px)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;margin:0 0 12px}
+.res h3{font:400 23px/1.1 var(--a);margin:12px 0 4px;border-top:1.5px solid var(--ink);padding-top:10px}
+.pan .res p{font-size:18px;line-height:1.3;margin:0 0 8px}
+.une{border:2px solid var(--ink);padding:14px 18px 6px;margin:0 0 6px;text-align:center}
+.une h3{font:400 30px/1.08 var(--a);margin:0 0 6px}.pan .une p{text-wrap:balance}
+#ressources a{color:inherit;font-weight:700}#ressources a:hover{color:var(--red)}
+@media (max-width:760px){.res{grid-template-columns:1fr}.une h3{font-size:25px}}
 [hidden]{display:none!important}
 #fade,#title{background-image:url(img/rideau.webp?v=fea14c)}
 :root{--papier:url(img/papier.webp?v=ec83d0);--filet:url(img/filet.webp?v=531424)}
@@ -265,6 +282,7 @@ html,body{font-family:var(--t);font-synthesis:none}
       <div id="vB"><span></span><b>0</b></div>
     </div>
   </div>
+  <i id="fg" hidden></i><i id="fd" hidden></i>
   <div id="args" hidden><button></button><button></button></div>
 </div>
 
@@ -297,7 +315,7 @@ html,body{font-family:var(--t);font-synthesis:none}
   <button id="multi" disabled style="margin-top:12px;background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:17px;padding:11px 26px">Tenir séance à plusieurs</button>
   <small>Clique ou touche l'écran pour te déplacer. À plusieurs : 4 à 30 personnes.</small>
   <p style="margin:16px 0 0;font-size:17px">Un jeu de <a href="/" style="color:inherit">Hadrien Basch</a></p>
-  <div style="margin-top:8px"><button id="dat" class="lien">Les dates</button><button id="ctx" class="lien">Le contexte</button><button id="src" class="lien">D'où viennent les images</button></div>
+  <div style="margin-top:8px"><button id="dat" class="lien">Les dates</button><button id="ctx" class="lien">Le contexte</button><button id="res" class="lien">Pour aller plus loin</button><button id="src" class="lien">D'où viennent les images</button></div>
 </div></div></div>
 
 <div id="contexte" class="pan" hidden>
@@ -305,37 +323,51 @@ html,body{font-family:var(--t);font-synthesis:none}
 <div class="acquis">
   <section><img data-f="chale" alt=""><div><h3 class="serif">Des loyers effacés</h3><p>Trois trimestres de loyer annulés pour tous les locataires.</p><em>Décret du 29 mars</em></div></section>
   <section><img data-f="enfant" alt=""><div><h3 class="serif">L'école pour tous</h3><p>Gratuite et laïque, pour les garçons et pour les filles.</p><em>Loi française : 1881 et 1882</em></div></section>
-  <section><img data-f="deleguee" alt=""><div><h3 class="serif">À travail égal, salaire égal</h3><p>Institutrices et instituteurs touchent la même paie.</p><em>Loi française, pour tous les métiers : 1972</em></div></section>
+  <section><img data-f="deleguee" alt=""><div><h3 class="serif">À travail égal, salaire égal</h3><p>En mai, la Commune décide la même paie pour institutrices et instituteurs.</p><em>Loi française, pour tous les métiers : 1972</em></div></section>
   <section><img data-f="membre" alt=""><div><h3 class="serif">L'Église séparée de l'État</h3><p>La religion devient une affaire privée. L'État ne la paie plus.</p><em>Loi française : 1905</em></div></section>
   <section><img data-f="pointeur" alt=""><div><h3 class="serif">Dormir la nuit</h3><p>Le travail de nuit est interdit dans les boulangeries.</p><em>Loi française : 1919</em></div></section>
-  <section><img data-f="vengeur" alt=""><div><h3 class="serif">L'atelier aux ouvriers</h3><p>Les ateliers abandonnés par leurs patrons doivent passer à ceux qui y travaillent.</p><em>Décret du 16 avril</em></div></section>
+  <section><img data-f="vengeur" alt=""><div><h3 class="serif">L'atelier aux ouvriers</h3><p>Les ateliers abandonnés doivent passer à ceux qui y travaillent. Les patrons seront indemnisés.</p><em>Décret du 16 avril</em></div></section>
 </div>
 <p class="note">La Commune n'a pas eu le temps de tout appliquer, et les femmes n'y votaient pas. Mais une partie de ces idées est devenue la loi, des années plus tard.</p>
-<button id="ctxsuite">Comment on en arrive là</button></div>
+<div class="pied"><button id="ctxsuite">Comment on en arrive là</button></div></div>
 <div id="ctx2" hidden><h2 class="serif">Comment on en arrive là</h2>
 <div class="frise">
   <section><figure class="arch" data-k="empire"></figure><div><h3 class="serif">1870 · La guerre</h3><p>L'empereur Napoléon III attaque la Prusse et perd en quelques semaines. Le 4 septembre, Paris proclame la République.</p></div></section>
   <section><figure class="arch" data-k="queue"></figure><div><h3 class="serif">L'hiver · Le siège</h3><p>Les Prussiens encerclent Paris pendant plus de quatre mois. On a faim, on a froid. Les habitants prennent les armes : c'est la garde nationale. Elle paie même ses canons.</p></div></section>
-  <section><figure class="arch" data-k="thiers"></figure><div><h3 class="serif">Début 1871 · La rupture</h3><p>La France élit une Assemblée surtout monarchiste, qui veut la paix. Paris, républicain, se sent trahi. L'Assemblée coupe la paie des gardes nationaux et choisit de siéger à Versailles.</p></div></section>
+  <section><figure class="arch" data-k="duchene"></figure><div><h3 class="serif">Début 1871 · La rupture</h3><p>La France élit une Assemblée surtout monarchiste, qui veut la paix. Paris, républicain, se sent trahi. L'Assemblée coupe la paie des gardes nationaux, réclame les loyers reportés et choisit de siéger à Versailles.</p></div></section>
   <section><figure class="arch" data-k="canons"></figure><div><h3 class="serif">18 mars 1871 · Les canons</h3><p>Avant l'aube, Adolphe Thiers, le chef du gouvernement, envoie l'armée reprendre les canons de Paris. C'est là que tu arrives.</p></div></section>
 </div>
 <div class="camps"><p><b>À Paris, la Commune.</b> L'assemblée de la ville, élue le 26 mars 1871 par les hommes seulement. Ses défenseurs sont les gardes nationaux, ouvriers et artisans pour beaucoup.</p>
 <p><b>À Versailles, le gouvernement.</b> Thiers, l'Assemblée nationale et l'armée. À Paris, on les appelle « les Versaillais ».</p></div>
-<button id="ctxok">Commencer</button></div></div>
+<div class="pied"><button id="ctxok">Commencer</button></div></div></div>
 
 <div id="dates" class="pan" hidden><div><h2 class="serif">Revenir à une date</h2>
 <ol id="dfrise"></ol><p class="note" id="dnote"></p>
-<button id="dok">Fermer</button></div></div>
+<div class="pied"><button id="dok">Fermer</button></div></div></div>
+
+<div id="ressources" class="pan" hidden><div><h2 class="serif">Pour aller plus loin</h2>
+<div class="une"><h3 class="serif">S'il ne faut voir qu'une chose</h3>
+<p><a href="https://www.unifrance.org/film/15943/la-commune-paris-1871" target="_blank" rel="noopener">« La Commune (Paris, 1871) »</a>, un film de Peter Watkins, 2000. Il dure 5 h 45, et ça vaut chaque minute.</p>
+<p>Plus de 200 personnes, dont beaucoup n'avaient jamais joué, rejouent la Commune dans un entrepôt de Montreuil. Elles débattent, se disputent, parlent aussi de leur vie à elles. Deux télévisions de 1871 les filment : celle de la Commune et celle de Versailles.</p></div>
+<div class="res">
+<section><h3 class="serif">À voir</h3><p><a href="https://www.cnc.fr/series-tv/actualites/les-damnes-de-la-commune--du-roman-graphique-au-film_1419769" target="_blank" rel="noopener">« Les Damnés de la Commune »</a>, Raphaël Meyssan, 2021. Un film d'1 h 27 tout en gravures d'époque animées. C'est aussi une bande dessinée en trois tomes.</p></section>
+<section><h3 class="serif">À écouter</h3><p><a href="https://phonobase.org/en/fiche/431" target="_blank" rel="noopener">« Le Temps des cerises »</a> par Odette Dulac, sur un cylindre de 1905.</p><p><a href="https://www.loc.gov/item/2021671075" target="_blank" rel="noopener">« La Marseillaise »</a>, l'un de ses tout premiers enregistrements, vers 1899. En 1871, c'est elle qu'on chante partout.</p><p>« La Commune en chantant », 1971, avec Mouloudji et Francesca Solleville. « La Commune refleurira », Mouss et Hakim, 2021.</p></section>
+<section><h3 class="serif">En bande dessinée</h3><p>« Le Cri du peuple », Jacques Tardi, d'après le roman de Jean Vautrin. Quatre albums, un Paris de 1871 dessiné pierre par pierre.</p></section>
+<section><h3 class="serif">Par ceux qui l'ont vécue</h3><p><a href="https://fr.wikisource.org/wiki/La_Commune_(Michel)" target="_blank" rel="noopener">« La Commune »</a>, Louise Michel, 1898.</p><p><a href="https://fr.wikisource.org/wiki/L%E2%80%99Insurg%C3%A9_(Vall%C3%A8s)/Texte_entier" target="_blank" rel="noopener">« L'Insurgé »</a>, Jules Vallès, 1886. Un roman, presque un journal.</p><p><a href="https://fr.wikisource.org/wiki/Histoire_de_la_Commune_de_1871_(Lissagaray)" target="_blank" rel="noopener">« Histoire de la Commune de 1871 »</a>, Lissagaray. Il s'y est battu, puis il a enquêté vingt ans.</p><p>Les trois se lisent gratuitement en ligne.</p></section>
+<section><h3 class="serif">Pour vérifier et creuser</h3><p><a href="https://www.paris.fr/pages/les-150-ans-de-la-commune-de-paris-les-figures-incontournables-3-5-16934" target="_blank" rel="noopener">La série de la Ville de Paris</a> : les figures connues et moins connues.</p><p><a href="https://www.commune1871.org/" target="_blank" rel="noopener">Les Amies et Amis de la Commune</a>, association fondée en 1882 par d'anciens communards.</p><p>Au musée Carnavalet, à Paris : les tableaux et les affiches qu'on voit dans ce jeu.</p></section>
+</div>
+<div class="pied"><button id="resok">Fermer</button></div></div></div>
 
 <div id="sources" class="pan" hidden><div><h2 class="serif">D'où viennent les images</h2>
 <p><b>Le théâtre de papier</b> est un vrai jeu du XIXe siècle : on achetait des planches imprimées, on les collait sur du carton, on les découpait et on jouait en famille. Le rideau rouge vient d'une de ces planches, vendue vers 1870 par l'imagerie Haguenthal, à Pont-à-Mousson. Le papier et le cadre de ces fenêtres viennent de la même planche, et le filet noir d'une affiche de la Commune du 29 mars 1871.</p>
 <p><b>Les immeubles</b> sont de vraies maisons de Paris, peintes à l'aquarelle par Jules Gaildrau, rue Galande et rue Pagevin. Attention : elles datent des années 1880, et ce n'est pas Belleville. Le même Gaildrau avait dessiné les canons du 18 mars 1871 pour « L'Illustration ».</p>
-<p><b>Les personnages</b> sont découpés dans « Les Communeux, 1871 » de Bertall, un dessinateur hostile à la Commune. Ses planches se moquent des gens qu'elles montrent. Ici, on leur rend un rôle. Les soldats de l'armée sont une planche recoloriée : il ne les a pas dessinés.</p>
+<p><b>Les personnages</b> sont découpés dans « Les Communeux, 1871 » de Bertall, un dessinateur hostile à la Commune. Ses planches se moquent des gens qu'elles montrent. Ici, on leur rend un rôle. Les soldats de l'armée sont une planche recoloriée : il ne les a pas dessinés. Les figurines de Louise Michel, Varlin et des autres ne sont pas leurs portraits.</p>
+<p><b>La « photo » de la prison des Chantiers</b> est un vrai faux de 1871, montré comme tel. <b>La butte Montmartre</b> de 1882 est découpée dans une photo du chantier par Louis-Émile Durandelle.</p>
 <p><b>Les chevaux</b> viennent d'une gravure d'Alphonse de Neuville sur le siège de Paris, <b>les canons</b> d'une photo de 1877. <b>Les pavés</b> de la barricade sont découpés un par un dans une photo de 1871, prise à l'entrée du faubourg du Temple.</p>
 <p><b>Les affiches</b> sont les vraies, collées sur les murs du jeu à partir de leur date. <b>Les photos</b> sont de Bruno Braquehais, l'un des rares à avoir photographié la Commune de l'intérieur, et du musée Carnavalet.</p>
 <p class="src">Gallica / BnF, musée Carnavalet, bibliothèques de Metz, Bibliothèque du Congrès, via Wikimedia Commons. Domaine public ou CC0.</p>
-<p class="src">Les sons ne datent pas de 1871. Les cloches sont celles de Notre-Dame, enregistrées par Mxsmanic. Les pas viennent de RutgerMuller, les portes et le papier de Kenney et rubberduck : domaine public. La foule, la troupe, le tambour, le canon et les pavés sont générés avec ElevenLabs.</p>
-<button id="srcok">Fermer</button></div></div>
+<p class="src">Les sons ne datent pas de 1871. Les cloches sont celles de Notre-Dame, enregistrées par Mxsmanic. Les pas viennent de RutgerMuller, les portes et le papier de Kenney et rubberduck : domaine public. L'orgue de Barbarie joue « La Marseillaise », chantée partout en 1871, et « Le Temps des cerises », d'après les partitions, avec des tuyaux échantillonnés. La foule, la troupe, le tambour, le canon et les pavés sont générés avec ElevenLabs.</p>
+<div class="pied"><button id="srcok">Fermer</button></div></div></div>
 
 <div id="paris" class="pan" hidden><div>
   <h2 class="serif">Et dans tout Paris ?</h2>
@@ -347,7 +379,7 @@ html,body{font-family:var(--t);font-synthesis:none}
 
 <div id="seance" class="pan" hidden><div>
   <div id="m1"><h2 class="serif">Tenir séance</h2>
-    <p>Un club de 4 à 30 personnes : trois décisions à prendre ensemble, une barricade à bâtir, une dernière nuit, un retour. Une personne crée la séance et donne le code aux autres.</p>
+    <p>De 4 à 30 personnes. Vous tranchez trois débats, vous montez une barricade, puis vient la dernière nuit. Une personne crée la séance et donne le code aux autres.</p>
     <div class="row"><input id="mnom" maxlength="14" placeholder="Ton prénom" aria-label="Ton prénom" autocomplete="off"></div>
     <div class="row"><button id="mcreer">Créer une séance</button></div>
     <div class="row"><input id="mcd" maxlength="4" placeholder="Code" aria-label="Code de la séance" autocomplete="off" style="text-transform:uppercase"><button id="mjoin">Rejoindre</button></div></div>
@@ -367,7 +399,7 @@ html,body{font-family:var(--t);font-synthesis:none}
 <div id="fade"><span id="attente" class="serif" role="status" hidden>On installe le décor…</span></div>
 
 <!-- archives : personnages découpés, façades et documents (dossier img/) -->
-<script>const IMG = {"c_cantiniere": "img/c_cantiniere.webp?v=5ac234", "c_colonel": "img/c_colonel.webp?v=557c9c", "c_dame": "img/c_dame.webp?v=773736", "c_deleguee": "img/c_deleguee.webp?v=afd8c4", "c_enfant": "img/c_enfant.webp?v=df8477", "c_etat": "img/c_etat.webp?v=292cb1", "c_federe": "img/c_federe.webp?v=bf237a", "c_femme": "img/c_femme.webp?v=6082e1", "c_garibaldien": "img/c_garibaldien.webp?v=30cd63", "c_general": "img/c_general.webp?v=19980d", "c_ligne": "img/c_ligne.webp?v=eeb1b4", "c_mobile": "img/c_mobile.webp?v=4e47b3", "c_orateur": "img/c_orateur.webp?v=3d9340", "c_oratrice": "img/c_oratrice.webp?v=5053e3", "c_pointeur": "img/c_pointeur.webp?v=65c3c3", "c_queteuse": "img/c_queteuse.webp?v=a4d198", "c_vengeur": "img/c_vengeur.webp?v=40dd0a", "c_zouave": "img/c_zouave.webp?v=f66b5c", "canons": "img/canons.webp?v=0a39bc", "elections": "img/elections.webp?v=a1deef", "n41": "img/n41.webp?v=e9832f", "n42": "img/n42.webp?v=039370", "assemblee": "img/assemblee.webp?v=014440", "barricade": "img/barricade.webp?v=55640e", "barricades": "img/barricades.webp?v=92655e", "ecole": "img/ecole.webp?v=e310f7", "ouvrieres": "img/ouvrieres.webp?v=d5e790", "titre": "img/titre.webp?v=af7fff", "c_citoyenne": "img/c_citoyenne.webp?v=feb428", "c_membre": "img/c_membre.webp?v=7898ab", "c_delegue": "img/c_delegue.webp?v=0699d0", "c_colonelle": "img/c_colonelle.webp?v=4468cd", "c_chale": "img/c_chale.webp?v=9f5b6f", "rideau": "img/rideau.webp?v=fea14c", "campement": "img/campement.webp?v=2765b3", "d_g15": "img/d_g15.webp?v=747f89", "d_g15_m": "img/d_g15_m.webp?v=1dbbe8", "d_g18": "img/d_g18.webp?v=3b40d3", "d_g18_m": "img/d_g18_m.webp?v=c04beb", "d_g2": "img/d_g2.webp?v=4a15fb", "d_g2_m": "img/d_g2_m.webp?v=4dd7b8", "d_g30": "img/d_g30.webp?v=438ad5", "d_g30_m": "img/d_g30_m.webp?v=d8f271", "d_ciel": "img/d_ciel.webp?v=cc798b", "d_fond": "img/d_fond.webp?v=7356e5", "d_paves": "img/d_paves.webp?v=daca51", "d_lampe": "img/d_lampe.webp?v=5dd040", "d_lampe_m": "img/d_lampe_m.webp?v=5fb0ad", "d_battant": "img/d_battant.webp?v=d405cb", "papier": "img/papier.webp?v=ec83d0", "filet": "img/filet.webp?v=531424", "d_canon": "img/d_canon.webp?v=2b3a43", "d_chevaux": "img/d_chevaux.webp?v=72c94f", "d_pave": "img/d_pave.webp?v=c4be26", "empire": "img/empire.webp?v=66dbca", "queue": "img/queue.webp?v=0761a2", "thiers": "img/thiers.webp?v=fcbe00", "menil": "img/menil.webp?v=db2758", "amandiers": "img/amandiers.webp?v=cefbb1", "f_chale": "img/f_chale.webp?v=9c9212", "f_enfant": "img/f_enfant.webp?v=d518e2", "f_deleguee": "img/f_deleguee.webp?v=97bf74", "f_membre": "img/f_membre.webp?v=85d95a", "f_pointeur": "img/f_pointeur.webp?v=203d5e", "f_vengeur": "img/f_vengeur.webp?v=9671e2", "graffard": "img/graffard.webp?v=1a741a", "ducos": "img/ducos.webp?v=b908d6", "banque": "img/banque.webp?v=e58abc"}, PANTINS = {"cantiniere":[["r",0.0075,0.0048,0.2792,0.4133,-0.0082,-0.0087,0.1484,0.3652,0.069,0.2826,-0.02],["l",0.2906,0.038,0.5358,0.4133,-0.1408,0.0304,0.0005,0.3739,-0.069,0.2903,-0.01],["t",0.0075,0.4204,0.7208,0.9952,-0.1908,0.2761,0.2201,0.8022,0.0,0.0,0.0],["h",0.5472,0.1568,0.8943,0.4133,-0.1103,0.7674,0.0897,1.0022,0.0228,0.79,0.012],["a",0.7321,0.5629,0.9698,0.9952,-0.169,0.3913,-0.0321,0.787,-0.091,0.73,0.02]],"colonel":[["r",0.0099,0.0044,0.2228,0.3267,0.0315,0.0109,0.125,0.3261,0.0815,0.243,-0.02],["l",0.2376,0.02,0.5446,0.3267,-0.1707,-0.0065,-0.0359,0.2935,-0.0815,0.21,-0.01],["t",0.0099,0.3333,0.9307,0.9956,-0.1815,0.2065,0.2228,0.8543,0.0,0.0,0.0],["h",0.5594,0.1311,0.9505,0.3267,-0.0728,0.8109,0.0989,1.0022,0.0047,0.835,0.012]],"enfant":[["r",0.0035,0.0088,0.164,0.9912,-0.0174,-0.0087,0.1804,0.4783,0.087,0.395,-0.02],["l",0.5961,0.1535,0.7707,0.9912,-0.2022,0.063,0.013,0.4783,-0.087,0.395,-0.01],["t",0.1693,0.0921,0.5908,0.9912,-0.237,0.3913,0.2826,0.837,0.0,0.0,0.0],["h",0.776,0.5877,0.9929,0.9912,-0.0978,0.8022,0.1696,1.0022,-0.0029,0.825,0.012]],"etat":[["r",0.0094,0.004,0.4151,0.4574,-0.0935,-0.0087,0.0935,0.4891,0.0,0.405,-0.02],["l",0.0094,0.004,0.4151,0.4574,-0.0935,-0.0087,0.0935,0.4891,0.0,0.405,-0.01],["t",0.0094,0.4634,0.9906,0.996,-0.1891,0.2522,0.263,0.837,0.0,0.0,0.0],["h",0.4292,0.2713,0.8726,0.4574,-0.0935,0.7978,0.1109,1.0022,0.0121,0.82,0.012]],"federe":[["r",0.0088,0.0038,0.2819,0.3779,-0.0005,-0.0065,0.1342,0.4196,0.0679,0.3316,-0.02],["l",0.2952,0.0363,0.6079,0.3779,-0.1527,0.0043,0.0016,0.3935,-0.0679,0.31,-0.01],["t",0.0088,0.3836,0.9383,0.9962,-0.2375,0.3043,0.2212,1.0022,0.0,0.0,0.0],["h",0.6211,0.271,0.9736,0.3779,-0.0962,0.8217,0.0777,0.9435,-0.0199,0.845,0.012]],"garibaldien":[["r",0.4232,0.0202,0.5964,0.9919,-0.0125,-0.0087,0.1984,0.513,0.0603,0.43,-0.02],["l",0.6018,0.0364,0.7018,0.9919,-0.119,0.0,0.0027,0.513,-0.0603,0.43,-0.01],["t",0.0036,0.0081,0.4179,0.9919,-0.2973,0.2739,0.2071,0.8022,0.0,0.0,0.0],["h",0.7071,0.5547,0.9768,0.9919,-0.2147,0.7674,0.1136,1.0022,0.0023,0.79,0.012]],"general":[["r",0.5839,0.1645,0.7655,0.9913,-0.0054,0.0391,0.1663,0.4543,0.0533,0.3692,-0.02],["l",0.4506,0.1082,0.577,0.9913,-0.1163,-0.0087,0.0033,0.4348,-0.0533,0.352,-0.01],["t",0.0046,0.0087,0.4437,0.9913,-0.2293,0.3478,0.1859,0.8413,0.0,0.0,0.0],["h",0.7724,0.6017,0.9816,0.9913,-0.0902,0.8065,0.1076,1.0022,0.0072,0.83,0.012]],"ligne":[["r",0.0093,0.1587,0.3472,0.5444,-0.0239,-0.0087,0.1348,0.4826,0.0554,0.3994,-0.02],["l",0.3611,0.1945,0.7546,0.5444,-0.1848,0.0348,0.0,0.4804,-0.0554,0.3961,-0.01],["t",0.0093,0.5495,0.9907,0.9966,-0.187,0.3913,0.2739,0.9609,0.0,0.0,0.0],["h",0.0093,0.0034,0.4583,0.1536,-0.0957,0.8109,0.1152,1.0022,0.0181,0.835,0.012]],"orateur":[["r",0.658,0.5273,0.8851,0.9952,0.0005,-0.0043,0.1723,0.4239,0.0549,0.34,-0.02],["l",0.0057,0.0048,0.2471,0.4418,-0.1755,0.0239,0.0071,0.4239,-0.0549,0.34,-0.01],["t",0.0057,0.4489,0.6494,0.9952,-0.2125,0.337,0.2745,0.837,0.0,0.0,0.0],["h",0.6408,0.2233,0.9684,0.4418,-0.0842,0.8022,0.1636,1.0022,0.0264,0.825,0.012],["a",0.2557,0.0831,0.6322,0.4418,-0.3386,0.487,-0.0538,0.8152,-0.0837,0.74,0.02]],"pointeur":[["r",0.4475,0.1743,0.8311,0.5164,0.0005,0.0109,0.1832,0.463,0.0755,0.38,-0.02],["l",0.0091,0.1595,0.4338,0.5164,-0.1864,-0.0087,0.0158,0.463,-0.0755,0.38,-0.01],["t",0.0091,0.5214,0.9909,0.9967,-0.219,0.3413,0.2484,0.9696,0.0,0.0,0.0],["h",0.0091,0.0033,0.379,0.1546,-0.0842,0.8022,0.0918,1.0022,0.0022,0.825,0.012]],"vengeur":[["r",0.3795,0.0424,0.6786,0.4586,-0.0158,0.0348,0.1299,0.5043,0.0592,0.42,-0.02],["l",0.0089,0.0039,0.3661,0.4586,-0.1658,-0.0087,0.0082,0.5043,-0.0592,0.42,-0.01],["t",0.0089,0.4644,0.9375,0.9961,-0.2418,0.337,0.2103,0.937,0.0,0.0,0.0],["h",0.692,0.289,0.9777,0.4586,-0.0484,0.8109,0.0908,1.0022,0.0201,0.835,0.012]],"zouave":[["r",0.4464,0.568,0.9554,0.9963,-0.0076,0.0065,0.2402,0.513,0.0728,0.43,-0.02],["l",0.0089,0.557,0.433,0.9963,-0.1946,-0.0065,0.012,0.513,-0.0728,0.43,-0.01],["t",0.0089,0.171,0.8839,0.5515,-0.2185,0.4261,0.2076,0.8761,0.0,0.0,0.0],["h",0.0089,0.0037,0.4554,0.1654,-0.1293,0.8109,0.088,1.0022,0.0018,0.835,0.012]],"membre":[["r",0.173,0.1047,0.3042,0.9922,-0.0197,0.0423,0.1072,0.4827,0.0476,0.4,-0.02],["l",0.004,0.0078,0.167,0.9922,-0.1466,-0.0058,0.0111,0.4827,-0.0476,0.4,-0.01],["t",0.3101,0.1124,0.7535,0.9922,-0.2139,0.3981,0.2149,0.8346,0.0,0.0,0.0],["h",0.7594,0.5504,0.9821,0.9922,-0.1082,0.7827,0.1072,1.0019,0.0072,0.805,0.012]],"delegue":[["r",0.2575,0.0519,0.5579,0.3752,-0.0173,0.0404,0.1173,0.3519,0.0433,0.27,-0.02],["l",0.0086,0.004,0.2446,0.3752,-0.0962,-0.0077,0.0096,0.35,-0.0433,0.2696,-0.01],["t",0.0086,0.3812,0.9914,0.996,-0.225,0.2635,0.2154,0.8558,0.0,0.0,0.0],["h",0.5708,0.1896,0.9828,0.3752,-0.0942,0.8231,0.0904,1.0019,-0.009,0.845,0.012]],"colonelle":[["r",0.008,0.0041,0.2351,0.4735,0.0005,-0.0077,0.1101,0.4346,0.0524,0.352,-0.02],["l",0.247,0.0408,0.5139,0.4735,-0.1207,0.0269,0.0082,0.4346,-0.0524,0.352,-0.01],["t",0.008,0.4796,0.9442,0.9959,-0.213,0.35,0.2389,0.8365,0.0,0.0,0.0],["h",0.5259,0.2612,0.9681,0.4735,-0.1014,0.8019,0.112,1.0019,0.0131,0.825,0.012]],"dame":[["j",0.0106,0.4522,0.9048,0.9963,-0.1935,-0.0087,0.1739,0.6348,0.0,0.55,-0.02],["t",0.0106,0.1746,0.9894,0.4467,-0.1609,0.5478,0.2413,0.8696,0.0,0.0,0.0],["h",0.0106,0.0037,0.418,0.1691,-0.0348,0.8065,0.1326,1.0022,0.0441,0.83,0.012]],"deleguee":[["j",0.0109,0.5186,0.8033,0.9965,-0.15,-0.0087,0.1652,0.5783,0.0,0.495,-0.02],["t",0.0109,0.1965,0.9891,0.5133,-0.213,0.4174,0.1761,0.8065,0.0,0.0,0.0],["h",0.0109,0.0035,0.541,0.1912,-0.1174,0.7717,0.0935,1.0022,-0.0182,0.795,0.012]],"femme":[["j",0.0077,0.3215,0.8538,0.9958,-0.2,-0.0087,0.2783,0.6935,0.0,0.61,-0.02],["t",0.0077,0.0042,0.6462,0.3152,-0.1696,0.6065,0.1913,0.9304,0.0,0.0,0.0],["h",0.6577,0.1232,0.9846,0.3152,-0.1326,0.8022,0.0522,1.0022,-0.0254,0.825,0.012]],"oratrice":[["j",0.0087,0.515,0.7316,0.9965,-0.113,-0.0087,0.25,0.5848,0.0,0.5,-0.02],["t",0.0087,0.231,0.6667,0.5097,-0.2217,0.4565,0.1087,0.8,0.0,0.0,0.0],["h",0.6667,0.0811,0.9827,0.2257,-0.2196,0.7022,-0.0609,0.8804,-0.1182,0.725,0.012],["a",0.6797,0.2346,0.9654,0.5097,-0.1022,0.6696,0.0413,1.0087,-0.013,0.72,0.02],["b",0.0087,0.0035,0.6537,0.2257,-0.4457,0.463,-0.1217,0.737,-0.1657,0.67,0.02]],"queteuse":[["j",0.009,0.5009,0.9321,0.9962,-0.2196,-0.0087,0.2239,0.563,0.0,0.48,-0.02],["t",0.009,0.1789,0.9367,0.4953,-0.2304,0.4761,0.2152,0.8413,0.0,0.0,0.0],["h",0.009,0.0038,0.4977,0.1733,-0.1217,0.8065,0.113,1.0022,-0.0013,0.83,0.012],["a",0.5113,0.0471,0.9548,0.1733,-0.3348,0.6174,-0.1217,0.763,-0.1366,0.675,0.02]],"citoyenne":[["j",0.0107,0.4237,0.9893,0.9969,-0.2231,-0.0058,0.1288,0.7019,0.0,0.62,-0.02],["t",0.0107,0.1698,0.9144,0.419,-0.1192,0.5288,0.2058,0.8365,0.0,0.0,0.0],["h",0.0107,0.0031,0.5989,0.1651,-0.0962,0.8019,0.1154,1.0019,0.0152,0.825,0.012]],"chale":[["j",0.0105,0.5429,0.8105,0.9967,-0.15,-0.0077,0.1423,0.5212,0.0,0.44,-0.02],["t",0.0105,0.1617,0.9895,0.538,-0.2442,0.4365,0.1135,0.875,0.0,0.0,0.0],["h",0.0105,0.0033,0.5421,0.1568,-0.1481,0.8231,0.0462,1.0019,-0.0587,0.845,0.012]],"mobile":[["r",0.0093,0.1587,0.3472,0.5444,-0.0239,-0.0087,0.1348,0.4826,0.0554,0.3994,-0.02],["l",0.3611,0.1945,0.7546,0.5444,-0.1848,0.0348,0.0,0.4804,-0.0554,0.3961,-0.01],["t",0.0093,0.5495,0.9907,0.9966,-0.187,0.3913,0.2739,0.9609,0.0,0.0,0.0],["h",0.0093,0.0034,0.4583,0.1536,-0.0957,0.8109,0.1152,1.0022,0.0181,0.835,0.012]]};</script>
+<script>const IMG = {"c_cantiniere": "img/c_cantiniere.webp?v=5ac234", "c_colonel": "img/c_colonel.webp?v=557c9c", "c_dame": "img/c_dame.webp?v=773736", "c_deleguee": "img/c_deleguee.webp?v=afd8c4", "c_enfant": "img/c_enfant.webp?v=df8477", "c_etat": "img/c_etat.webp?v=292cb1", "c_federe": "img/c_federe.webp?v=bf237a", "c_femme": "img/c_femme.webp?v=6082e1", "c_garibaldien": "img/c_garibaldien.webp?v=30cd63", "c_general": "img/c_general.webp?v=19980d", "c_ligne": "img/c_ligne.webp?v=eeb1b4", "c_mobile": "img/c_mobile.webp?v=4e47b3", "c_orateur": "img/c_orateur.webp?v=3d9340", "c_oratrice": "img/c_oratrice.webp?v=5053e3", "c_pointeur": "img/c_pointeur.webp?v=65c3c3", "c_queteuse": "img/c_queteuse.webp?v=a4d198", "c_vengeur": "img/c_vengeur.webp?v=40dd0a", "c_zouave": "img/c_zouave.webp?v=f66b5c", "canons": "img/canons.webp?v=0a39bc", "elections": "img/elections.webp?v=a1deef", "n41": "img/n41.webp?v=e9832f", "n42": "img/n42.webp?v=039370", "assemblee": "img/assemblee.webp?v=014440", "barricade": "img/barricade.webp?v=55640e", "barricades": "img/barricades.webp?v=92655e", "ecole": "img/ecole.webp?v=e310f7", "ouvrieres": "img/ouvrieres.webp?v=d5e790", "titre": "img/titre.webp?v=af7fff", "c_citoyenne": "img/c_citoyenne.webp?v=feb428", "c_membre": "img/c_membre.webp?v=7898ab", "c_delegue": "img/c_delegue.webp?v=0699d0", "c_colonelle": "img/c_colonelle.webp?v=4468cd", "c_chale": "img/c_chale.webp?v=9f5b6f", "rideau": "img/rideau.webp?v=fea14c", "campement": "img/campement.webp?v=2765b3", "d_g15": "img/d_g15.webp?v=747f89", "d_g15_m": "img/d_g15_m.webp?v=1dbbe8", "d_g18": "img/d_g18.webp?v=3b40d3", "d_g18_m": "img/d_g18_m.webp?v=c04beb", "d_g2": "img/d_g2.webp?v=4a15fb", "d_g2_m": "img/d_g2_m.webp?v=4dd7b8", "d_g30": "img/d_g30.webp?v=438ad5", "d_g30_m": "img/d_g30_m.webp?v=d8f271", "d_ciel": "img/d_ciel.webp?v=cc798b", "d_fond": "img/d_fond.webp?v=7356e5", "d_paves": "img/d_paves.webp?v=daca51", "d_lampe": "img/d_lampe.webp?v=5dd040", "d_lampe_m": "img/d_lampe_m.webp?v=5fb0ad", "d_battant": "img/d_battant.webp?v=d405cb", "papier": "img/papier.webp?v=ec83d0", "filet": "img/filet.webp?v=531424", "d_canon": "img/d_canon.webp?v=2b3a43", "d_chevaux": "img/d_chevaux.webp?v=72c94f", "d_pave": "img/d_pave.webp?v=c4be26", "empire": "img/empire.webp?v=66dbca", "queue": "img/queue.webp?v=0761a2", "menil": "img/menil.webp?v=db2758", "amandiers": "img/amandiers.webp?v=cefbb1", "f_chale": "img/f_chale.webp?v=9c9212", "f_enfant": "img/f_enfant.webp?v=d518e2", "f_deleguee": "img/f_deleguee.webp?v=97bf74", "f_membre": "img/f_membre.webp?v=85d95a", "f_pointeur": "img/f_pointeur.webp?v=203d5e", "f_vengeur": "img/f_vengeur.webp?v=9671e2", "graffard": "img/graffard.webp?v=1a741a", "ducos": "img/ducos.webp?v=b908d6", "banque": "img/banque.webp?v=e58abc", "chantiers": "img/chantiers.webp?v=a941ae", "louise": "img/louise.webp?v=772fab", "guillotine": "img/guillotine.webp?v=f8fc9a", "duchene": "img/duchene.webp?v=eeff44", "louise80": "img/louise80.webp?v=357427", "sacre": "img/sacre.webp?v=324425", "d_butte": "img/d_butte.webp?v=0b3407"}, PANTINS = {"cantiniere":[["r",0.0075,0.0048,0.2792,0.4133,-0.0082,-0.0087,0.1484,0.3652,0.069,0.2826,-0.02],["l",0.2906,0.038,0.5358,0.4133,-0.1408,0.0304,0.0005,0.3739,-0.069,0.2903,-0.01],["t",0.0075,0.4204,0.7208,0.9952,-0.1908,0.2761,0.2201,0.8022,0.0,0.0,0.0],["h",0.5472,0.1568,0.8943,0.4133,-0.1103,0.7674,0.0897,1.0022,0.0228,0.79,0.012],["a",0.7321,0.5629,0.9698,0.9952,-0.169,0.3913,-0.0321,0.787,-0.091,0.73,0.02]],"colonel":[["r",0.0099,0.0044,0.2228,0.3267,0.0315,0.0109,0.125,0.3261,0.0815,0.243,-0.02],["l",0.2376,0.02,0.5446,0.3267,-0.1707,-0.0065,-0.0359,0.2935,-0.0815,0.21,-0.01],["t",0.0099,0.3333,0.9307,0.9956,-0.1815,0.2065,0.2228,0.8543,0.0,0.0,0.0],["h",0.5594,0.1311,0.9505,0.3267,-0.0728,0.8109,0.0989,1.0022,0.0047,0.835,0.012]],"enfant":[["r",0.0035,0.0088,0.164,0.9912,-0.0174,-0.0087,0.1804,0.4783,0.087,0.395,-0.02],["l",0.5961,0.1535,0.7707,0.9912,-0.2022,0.063,0.013,0.4783,-0.087,0.395,-0.01],["t",0.1693,0.0921,0.5908,0.9912,-0.237,0.3913,0.2826,0.837,0.0,0.0,0.0],["h",0.776,0.5877,0.9929,0.9912,-0.0978,0.8022,0.1696,1.0022,-0.0029,0.825,0.012]],"etat":[["r",0.0094,0.004,0.4151,0.4574,-0.0935,-0.0087,0.0935,0.4891,0.0,0.405,-0.02],["l",0.0094,0.004,0.4151,0.4574,-0.0935,-0.0087,0.0935,0.4891,0.0,0.405,-0.01],["t",0.0094,0.4634,0.9906,0.996,-0.1891,0.2522,0.263,0.837,0.0,0.0,0.0],["h",0.4292,0.2713,0.8726,0.4574,-0.0935,0.7978,0.1109,1.0022,0.0121,0.82,0.012]],"federe":[["r",0.0088,0.0038,0.2819,0.3779,-0.0005,-0.0065,0.1342,0.4196,0.0679,0.3316,-0.02],["l",0.2952,0.0363,0.6079,0.3779,-0.1527,0.0043,0.0016,0.3935,-0.0679,0.31,-0.01],["t",0.0088,0.3836,0.9383,0.9962,-0.2375,0.3043,0.2212,1.0022,0.0,0.0,0.0],["h",0.6211,0.271,0.9736,0.3779,-0.0962,0.8217,0.0777,0.9435,-0.0199,0.845,0.012]],"garibaldien":[["r",0.4232,0.0202,0.5964,0.9919,-0.0125,-0.0087,0.1984,0.513,0.0603,0.43,-0.02],["l",0.6018,0.0364,0.7018,0.9919,-0.119,0.0,0.0027,0.513,-0.0603,0.43,-0.01],["t",0.0036,0.0081,0.4179,0.9919,-0.2973,0.2739,0.2071,0.8022,0.0,0.0,0.0],["h",0.7071,0.5547,0.9768,0.9919,-0.2147,0.7674,0.1136,1.0022,0.0023,0.79,0.012]],"general":[["r",0.5839,0.1645,0.7655,0.9913,-0.0054,0.0391,0.1663,0.4543,0.0533,0.3692,-0.02],["l",0.4506,0.1082,0.577,0.9913,-0.1163,-0.0087,0.0033,0.4348,-0.0533,0.352,-0.01],["t",0.0046,0.0087,0.4437,0.9913,-0.2293,0.3478,0.1859,0.8413,0.0,0.0,0.0],["h",0.7724,0.6017,0.9816,0.9913,-0.0902,0.8065,0.1076,1.0022,0.0072,0.83,0.012]],"ligne":[["r",0.0093,0.1587,0.3472,0.5444,-0.0239,-0.0087,0.1348,0.4826,0.0554,0.3994,-0.02],["l",0.3611,0.1945,0.7546,0.5444,-0.1848,0.0348,0.0,0.4804,-0.0554,0.3961,-0.01],["t",0.0093,0.5495,0.9907,0.9966,-0.187,0.3913,0.2739,0.9609,0.0,0.0,0.0],["h",0.0093,0.0034,0.4583,0.1536,-0.0957,0.8109,0.1152,1.0022,0.0181,0.835,0.012]],"orateur":[["r",0.658,0.5273,0.8851,0.9952,0.0005,-0.0043,0.1723,0.4239,0.0549,0.34,-0.02],["l",0.0057,0.0048,0.2471,0.4418,-0.1755,0.0239,0.0071,0.4239,-0.0549,0.34,-0.01],["t",0.0057,0.4489,0.6494,0.9952,-0.2125,0.337,0.2745,0.837,0.0,0.0,0.0],["h",0.6408,0.2233,0.9684,0.4418,-0.0842,0.8022,0.1636,1.0022,0.0264,0.825,0.012],["a",0.2557,0.0831,0.6322,0.4418,-0.3386,0.487,-0.0538,0.8152,-0.0837,0.74,0.02]],"pointeur":[["r",0.4475,0.1743,0.8311,0.5164,0.0005,0.0109,0.1832,0.463,0.0755,0.38,-0.02],["l",0.0091,0.1595,0.4338,0.5164,-0.1864,-0.0087,0.0158,0.463,-0.0755,0.38,-0.01],["t",0.0091,0.5214,0.9909,0.9967,-0.219,0.3413,0.2484,0.9696,0.0,0.0,0.0],["h",0.0091,0.0033,0.379,0.1546,-0.0842,0.8022,0.0918,1.0022,0.0022,0.825,0.012]],"vengeur":[["r",0.3795,0.0424,0.6786,0.4586,-0.0158,0.0348,0.1299,0.5043,0.0592,0.42,-0.02],["l",0.0089,0.0039,0.3661,0.4586,-0.1658,-0.0087,0.0082,0.5043,-0.0592,0.42,-0.01],["t",0.0089,0.4644,0.9375,0.9961,-0.2418,0.337,0.2103,0.937,0.0,0.0,0.0],["h",0.692,0.289,0.9777,0.4586,-0.0484,0.8109,0.0908,1.0022,0.0201,0.835,0.012]],"zouave":[["r",0.4464,0.568,0.9554,0.9963,-0.0076,0.0065,0.2402,0.513,0.0728,0.43,-0.02],["l",0.0089,0.557,0.433,0.9963,-0.1946,-0.0065,0.012,0.513,-0.0728,0.43,-0.01],["t",0.0089,0.171,0.8839,0.5515,-0.2185,0.4261,0.2076,0.8761,0.0,0.0,0.0],["h",0.0089,0.0037,0.4554,0.1654,-0.1293,0.8109,0.088,1.0022,0.0018,0.835,0.012]],"membre":[["r",0.173,0.1047,0.3042,0.9922,-0.0197,0.0423,0.1072,0.4827,0.0476,0.4,-0.02],["l",0.004,0.0078,0.167,0.9922,-0.1466,-0.0058,0.0111,0.4827,-0.0476,0.4,-0.01],["t",0.3101,0.1124,0.7535,0.9922,-0.2139,0.3981,0.2149,0.8346,0.0,0.0,0.0],["h",0.7594,0.5504,0.9821,0.9922,-0.1082,0.7827,0.1072,1.0019,0.0072,0.805,0.012]],"delegue":[["r",0.2575,0.0519,0.5579,0.3752,-0.0173,0.0404,0.1173,0.3519,0.0433,0.27,-0.02],["l",0.0086,0.004,0.2446,0.3752,-0.0962,-0.0077,0.0096,0.35,-0.0433,0.2696,-0.01],["t",0.0086,0.3812,0.9914,0.996,-0.225,0.2635,0.2154,0.8558,0.0,0.0,0.0],["h",0.5708,0.1896,0.9828,0.3752,-0.0942,0.8231,0.0904,1.0019,-0.009,0.845,0.012]],"colonelle":[["r",0.008,0.0041,0.2351,0.4735,0.0005,-0.0077,0.1101,0.4346,0.0524,0.352,-0.02],["l",0.247,0.0408,0.5139,0.4735,-0.1207,0.0269,0.0082,0.4346,-0.0524,0.352,-0.01],["t",0.008,0.4796,0.9442,0.9959,-0.213,0.35,0.2389,0.8365,0.0,0.0,0.0],["h",0.5259,0.2612,0.9681,0.4735,-0.1014,0.8019,0.112,1.0019,0.0131,0.825,0.012]],"dame":[["j",0.0106,0.4522,0.9048,0.9963,-0.1935,-0.0087,0.1739,0.6348,0.0,0.55,-0.02],["t",0.0106,0.1746,0.9894,0.4467,-0.1609,0.5478,0.2413,0.8696,0.0,0.0,0.0],["h",0.0106,0.0037,0.418,0.1691,-0.0348,0.8065,0.1326,1.0022,0.0441,0.83,0.012]],"deleguee":[["j",0.0109,0.5186,0.8033,0.9965,-0.15,-0.0087,0.1652,0.5783,0.0,0.495,-0.02],["t",0.0109,0.1965,0.9891,0.5133,-0.213,0.4174,0.1761,0.8065,0.0,0.0,0.0],["h",0.0109,0.0035,0.541,0.1912,-0.1174,0.7717,0.0935,1.0022,-0.0182,0.795,0.012]],"femme":[["j",0.0077,0.3215,0.8538,0.9958,-0.2,-0.0087,0.2783,0.6935,0.0,0.61,-0.02],["t",0.0077,0.0042,0.6462,0.3152,-0.1696,0.6065,0.1913,0.9304,0.0,0.0,0.0],["h",0.6577,0.1232,0.9846,0.3152,-0.1326,0.8022,0.0522,1.0022,-0.0254,0.825,0.012]],"oratrice":[["j",0.0087,0.515,0.7316,0.9965,-0.113,-0.0087,0.25,0.5848,0.0,0.5,-0.02],["t",0.0087,0.231,0.6667,0.5097,-0.2217,0.4565,0.1087,0.8,0.0,0.0,0.0],["h",0.6667,0.0811,0.9827,0.2257,-0.2196,0.7022,-0.0609,0.8804,-0.1182,0.725,0.012],["a",0.6797,0.2346,0.9654,0.5097,-0.1022,0.6696,0.0413,1.0087,-0.013,0.72,0.02],["b",0.0087,0.0035,0.6537,0.2257,-0.4457,0.463,-0.1217,0.737,-0.1657,0.67,0.02]],"queteuse":[["j",0.009,0.5009,0.9321,0.9962,-0.2196,-0.0087,0.2239,0.563,0.0,0.48,-0.02],["t",0.009,0.1789,0.9367,0.4953,-0.2304,0.4761,0.2152,0.8413,0.0,0.0,0.0],["h",0.009,0.0038,0.4977,0.1733,-0.1217,0.8065,0.113,1.0022,-0.0013,0.83,0.012],["a",0.5113,0.0471,0.9548,0.1733,-0.3348,0.6174,-0.1217,0.763,-0.1366,0.675,0.02]],"citoyenne":[["j",0.0107,0.4237,0.9893,0.9969,-0.2231,-0.0058,0.1288,0.7019,0.0,0.62,-0.02],["t",0.0107,0.1698,0.9144,0.419,-0.1192,0.5288,0.2058,0.8365,0.0,0.0,0.0],["h",0.0107,0.0031,0.5989,0.1651,-0.0962,0.8019,0.1154,1.0019,0.0152,0.825,0.012]],"chale":[["j",0.0105,0.5429,0.8105,0.9967,-0.15,-0.0077,0.1423,0.5212,0.0,0.44,-0.02],["t",0.0105,0.1617,0.9895,0.538,-0.2442,0.4365,0.1135,0.875,0.0,0.0,0.0],["h",0.0105,0.0033,0.5421,0.1568,-0.1481,0.8231,0.0462,1.0019,-0.0587,0.845,0.012]],"mobile":[["r",0.0093,0.1587,0.3472,0.5444,-0.0239,-0.0087,0.1348,0.4826,0.0554,0.3994,-0.02],["l",0.3611,0.1945,0.7546,0.5444,-0.1848,0.0348,0.0,0.4804,-0.0554,0.3961,-0.01],["t",0.0093,0.5495,0.9907,0.9966,-0.187,0.3913,0.2739,0.9609,0.0,0.0,0.0],["h",0.0093,0.0034,0.4583,0.1536,-0.0957,0.8109,0.1152,1.0022,0.0181,0.835,0.012]]};</script>
 <script type="module">
 import * as THREE from './lib/three-0.160.0.module.min.js';
 
@@ -384,10 +416,17 @@ const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 
 const net = (m, code = .5) => { if (m.isSpriteMaterial) { m.transparent = true; m.blending = THREE.NoBlending; } m.alphaTest = .5; m.toneMapped = false; m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace(/}\s*$/, 'gl_FragColor.a = ' + code + '; }'); }; m.customProgramCacheKey = () => 'net' + code; return m; };   // le canal alpha dit au filtre ce que c'est : 0,35 texte ou repère, 0,5 décor, 0,75 personnage
 
 /* ---------- son : une planche d'enregistrements (son/sons.mp3) et la liste des positions (son/sons.json) ---------- */
-let ac = null, muted = false, banc = null, places = null, sortie = null;
+let ac = null, muted = false, banc = null, places = null, sortie = null, voix = 0;
+const MOBILE = matchMedia('(pointer:coarse)').matches;
+// un téléphone coupe le son après un appel, un verrouillage ou un changement d'onglet, et ne le rend qu'au prochain vrai toucher
+function reveille() { if (ac && ac.state !== 'running' && !muted && !document.hidden) ac.resume()?.catch(() => {}); }
+for (const t of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(t, reveille, { capture: true, passive: true });
 function audio() {
   if (muted) return null;
-  try { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); sortie = ac.createGain(); sortie.gain.value = .9; sortie.connect(ac.destination); chargeSons(); } if (ac.state === 'suspended' && !document.hidden) ac.resume(); } catch (e) { ac = null; }
+  try { if (!ac) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}      // iPhone : du son même avec le bouton silencieux
+    ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: MOBILE ? 'playback' : 'interactive' });      // sur téléphone, plus de réserve : moins de craquements
+    const c = ac.createDynamicsCompressor(); c.threshold.value = -9; c.ratio.value = 12; c.attack.value = .003; c.release.value = .2; sortie = ac.createGain(); sortie.gain.value = .9; sortie.connect(c).connect(ac.destination); chargeSons(); } reveille(); } catch (e) { ac = null; }
   return ac;
 }
 async function chargeSons() {
@@ -397,10 +436,19 @@ async function chargeSons() {
   } catch (e) { places = null; }
 }
 function joue(n, vol = .6, { vit = 1, bas = 0, when = 0 } = {}) {
-  const a = audio(); if (!a || !places || !places[n]) return;
-  const [o, d] = places[n], s = a.createBufferSource(), g = a.createGain(); s.buffer = banc; s.playbackRate.value = vit * (.97 + Math.random() * .06); g.gain.value = vol; s.connect(g);
-  if (bas) { const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = bas; g.connect(f).connect(sortie); } else g.connect(sortie);
-  s.start(a.currentTime + when, o, d);
+  const a = audio(); if (!a || a.state !== 'running' || !places || !places[n] || voix > 14) return;      // endormi : on n'empile pas des sons qui partiraient tous d'un coup au réveil
+  const [o, d] = places[n], s = a.createBufferSource(), g = a.createGain(), r = vit * (.97 + Math.random() * .06), t = a.currentTime + when, fin = t + d / r; s.buffer = banc; s.playbackRate.value = r; s.connect(g);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.setValueAtTime(vol, Math.max(t + .006, fin - .03)); g.gain.linearRampToValueAtTime(0, fin);      // pas de clic au début ni à la fin
+  let b = g; if (bas) { b = a.createBiquadFilter(); b.type = 'lowpass'; b.frequency.value = bas; g.connect(b); } b.connect(sortie);
+  voix++; s.onended = () => { voix--; b.disconnect(); g.disconnect(); }; s.start(t, o, d);
+}
+/* un orgue de Barbarie, au coin de la rue. Un seul air à la fois, chargé quand il sert */
+let air = null; const AIRS = {};
+function coupe() { const m = air; air = null; if (!m?.g) return; const t = ac.currentTime; m.g.gain.cancelScheduledValues(t); m.g.gain.setValueAtTime(m.g.gain.value, t); m.g.gain.linearRampToValueAtTime(0, t + 1.2); m.s.stop(t + 1.3); }
+async function orgue(n, vol = .26) {
+  if (air?.n === n) return; coupe(); if (!n) return; const moi = air = { n }, a = audio(); if (!a) return;
+  const b = await (AIRS[n] ||= fetch('son/orgue-' + n + '.mp3').then(r => r.arrayBuffer()).then(x => a.decodeAudioData(x)).catch(() => null)); if (!b || air !== moi) return;
+  const s = moi.s = a.createBufferSource(), g = moi.g = a.createGain(), t = a.currentTime; s.buffer = b; s.loop = true; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 2.5); s.connect(g).connect(sortie); s.start();
 }
 let pasN = 0, loinT = 0;
 const sfx = {
@@ -408,8 +456,8 @@ const sfx = {
   step() { joue('pas' + pasN++ % 6, .16); }, cheer() { joue('foule', .6); }, paper() { joue('papier', .6); }, pave(v = .5) { joue('pave', v, { vit: .9 + Math.random() * .25 }); }, tambour() { joue('tambour', .5); }, salle() { joue('salle', .45); }, canon(v = .4) { joue('canon', v, { bas: 900 }); },
   troupe(f) { joue('troupe' + pasN++ % 6, .06 + f * .7, { bas: 380 + f * f * 4200 }); }       // f : 0 loin, 1 dans la rue
 };
-document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : muted || ac.resume(); });
-$('mute').onclick = () => { muted = !muted; if (ac) muted ? ac.suspend() : ac.resume(); $('mute').textContent = 'Son : ' + (muted ? 'non' : 'oui'); };
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : reveille(); });
+$('mute').onclick = () => { muted = !muted; if (ac) muted ? ac.suspend() : ac.resume(); if (!muted && air && !air.g) { const n = air.n; air = null; orgue(n); } $('mute').textContent = 'Son : ' + (muted ? 'non' : 'oui'); };
 
 /* ---------- scène ---------- */
 const canvas = $('c');
@@ -417,7 +465,7 @@ const renderer = (() => {
   try { return new THREE.WebGLRenderer({ canvas, antialias: true }); }
   catch (e) { const m = document.createElement('p'); m.textContent = 'Ce navigateur n\'affiche pas la 3D. Essaie avec une version à jour de Firefox, Chrome, Edge ou Safari.'; $('play').before(m); throw e; }
 })();
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MOBILE ? 1.6 : 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -714,7 +762,12 @@ const ARCHIVES = {
   ecole: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris_affiche_du_28_avril_1871_sur_les_fournitures_scolaires.jpg", leg: "Affiche sur les fournitures scolaires, 28 avril 1871" },
   empire: { page: "https://commons.wikimedia.org/wiki/File:JulesDidierJacquesGuiaudAbolitionEmpire4septembre1870.JPG", leg: "4 septembre 1870, la fin de l'Empire. Tableau de Jules Didier et Jacques Guiaud. Musée Carnavalet" },
   queue: { page: "https://commons.wikimedia.org/wiki/File:Cl%C3%A9ment-Auguste_Andrieux_-_La_queue_%C3%A0_la_boucherie_en_1871_-_P1939_-_Mus%C3%A9e_Carnavalet.jpg", leg: "« La queue à la boucherie », Clément-Auguste Andrieux. Musée Carnavalet" },
-  thiers: { page: "https://commons.wikimedia.org/wiki/File:Portrait_officiel_d%27Adolphe_Thiers.jpg", leg: "Adolphe Thiers, portrait officiel, 1871" },
+duchene: { page: "https://commons.wikimedia.org/wiki/File:PereDuchesneIllustre4_1_0.png", leg: "Thiers en petit dictateur : Le Fils du Père Duchêne illustré, n° 4, 1871, un journal de la Commune" },
+  louise80: { page: "https://commons.wikimedia.org/wiki/File:Les_Contemporains_N_3_Louise_Michel.jpg", leg: "Louise Michel par Alfred Le Petit. Les Contemporains n° 3, 1880" },
+  louise: { page: "https://commons.wikimedia.org/wiki/File:Girardet-L%27arrestation_de_Louise_Michel.jpg", leg: "« L'arrestation de Louise Michel », tableau de Jules Girardet" },
+  guillotine: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris_la_guillotine_est_br%C3%BBl%C3%A9e.jpg", leg: "La guillotine brûlée en public, 6 avril 1871. L'Univers illustré" },
+  chantiers: { page: "https://commons.wikimedia.org/wiki/File:Prison_des_Chantiers,_le_15_ao%C3%BBt_1871,_Versailles-Eug%C3%A8ne_Appert.jpg", leg: "« Prison des Chantiers, Versailles, le 15 août 1871 », Eugène Appert" },
+  sacre: { page: "https://commons.wikimedia.org/wiki/File:Louis-%C3%89mile_Durandelle,_Construction_du_Sacr%C3%A9-C%C5%93ur,_1882.jpg", leg: "Le chantier du Sacré-Cœur, photo de Louis-Émile Durandelle, 1882" },
   menil: { page: "https://commons.wikimedia.org/wiki/File:Barricade_de_la_Chauss%C3%A9e_M%C3%A9nilmontant,_18_mars_1871._PH4142-172.jpg", leg: "Barricade de la chaussée Ménilmontant, 18 mars 1871. Musée Carnavalet" },
   amandiers: { page: "https://commons.wikimedia.org/wiki/File:Commune_de_Paris_barricade_rue_des_Amandiers.jpg", leg: "Barricade de la rue des Amandiers, à Ménilmontant, 1871. Bibliothèque historique de la Ville de Paris" },
   banque: { page: "https://commons.wikimedia.org/wiki/File:Assembl%C3%A9e_g%C3%A9n%C3%A9rale_de_la_Banque_de_France,_29_janvier_1852.jpg", leg: "L'assemblée générale de la Banque de France, dans sa galerie dorée, en 1852" },
@@ -723,7 +776,7 @@ const ARCHIVES = {
   titre: { page: "https://commons.wikimedia.org/wiki/File:Bertall_Communeux_1871_-_La_Barricade_(cropped).png", leg: "« La Barricade », Bertall, « Les Communeux », 1871" }
 };
 /* loupe : molette, deux doigts, boutons ou double-clic pour zoomer, glisser pour se déplacer. HD : versions fines, chargées seulement à l'ouverture */
-const HD = {"amandiers": "img/hd/amandiers.webp?v=138564", "assemblee": "img/hd/assemblee.webp?v=c4e72a", "banque": "img/hd/banque.webp?v=680d1b", "barricade": "img/hd/barricade.webp?v=56c06f", "barricades": "img/hd/barricades.webp?v=89e10d", "campement": "img/hd/campement.webp?v=3dcd93", "canons": "img/hd/canons.webp?v=44e501", "ducos": "img/hd/ducos.webp?v=b5a69d", "ecole": "img/hd/ecole.webp?v=d04eec", "elections": "img/hd/elections.webp?v=d8e5d6", "empire": "img/hd/empire.webp?v=e34caf", "graffard": "img/hd/graffard.webp?v=4c58ab", "menil": "img/hd/menil.webp?v=c7266b", "n41": "img/hd/n41.webp?v=2cb228", "n42": "img/hd/n42.webp?v=c2fb3c", "queue": "img/hd/queue.webp?v=c28dd6", "thiers": "img/hd/thiers.webp?v=6be054", "titre": "img/hd/titre.webp?v=fb3d6e"};
+const HD = {"amandiers": "img/hd/amandiers.webp?v=138564", "assemblee": "img/hd/assemblee.webp?v=c4e72a", "banque": "img/hd/banque.webp?v=680d1b", "barricade": "img/hd/barricade.webp?v=56c06f", "barricades": "img/hd/barricades.webp?v=89e10d", "campement": "img/hd/campement.webp?v=3dcd93", "canons": "img/hd/canons.webp?v=44e501", "chantiers": "img/hd/chantiers.webp?v=2e9ce7", "duchene": "img/hd/duchene.webp?v=1190ec", "ducos": "img/hd/ducos.webp?v=b5a69d", "ecole": "img/hd/ecole.webp?v=d04eec", "elections": "img/hd/elections.webp?v=d8e5d6", "empire": "img/hd/empire.webp?v=e34caf", "graffard": "img/hd/graffard.webp?v=4c58ab", "guillotine": "img/hd/guillotine.webp?v=9d8659", "louise": "img/hd/louise.webp?v=0f0d7d", "louise80": "img/hd/louise80.webp?v=74eb0d", "menil": "img/hd/menil.webp?v=c7266b", "n41": "img/hd/n41.webp?v=2cb228", "n42": "img/hd/n42.webp?v=c2fb3c", "queue": "img/hd/queue.webp?v=c28dd6", "sacre": "img/hd/sacre.webp?v=b4c7f2", "titre": "img/hd/titre.webp?v=fb3d6e"};
 const LOUPE = (() => {
   const L = $('loupe'), im = L.querySelector('img'), [moins, plus, fermer] = L.querySelectorAll('button'), P = new Map();
   let w = 1, h = 1, z = 1, min = 1, x = 0, y = 0, ecart = 0, avant = null, n = 0, bas = 0;
@@ -762,8 +815,8 @@ function zoomable(img, k) { const d = document.createElement('div'); d.className
   d.onclick = () => LOUPE.ouvre(k); d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); LOUPE.ouvre(k); } }; return d; }
 function archive(box, k) {
   box.hidden = true; box.replaceChildren(); const a = ARCHIVES[k]; if (!a) return;
-  const i = new Image(), f = document.createElement('figcaption'), l = document.createElement('a');
-  i.alt = a.leg; l.textContent = a.leg; l.href = a.page; l.target = '_blank'; l.rel = 'noopener'; f.append(l);
+  const i = new Image(), f = document.createElement('figcaption');
+  i.alt = a.leg; f.textContent = a.leg;
   i.onload = () => { if (box.contains(i)) box.hidden = false; }; box.append(i, f); zoomable(i, k); i.src = IMG[k];
 }
 
@@ -772,16 +825,24 @@ const DEBATS = [
   { id: 'd1', date: '18 mars 1871 · le soir', q: 'Paris n\'a plus de gouvernement. Que faire ?',
     A: { n: 'Marcher sur Versailles', s: 'maintenant, tant qu\'ils fuient', do: 'marcher sur Versailles', arg: ['Leur armée est en déroute !', 'Demain, il sera trop tard.'] },
     B: { n: 'Élire une Commune', s: 'd\'abord, pour décider ensemble', do: 'élire une Commune', arg: ['Sans vote, on est qui ?', 'Pas de guerre entre Français.'] },
+    doute: { A: ['Leur armée est trop forte.', 'Rien ne presse.'], B: ['Voter ? À quoi bon ?', 'Moi, je veux me battre !'] },
+    suite: { A: 'Ton club voulait marcher sur Versailles. Des bataillons sont partis le 3 avril. Trop tard : l\'armée les attendait.', B: 'Paris a voté, comme ton club le voulait. Le 3 avril, on a marché sur Versailles : trop tard.' },
     court: 'Élections le 26 mars.', img: 'elections',
-    vrai: 'Le Comité central de la garde nationale, qui tient l\'Hôtel de Ville, choisit les élections. Paris vote le 26 mars. Pendant ce temps, Versailles refait son armée.' },
-  { id: 'd2', date: 'Avril 1871 · le soir', q: 'La Banque de France est dans Paris, coffres pleins. La Commune manque d\'argent. On fait quoi ?',
-    A: { n: 'Prendre la Banque', s: 'c\'est l\'argent du pays', do: 'prendre la Banque', arg: ['Elle finance Versailles !', 'Et la solde des gardes ?'] },
-    B: { n: 'Négocier avec elle', s: 'sinon la monnaie s\'écroule', do: 'négocier avec la Banque', arg: ['Un billet sans confiance ne vaut rien.', 'On n\'est pas des voleurs.'] },
+    vrai: 'Les délégués de la garde nationale tiennent l\'Hôtel de Ville. Ils choisissent le vote, le 26 mars. À Versailles, le gouvernement refait son armée.' },
+  { id: 'd2', date: 'Avril 1871 · le soir', q: 'L\'argent manque. Prendre la Banque de France, ou négocier ?',
+    long: 'La Commune manque d\'argent pour payer ses gardes. Or la Banque de France est dans Paris, coffres pleins. On fait quoi ?',
+    A: { n: 'Prendre la Banque', s: 'c\'est l\'argent du pays', do: 'prendre la Banque', arg: ['Elle finance Versailles !', 'Et la paie des gardes ?'] },
+    B: { n: 'Négocier avec elle', s: 'sinon la monnaie s\'écroule', do: 'négocier avec la Banque', arg: ['Sans elle, un billet ne vaut rien.', 'On n\'est pas des voleurs.'] },
+    doute: { A: ['La Banque ? Elle ne nous gêne pas.', 'On a bien assez d\'argent.'], B: ['Des billets, on en imprimera !', 'Qu\'on se serve, et vite !'] },
+    suite: { A: 'Ton club voulait prendre la Banque. La Commune n\'a pas osé, et Versailles y puise toujours.', B: 'Ton club voulait négocier avec la Banque, comme la Commune. Versailles, lui, en obtient bien plus.' },
     court: 'La Commune négocie, sans prendre la Banque.', img: 'banque',
     vrai: 'La Commune négocie et obtient moins de 20 millions de francs. Dans le même temps, la Banque en fournit plus de 250 à Versailles.' },
-  { id: 'd3', date: '1er mai 1871 · le soir', q: 'Versailles bombarde Paris. Faut-il confier tous les pouvoirs à cinq personnes, un Comité de salut public ?',
-    A: { n: 'Créer le Comité', s: 'il faut aller vite', do: 'créer le Comité de salut public', arg: ['Sous les obus, on ne débat pas.', 'Cinq têtes, une décision.'] },
+  { id: 'd3', date: '1er mai 1871 · le soir', q: 'On nous bombarde. Un Comité de cinq pour tout décider ?',
+    long: 'Versailles bombarde Paris. Faut-il donner tous les pouvoirs à cinq élus, un Comité de salut public comme en 1793 ?',
+    A: { n: 'Créer le Comité', s: 'cinq élus décident de tout', do: 'créer le Comité de salut public', arg: ['Sous les obus, on ne débat pas.', 'Cinq têtes, une décision.'] },
     B: { n: 'Refuser', s: 'on ne donne pas tous les pouvoirs', do: 'refuser le Comité', arg: ['C\'est une dictature.', 'On a élu une assemblée !'] },
+    doute: { A: ['Prenons le temps d\'en parler.', 'Et qui décidera, au juste ?'], B: ['Un chef, ça rassure.', 'L\'assemblée ne sert à rien.'] },
+    suite: { A: 'Ton club voulait le Comité de salut public. Il existe depuis le 1er mai, et l\'armée avance toujours.', B: 'Ton club avait refusé le Comité de salut public. Il existe quand même, et l\'armée avance toujours.' },
     court: 'Comité créé, 45 voix contre 23.', img: 'assemblee',
     vrai: 'La Commune vote pour, par 45 voix contre 23. La minorité proteste publiquement. L\'assemblée reste divisée jusqu\'à la fin.' }
 ];
@@ -862,7 +923,8 @@ async function paris(side) {
 
 /* ---------- état du jeu ---------- */
 const S = { mode: 'title', input: false, t: 0, woken: 0, frat: false, step: 'title' };
-const WAKE_T = 50, VOTE_T = 22;
+const WAKE_T = 40, VOTE_T = 30, TOUCHE = matchMedia('(pointer:coarse)').matches ? 'Touche' : 'Clique sur';
+const suite = id => { const r = { ...jget('carrefour-res', {}), ...S.res }[id], x = DEBATS.find(x => x.id === id); return !r || r.a === r.b ? '' : x.suite[r.a > r.b ? 'A' : 'B']; };      // ce que la décision du club est devenue
 const ZONE = { A: new THREE.Vector3(-8.2, 0, 4.5), B: new THREE.Vector3(8.2, 0, 4.5) }, ZONE_R = 4.8;
 let neighbors = [];
 const caisseMat = net(new THREE.MeshLambertMaterial({ map: chargee('d_battant'), color: 0xffe2c0 }));
@@ -902,8 +964,12 @@ function placarde(k, f, u, y, w) {   // affiche collée sur une façade
 placarde('elections', F.n19, .885, 1.8, 1.45); placarde('n42', F.boulon, .1, 1.9, 2.3); placarde('barricades', F.boulon, .462, 1.8, 1.6); placarde('ecole', F.n19, .56, 1.8, 1.7);
 const colle = (...l) => murs.forEach(({ k, m }) => { m.userData.on = l.includes(k); m.visible = !!(m.userData.on && m.userData.ok); });
 function clearDyn() { while (dyn.children.length) dyn.remove(dyn.children[0]); orators.forEach(o => o.remove()); orators = []; poster = null; }
+const FEMMES = ['queteuse', 'deleguee', 'femme', 'colonelle', 'citoyenne', 'dame', 'chale'], PRENOMS = { f: [['Rose', 'blanchisseuse'], ['Adèle', 'couturière'], ['Marthe', 'fleuriste'], ['Céline', 'brodeuse'], ['Zoé', 'relieuse'], ['Irma', 'cantinière'], ['Blanche', 'institutrice']],
+  h: [['Émile', 'cordonnier'], ['Jules', 'typographe'], ['Achille', 'menuisier'], ['Octave', 'boulanger'], ['Anselme', 'maçon'], ['Hector', 'serrurier'], ['Léon', 'tailleur'], ['Victor', 'charretier'], ['Prosper', 'horloger'], ['Édouard', 'peintre'], ['Gaston', 'commis'], ['Basile', 'tonnelier'], ['Lucien', 'porteur d\'eau']] };
+const liste = L => L.length < 2 ? L[0] || '' : L.slice(0, -1).join(', ') + ' et ' + L.at(-1);
 function spawnNeighbor(x, z) {
-  const a = new Actor(person(tire()), rand(3.4, 4.4));
+  const a = new Actor(person(tire()), rand(3.4, 4.4)), pris = neighbors.map(n => n.nom);
+  [a.nom, a.metier] = PRENOMS[FEMMES.includes(a.m.userData.cut.userData.name) ? 'f' : 'h'].find(p => !pris.includes(p[0])) || ['Camille', 'du quartier'];
   a.p.set(x, 0, z); a.side = null; a.decideAt = 0; neighbors.push(a); return a;
 }
 function ensureNeighbors() { while (neighbors.length < 12) spawnNeighbor(rand(-6, 6), rand(2, 9)); }
@@ -925,15 +991,15 @@ function setupWake() {
 }
 function startWake() {
   S.t = 0; S.mode = 'wake'; S.input = true;
-  setGoal('Réveille les voisins avant l\'arrivée des chevaux', 'Clique sur une porte qui brille · portes : 0 / 6', 'bar');
+  setGoal('Réveille les voisins avant l\'arrivée des chevaux', TOUCHE + ' une porte qui brille · portes : 0 / 6', 'bar');
 }
 function wakeDoor(d) {
   d.state = 'awake'; d.marker.visible = false; d.jourPorte.visible = d.flaque.visible = true; sfx.ding();
   for (let k = 0; k < 2; k++) {
-    const n = spawnNeighbor(d.stand.x + rand(-.5, .5), d.stand.z + rand(-.5, .5));
+    const n = spawnNeighbor(d.stand.x + rand(-.5, .5), d.stand.z + rand(-.5, .5)); if (k) bulle(n, liste(neighbors.slice(-2).map(n => n.nom + ', ' + n.metier)).replace(' et ', '. ') + '.', 'B', 2.6);
     const [sx, sz] = slot(neighbors.length - 1); n.go(sx, sz);
   }
-  S.woken++; $('goalS').textContent = 'Clique sur une porte qui brille · portes : ' + S.woken + ' / 6';
+  S.woken++; $('goalS').textContent = TOUCHE + ' une porte qui brille · portes : ' + S.woken + ' / 6';
 }
 function fraternize() {
   S.mode = 'frat'; S.frat = true; S.input = false; player.target = null; setGoal(null); sfx.bell();
@@ -943,13 +1009,13 @@ function fraternize() {
 
 /* --- scène 2 : le club, on vote avec ses pieds --- */
 function setupClub() {
-  rangeTout(); clearDyn(); colle(...{ d1: [], d2: ['elections', 'n42', 'barricades'], d3: ['elections', 'n42', 'barricades', 'ecole'] }[D.id]); mood('night'); setDate(D.date);
+  rangeTout(); enTenue(); clearDyn(); colle(...{ d1: [], d2: ['elections', 'n42', 'barricades'], d3: ['elections', 'n42', 'barricades', 'ecole'] }[D.id]); mood('night'); setDate(D.date);
   soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false;
   doors.forEach(ferme); vue(true);
   if (NET.on) { neighbors.forEach(n => n.remove()); neighbors = []; } else ensureNeighbors();
   // quatre voisins têtus (deux ou trois par camp selon la soirée), les autres écoutent
   const tetus = Math.random() < .5 ? ['A', 'A', 'A', 'B', 'B'] : ['A', 'A', 'B', 'B', 'B'];
-  neighbors.forEach((n, i) => { n.m.visible = true; n.p.set(rand(-3.2, 3.2), 0, rand(2.5, 9)); n.target = null; n.side = null; n.tetu = tetus[i] || null; n.decideAt = n.tetu ? rand(3, 9) : rand(7, 20); n.speed = rand(3, 4); n.jump = 0; n.look(0, 0); });
+  neighbors.forEach((n, i) => { n.m.visible = true; n.p.set(rand(-3.2, 3.2), 0, rand(2.5, 9)); n.target = null; n.side = null; n.tetu = tetus[i] || null; n.doute = null; n.decideAt = n.tetu ? rand(3, 9) : rand(11, 27); n.speed = rand(3, 4); n.jump = 0; n.look(0, 0); });
   const spec = { A: { c: 0xc0392b, lines: [D.A.n, D.A.s], look: 'orateur' },
                  B: { c: 0xd9a441, lines: [D.B.n, D.B.s], look: 'oratrice' } };
   for (const k of ['A', 'B']) {
@@ -993,7 +1059,7 @@ function sideAt(p) {
 const playerSide = () => sideAt(player.p), voteT = () => NET.on ? NET.dur : VOTE_T;
 function startVote() {
   sfx.salle(); S.t = 0; S.mode = 'vote'; S.input = true; S.lastTick = 99;
-  setGoal('Choisis ton camp avant la fin du débat', 'Va te placer dans le cercle que tu soutiens', 'bar', 'vote');
+  S.ecoute = null; setGoal(D.q, 'Va te placer dans le cercle que tu soutiens', 'bar', 'vote');
   $('vA').firstElementChild.textContent = D.A.n; $('vB').firstElementChild.textContent = D.B.n; S.arg = 0; S.argSide = undefined;
 }
 /* arguments : une phrase au-dessus de la tête. Seul, elle fait pencher l'indécis le plus proche. À plusieurs, tout le monde la lit. */
@@ -1011,15 +1077,16 @@ function argue(i) {
   const side = playerSide(); if (S.mode !== 'vote' || !side || S.arg > 0) return;
   S.arg = 4; sfx.paper(); bulle(player, D[side].arg[i], side);
   if (NET.on) return NET.say(side, i);
-  const n = neighbors.filter(n => !n.side && !n.tetu).sort((a, b) => a.p.distanceTo(player.p) - b.p.distanceTo(player.p))[0];
-  if (n) { n.jump = .5; if (Math.random() < .6) { n.pousse = side; n.decideAt = S.t + .8; } }
+  const n = S.ecoute; if (!n) return; S.arg = 1.6; S.ecoute = null; n.doute = null;
+  if (i === n.sujet) { n.jump = .5; n.pousse = side; n.decideAt = S.t + .9; sfx.ding(); setTimeout(() => { if (S.mode === 'vote') bulle(n, pick(['C\'est vrai, ça.', 'Tu m\'as convaincu.', 'Bon, je te suis.'].slice(0, FEMMES.includes(n.m.userData.cut.userData.name) ? 1 : 3)), side, 1.5); }, 500); }
+  else { n.sourd = S.t + 6; setTimeout(() => { if (S.mode === 'vote' && !n.side) bulle(n, 'Tu ne réponds pas à ma question.', side === 'A' ? 'B' : 'A', 1.7); }, 500); }
 }
 [...$('args').children].forEach((b, i) => { b.onclick = () => argue(i); });
 
 /* --- scène 3 : l'affiche du matin --- */
 const POSTER_U = .105, POSTER_STAND = F.boulon.au(POSTER_U, 1.7);
 function setupPoster() {
-  rangeTout(); clearDyn(); colle('elections'); mood('day'); setDate('29 mars 1871 · le matin');
+  rangeTout(); enTenue(); clearDyn(); colle('elections'); mood('day'); setDate('29 mars 1871 · le matin');
   soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false;
   doors.forEach(ferme); vue(true);
   ensureNeighbors();
@@ -1038,7 +1105,7 @@ function setupPoster() {
 function startPoster() { S.mode = 'poster'; S.input = true; setGoal('Une affiche vient d\'être collée', 'Va la lire, au coin de la rue'); }
 
 /* --- scène 6 : la barricade. Les pavés sont découpés dans une photo de la barricade du faubourg du Temple, 1871 --- */
-const BARRE_Z = -12.7, RANGEES = [11, 10, 10, 9, 8], PLEIN = 48, BARRE_T = 48, tas = [[-8.6, 1.6], [8.6, 1.6], [0, 6.4]].map(([x, z]) => new THREE.Vector3(x, 0, z));
+const BARRE_Z = -12.7, RANGEES = [11, 10, 10, 9, 8], PLEIN = 48, BARRE_T = 55, tas = [[-8.6, 1.6], [8.6, 1.6], [0, 6.4]].map(([x, z]) => new THREE.Vector3(x, 0, z));
 const barricade = new THREE.Group(), pierres = [], chute = []; barricade.visible = false; scene.add(barricade);
 { let r = 0, c = 0; for (let i = 0; i < PLEIN; i++) {
     const m = new THREE.Mesh(paves12[(i * 7 + r * 5) % 12], cutMat('d_pave')), y = .4 + r * .83, ord = (c % 2 ? (c + 1) / 2 : -c / 2) - (RANGEES[r] % 2 ? 0 : .5);      // chaque rang part du milieu
@@ -1050,9 +1117,9 @@ const drapeau = (() => { const g = new THREE.Group(), sh = new THREE.Shape([[0, 
 function empile(n) { n = Math.min(PLEIN, Math.floor(n)); pierres.forEach((m, i) => { const v = i < n; if (v && !m.visible && S.mode === 'barre') { m.userData.tombe = 1.6 + (i % 3) * .5; sfx.pave(.4); } m.visible = v; }); if (n >= PLEIN && !drapeau.visible) { drapeau.visible = true; drapeau.monte = S.mode === 'barre' ? 0 : 1; } if (n < PLEIN) drapeau.visible = false; }
 const sol = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); for (let i = 0; i < 420; i++) { const a = Math.random() * 6.28, r = 58 * Math.sqrt(Math.random()); x.fillStyle = pick(['rgba(74,56,40,.55)', 'rgba(96,74,52,.5)', 'rgba(52,40,30,.5)']); x.beginPath(); x.arc(64 + Math.cos(a) * r, 64 + Math.sin(a) * r, rand(3, 8), 0, 7); x.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 const gemme = (x, y, z, t = .42) => { const m = new THREE.Mesh(new THREE.OctahedronGeometry(t), net(new THREE.MeshBasicMaterial({ color: 0xe8a800, fog: false }), .35)); m.position.set(x, y, z); m.userData.marker = y; dyn.add(m); return m; };
-function finDeRue() { soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false; doors.forEach(ferme); range(true); S.barre = true; barricade.visible = true; vue(true); }
+function finDeRue() { releve(); soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false; doors.forEach(ferme); range(true); S.barre = true; barricade.visible = true; vue(true); }
 function setupBarricade() {
-  clearDyn(); colle('elections', 'n42', 'barricades', 'ecole'); mood('day'); setDate('23 mai 1871'); finDeRue(); if (!NET.on) ensureNeighbors();
+  enTenue(); clearDyn(); colle('elections', 'n42', 'barricades', 'ecole'); mood('day'); setDate('23 mai 1871'); finDeRue(); if (!NET.on) ensureNeighbors();
   S.paves = 0; empile(0); S.t = 0; S.mode = 'idle'; S.reperes = [];
   for (const p of tas) {
     const trou = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3.6), calque(new THREE.MeshBasicMaterial({ map: sol }))); trou.rotation.x = -Math.PI / 2; trou.position.set(p.x, .045, p.z); dyn.add(trou);
@@ -1072,35 +1139,39 @@ function barreTick(dt) {
   for (const a of [player, ...neighbors]) {
     const moi = a === player;
     if (!a.porte && auTas(a.p) && (moi || a.net || !a.target)) { a.porte = true; if (moi) sfx.pave(.35); if (!moi && !a.net) a.go(rand(-4.6, 4.6), -11.2); }
-    else if (a.porte && aLaBarre(a.p) && (moi || a.net || !a.target)) { a.porte = false; if (chef) S.paves = Math.min(PLEIN, S.paves + (NET.on ? clamp(PLEIN / (NET.P.size * 5), .3, 3) : moi ? 3 : 1)); if (!moi && !a.net) { const t = pick(tas); a.go(t.x + rand(-1, 1), t.z + rand(-.6, .8)); } }
+    else if (a.porte && aLaBarre(a.p) && (moi || a.net || !a.target)) { a.porte = false; if (moi) bulle({ p: new THREE.Vector3(a.p.x, 0, BARRE_Z + 1) }, NET.on ? 'Posé !' : '+ 3', 'A', .9); if (chef) S.paves = Math.min(PLEIN, S.paves + (NET.on ? clamp(PLEIN / (NET.P.size * 5), .3, 3) : moi ? 3 : 1)); if (!moi && !a.net) { const t = pick(tas); a.go(t.x + rand(-1, 1), t.z + rand(-.6, .8)); } }
     else if (!moi && !a.net && a.macon && !a.target) { const t = pick(tas); a.go(...(a.porte ? [rand(-4.6, 4.6), -11.2] : [t.x + rand(-1, 1), t.z + rand(-.6, .8)])); }
   }
   empile(S.paves); S.reperes.forEach(r => { r.visible = !player.porte; }); S.repereB.visible = player.porte;
-  $('goalS').textContent = (player.porte ? 'Porte-le à la barricade' : 'Prends un pavé sur un tas') + ' · ' + Math.floor(S.paves) + ' / ' + PLEIN; $('bar').firstElementChild.style.width = Math.min(1, S.t / T) * 100 + '%';
+  $('goalS').textContent = (player.porte ? 'Porte-le à la barricade' : 'Prends un pavé sur un tas') + ' · ' + Math.floor(S.paves) + ' / ' + PLEIN + ' pavés · ' + Math.max(0, Math.ceil(T - S.t)) + ' s'; $('bar').firstElementChild.style.width = S.paves / PLEIN * 100 + '%';
   if (!NET.on && (S.crie -= dt) < 0) { S.crie = rand(5, 8); bulle(pick(neighbors), pick(['Un pavé, citoyenne !', 'Plus haut !', 'Passe-moi celui-là !', 'Encore un rang !']), 'A', 2.2); }
   if (chef && (S.paves >= PLEIN - .01 || S.t >= T)) { S.mode = 'idle'; S.input = false; player.target = null; player.porte = false; S.reperes.forEach(r => { r.visible = false; }); S.repereB.visible = false; neighbors.forEach(n => { n.porte = false; n.target = null; if (S.paves >= PLEIN - .01) n.jump = 2; }); if (S.paves >= PLEIN - .01) sfx.cheer(); setGoal(null); fire(Math.floor(S.paves + .01)); }
 }
 
 /* --- scène 7 : la dernière nuit. Le premier matin, on frappait aux portes pour réveiller ; ici, pour cacher --- */
-const FIN_T = 32;
+const finT = () => 14 + .375 * (S.paves || 40);      // plus la barricade est haute, plus elle tient
 function setupFin() {
-  clearDyn(); colle('elections', 'n42', 'barricades', 'ecole'); mood('night'); setDate('27 mai 1871 · la nuit'); finDeRue(); canons.forEach(c => { c.g.visible = false; }); if (!NET.on) ensureNeighbors();
+  enTenue(); clearDyn(); colle('elections', 'n42', 'barricades', 'ecole'); mood('night'); setDate('27 mai 1871 · la nuit'); finDeRue(); canons.forEach(c => { c.g.visible = false; }); if (!NET.on) ensureNeighbors();
   vitres.forEach(v => { if (v !== lampMat) v.uniforms.uAllume.value.setScalar(.34); }); S.mode = 'idle'; S.t = 0; S.caches = 0; empile(S.paves || 40);
   doors.forEach(d => { d.state = 'refuge'; d.marker.visible = d.jourPorte.visible = d.flaque.visible = true; d.gond.rotation.y = -1.95; d.f.mat.uniforms.uAllume.value[pieces[d.i]] = .95; });
-  for (let i = 0; i < 9; i++) { const s = soldier((i % 3 - 1) * 2 + rand(-.2, .2), -40 - Math.floor(i / 3) * 3.2, 0); s.speed = 24 / (NET.on ? 30 : FIN_T); s.m.userData.cut.userData.dir = i % 2 ? 1 : -1; }
+  // l'armée : on l'entend d'abord, puis elle passe par-dessus la barricade
+  S.haut = Math.max(...pierres.map(m => m.visible ? m.userData.y : 0)) + .35; for (let i = 0; i < 7; i++) { const s = soldier((i - 3) * 1.35 + rand(-.15, .15), BARRE_Z - .25, 0); s.retard = [0, 2, 1, 3, 1, 2, 0][i] * .06; s.p.y = -4; s.m.visible = false; s.m.userData.cut.userData.dir = i % 2 ? 1 : -1; }
   neighbors.forEach((n, i) => { n.porte = false; n.jump = 0; n.refuge = null; n.m.visible = true; n.target = null; if (NET.on) return; n.speed = rand(6, 7); n.p.set((i % 6 - 2.5) * 1.75 + rand(-.2, .2), 0, -10.6 + Math.floor(i / 6) * 2.5); n.look(0, 8); });
   if (!NET.on) player.p.set(0, 0, -4.5); player.m.visible = true; player.porte = false; player.target = null; player.m.rotation.y = 0;
 }
-function startFin() { S.t = 0; S.pas = 0; S.mode = 'fin'; S.input = true; soldiers.forEach(s => s.go(s.p.x, s.p.z + 24)); setGoal(NET.on ? 'Rester sur la barricade, ou se cacher ?' : 'Cache tes voisins avant l\'arrivée des soldats', NET.on ? 'Chacun décide pour soi. Une porte ouverte est un abri.' : 'Va aux portes encore ouvertes', 'bar'); }
+function startFin() { S.t = 0; S.pas = 0; S.mode = 'fin'; S.input = true; S.alerte = 0; S.presse = null; setGoal(NET.on ? 'Rester sur la barricade, ou se cacher ?' : 'Cache tes voisins avant l\'arrivée des soldats', NET.on ? 'Chacun décide pour soi. Une porte ouverte est un abri.' : 'Va aux portes encore ouvertes', 'bar'); }
 function finTick(dt) {
-  S.t += dt; const T = NET.on ? NET.dur : FIN_T, f = Math.min(1, S.t / T); $('bar').firstElementChild.style.width = f * 100 + '%';
+  S.t += dt; const T = NET.on ? NET.dur : finT(), f = Math.min(1, S.t / T); soldiers.forEach(s => { const k = clamp((f - .7 - s.retard) / .12, 0, 1); s.m.visible = k > 0; s.p.y = lerp(S.haut - 3.4, S.haut, k); }); if (!S.alerte && f > .1) { S.alerte = 1; bulle({ p: new THREE.Vector3(0, 0, -13) }, 'L\'armée arrive !', 'A', 2.6); } $('bar').firstElementChild.style.width = f * 100 + '%';
   if ((S.pas -= dt) <= 0) { S.pas = .62; sfx.troupe(Math.max(0, Math.min(1, f))); }        // le pas de la troupe, de plus en plus proche
   if (NET.on) { for (const a of [player, ...neighbors]) a.m.visible = !(doors.some(d => Math.hypot(a.p.x - d.stand.x, a.p.z - d.stand.z) < 1.5) && !a.target); }
   else {
+    // à mi-nuit, une porte menace de se refermer : il faut choisir où courir
+    if (f > .4 && !S.presse) { const L = doors.filter(d => d.state === 'refuge'); S.presse = L.length > 1 ? L.sort((a, b) => player.p.distanceTo(b.stand) - player.p.distanceTo(a.stand))[0] : {}; if (S.presse.stand) bulle({ p: S.presse.stand }, 'Vite, je vais fermer !', 'A', T * .28); }
+    if (f > .7 && S.presse?.state === 'refuge') { S.presse.state = 'close'; S.presse.marker.visible = false; sfx.knock(); }
     for (const d of doors) {
       if (d.state === 'refuge' && Math.hypot(player.p.x - d.stand.x, player.p.z - d.stand.z) < 1.6) {
-        d.state = 'appel'; d.marker.visible = false; bulle({ p: d.stand }, 'Vite, entrez !', 'B', 1.8); sfx.ding();
-        neighbors.filter(n => !n.refuge).sort((a, b) => a.p.distanceTo(d.stand) - b.p.distanceTo(d.stand)).slice(0, 2).forEach((n, i) => { n.refuge = d; n.go(d.stand.x + (i ? .5 : -.5), d.stand.z); });
+        d.state = 'appel'; d.marker.visible = false; sfx.ding();
+        const deux = neighbors.filter(n => !n.refuge).sort((a, b) => a.p.distanceTo(d.stand) - b.p.distanceTo(d.stand)).slice(0, 2); deux.forEach((n, i) => { n.refuge = d; n.go(d.stand.x + (i ? .5 : -.5), d.stand.z); }); bulle({ p: d.stand }, liste(deux.map(n => n.nom)) + ', entrez !', 'B', 2.2);
       }
       if (d.state === 'appel') { const L = neighbors.filter(n => n.refuge === d); L.forEach(n => { if (!n.target && n.m.visible) { n.m.visible = false; S.caches++; } }); if (L.every(n => !n.m.visible)) { d.state = 'close'; sfx.step(); } }
     }
@@ -1109,7 +1180,7 @@ function finTick(dt) {
   if ((!NET.on && doors.every(d => d.state === 'close')) || (f >= 1 && (!NET.on || NET.isHost))) { const caches = [player, ...neighbors].filter(a => !a.m.visible).length; S.mode = 'eteint'; S.input = false; player.target = null; setGoal(null); fire({ caches, restes: neighbors.length + 1 - caches }); }
 }
 /* --- scène 8 : le retour, novembre 1880. La dernière nuit à l'envers : chaque porte où l'on frappe rallume une maison --- */
-const CIVILS = ['membre', 'dame', 'delegue', 'citoyenne', 'chale', 'deleguee', 'orateur', 'queteuse'], NOUVELLES = ['Te voilà ! On te croyait morte.', 'On avait gardé ta place au club.', 'L\'école va devenir gratuite, il paraît.', 'Les enfants demandent ce qu\'était la Commune.', 'Louise Michel est rentrée, tu as vu ?', 'Personne n\'a rien oublié, ici.'];
+const CIVILS = ['membre', 'dame', 'delegue', 'citoyenne', 'chale', 'deleguee', 'orateur', 'queteuse'], NOUVELLES = ['Te voilà ! On te croyait sous terre.', 'On avait gardé ta place au club.', 'L\'école va être gratuite, paraît-il.', 'Raconte la Commune aux petits !', 'Louise Michel est rentrée, tu as vu ?', 'Personne n\'a rien oublié, ici.'];
 function setupRetour() {
   clearDyn(); rangeTout(); canons.forEach(c => { c.g.visible = false; }); soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false; colle(); mood('night'); setDate('Novembre 1880 · le soir'); vue(true);
   vitres.forEach(v => { if (v !== lampMat) v.uniforms.uAllume.value.setScalar(0); }); S.eclat = S.eclatV = 0; eclaire(0); S.mode = 'idle'; S.t = 0; S.portes = 0;
@@ -1118,7 +1189,7 @@ function setupRetour() {
   doors.forEach(d => { ferme(d); d.state = 'attente'; d.marker.visible = true; d.gens = NET.on ? [] : neighbors.filter(n => n.refuge === d); });
   // en 1880, plus d'uniformes ni de fusils : chacun est en civil
   neighbors.forEach((n, i) => { if (!CIVILS.includes(n.m.userData.cut.userData.name)) setCut(n.m, CIVILS[i % CIVILS.length]); n.porte = false; n.jump = 0; n.target = null; n.speed = 3.2; if (NET.on) { n.m.visible = true; return; } n.m.visible = false; if (n.refuge) n.p.copy(n.refuge.stand); else n.p.set(0, 0, 40); });
-  if (NET.on && !['cantiniere', ...CIVILS].includes(player.m.userData.cut.userData.name)) setCut(player.m, 'delegue');
+  if (!NET.on) setCut(player.m, 'citoyenne'); else if (!['cantiniere', ...CIVILS].includes(player.m.userData.cut.userData.name)) setCut(player.m, 'delegue');
   if (!NET.on) player.p.set(0, 0, -11.6); player.m.rotation.y = 0;
 }
 const eclaire = k => { lampMat.uniforms.uAllume.value.setScalar(k); lueurs.forEach(o => { o.material.opacity = o.userData.force * k; }); };
@@ -1139,13 +1210,84 @@ function retourTick(dt) {
   $('goalS').textContent = 'Qui est encore là ? · ' + S.portes + ' / ' + doors.length;
   if (S.portes >= doors.length || NET.on && S.t >= NET.dur) { S.finR = (S.finR || 0) + dt; if (S.finR > 5 && (!NET.on || NET.isHost)) { S.finR = 0; S.mode = 'veillee'; S.input = false; player.target = null; setGoal(null); fire({}); } } else S.finR = 0;
 }
+/* --- le courrier, avril 1871 : six lettres, six communards. On apprend qui est qui en se trompant --- */
+const LETTRES = [
+  { nom: 'Louise Michel', look: 'chale', a: [-9, .6], q: 'À l\'institutrice de Montmartre', moi: 'Je fais la classe, à Montmartre.', img: 'louise80', t: 'Elle fait la classe, elle anime un comité de femmes, elle soigne les blessés. Et elle prend le fusil. Retiens son nom, tu la recroiseras.' },
+  { nom: 'Eugène Varlin', look: 'delegue', a: [-5.6, 5.2], q: 'À celui qui tient les comptes de la Commune', moi: 'Je relie des livres. Et je tiens la caisse.', t: 'Il relie des livres, et la Commune lui confie ses finances. Avec Nathalie Lemel, il a fondé La Marmite, un restaurant ouvrier. L\'armée le fusillera le 28 mai.' },
+  { nom: 'Nathalie Lemel', look: 'deleguee', a: [-2.6, 1.7], q: 'À celle qui fait manger le quartier pour quelques sous', moi: 'On mange bien, à La Marmite.', t: 'Relieuse, elle tient La Marmite. Après le repas, on y reste discuter et chanter. Elle sera déportée sur le même bateau que Louise Michel.' },
+  { nom: 'Élisabeth Dmitrieff', look: 'dame', a: [2.7, 5.4], q: 'À la plus jeune, venue de Russie', moi: 'J\'arrive de Russie. J\'ai vingt ans.', t: 'À vingt ans, elle lance l\'Union des femmes. Les ouvrières y réclament du travail, et des ateliers qu\'elles tiendraient elles-mêmes.' },
+  { nom: 'Léo Frankel', look: 'orateur', a: [6, 1.4], q: 'À l\'étranger élu par les Parisiens', moi: 'Je suis hongrois. Paris m\'a élu.', t: 'Cet ouvrier bijoutier est né en Hongrie, et Paris l\'a élu quand même. Il se bat pour que les boulangers dorment enfin la nuit.' },
+  { nom: 'Gustave Courbet', look: 'membre', a: [9.2, 5], q: 'Au peintre qui veille sur les musées', moi: 'Moi, je peins. Et je garde les musées.', t: 'Peintre célèbre. Le 16 mai, la Commune abattra la colonne Vendôme, à la gloire de Napoléon. On lui enverra la facture, et il finira sa vie en Suisse.' }];
+function etiquette(a, nom) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), f = '700 44px "Old Standard TT", Georgia, serif'; c.height = 70; x.font = f; c.width = Math.ceil(x.measureText(nom).width) + 40; x.fillStyle = '#1d1a16'; x.fillRect(0, 0, c.width, 70); x.fillStyle = '#f3ead8'; x.fillRect(4, 4, c.width - 8, 62); x.fillStyle = '#1d1a16'; x.font = f; x.textBaseline = 'middle'; x.textAlign = 'center'; x.fillText(nom, c.width / 2, 36);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(net(new THREE.SpriteMaterial({ map: t, fog: false, depthTest: false }), .35)); s.scale.set(c.width / 96, 70 / 96, 1); s.position.set(a.p.x, -.42, a.p.z + .9); s.renderOrder = 10; dyn.add(s); return s;
+}
+const enCivil = () => { ensureNeighbors(); neighbors.forEach((n, i) => { if (!CIVILS.includes(n.m.userData.cut.userData.name)) setCut(n.m, CIVILS[i % CIVILS.length]); }); };
+function figurants(n, z = [-9.5, -7.5]) {      // quelques voisins au fond, les autres hors de scène
+  ensureNeighbors(); neighbors.forEach((v, i) => { v.jump = 0; v.target = null; v.porte = false; v.speed = 1.8; v.m.visible = i < n; v.p.set(i < n ? (i - (n - 1) / 2) * 3.4 + rand(-.5, .5) : i * 3, 0, i < n ? rand(...z) : -70); v.look(0, 6); });
+}
+function setupCourrier() {
+  rangeTout(); enTenue(); clearDyn(); colle('elections', 'n42', 'barricades'); mood('day'); setDate('Avril 1871'); soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false; doors.forEach(ferme); vue(true); range(true); figurants(4);
+  S.gens = LETTRES.map(l => { const a = new Actor(person(l.look), 3); a.p.set(l.a[0], 0, l.a[1]); a.look(0, 14); a.L = l; a.tag = etiquette(a, l.nom); orators.push(a); return a; });
+  S.ordre = [LETTRES[0], ...LETTRES.slice(1).sort(() => Math.random() - .5)]; S.pli = 0; S.vu = null; S.mode = 'idle'; player.p.set(0, 0, 9.6); player.target = null; player.m.rotation.y = Math.PI;
+}
+const pli = () => setGoal('« ' + S.ordre[S.pli].q + ' »', 'Lettre ' + (S.pli + 1) + ' sur 6. Porte-la à la bonne personne.');
+function courrierTick() {
+  const a = S.gens.find(a => Math.hypot(a.p.x - player.p.x, a.p.z - player.p.z) < 1.5); if (!a) { S.vu = null; return; }
+  if (player.target || a === S.vu) return; S.vu = a; player.look(a.p.x, a.p.z);
+  if (a.L === S.ordre[S.pli]) { S.mode = 'idle'; S.input = false; a.jump = .6; fire(a); } else { sfx.step(); bulle(a, a.L.moi, 'B', 3.2); }
+}
+/* --- répondre avec ses pieds : deux pancartes, on se place, on reste un instant --- */
+const DUREE_AVIS = 1.1;
+function deuxCamps(A, B) {
+  dyn.children.filter(o => o.userData.avis).forEach(o => dyn.remove(o));
+  for (const [k, l, c] of [['A', A, 0xc0392b], ['B', B, 0xd9a441]]) {
+    const z = ZONE[k], disc = new THREE.Mesh(new THREE.CircleGeometry(ZONE_R, 48), calque(new THREE.MeshBasicMaterial({ color: c, opacity: .42 }))), ring = new THREE.Mesh(new THREE.RingGeometry(ZONE_R - .2, ZONE_R, 64), net(new THREE.MeshBasicMaterial({ color: c, fog: false }), .35));
+    disc.rotation.x = ring.rotation.x = -Math.PI / 2; disc.position.set(z.x, .03, z.z); ring.position.set(z.x, .04, z.z); const sp = ecriteau(l, k); sp.position.set(z.x, 6.3, z.z - 3.2); sp.userData.camp = k; for (const o of [disc, ring, sp]) { o.userData.avis = 1; dyn.add(o); }
+  }
+}
+async function avis(q, sous) {      // la question, puis on attend que le joueur se décide
+  S.mode = 'avis'; S.pose = 0; S.input = true; S.sous = sous; setGoal(q, sous, 'bar'); const r = await until(); setGoal(null); return r;
+}
+function avisTick(dt) {
+  const k = sideAt(player.p); if (S.pret) { if (!k) S.pret = false; return; }
+  S.pose = k && k === S.cote && !player.target ? S.pose + dt : 0; S.cote = k; $('bar').firstElementChild.style.width = Math.min(1, S.pose / DUREE_AVIS) * 100 + '%';
+  if (S.pose >= DUREE_AVIS) { S.mode = 'idle'; S.input = false; player.target = null; sfx.bell(); fire(k); }
+}
+const recentre = () => { player.go(0, 9.6); S.cote = null; };
+/* --- les journaux, juin 1871 --- */
+const PRESSE = [
+  { q: '« Quelle journée ! Ce soleil tiède et clair qui dore la gueule des canons »', bon: 'A', t: 'Paris. Le 28 mars, on fête la Commune qui vient de naître, et Jules Vallès raconte. Son journal à un sou, Le Cri du peuple, tire jusqu\'à 60 000 exemplaires.' },
+  { q: '« Traquer comme des bêtes fauves ceux qui se cachent »', bon: 'B', t: 'Versailles. Le Figaro veut aussi guérir Paris de sa « gangrène morale ». La Commune l\'avait interdit. En juin, il a le champ libre.' },
+  { q: '« Nous ne dirons rien de leurs femelles »', bon: 'B', t: 'Versailles. L\'écrivain Alexandre Dumas fils parle des femmes de la Commune. On les accuse d\'avoir brûlé Paris au pétrole. Les historiens n\'ont pas trouvé de vraies « pétroleuses ».' }];
+function setupJournaux() {
+  rangeTout(); enTenue(); clearDyn(); colle(); mood('day'); setDate('Juin 1871'); soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false; canons.forEach(c => { c.g.visible = false; }); doors.forEach(ferme); vue(true); enCivil(); figurants(3, [-6, -4]);
+  const g = new Actor(person('enfant'), 3); g.p.set(-2.9, 0, 3); g.look(0, 14); orators.push(g); S.crieur = g; if (!NET.on) setCut(player.m, 'citoyenne');
+  deuxCamps(['Paris', 'un journal de la Commune'], ['Versailles', 'un journal contre la Commune']); S.pret = false; S.mode = 'idle'; player.p.set(0, 0, 9.6); player.target = null; player.m.rotation.y = Math.PI;
+}
+/* --- le Sacré-Cœur, 1882 : le chantier photographié cette année-là, posé derrière les toits --- */
+const butte = (() => { const m = net(new THREE.MeshBasicMaterial({ map: chargee('d_butte'), alphaTest: .5, fog: false }), .5), b = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); b.scale.set(52, 52 * 418 / 1146, 1); b.position.set(-3.9, 9.2, -34); b.visible = false; b.renderOrder = -1; scene.add(b); return b; })();
+const VOEU = [
+  { q: 'L\'idée de cette église date d\'avant la Commune.', bon: 'A', t: 'Vrai. À l\'hiver 1870, un notable catholique, Alexandre Legentil, promet cette église à Dieu. Pour lui, la défaite est une punition : la France doit demander pardon.' },
+  { q: 'Montmartre a été choisi au hasard.', bon: 'B', t: 'Faux. L\'archevêque veut une église que tout Paris verra. C\'est aussi la butte des canons, là où la Commune a commencé. L\'un des hommes du projet l\'écrit noir sur blanc.' },
+  { q: 'C\'est l\'État qui paie les travaux.', bon: 'B', t: 'Faux. Ce sont des dons, venus de toute la France. Mais il a fallu une loi : le 24 juillet 1873, l\'Assemblée déclare l\'église d\'utilité publique, par 382 voix sur 734.' }];
+function setupSacre() {
+  rangeTout(); clearDyn(); colle(); mood('day'); setDate('1882'); soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false; canons.forEach(c => { c.g.visible = false; }); doors.forEach(ferme); vue(true);
+  enCivil(); figurants(5, [-6, -3]); setCut(player.m, 'citoyenne'); ouvreVue();
+  deuxCamps(['Vrai', 'je le crois'], ['Faux', 'je n\'y crois pas']); S.pret = false; S.mode = 'idle'; player.p.set(0, 0, 9.6); player.target = null; player.m.rotation.y = Math.PI;
+}
+let baisse = [];
+function releve() { baisse.forEach(o => { o.visible = true; }); baisse = []; butte.visible = false; }
+// on baisse les immeubles du fond, comme on change une toile au théâtre, et la vue s'ouvre sur Montmartre
+function ouvreVue() { baisse = scene.children.filter(o => o.visible && o !== butte && o.position.z < -13.8 && o.position.z > -60); baisse.forEach(o => { o.visible = false; }); butte.visible = true; }
 const batBarricade = dt => {     // ce qui bouge tout seul : pavés qui tombent en place, drapeau, portes, fenêtres
   pierres.forEach(m => { if (m.userData.tombe > 0) m.userData.tombe = Math.max(0, m.userData.tombe - dt * 9); m.position.y = m.userData.y + (m.userData.tombe || 0); });
   if (drapeau.visible) { drapeau.monte = Math.min(1, drapeau.monte + dt * 1.4); drapeau.scale.setScalar(Math.max(.01, drapeau.monte)); const t = performance.now() / 420; drapeau.toile.rotation.y = Math.sin(t) * .32; drapeau.toile.scale.x = 1 + Math.sin(t * 1.7) * .05; }
   if (S.mode === 'fin' || S.mode === 'eteint') doors.forEach(d => { if (d.state === 'close' || S.mode === 'eteint') { d.gond.rotation.y = lerp(d.gond.rotation.y, 0, Math.min(1, dt * 7)); if (d.gond.rotation.y > -.08) d.jourPorte.visible = d.flaque.visible = false; d.marker.visible = false; const u = d.f.mat.uniforms.uAllume.value, p = pieces[d.i]; u[p] = Math.max(0, u[p] - dt * .7); } });
   if (S.mode === 'eteint') { vitres.forEach(v => { const u = v.uniforms.uAllume.value; for (const p of pieces) u[p] = Math.max(0, u[p] - dt * .3); }); lueurs.forEach(o => { o.material.opacity = Math.max(0, o.material.opacity - dt * .22); }); }
 };
-function rangeTout() { S.barre = false; barricade.visible = false; range(false); player.m.visible = true; player.porte = false; doors.forEach(d => { d.gond.rotation.y = 0; }); }
+const enTenue = () => { if (!NET.on) setCut(player.m, 'cantiniere'); };
+function rangeTout() { S.barre = false; releve(); neighbors.forEach(n => { n.m.visible = true; }); barricade.visible = false; range(false); player.m.visible = true; player.porte = false; doors.forEach(d => { d.gond.rotation.y = 0; }); }
 
 /* ---------- interface ---------- */
 function setDate(t) { $('date').textContent = t; $('date').hidden = !t; $('date').disabled = NET.on; }
@@ -1184,19 +1326,22 @@ function contexte(b) {      // d'abord ce que la Commune a décidé, ensuite com
 }
 $('ctx').onclick = $('mctx').onclick = () => contexte('Fermer');
 /* ---------- la frise : revenir à une date déjà jouée ---------- */
-const FRISE = [['avant', '1870', 'La guerre et le siège', 'queue'], ['wake', '18 mars 1871', 'Les canons', 'canons'], ['club', '18 mars, le soir', 'Que faire de Paris ?', 'elections', 'd1'], ['poster', '29 mars', 'L\'affiche', 'n41'], ['banque', 'Avril', 'La Banque', 'banque', 'd2'],
-  ['salut', '1er mai', 'Le Comité de salut public', 'assemblee', 'd3'], ['barricade', '23 mai', 'La barricade', 'menil'], ['fin', '27 mai, la nuit', 'La dernière nuit', 'amandiers'], ['retour', 'Nov. 1880', 'Le retour', 'graffard']];
+const FRISE = [['avant', '1870', 'La guerre et le siège', 'queue'], ['wake', '18 mars 1871', 'Les canons', 'canons'], ['club', '18 mars, le soir', 'Que faire de Paris ?', 'elections', 'd1'], ['poster', '29 mars', 'L\'affiche', 'n41'], ['courrier', 'Avril', 'Le courrier', 'louise80'], ['banque', 'Avril', 'La Banque', 'banque', 'd2'],
+  ['salut', '1er mai', 'Le Comité de salut public', 'assemblee', 'd3'], ['barricade', '23 mai', 'La barricade', 'menil'], ['fin', '27 mai, la nuit', 'La dernière nuit', 'amandiers'],
+  ['journaux', 'Juin 1871', 'Les journaux', 'chantiers'], ['retour', 'Nov. 1880', 'Le retour', 'graffard'], ['sacre', '1882', 'Le Sacré-Cœur', 'sacre']];
 const rang = k => FRISE.findIndex(f => f[0] === k);
-function atteint(k) { if (rang(k) > jget('carrefour-date', 1)) jset('carrefour-date', rang(k)); }
+// l'ancienne frise avait neuf dates : on retrouve où le joueur en était
+const loin = () => jget('carrefour-loin', null) ?? Math.max(1, rang(['avant', 'wake', 'club', 'poster', 'banque', 'salut', 'barricade', 'fin', 'sacre'][jget('carrefour-date', 1)] || 'wake'));
+function atteint(k) { if (rang(k) > loin()) jset('carrefour-loin', rang(k)); }
 function dates() {
-  if (NET.on) return; const max = Math.max(1, jget('carrefour-date', 1)), res = { ...jget('carrefour-res', {}), ...S.res };
+  if (NET.on) return; const max = Math.max(1, loin()), res = { ...jget('carrefour-res', {}), ...S.res };
   $('dfrise').replaceChildren(...FRISE.map(([k, d, t, img, q], i) => {
     const li = document.createElement('li'), b = document.createElement('button'), im = new Image(), pt = document.createElement('i'), tx = document.createElement('span'), B = document.createElement('b'), r = res[q], x = DEBATS.find(x => x.id === q);
     im.src = IMG[img]; im.alt = ''; pt.className = 'pt'; tx.className = 'tx'; B.textContent = d; B.style.display = 'block'; tx.append(B, t);
     if (r && i <= max) { const e = document.createElement('em'); e.style.display = 'block'; e.textContent = r.a === r.b ? 'Ton club : égalité' : 'Ton club : ' + (r.a > r.b ? x.A : x.B).do; tx.append(e); }
     b.append(im, pt, tx); b.disabled = i > max; if (k === S.step) { li.className = 'ici'; b.setAttribute('aria-current', 'step'); } b.onclick = () => saute(k); li.append(b); return li;
   }));
-  $('dnote').textContent = max < FRISE.length - 1 ? 'Tu peux rejouer chaque date où tu es déjà passé. Les autres s\'ouvriront en avançant.' : 'Toutes les dates sont ouvertes. Rejoue celle que tu veux, et change d\'avis.';
+  $('dnote').textContent = max < FRISE.length - 1 ? 'Tu peux rejouer chaque date déjà ouverte. Les autres s\'ouvriront en avançant.' : 'Toutes les dates sont ouvertes. Rejoue celle que tu veux, et change d\'avis.';
   $('dates').hidden = false; $('dok').focus({ preventScroll: true });
 }
 async function saute(k) {
@@ -1206,12 +1351,14 @@ async function saute(k) {
   bulles.forEach(b => { b.t = 0; }); S.mode = 'idle'; S.input = false; player.target = null; setGoal(null); $('vote').hidden = true; run(k);
 }
 $('date').onclick = $('dat').onclick = dates; $('dok').onclick = () => { $('dates').hidden = true; };
+const ressources = () => { $('ressources').hidden = false; $('ressources').firstElementChild.scrollTop = 0; return new Promise(r => { $('resok').onclick = () => { $('ressources').hidden = true; r(); }; }); };
+$('res').onclick = ressources;
 $('src').onclick = () => { $('sources').hidden = false; }; $('srcok').onclick = () => { $('sources').hidden = true; };
 
 /* ---------- déroulé ---------- */
 async function run(step) {
   for (;;) {
-    S.step = step; atteint(step);
+    S.step = step; atteint(step); orgue({ poster: 'marseillaise', courrier: 'marseillaise', sacre: 'cerises' }[step]);
     if (step === 'title') {
       setupWake(); setDate(''); S.mode = 'title'; $('title').hidden = false; rideau(false);
       $('play').disabled = $('multi').disabled = false;
@@ -1226,8 +1373,8 @@ async function run(step) {
       $('title').hidden = true;
       await fade(setupWake);
       await say([
-        { k: 'Belleville, 18 mars 1871', img: 'canons', t: 'Tu habites ce carrefour. Les canons sur la place, c\'est le quartier qui les a payés pendant le siège de Paris.' },
-        { t: 'Cette nuit, l\'armée est venue les prendre. Mais les chevaux pour les emmener sont en retard.', b: 'Réveiller le quartier' }
+        { k: 'Belleville, 18 mars 1871', img: 'canons', t: 'Tu es la cantinière du quartier. Ces canons, tes voisins les ont payés pour se battre contre les Prussiens.' },
+        { t: 'Cette nuit, le gouvernement a envoyé l\'armée les prendre. Mais les chevaux sont en retard.', b: 'Réveiller le quartier' }
       ]);
       for (;;) {
         startWake();
@@ -1237,8 +1384,8 @@ async function run(step) {
       }
       await sleep(2600);
       await say([
-        { t: 'Tout le quartier entoure les soldats. Personne ne tire. Ils lèvent la crosse en l\'air : ils refusent d\'obéir.' },
-        { k: 'En vrai', img: 'campement', t: 'Ce matin-là, à Montmartre, les soldats fraternisent avec la foule. Le soir, le gouvernement a fui à Versailles. Paris est seul.' }
+        { t: 'Tout le quartier entoure les soldats. Personne ne tire. Ils mettent la crosse en l\'air : ils refusent d\'obéir.' },
+        { k: 'En vrai', img: 'campement', t: 'Ce matin-là, à Montmartre, les soldats fraternisent avec la foule. L\'après-midi, deux généraux sont tués. Le soir, le gouvernement a fui à Versailles. Paris est seul.' }
       ]);
       step = 'club'; continue;
     }
@@ -1246,28 +1393,56 @@ async function run(step) {
       $('title').hidden = true; D = DEBATS[{ club: 0, banque: 1, salut: 2 }[step]];
       await fade(setupClub);
       await say(step === 'club' ? [
-        { k: 'Le soir même, au club du quartier', t: D.q + ' Deux voisins montent sur une caisse, chacun avec son idée.' },
-        { t: 'Ici, on vote avec ses pieds. Place-toi du côté que tu soutiens, puis lance tes arguments aux indécis. Certains ne changeront jamais d\'avis.', b: 'Voter' }
-      ] : [{ k: step === 'banque' ? 'Deuxième débat' : 'Dernier débat', t: D.q, b: 'Voter' }]);
+        { k: 'Le soir même, au club', t: 'Depuis janvier, ces réunions sont interdites : on débat dehors. ' + D.q },
+        { t: 'Ici, on vote avec ses pieds : va dans le cercle de ton camp. Un voisin te dit son doute ? Choisis l\'argument qui y répond.', b: 'Voter' }
+      ] : [...[suite(step === 'banque' ? 'd1' : 'd2')].filter(Boolean).map(t => ({ k: 'Depuis le dernier vote', t })), { k: step === 'banque' ? 'Avril, le soir, au club' : '1er mai, le soir, au club', t: D.long, b: 'Voter' }]);
       startVote();
       const r = await until(); setGoal(null);
       S.res = S.res || {}; S.res[D.id] = { a: r.a, b: r.b }; jset('carrefour-res', { ...jget('carrefour-res', {}), ...S.res });
       const win = r.a > r.b ? 'A' : 'B';
-      const you = !r.side ? 'Tu ne t\'es placé nulle part : abstention.' : r.side === win ? 'Tu étais dans la majorité.' : 'Tu étais en minorité : la décision s\'applique quand même.';
+      const you = !r.side ? 'Tu n\'as choisi aucun camp : abstention.' : r.side === win ? 'Tu étais dans la majorité.' : 'Tu étais en minorité.';
       const verdict = r.a === r.b
-        ? 'Égalité parfaite : ' + r.a + ' voix partout. ' + (r.side ? 'Il manquait une voix à convaincre.' : 'Tu ne t\'es placé nulle part, et ta voix aurait tranché.')
+        ? 'Égalité parfaite : ' + r.a + ' voix partout. ' + (r.side ? 'Il manquait une voix à convaincre.' : 'Tu n\'as choisi aucun camp, et ta voix aurait tranché.')
         : 'Ton club choisit : ' + D[win].do + ' (' + Math.max(r.a, r.b) + ' voix contre ' + Math.min(r.a, r.b) + '). ' + you;
       await say([{ k: 'Résultat du vote', t: verdict }]);
       await paris(r.side);
       await say([
-        ...(step === 'club' ? [{ t: 'Le club envoie un délégué porter son choix à l\'Hôtel de Ville. Il défend la décision du groupe, pas son avis à lui : c\'est le mandat impératif.' }] : []),
-        { k: 'En vrai', t: D.vrai, img: D.img }
+        { k: 'En vrai', t: D.vrai, img: D.img },
+        ...(step === 'club' ? [{ k: 'Élire, puis surveiller', t: 'Le 26 mars, chaque arrondissement élit ses délégués. Ils doivent rendre des comptes, et on peut les renvoyer. Des clubs comme le tien les ont à l\'œil. En 72 jours, la règle n\'aura presque pas servi.' }] : [])
       ]);
       step = { club: 'poster', banque: 'salut', salut: 'barricade' }[step]; continue;
     }
+    if (step === 'courrier') {
+      $('title').hidden = true; await fade(setupCourrier);
+      await say([{ k: 'Avril 1871', img: 'guillotine', t: 'Le 6 avril, on a brûlé la guillotine devant la statue de Voltaire. Paris change de vie. Toi, aujourd\'hui, tu portes le courrier.' },
+        { t: 'Six lettres pour six figures de la Commune. L\'enveloppe ne dit pas leur nom, elle donne un indice. Si tu te trompes, la personne se présentera.', b: 'Prendre le sac' }]);
+      while (S.pli < 6) { S.mode = 'courrier'; S.input = true; pli(); const a = await until(); setGoal(null); sfx.paper(); await sleep(500); await say([{ k: a.L.nom, img: a.L.img, t: a.L.t, b: S.pli < 5 ? 'Lettre suivante' : 'Continuer' }]); S.pli++; }
+      step = 'banque'; continue;
+    }
+    if (step === 'journaux') {
+      $('title').hidden = true; await fade(setupJournaux);
+      await say([{ k: 'Juin 1871', t: 'Tu as pu fuir, et tu te caches depuis dix jours. Un gamin vend des journaux des deux camps.' }, { t: 'Il crie une phrase de journal. Quel camp l\'a imprimée ? Place-toi sous la bonne pancarte.', b: 'Écouter' }]);
+      let n = 0;
+      for (const p of PRESSE) { bulle(S.crieur, 'Demandez le journal !', 'A', 3); sfx.paper(); const r = await avis(p.q, 'Paris ou Versailles ? Va sous la bonne pancarte.'); if (r === p.bon) n++; await say([{ k: r === p.bon ? 'Bien vu' : 'Eh non', t: p.t, b: 'Continuer' }]); recentre(); S.pret = true; }
+      deuxCamps(['Vraie', 'cette scène a existé'], ['Truquée', 'on a menti avec']); await say([{ k: 'Et cette photo ?', img: 'chantiers', t: 'Bientôt, on vendra celle-ci : des femmes de la Commune en prison. Regarde-la bien, puis décide.', b: 'Décider' }]); recentre();
+      const r = await avis('Cette photo de prisonnières est…', 'Vraie ou truquée ?'); if (r === 'B') n++;
+      await say([{ k: r === 'B' ? 'Bien vu' : 'Eh non', img: 'chantiers', t: 'Truquée. Le photographe Eugène Appert a fait poser des actrices, puis il a collé dessus la tête des vraies prisonnières. Il a fabriqué toute une série, « Crimes de la Commune ».' },
+        { k: n + ' sur 4', t: 'La Commune aussi a interdit des journaux, une vingtaine en mai. Mais après elle, un seul camp peut encore imprimer. Et il raconte l\'histoire à sa façon.' },
+        { k: 'Louise Michel devant ses juges', img: 'louise', t: 'Le 16 décembre 1871, devant un tribunal militaire, elle ne demande pas pardon : « Si vous n\'êtes pas des lâches, tuez-moi. » On la déporte. Toi aussi, on a fini par te trouver.' }]);
+      step = 'retour'; continue;
+    }
+    if (step === 'sacre') {
+      $('title').hidden = true; await fade(setupSacre);
+      await say([{ k: '1882', img: 'sacre', t: 'Deux ans ont passé. Du haut de la rue, on voit une église énorme en chantier sur la butte Montmartre : le Sacré-Cœur. Chacun raconte sa version.' }, { t: 'Qui dit vrai ? Réponds avec tes pieds.', b: 'Écouter' }]);
+      let n = 0; for (const p of VOEU) { const i = VOEU.indexOf(p); bulle(neighbors[2], ['Il paraît que…', 'On m\'a dit que…', 'Tout le monde le sait !'][i], 'B', 3); const r = await avis('« ' + p.q + ' »', 'Vrai ou faux ?'); if (r === p.bon) n++; await say([{ k: r === p.bon ? 'Bien vu' : 'Eh non', t: p.t }]); recentre(); S.pret = true; }
+      await say([{ k: 'Contre la Commune ?', img: 'sacre', t: 'La promesse date d\'avant elle. Mais très vite, des partisans du projet parlent d\'« expier » ses crimes, de les racheter devant Dieu. Beaucoup de Parisiens y voient encore ce symbole.' },
+        { k: '« Le Temps des cerises »', t: 'Tu entends l\'orgue de Barbarie ? Jean-Baptiste Clément, élu de la Commune, a écrit cette chanson d\'amour en 1866. En 1882, il la dédie à Louise, une ambulancière des barricades. Depuis, on la chante pour la Commune.' },
+        { t: 'L\'église n\'est consacrée qu\'en 1919. Depuis 2004, le jardin à ses pieds porte un nom : square Louise-Michel.' }, epilogue[1]]);
+      S.res = S.res || {}; await bilan({ ...jget('carrefour-res', {}), ...S.res }); S.res = {}; step = 'title'; await fade(() => {}).catch(() => {}); continue;
+    }
     if (step === 'barricade') {
       $('title').hidden = true; await fade(setupBarricade);
-      await say([{ k: 'La semaine sanglante', img: 'barricades', t: 'L\'armée de Versailles est entrée dans Paris le 21 mai, par l\'ouest. Elle reprend la ville rue par rue. À Belleville, on arrache les pavés pour barrer la rue.', b: 'Au travail' }]);
+      await say([{ k: 'La semaine sanglante', img: 'barricades', t: 'L\'armée de Versailles est entrée dans Paris le 21 mai, par l\'ouest. Elle reprend la ville rue par rue. À Belleville, on arrache les pavés pour barrer la rue.' }, { t: [suite('d3'), 'Plus la barricade sera haute, plus elle retiendra les soldats.'].filter(Boolean).join(' '), b: 'Au travail' }]);
       startBarricade(); const n = await until(); await sleep(n >= PLEIN ? 2400 : 700);
       await say([{ t: n >= PLEIN ? 'La barricade ferme la rue. Vous l\'avez montée ensemble, pavé par pavé. Maintenant, on attend.' : 'Le temps manque. La barricade s\'arrête à ' + n + ' pavés. Il faudra faire avec.' },
         { k: 'En vrai', img: 'menil', t: 'Environ 900 barricades sont dressées dans Paris. Celle-ci, photographiée dès le 18 mars, barrait la chaussée de Ménilmontant, tout près d\'ici. L\'armée les prend l\'une après l\'autre.' }]);
@@ -1275,19 +1450,20 @@ async function run(step) {
     }
     if (step === 'fin') {
       $('title').hidden = true; await fade(setupFin);
-      await say([{ k: 'La dernière nuit', t: 'Belleville est l\'un des derniers quartiers à tenir. Les soldats remontent la rue. Cette fois, personne ne lève la crosse en l\'air.' },
+      await say([{ k: '27 mai, la dernière nuit', t: 'Belleville est l\'un des derniers quartiers à tenir. Les soldats remontent la rue. Cette fois, personne ne met la crosse en l\'air.' },
         { t: 'Le premier matin, tu as frappé aux portes pour réveiller tes voisins. Retourne à chaque porte, pour les cacher.', b: 'Courir' }]);
       startFin(); const r = await until(), c = r.caches; S.refuges = neighbors.map(n => n.m.visible ? -1 : doors.indexOf(n.refuge)); await sleep(3600);
-      await say([{ t: c >= 12 ? 'Tes douze voisins sont cachés. Les fenêtres s\'éteignent une à une.' : c ? c + ' voisins sur 12 ont pu se cacher. Les autres sont restés dehors.' : 'Personne n\'a eu le temps de se cacher.' }, epilogue[0]]);
-      step = 'retour'; continue;
+const dehors = liste(neighbors.filter(n => n.m.visible).map(n => n.nom));
+      await say([{ t: c >= 12 ? 'Toutes les portes sont fermées. Tes douze voisins sont à l\'abri. Toi, tu es restée dehors.' : c ? c + (c > 1 ? ' voisins sur 12 sont' : ' voisin sur 12 est') + ' à l\'abri. Dehors, il reste ' + dehors + '. Et toi.' : 'Personne n\'a eu le temps de se cacher.' }, ...epilogue[0]]);
+      step = 'journaux'; continue;
     }
     if (step === 'retour') {
       $('title').hidden = true; await fade(setupRetour);
-      await say([RETOUR, { t: 'Une loi vient d\'amnistier les condamnés de la Commune. Tu rentres. Le carrefour est toujours là, toutes fenêtres éteintes.', b: 'Frapper aux portes' }]);
-      startRetour(); await until(); const c = S.caches;
-      await say([{ t: c >= 12 ? 'Les douze voisins que tu avais cachés sont là. Tout le carrefour est rallumé.' : c ? 'Ils sont ' + c + ' à t\'avoir ouvert, sur 12. Des autres, on n\'a jamais eu de nouvelles.' : 'Aucune porte ne s\'est ouverte. Il faudra tout raconter à des inconnus.' },
-        { k: 'En vrai', img: 'graffard', t: 'Louise Michel, déportée elle aussi, rentre à Paris le 9 novembre 1880. Une foule l\'attend à la gare Saint-Lazare. Un mois plus tard, elle parle déjà dans les clubs.' }, epilogue[1]]);
-      S.res = S.res || {}; await bilan(S.res); S.res = {}; step = 'title'; await fade(() => {}).catch(() => {}); continue;
+      await say([RETOUR, { t: 'Une loi efface enfin vos peines : l\'amnistie. Tu rentres. Le carrefour est toujours là, toutes fenêtres éteintes.', b: 'Frapper aux portes' }]);
+      startRetour(); await until(); orgue('cerises'); const c = S.caches;
+      await say([{ t: c >= 12 ? 'Les douze voisins que tu avais cachés sont là. Tout le carrefour est rallumé.' : c ? c + (c > 1 ? ' voisins sur 12 sont là. ' : ' voisin sur 12 est là. ') + 'Neuf ans sans nouvelles : ' + liste(neighbors.filter(n => !n.refuge).map(n => n.nom)) + '.' : 'Aucune porte ne s\'est ouverte. Il faudra tout raconter à des inconnus.' },
+        { k: 'En vrai', img: 'graffard', t: 'Louise Michel, déportée elle aussi, rentre à Paris le 9 novembre 1880. Une foule l\'attend à la gare Saint-Lazare. Un mois plus tard, elle parle déjà dans les clubs.' }]);
+      step = 'sacre'; continue;
     }
     if (step === 'poster') {
       $('title').hidden = true;
@@ -1298,24 +1474,26 @@ async function run(step) {
       $('poster').hidden = true; sfx.cheer();
       neighbors.forEach(n => { n.jump = 2.2; n.target = null; });
       await sleep(2000);
-      await say([{ t: 'Le jour on agit, le soir on décide, le matin on lit l\'affiche. Les semaines passent, et les décisions deviennent plus dures.' }]);
-      step = 'banque'; continue;
+      await say([{ t: 'On relit l\'affiche à voix haute, pour ceux qui ne savent pas lire. Neuf mois de loyer effacés ! Personne n\'en revient.' }]);
+      step = 'courrier'; continue;
     }
   }
 }
 
 const epilogue = [
-  { k: 'En vrai', img: 'amandiers', t: 'La dernière barricade tombe le dimanche 28 mai 1871. En une semaine, l\'armée a fusillé en masse, y compris des prisonniers. Les historiens estiment entre 6 000 et 20 000 morts. La Commune, elle, a fait fusiller une centaine d\'otages.' },
-  { k: 'Ce qui reste', t: 'L\'école gratuite et laïque, la séparation de l\'Église et de l\'État : la Commune les avait voulues. La République les vote, entre 1881 et 1905. D\'autres idées, comme les ateliers aux ouvriers, attendent encore.' }];
-const RETOUR = { k: 'Neuf ans plus tard', img: 'ducos', t: 'Après mai 1871, près de 40 000 personnes ont été arrêtées. Environ 3 800 ont été déportées en Nouvelle-Calédonie, à l\'autre bout du monde. Tu en étais.' };
+  [{ k: 'En vrai', img: 'amandiers', t: 'La dernière barricade tombe le dimanche 28 mai 1871. En une semaine, l\'armée a fusillé en masse, même des prisonniers. Les historiens estiment entre 6 000 et 20 000 morts.' },
+    { k: 'Et la Commune ?', t: 'La Commune a tué, elle aussi : une centaine d\'otages fusillés, dont l\'archevêque de Paris. Des communards ont incendié le palais des Tuileries et l\'Hôtel de Ville.' }],
+  { k: 'Ce qui reste', t: 'L\'école gratuite et laïque, la séparation de l\'Église et de l\'État : la Commune les avait voulues. La République les vote, entre 1881 et 1905. D\'autres idées, comme les ateliers aux ouvriers, sont restées sans suite.' }];
+const RETOUR = { k: 'Neuf ans plus tard', img: 'ducos', t: 'Après mai 1871, près de 40 000 personnes ont été arrêtées. Environ 4 000 ont été déportées en Nouvelle-Calédonie, à l\'autre bout du monde. Tu en étais.' };
 async function bilan(res, titre) {
-  const b = $('bil'); b.innerHTML = '<h2 class="serif"></h2><table><thead><tr><th>La question</th><th>Vous</th><th>En vrai</th></tr></thead><tbody></tbody></table><figure class="arch"></figure><p></p><button>Terminer</button>';
+  const b = $('bil'); b.innerHTML = '<h2 class="serif"></h2><table><thead><tr><th>La question</th><th class="qui"></th><th>En vrai</th></tr></thead><tbody></tbody></table><figure class="arch"></figure><p></p><div class="pied"><button class="alt">Pour aller plus loin</button><button>Terminer</button></div>';
+  b.querySelector('.qui').textContent = titre ? 'Vous' : 'Ton club';
   b.querySelector('h2').textContent = titre || 'Ton club et la Commune';
   for (const d of DEBATS) { const r = res[d.id]; if (!r) continue; const tr = document.createElement('tr');
     for (const t of [d.date.split(' ·')[0], r.a === r.b ? 'Égalité, ' + r.a + ' partout' : (r.a > r.b ? d.A.n : d.B.n) + ', ' + Math.max(r.a, r.b) + ' contre ' + Math.min(r.a, r.b), d.court]) { const td = document.createElement('td'); td.textContent = t; tr.append(td); }
     b.querySelector('tbody').append(tr); }
   b.querySelector('p').textContent = 'Tout cela a tenu en 72 jours, du 18 mars au 28 mai 1871.';
-  archive(b.querySelector('.arch'), 'barricade'); $('bilan').hidden = false; await new Promise(r => { b.querySelector('button').onclick = r; }); $('bilan').hidden = true;
+  archive(b.querySelector('.arch'), 'barricade'); $('bilan').hidden = false; const [plus, ok] = b.querySelectorAll('.pied button'); plus.onclick = ressources; await new Promise(r => { ok.onclick = r; }); $('bilan').hidden = true;
 }
 
 /* ---------- séance à plusieurs : les navigateurs se parlent directement (WebRTC) ----------
@@ -1324,7 +1502,7 @@ const MAXP = 30, PREFIX = 'le-carrefour-2-', PS = /^(localhost|127\.)/.test(loca
 const netName = v => String(v || '').normalize('NFC').replace(/[^\p{L}\p{N} '-]/gu, '').trim().slice(0, 14);
 const codeLien = () => { const c = location.hash.slice(1).toUpperCase(); return /^[A-Z]{4}$/.test(c) ? c : ''; };
 const NET = {
-  on: false, isHost: false, dur: 45, me: 0, P: new Map(), t: 0, n: 0, links: new Map(),
+  on: false, isHost: false, k: 0, lus: new Set(), dur: 45, me: 0, P: new Map(), t: 0, n: 0, links: new Map(),
   async peer(id) {
     if (!window.Peer) await import('./lib/peerjs-1.5.4.min.js');
     const o = PS ? { host: 'localhost', port: PS, path: '/', secure: false } : {};
@@ -1346,7 +1524,7 @@ const NET = {
     const s = new THREE.Sprite(net(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), fog: false, depthTest: false }), .35)); const q = this.P.size > 12 ? .74 : 1; s.scale.set(3 * q, .56 * q, 1); s.position.y = 3.35; s.renderOrder = 11; a.m.userData.body.add(s);
   },
   drop(id) { const v = this.P.get(id); if (!v) return; if (v.a) { v.a.remove(); neighbors = neighbors.filter(n => n !== v.a); } this.P.delete(id); },
-  all(m, but) { for (const [id, c] of this.links) if (id !== but && c.open) c.send(m); },
+  all(m, but) { if (m.t === 'ph') { m.k = ++this.k; this.lus.clear(); } for (const [id, c] of this.links) if (id !== but && c.open) c.send(m); },
   send(m) { if (this.isHost) this.all(m); else if (this.up?.open) this.up.send(m); },
   say(side, i) { this.send({ t: 'arg', id: this.me, s: side, i }); },
   heard(m, from) {
@@ -1382,7 +1560,12 @@ async function seance() {
     }; };
   const lost = why => { if (NET.shut || NET.isHost) return; $('card').hidden = true; end(why); };
 
-  const attend = () => { if (NET.isHost) fire2(); else if (!NET.shut) setGoal('On attend la suite', 'L\'hôte lance la suite'); };
+  // l'hôte n'avance que lorsque tout le monde a lu, ou au bout de 20 secondes
+  const attend = async () => {
+    if (!NET.isHost) { if (!NET.shut) { NET.send({ t: 'lu', k: NET.k }); setGoal('On attend la suite', 'Les autres finissent de lire'); } return; }
+    for (let t = 0; t < 20 && !NET.shut && [...NET.links.keys()].some(id => !NET.lus.has(id)); t += .25) { setGoal('On attend la suite', (NET.lus.size + 1) + ' sur ' + NET.P.size + ' ont lu'); await sleep(250).catch(() => {}); }
+    setGoal(null); fire2();
+  };
   /* une étape de la séance, jouée à l'identique chez tout le monde */
   const etape = async m => {
     if (m.ph === 'q') {
@@ -1392,21 +1575,21 @@ async function seance() {
       setGoal(m.rejoue ? 'Égalité ! Encore ' + m.dur + ' secondes pour convaincre' : D.q, '', 'bar', 'vote');
     } else if (m.ph === 'r') {
       const side = playerSide(); S.mode = 'idle'; S.input = false; player.target = null; setGoal(null); $('args').hidden = true; sfx.bell();
-      const win = m.a > m.b ? 'A' : 'B', you = !side ? 'Tu t\'es abstenu.' : m.a === m.b ? '' : side === win ? 'Tu étais dans la majorité.' : 'Tu étais en minorité : la décision s\'applique quand même.';
+      const win = m.a > m.b ? 'A' : 'B', you = !side ? 'Tu n\'as pas voté.' : m.a === m.b ? '' : side === win ? 'Tu étais dans la majorité.' : 'Tu étais en minorité.';
       const v = m.a === m.b ? 'Toujours égalité, ' + m.a + ' partout. La question reste ouverte.' : 'Le club choisit : ' + D[win].do + ', ' + Math.max(m.a, m.b) + ' voix contre ' + Math.min(m.a, m.b) + '. ' + you;
       await say([{ k: 'Résultat du vote', t: v }, { k: 'En vrai', t: D.vrai, img: D.img, b: NET.isHost ? (m.d < 2 ? 'Débat suivant' : 'La suite') : 'D\'accord' }]);
       attend();
     } else if (m.ph === 'b' || m.ph === 'f' || m.ph === 'ret') {
       setGoal(null); $('card').hidden = true; NET.dur = m.dur; const [pose, va] = { b: [setupBarricade, startBarricade], f: [setupFin, startFin], ret: [setupRetour, startRetour] }[m.ph]; await fade(pose); if (NET.shut) return;
-      if (m.ph === 'ret') { S.input = false; await Promise.race([say([{ ...RETOUR, t: RETOUR.t.replace(' Tu en étais.', ' En 1880, une loi les amnistie. Certains rentrent.'), b: 'Rentrer' }]), sleep(9000)]); $('card').hidden = true; if (NET.shut) return; } va();
+      if (m.ph === 'ret') { S.input = false; await Promise.race([say([{ ...RETOUR, t: RETOUR.t.replace(' Tu en étais.', ' En 1880, une loi efface leurs peines. Vous rentrez.'), b: 'Rentrer' }]), sleep(9000)]); $('card').hidden = true; if (NET.shut) return; } va();
     } else if (m.ph === 'br') {
       S.mode = 'idle'; S.input = false; player.target = null; player.porte = false; setGoal(null); S.paves = m.n; empile(m.n); if (m.n >= PLEIN) { sfx.cheer(); [player, ...neighbors].forEach(a => { a.jump = 2; }); await sleep(1800); }
       await say([{ k: 'La barricade', img: 'menil', t: (m.n >= PLEIN ? 'Vous l\'avez montée ensemble, pavé par pavé. ' : 'Elle s\'arrête à ' + m.n + ' pavés. Il faudra faire avec. ') + 'Environ 900 barricades sont dressées dans Paris. L\'armée les prend l\'une après l\'autre.', b: NET.isHost ? 'La dernière nuit' : 'D\'accord' }]); attend();
     } else if (m.ph === 'fr') {
       const moi = player.m.visible; S.mode = 'eteint'; S.input = false; player.target = null; setGoal(null); await sleep(3200);
-      await say([{ k: 'La dernière nuit', t: m.restes + (m.restes > 1 ? ' sont restés' : ' est resté') + ' sur la place, ' + m.caches + (m.caches > 1 ? ' se sont cachés' : ' s\'est caché') + '. Cette fois, on n\'a pas voté : ' + (moi ? 'tu es resté' : 'tu t\'es caché') + ', et chacun a décidé pour soi.' }, epilogue[0]]); attend();
+      await say([{ k: 'La dernière nuit', t: (m.restes ? m.restes + ' sur la place, ' : 'Plus personne sur la place, ') + (m.caches ? m.caches + ' à l\'abri' : 'personne à l\'abri') + '. Cette fois, on n\'a pas voté : chacun a décidé pour soi. ' + (moi ? 'Toi, tu n\'as pas quitté la rue.' : 'Toi, tu as passé une porte.') }, ...epilogue[0]]); attend();
     } else if (m.ph === 'rr') {
-      S.mode = 'veillee'; S.input = false; player.target = null; setGoal(null); sfx.cheer(); await sleep(1200); await say([epilogue[1]]); attend();
+      S.mode = 'veillee'; S.input = false; player.target = null; setGoal(null); orgue('cerises'); sfx.cheer(); await sleep(1200); await say([epilogue[1]]); attend();
     } else if (m.ph === 'fin') { setGoal(null); $('card').hidden = true; await bilan(m.res, 'Votre club et la Commune'); end(); }
   };
   let r2 = null; const fire2 = () => { const f = r2; r2 = null; f?.(); };
@@ -1439,14 +1622,14 @@ async function seance() {
         c.on('data', m => { if (!m || typeof m !== 'object') return;
           if (!id) { if (m.t !== 'hello') return; const no = started ? 'lance' : NET.P.size >= MAXP ? 'plein' : ''; if (no) { c.send({ t: 'non', w: no }); setTimeout(() => c.close(), 800); return; }
             id = ++NET.n; NET.links.set(id, c); NET.add(id, netName(m.name) || 'Invité'); c.seen = performance.now(); c.send({ t: 'toi', id, code }); NET.all({ t: 'qui', l: [...NET.P].map(([i, v]) => [i, v.name]) }); who(); return; }
-          c.seen = performance.now(); if (m.t === 'm') NET.place(id, +m.x, +m.z); else if (m.t === 'arg') NET.heard(m, id); });
+          c.seen = performance.now(); if (m.t === 'm') NET.place(id, +m.x, +m.z); else if (m.t === 'arg') NET.heard(m, id); else if (m.t === 'lu' && m.k === NET.k) NET.lus.add(id); });
         const bye = () => { if (!id || !NET.links.delete(id)) return; NET.drop(id); NET.all({ t: 'qui', l: [...NET.P].map(([i, v]) => [i, v.name]) }); who(); }; c.on('close', bye); c.on('error', bye); c.bye = bye; });
       NET.iv = setInterval(() => { NET.all({ t: 'p' }); for (const c of [...NET.links.values()]) if (performance.now() - c.seen > 20000) { c.close(); c.bye(); } }, 4000);
     } catch (e) { busy(false); err(WHY[e?.type] || 'La séance n\'a pas pu s\'ouvrir. Réessaie.'); }
   };
   $('mjoin').onclick = async () => {
     const n = nom(), code = $('mcd').value.toUpperCase().replace(/[^A-Z]/g, ''); if (!n) return; if (code.length !== 4) return err('Le code fait quatre lettres.');
-    busy(true); err('Connexion…'); let ok = false; const rate = w => { if (ok) return; clearTimeout(to); busy(false); NET.pr?.destroy(); err(WHY[w] || 'La connexion n\'a pas abouti. Certains réseaux (école, entreprise, 4G) bloquent les liaisons directes : essayez sur le même wifi.'); };
+    busy(true); err('Connexion…'); let ok = false; const rate = w => { if (ok) return; clearTimeout(to); busy(false); NET.pr?.destroy(); err(WHY[w] || 'La connexion n\'a pas abouti. Certains réseaux (école, entreprise, 4G) bloquent les liaisons directes : essaie sur le même wifi.'); };
     const to = setTimeout(() => rate(''), 25000);
     try {
       const pr = NET.pr = await NET.peer(); if (NET.shut) return pr.destroy(); pr.on('error', e => rate(e?.type));
@@ -1457,13 +1640,13 @@ async function seance() {
         if (m.t === 'toi') { ok = true; clearTimeout(to); NET.me = m.id; err(''); lobby(code); NET.vu = performance.now(); NET.iv = setInterval(() => { if (c.open) c.send({ t: 'p' }); if (performance.now() - NET.vu > 14000) lost('fini'); }, 4000); }
         else if (m.t === 'qui') { const L = new Map(m.l); for (const id of [...NET.P.keys()]) if (!L.has(id)) NET.drop(id); for (const [id, v] of L) if (!NET.P.has(id)) NET.add(id, netName(v) || 'Invité'); who(); }
         else if (m.t === 'w') { if (['vote', 'barre', 'fin', 'retour'].includes(S.mode) && Math.abs(S.t - m.T) > 1.5) S.t = +m.T || S.t; if (S.mode === 'barre' && +m.b > S.paves) S.paves = Math.min(PLEIN, +m.b); for (const [id, x, z] of m.p) if (id !== NET.me) NET.place(id, +x, +z); }
-        else if (m.t === 'arg') NET.heard(m); else if (m.t === 'ph') etape(m); });
+        else if (m.t === 'arg') NET.heard(m); else if (m.t === 'ph') { NET.k = m.k; etape(m); } });
       c.on('close', () => ok ? lost('fini') : rate('')); c.on('error', () => ok ? lost('fini') : rate(''));
     } catch (e) { rate(e?.type); }
   };
   $('mgo').onclick = conduire;
   const why = await done;
-  NET.close(); fire(null); S.mode = 'idle'; S.input = false; setGoal(null); $('args').hidden = true; $('bilan').hidden = true; if (codeLien()) history.replaceState(null, '', location.pathname + location.search);
+  orgue(null); NET.close(); fire(null); S.mode = 'idle'; S.input = false; setGoal(null); $('args').hidden = true; $('bilan').hidden = true; if (codeLien()) history.replaceState(null, '', location.pathname + location.search);
   if (why) { $('seance').hidden = false; $('m1').hidden = true; $('m2').hidden = true; err(WHY[why]); await new Promise(r => { $('mquit').onclick = r; }); }
   $('seance').hidden = true;
 }
@@ -1485,7 +1668,7 @@ canvas.addEventListener('pointerdown', e => {
   }
   if (tx === null) {
     // la caméra est basse : cliquer sur quelqu'un, c'est aller le voir ; cliquer sur la pancarte d'un camp, c'est le rejoindre
-    const seul = ['barre', 'fin', 'retour'].includes(S.mode), but = S.mode === 'vote' ? ray.intersectObjects(dyn.children.filter(o => o.userData.camp)).find(h => h.uv.y > .56) : null;
+    const seul = ['barre', 'fin', 'retour'].includes(S.mode), but = ['vote', 'avis'].includes(S.mode) ? ray.intersectObjects(dyn.children.filter(o => o.userData.camp)).find(h => h.uv.y > .56) : null;
     const qui = but || seul ? null : ray.intersectObjects([...cuts].filter(c => c.userData.root !== player.m && c.userData.root.parent && c.userData.root.visible)).find(h => h.object.visible);
     if (but) { const z = ZONE[but.object.userData.camp]; tx = z.x + rand(-1, 1); tz = z.z + rand(-.5, 1.5); }
     else if (qui) { const r = qui.object.userData.root.position; tx = r.x + (r.x > player.p.x ? -.9 : .9); tz = r.z + .7; }
@@ -1507,7 +1690,7 @@ addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
 const STYLES = ['Théâtre de papier', 'Gravure', 'Affiche', 'Collodion', 'Lithographie'];
 let style = 0;
 const floatOK = renderer.capabilities.isWebGL2 && (renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'));
-const rt = new THREE.WebGLRenderTarget(4, 4, { type: floatOK ? THREE.HalfFloatType : THREE.UnsignedByteType, samples: 4 });
+const rt = new THREE.WebGLRenderTarget(4, 4, { type: floatOK ? THREE.HalfFloatType : THREE.UnsignedByteType, samples: MOBILE ? 2 : 4 });
 const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const postMat = new THREE.ShaderMaterial({
   uniforms: { tD: { value: rt.texture }, uRes: { value: new THREE.Vector2(4, 4) }, uMode: { value: 0 }, uTime: { value: 0 }, uJour: { value: 1 } },
@@ -1605,12 +1788,13 @@ const VUES = {
   large: [11, 50, 6.4, -8, .262, .4, .12],     // tout le théâtre, pendant le récit
   jeu: [11.4, 40, 3.8, -4, .226, .335, .32],     // on marche dans le quartier
   vote: [11, 40, 3.3, -1, .208, .33, .16],    // au club, plus près des visages
+  butte: [9.6, 46, 6.6, -4, .245, .37, .12],    // les pancartes et, derrière, le chantier
   foule: [8.6, 37, 3.4, -4, .176, .26, .15]        // la fraternisation
 };
 let cam = VUES.large.slice(), camSaute = true;
 function vue(d) { camSaute = d; }
 function cadre(dt) {
-  const V = VUES[{ wake: 'jeu', poster: 'jeu', barre: 'jeu', fin: 'jeu', retour: 'jeu', vote: 'vote', frat: 'foule' }[S.mode] || 'large'], k = camSaute ? 1 : 1 - Math.exp(-dt * 2.4);
+  const V = VUES[{ wake: 'jeu', poster: 'jeu', barre: 'jeu', fin: 'jeu', retour: 'jeu', courrier: 'jeu', vote: 'vote', avis: butte.visible || camera.aspect < 1 ? 'butte' : 'vote', frat: 'foule' }[S.mode] || 'large'], k = camSaute ? 1 : 1 - Math.exp(-dt * 2.4);
   cam = cam.map((v, i) => lerp(v, V[i], k));
   // écran étroit : caméra un peu plus haute, champ élargi, et on suit davantage le joueur
   const a = camera.aspect, t = clamp(1.5 - a, 0, 1), p = clamp((1 - a) * 2, 0, 1), [y, z, ly, lz, v, h, f] = cam;
@@ -1630,6 +1814,12 @@ function resize() {
 }
 addEventListener('resize', resize); resize();
 
+/* un repère hors de l'écran : une flèche au bord dit de quel côté aller */
+const vp = new THREE.Vector3();
+function fleches() {
+  let g = 0, d = 0; if (S.input) for (const o of [...doors.filter(d => d.marker.visible).map(d => d.stand), ...dyn.children.filter(o => o.userData.marker && o.visible).map(o => o.position)]) { vp.copy(o); vp.y = 2.5; vp.project(camera); if (vp.x < -.98) g++; else if (vp.x > .98) d++; }
+  $('fg').hidden = !g; $('fd').hidden = !d;
+}
 function update(dt) {
   // clavier (bonus) : flèches, ZQSD ou WASD
   if (S.input) {
@@ -1670,22 +1860,29 @@ function update(dt) {
         const pA = ps === 'A' ? .56 : ps === 'B' ? .44 : .5;      // ta présence compte un peu, tes arguments beaucoup plus
         n.side = n.pousse || n.tetu || (Math.random() < pA ? 'A' : 'B'); n.pousse = null;
         n.go(...placeLibre(n));
-      } else if (!n.side && !n.target && Math.random() < dt * .4) n.go(clamp(n.p.x + rand(-1.5, 1.5), -3.4, 3.4), clamp(n.p.z + rand(-1.5, 1.5), 2, 9.5));
+      } else if (!n.side && !n.target && n !== S.ecoute && Math.random() < dt * .4) n.go(clamp(n.p.x + rand(-1.5, 1.5), -3.4, 3.4), clamp(n.p.z + rand(-1.5, 1.5), 2, 9.5));
     }
     if (NET.on) neighbors.forEach(n => { n.side = sideAt(n.p); });
     if (S.arg > 0) S.arg -= dt;
+    if (!NET.on) {      // un indécis à la fois dit ce qui le retient ; à nous de lui répondre
+      const e = S.ecoute; if (e && (e.side || ps !== e.cote)) { bulles.filter(b => b.a === e).forEach(b => { b.t = 0; }); S.ecoute = null; }
+      if (ps && !S.ecoute && S.arg <= 0 && !bulles.some(b => b.a !== player)) {
+        const n = neighbors.filter(n => !n.side && !n.tetu && !(n.sourd > S.t)).sort((a, b) => a.p.distanceTo(player.p) - b.p.distanceTo(player.p))[0];
+        if (n) { S.ecoute = n; n.cote = ps; n.sujet = Math.random() < .5 ? 0 : 1; n.target = null; n.decideAt = Math.max(n.decideAt, S.t + 7); bulle(n, D.doute[ps][n.sujet], ps === 'A' ? 'B' : 'A', 60); }
+      }
+    }
     if (ps !== S.argSide) { S.argSide = ps; $('args').hidden = !ps; if (ps) { $('args').className = ps; [...$('args').children].forEach((e, i) => { e.textContent = D[ps].arg[i].replace(/ ([?!:;])/g, '\u00a0$1'); }); } }
-    [...$('args').children].forEach(e => { e.disabled = S.arg > 0; });
+    [...$('args').children].forEach(e => { e.disabled = S.arg > 0 || !NET.on && !S.ecoute; });
     const a = neighbors.filter(n => n.side === 'A').length + (ps === 'A' ? 1 : 0), b = neighbors.filter(n => n.side === 'B').length + (ps === 'B' ? 1 : 0);
     $('vA').lastElementChild.textContent = a; $('vB').lastElementChild.textContent = b;
     $('vA').classList.toggle('me', ps === 'A'); $('vB').classList.toggle('me', ps === 'B');
-    $('goalS').textContent = ps ? (NET.on ? 'Donne tes arguments. Tu peux encore changer de camp.' : 'Lance un argument pour convaincre un indécis') : 'Va te placer dans le cercle que tu soutiens';
+    $('goalS').textContent = ps ? (NET.on ? 'Donne tes arguments. Tu peux encore changer de camp.' : S.ecoute ? 'Un voisin hésite. Choisis l\'argument qui lui répond.' : 'Reste là : un voisin va te dire son doute.') : 'Va te placer dans le cercle que tu soutiens';
     $('bar').firstElementChild.style.width = (Math.min(1, S.t / voteT()) * 100) + '%';
     if (left < 5 && Math.ceil(left) < S.lastTick) { S.lastTick = Math.ceil(left); sfx.tick(); }
     if (left <= 0 && !(NET.on && !NET.isHost)) {
       if (!NET.on) neighbors.forEach(n => { if (!n.side) n.side = Math.random() < .5 ? 'A' : 'B'; });
       const fa = neighbors.filter(n => n.side === 'A').length + (ps === 'A' ? 1 : 0), fb = neighbors.filter(n => n.side === 'B').length + (ps === 'B' ? 1 : 0);
-      S.mode = 'idle'; S.input = false; player.target = null; sfx.bell(); $('args').hidden = true;
+      S.mode = 'idle'; S.input = false; player.target = null; sfx.bell(); $('args').hidden = true; bulles.forEach(b => { b.t = Math.min(b.t, .1); });
       fire({ a: fa, b: fb, side: ps });
     }
   }
@@ -1694,7 +1891,7 @@ function update(dt) {
     if (Math.hypot(player.p.x - POSTER_STAND.x, player.p.z - POSTER_STAND.z) < 1.4) { S.mode = 'idle'; player.look(POSTER_STAND.x, -14); fire(true); }
   }
   for (let i = bulles.length - 1; i >= 0; i--) { const b = bulles[i]; b.t -= dt; if (b.t <= 0) { scene.remove(b.s); b.s.material.map.dispose(); b.s.material.dispose(); bulles.splice(i, 1); } else b.s.position.set(b.a.p.x + (b.a.ox || 0), 5, b.a.p.z); }
-  if (S.mode === 'barre') barreTick(dt); if (S.mode === 'fin') finTick(dt); if (S.mode === 'retour') retourTick(dt); if (S.barre) batBarricade(dt);
+  if (S.mode === 'barre') barreTick(dt); if (S.mode === 'fin') finTick(dt); if (S.mode === 'retour') retourTick(dt); if (S.mode === 'courrier') courrierTick(); if (S.mode === 'avis') avisTick(dt); fleches(); if (S.barre) batBarricade(dt);
   NET.tick(dt);
   const pench = cadre(dt);
   // les plaques de papier font face à la caméra et se retournent selon le sens de marche
@@ -1702,18 +1899,23 @@ function update(dt) {
     c.rotation.set(-pench * .55, -r.rotation.y, (c.userData.roulis || 0) * (c.userData.dir || 1));
     const d = c.userData.dir || 1, f = c.userData.face = clamp((c.userData.face ?? d) + d * dt * 9, -1, 1); c.scale.x = c.userData.h * (f < 0 ? -1 : 1) * Math.max(.07, Math.abs(f)); });      // le papier pivote, il ne saute pas d'un côté à l'autre
   // repères qui flottent
-  player.fleche.visible = player.m.visible && ['vote', 'poster', 'barre', 'fin', 'retour'].includes(S.mode); player.fleche.position.set(player.p.x, 4.25 + Math.sin(performance.now() / 260) * .12, player.p.z);
+  player.fleche.visible = player.m.visible && ['vote', 'poster', 'barre', 'fin', 'retour', 'courrier', 'avis'].includes(S.mode); player.fleche.position.set(player.p.x, 4.25 + Math.sin(performance.now() / 260) * .12, player.p.z);
   const now = performance.now() / 1000;
   doors.forEach(d => { if (d.marker.visible) { const g = d.marker.children[0]; g.position.y = 4.4 + Math.sin(now * 3) * .25; g.rotation.y = now * 2; d.marker.children[1].scale.setScalar(1 + Math.sin(now * 3) * .08); } });
   // les écriteaux laissent voir l'orateur ; sur un écran étroit, ils se rapprochent pour rester lisibles
   dyn.children.forEach(o => { if (o.userData.camp) o.position.x = Math.sign(ZONE[o.userData.camp].x) * Math.min(Math.abs(ZONE[o.userData.camp].x) - 1.25, Math.max(3.5, camera.aspect * 10.2)); if (o.userData.marker) { o.position.y = o.userData.marker + Math.sin(now * 3) * .25; o.rotation.y = now * 2; } });
   if (clickRing.material.opacity > 0) { clickRing.material.opacity = Math.max(0, clickRing.material.opacity - dt * 2); clickRing.scale.setScalar(clickRing.scale.x + dt * 2); }
 }
-const G = { paused: false, S, player, doors, get neighbors() { return neighbors; }, update, fire, loupe: LOUPE, murs, camera,
+const G = { paused: false, S, get son() { return { ac, air, voix, places }; }, player, doors, get neighbors() { return neighbors; }, update, fire, loupe: LOUPE, murs, camera,
   setStyle, render() { draw(); }, tick(dt, n = 1) { for (let i = 0; i < n; i++) update(dt); draw(); } };
 window.__g = G;
 let last = performance.now();
+let lent = 0, vues = 0;
+function allege(d) {      // trop lent : on affiche un peu moins fin
+  if (d > .3 || G.paused) return; lent += d; if (++vues < 45) return; const m = lent / vues, r = renderer.getPixelRatio(); lent = vues = 0; if (m > .04 && r > 1) { renderer.setPixelRatio(Math.max(1, r - .3)); resize(); }
+}
 function frame(now) {
+  allege((now - last) / 1000);
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (!G.paused) { if (!LOUPE.ouverte && $('dates').hidden || NET.on) update(dt); draw(); }      // seul, le temps s'arrête pendant qu'on regarde une image
   requestAnimationFrame(frame);
@@ -1725,7 +1927,7 @@ setInterval(() => { if (!document.hidden || !NET.on || G.paused) return; const n
 /* reprise à la bonne scène si la page est rechargée par une nouvelle version */
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ step: S.step }));
-const boot = d => run(['wake', 'club', 'poster', 'banque', 'salut', 'barricade', 'fin', 'retour'].includes(d?.step) ? d.step : 'title');
+const boot = d => run(FRISE.slice(1).some(f => f[0] === d?.step) ? d.step : 'title');
 if (hot?.ready) hot.ready(boot); else boot(hot?.data ?? {});
 </script>
 </body>
