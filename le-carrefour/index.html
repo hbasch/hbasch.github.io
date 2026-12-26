@@ -61,6 +61,7 @@ button{font:inherit;cursor:pointer}
 #args button{flex:1;background:var(--paper);color:var(--ink);border:0;border-bottom:4px solid var(--red);border-radius:6px;padding:11px 10px;font-size:15px;line-height:1.25;min-height:58px}
 #args.B button{border-color:var(--ochre)}
 #args button:disabled{opacity:.45;cursor:default}
+#args{flex-wrap:wrap}#args button{flex:1 1 40%}#args .preuve{flex-basis:100%;min-height:46px;border-color:#e8a800}
 @media (max-width:1060px){#style{bottom:92px}}
 /* panneaux : séance, Paris, bilan */
 .pan{position:fixed;inset:0;background:rgba(15,12,9,.82);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto;z-index:5}
@@ -243,6 +244,13 @@ html,body{font-family:var(--t);font-synthesis:none}
 .pan #dfrise button:disabled{opacity:1;cursor:default;color:#6f6656}#dfrise button:disabled img{filter:grayscale(1);opacity:.28}
 #dok{display:block;margin:0 auto}
 @media (max-width:860px){#dfrise{grid-template-columns:1fr;gap:9px}#dfrise li::before{display:none}.pan #dfrise button{display:grid;grid-template-columns:76px 22px 1fr;column-gap:9px;text-align:left;align-items:center;padding:0;justify-items:start}#dfrise img,#dfrise .vide{height:56px}#dfrise .pt{margin:0}#dfrise .tx{display:block}}
+#quart{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(94vw,640px);max-height:52vh;overflow:auto;pointer-events:auto;background:var(--paper) var(--papier,none);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5.2px var(--ink),0 6px 24px rgba(0,0,0,.45);padding:13px 18px 14px;text-align:center}
+#quart.haut{bottom:88px}
+#quart b{font:400 22px/1.1 var(--a)}#quart p{margin:4px 0 7px;font-size:18px;line-height:1.25;text-wrap:balance}#quart .q{font-weight:700;margin:6px 0 5px}#quart .info{font-size:16.5px;font-style:italic;margin:3px 0}
+#quart .noms{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 6px}
+#quart button{font:700 17px/1.1 var(--t);color:var(--ink);background:rgba(29,26,22,.09);border:1.5px solid var(--ink);padding:9px 13px;min-height:42px;border-radius:0}#quart button.on{background:var(--red);color:#fff;border-color:var(--red)}
+@media (max-width:760px){#quart p{font-size:16.5px}#quart .info{font-size:15px}#quart{padding:10px 12px}#quart.haut{bottom:84px}}
+@media (max-width:1060px){body:has(#quart:not([hidden])) #style{display:none}}
 /* les boutons des panneaux restent sous le doigt, même quand la page déborde */
 .pied{position:sticky;bottom:-14px;margin-bottom:-14px;z-index:2;}
 #ctxsuite,#ctxok,#dok,#srcok,#resok{min-height:50px}
@@ -283,7 +291,8 @@ html,body{font-family:var(--t);font-synthesis:none}
     </div>
   </div>
   <i id="fg" hidden></i><i id="fd" hidden></i>
-  <div id="args" hidden><button></button><button></button></div>
+  <div id="args" hidden><button></button><button></button><button class="preuve" hidden></button></div>
+  <div id="quart" hidden></div>
 </div>
 
 <div id="card" hidden>
@@ -351,7 +360,7 @@ html,body{font-family:var(--t);font-synthesis:none}
 <p>Plus de 200 personnes, dont beaucoup n'avaient jamais joué, rejouent la Commune dans un entrepôt de Montreuil. Elles débattent, se disputent, parlent aussi de leur vie à elles. Deux télévisions de 1871 les filment : celle de la Commune et celle de Versailles.</p></div>
 <div class="res">
 <section><h3 class="serif">À voir</h3><p><a href="https://www.cnc.fr/series-tv/actualites/les-damnes-de-la-commune--du-roman-graphique-au-film_1419769" target="_blank" rel="noopener">« Les Damnés de la Commune »</a>, Raphaël Meyssan, 2021. Un film d'1 h 27 tout en gravures d'époque animées. C'est aussi une bande dessinée en trois tomes.</p></section>
-<section><h3 class="serif">À écouter</h3><p><a href="https://phonobase.org/en/fiche/431" target="_blank" rel="noopener">« Le Temps des cerises »</a> par Odette Dulac, sur un cylindre de 1905.</p><p><a href="https://www.loc.gov/item/2021671075" target="_blank" rel="noopener">« La Marseillaise »</a>, l'un de ses tout premiers enregistrements, vers 1899. En 1871, c'est elle qu'on chante partout.</p><p>« La Commune en chantant », 1971, avec Mouloudji et Francesca Solleville. « La Commune refleurira », Mouss et Hakim, 2021.</p></section>
+<section><h3 class="serif">À écouter</h3><p>« La Commune refleurira », Mouss et Hakim, 2021 : les chansons de 1871 rejouées aujourd'hui.</p><p>« La Commune en chantant », 1971, avec Mouloudji et Francesca Solleville.</p><p>Et pour la curiosité, <a href="https://phonobase.org/en/fiche/431" target="_blank" rel="noopener">« Le Temps des cerises » sur un cylindre de 1905</a>. Ça gratte beaucoup.</p></section>
 <section><h3 class="serif">En bande dessinée</h3><p>« Le Cri du peuple », Jacques Tardi, d'après le roman de Jean Vautrin. Quatre albums, un Paris de 1871 dessiné pierre par pierre.</p></section>
 <section><h3 class="serif">Par ceux qui l'ont vécue</h3><p><a href="https://fr.wikisource.org/wiki/La_Commune_(Michel)" target="_blank" rel="noopener">« La Commune »</a>, Louise Michel, 1898.</p><p><a href="https://fr.wikisource.org/wiki/L%E2%80%99Insurg%C3%A9_(Vall%C3%A8s)/Texte_entier" target="_blank" rel="noopener">« L'Insurgé »</a>, Jules Vallès, 1886. Un roman, presque un journal.</p><p><a href="https://fr.wikisource.org/wiki/Histoire_de_la_Commune_de_1871_(Lissagaray)" target="_blank" rel="noopener">« Histoire de la Commune de 1871 »</a>, Lissagaray. Il s'y est battu, puis il a enquêté vingt ans.</p><p>Les trois se lisent gratuitement en ligne.</p></section>
 <section><h3 class="serif">Pour vérifier et creuser</h3><p><a href="https://www.paris.fr/pages/les-150-ans-de-la-commune-de-paris-les-figures-incontournables-3-5-16934" target="_blank" rel="noopener">La série de la Ville de Paris</a> : les figures connues et moins connues.</p><p><a href="https://www.commune1871.org/" target="_blank" rel="noopener">Les Amies et Amis de la Commune</a>, association fondée en 1882 par d'anciens communards.</p><p>Au musée Carnavalet, à Paris : les tableaux et les affiches qu'on voit dans ce jeu.</p></section>
@@ -379,7 +388,7 @@ html,body{font-family:var(--t);font-synthesis:none}
 
 <div id="seance" class="pan" hidden><div>
   <div id="m1"><h2 class="serif">Tenir séance</h2>
-    <p>De 4 à 30 personnes. Vous tranchez trois débats, vous montez une barricade, puis vient la dernière nuit. Une personne crée la séance et donne le code aux autres.</p>
+    <p>De 4 à 30 personnes. Vous tranchez trois débats, dont un par délégués qu'on peut renvoyer. Puis viennent la barricade et la dernière nuit. Une personne crée la séance et donne le code aux autres.</p>
     <div class="row"><input id="mnom" maxlength="14" placeholder="Ton prénom" aria-label="Ton prénom" autocomplete="off"></div>
     <div class="row"><button id="mcreer">Créer une séance</button></div>
     <div class="row"><input id="mcd" maxlength="4" placeholder="Code" aria-label="Code de la séance" autocomplete="off" style="text-transform:uppercase"><button id="mjoin">Rejoindre</button></div></div>
@@ -1074,14 +1083,14 @@ function bulle(actor, text, side, dure = 3.4) {
   bulles.push({ s, a: actor, t: dure }); if (actor.m) actor.parle = 1;
 }
 function argue(i) {
-  const side = playerSide(); if (S.mode !== 'vote' || !side || S.arg > 0) return;
+  const side = playerSide(); if (!(S.mode === 'vote' || S.mode === 'delegues' && estDelegue()) || !side || S.arg > 0) return;
   S.arg = 4; sfx.paper(); bulle(player, D[side].arg[i], side);
   if (NET.on) return NET.say(side, i);
   const n = S.ecoute; if (!n) return; S.arg = 1.6; S.ecoute = null; n.doute = null;
   if (i === n.sujet) { n.jump = .5; n.pousse = side; n.decideAt = S.t + .9; sfx.ding(); setTimeout(() => { if (S.mode === 'vote') bulle(n, pick(['C\'est vrai, ça.', 'Tu m\'as convaincu.', 'Bon, je te suis.'].slice(0, FEMMES.includes(n.m.userData.cut.userData.name) ? 1 : 3)), side, 1.5); }, 500); }
   else { n.sourd = S.t + 6; setTimeout(() => { if (S.mode === 'vote' && !n.side) bulle(n, 'Tu ne réponds pas à ma question.', side === 'A' ? 'B' : 'A', 1.7); }, 500); }
 }
-[...$('args').children].forEach((b, i) => { b.onclick = () => argue(i); });
+const ARGS = [...$('args').children].slice(0, 2), PREUVE = $('args').lastElementChild; ARGS.forEach((b, i) => { b.onclick = () => argue(i); }); PREUVE.onclick = raconte;
 
 /* --- scène 3 : l'affiche du matin --- */
 const POSTER_U = .105, POSTER_STAND = F.boulon.au(POSTER_U, 1.7);
@@ -1239,6 +1248,51 @@ function courrierTick() {
 }
 /* --- répondre avec ses pieds : deux pancartes, on se place, on reste un instant --- */
 const DUREE_AVIS = 1.1;
+/* --- le jour avant le soir : deux coups de main sur quatre. Ce qu'on y entend sert d'argument au club --- */
+const LIEUX = [{ p: 1, nom: 'Le fournil' }, { p: 2, nom: 'L\'école' }, { p: 3, nom: 'L\'atelier' }, { p: 4, nom: 'L\'Union des femmes' }];
+const JOURS = {
+  d2: { date: 'Avril 1871 · le jour', L: [
+    { t: 'Le boulanger pétrit toutes les nuits. Ce matin, le meunier a failli refuser ses billets : et s\'ils ne valaient plus rien demain ?', objet: 'du pain', a: [-7, 7], merci: 'Du pain chaud !', side: 'B', dit: 'Sans bons billets, plus de farine.' },
+    { t: 'L\'école est gratuite, sans curé ni prière. Mais depuis mars, la Commune n\'a trouvé que mille francs pour l\'enseignement.', objet: 'des cahiers', a: [7.5, 6.5], merci: 'Des cahiers neufs ?', side: 'A', dit: 'Mille francs pour toutes les écoles !' },
+    { t: 'Le patron a filé à Versailles. Les ouvriers ont le droit de rouvrir sans lui. Il leur manque de quoi acheter du métal.', objet: 'des outils', a: [-6.5, 2.5], merci: 'On va s\'en servir.', side: 'A', dit: 'L\'atelier est prêt. Il manque l\'argent.' },
+    { t: 'Des couturières cousent pour la garde nationale. Elles gagnent un franc cinquante par jour, la moitié d\'un homme, et elles le touchent en billets.', objet: 'des sacs de toile', a: [6, 9], merci: 'Pour les barricades !', side: 'B', dit: 'Elles sont payées en billets, elles.' }] },
+  d3: { date: '1er mai 1871 · le jour', L: [
+    { t: 'Le 20 avril, la Commune a interdit le travail de nuit des boulangers. Puis on a discuté. La règle ne commencera que le 3 mai.', objet: 'du pain', a: [-7, 7], merci: 'Du pain chaud !', side: 'A', dit: 'Deux semaines pour une loi sur le pain !' },
+    { t: 'Aux grands, on raconte 1793 : un Comité de salut public avait tous les pouvoirs. Des milliers de gens ont été guillotinés.', objet: 'des cahiers', a: [7.5, 6.5], merci: 'Des cahiers neufs ?', side: 'B', dit: 'On a déjà essayé, en 1793.' },
+    { t: 'Un garde blessé rentre du fort d\'Issy. Hier, ses chefs l\'ont fait évacuer, puis il a fallu le reprendre. Qui commandait ? Il ne sait pas.', objet: 'de l\'eau', a: [-6.5, 2.5], merci: 'Ça fait du bien.', side: 'A', dit: 'À Issy, personne ne commandait !' },
+    { t: 'Les femmes n\'ont pas le droit de vote. Elles se réunissent quand même, et elles écrivent à l\'assemblée. À qui écrire, si cinq hommes décident de tout ?', objet: 'des sacs de toile', a: [6, 9], merci: 'Pour les barricades !', side: 'B', dit: 'Et nous, qui nous écoutera ?' }] } };
+function setupJour(id) {
+  rangeTout(); enTenue(); clearDyn(); colle(...(id === 'd2' ? ['elections', 'n42', 'barricades'] : ['elections', 'n42', 'barricades', 'ecole'])); mood('day'); setDate(JOURS[id].date);
+  soldiers.forEach(s => s.remove()); soldiers.length = 0; cart.visible = false; doors.forEach(ferme); vue(true); ensureNeighbors();
+  neighbors.forEach((n, i) => { n.jump = 0; n.target = null; n.porte = false; n.speed = 1.8; const l = JOURS[id].L[i]; if (l) { n.p.set(l.a[0] + .9, 0, l.a[1] - .7); n.look(0, 14); n.reader = true; l.voisin = n; } else { n.reader = false; do n.p.set(rand(-9, 9), 0, rand(-9, 8)); while (Math.hypot(n.p.x, n.p.z - 9) < 3 || Math.hypot(n.p.x, n.p.z + 4) < 4.4); n.look(rand(-9, 9), 9); } });
+  S.preuves = []; S.jour = id; S.lieux = LIEUX.map((l, i) => { const d = doors[l.p]; d.state = 'lieu'; d.marker.visible = true; const e = etiquette({ p: d.stand }, l.nom); e.scale.multiplyScalar(1.25); e.position.set(clamp(d.stand.x, -13, 11.4), 5.8, d.stand.z); return { ...l, ...JOURS[id].L[i], d, e }; });
+  S.mode = 'idle'; player.p.set(0, 0, 9.4); player.target = null; player.m.rotation.y = Math.PI;
+}
+async function journee(id) {
+  await fade(() => setupJour(id));
+  await say([{ k: id === 'd2' ? 'Avril, dans la journée' : '1er mai, dans la journée', t: 'Le club se réunit ce soir. D\'ici là, tu peux donner deux coups de main, pas plus. Choisis bien : ce que tu entendras te servira d\'argument.', b: 'Aller voir' }]);
+  for (let n = 0; n < 2; n++) {
+    S.lieux.forEach(l => { l.d.marker.visible = !l.fait; }); S.mode = 'jour'; S.input = true; setGoal('Où vas-tu donner un coup de main ?', TOUCHE + ' une porte · ' + n + ' / 2');
+    const l = await until(); l.fait = true; l.d.state = 'pris'; l.e.visible = false; S.lieux.forEach(x => { x.d.marker.visible = false; }); setGoal(null); sfx.knock(); l.d.jourPorte.visible = l.d.flaque.visible = true; l.d.gond.rotation.y = -1.95; await sleep(450);
+    await say([{ k: l.nom, t: l.t, b: 'Aider' }]);
+    S.charge = etiquette(player, l.objet); S.but = l; S.repere = gemme(l.a[0], 3.6, l.a[1]); S.mode = 'livre'; S.input = true; setGoal('Porte ' + l.objet, 'Jusqu\'au losange doré');
+    await until(); dyn.remove(S.charge); dyn.remove(S.repere); S.charge = null; setGoal(null); sfx.paper(); l.voisin.jump = .6; bulle(l.voisin, l.merci, l.side, 2); S.preuves.push({ side: l.side, dit: l.dit, nom: l.nom });
+    S.soleil = [n / 2, (n + 1) / 2, 0]; await sleep(1700);
+  }
+  await sleep(300);
+}
+function jourTick(dt) {
+  neighbors.forEach(n => { if (!n.reader && !n.target && Math.random() < dt * .2) n.go(clamp(n.p.x + rand(-3, 3), -10, 10), clamp(n.p.z + rand(-3, 3), 1, 10)); });
+  if (S.charge) S.charge.position.set(player.p.x, 5.1, player.p.z);
+  if (S.mode === 'jour') { const l = S.lieux.find(l => !l.fait && Math.hypot(player.p.x - l.d.stand.x, player.p.z - l.d.stand.z) < 1.4); if (l) { S.mode = 'idle'; S.input = false; player.target = null; player.look(l.d.stand.x * 1.2, l.d.stand.z * 1.2); player.toque = .5; fire(l); } }
+  else if (S.mode === 'livre' && Math.hypot(player.p.x - S.but.a[0], player.p.z - S.but.a[1]) < 1.3) { S.mode = 'idle'; S.input = false; player.target = null; fire(true); }
+}
+// un témoignage entendu dans la journée : il emporte deux indécis d'un coup, une seule fois
+function raconte() {
+  const side = playerSide(), p = S.preuves?.find(p => p.side === side && !p.use); if (S.mode !== 'vote' || !p || S.arg > 0) return;
+  p.use = true; S.arg = 1.6; sfx.paper(); bulle(player, p.dit, side, 3); const e = S.ecoute; if (e) { bulles.filter(b => b.a === e).forEach(b => { b.t = 0; }); S.ecoute = null; }
+  neighbors.filter(n => !n.side && !n.tetu && !n.pousse).sort((a, b) => a.p.distanceTo(player.p) - b.p.distanceTo(player.p)).slice(0, 2).forEach((n, i) => { n.jump = .6; n.pousse = side; n.decideAt = S.t + .7 + i * .3; });
+}
 function deuxCamps(A, B) {
   dyn.children.filter(o => o.userData.avis).forEach(o => dyn.remove(o));
   for (const [k, l, c] of [['A', A, 0xc0392b], ['B', B, 0xd9a441]]) {
@@ -1277,7 +1331,7 @@ function setupSacre() {
   deuxCamps(['Vrai', 'je le crois'], ['Faux', 'je n\'y crois pas']); S.pret = false; S.mode = 'idle'; player.p.set(0, 0, 9.6); player.target = null; player.m.rotation.y = Math.PI;
 }
 let baisse = [];
-function releve() { baisse.forEach(o => { o.visible = true; }); baisse = []; butte.visible = false; }
+function releve() { S.jour = S.soleil = S.charge = null; baisse.forEach(o => { o.visible = true; }); baisse = []; butte.visible = false; }
 // on baisse les immeubles du fond, comme on change une toile au théâtre, et la vue s'ouvre sur Montmartre
 function ouvreVue() { baisse = scene.children.filter(o => o.visible && o !== butte && o.position.z < -13.8 && o.position.z > -60); baisse.forEach(o => { o.visible = false; }); butte.visible = true; }
 const batBarricade = dt => {     // ce qui bouge tout seul : pavés qui tombent en place, drapeau, portes, fenêtres
@@ -1390,12 +1444,13 @@ async function run(step) {
       step = 'club'; continue;
     }
     if (step === 'club' || step === 'banque' || step === 'salut') {
-      $('title').hidden = true; D = DEBATS[{ club: 0, banque: 1, salut: 2 }[step]];
+      $('title').hidden = true; D = DEBATS[{ club: 0, banque: 1, salut: 2 }[step]]; S.preuves = [];
+      if (step !== 'club') await journee(D.id);
       await fade(setupClub);
       await say(step === 'club' ? [
         { k: 'Le soir même, au club', t: 'Depuis janvier, ces réunions sont interdites : on débat dehors. ' + D.q },
         { t: 'Ici, on vote avec ses pieds : va dans le cercle de ton camp. Un voisin te dit son doute ? Choisis l\'argument qui y répond.', b: 'Voter' }
-      ] : [...[suite(step === 'banque' ? 'd1' : 'd2')].filter(Boolean).map(t => ({ k: 'Depuis le dernier vote', t })), { k: step === 'banque' ? 'Avril, le soir, au club' : '1er mai, le soir, au club', t: D.long, b: 'Voter' }]);
+      ] : [...[suite(step === 'banque' ? 'd1' : 'd2')].filter(Boolean).map(t => ({ k: 'Depuis le dernier vote', t })), { k: step === 'banque' ? 'Avril, le soir, au club' : '1er mai, le soir, au club', t: D.long }, { t: 'Aujourd\'hui, tu as entendu : ' + S.preuves.map(p => '« ' + p.dit + ' »').join(' et ') + ' Raconte-le dans le bon camp : deux indécis te suivront d\'un coup.', b: 'Voter' }]);
       startVote();
       const r = await until(); setGoal(null);
       S.res = S.res || {}; S.res[D.id] = { a: r.a, b: r.b }; jset('carrefour-res', { ...jget('carrefour-res', {}), ...S.res });
@@ -1490,7 +1545,7 @@ async function bilan(res, titre) {
   b.querySelector('.qui').textContent = titre ? 'Vous' : 'Ton club';
   b.querySelector('h2').textContent = titre || 'Ton club et la Commune';
   for (const d of DEBATS) { const r = res[d.id]; if (!r) continue; const tr = document.createElement('tr');
-    for (const t of [d.date.split(' ·')[0], r.a === r.b ? 'Égalité, ' + r.a + ' partout' : (r.a > r.b ? d.A.n : d.B.n) + ', ' + Math.max(r.a, r.b) + ' contre ' + Math.min(r.a, r.b), d.court]) { const td = document.createElement('td'); td.textContent = t; tr.append(td); }
+    for (const t of [d.date.split(' ·')[0], !r.a && !r.b ? 'Rien de décidé' : r.a === r.b ? 'Égalité, ' + r.a + ' partout' : (r.a > r.b ? d.A.n : d.B.n) + ', ' + Math.max(r.a, r.b) + ' contre ' + Math.min(r.a, r.b), d.court]) { const td = document.createElement('td'); td.textContent = t; tr.append(td); }
     b.querySelector('tbody').append(tr); }
   b.querySelector('p').textContent = 'Tout cela a tenu en 72 jours, du 18 mars au 28 mai 1871.';
   archive(b.querySelector('.arch'), 'barricade'); $('bilan').hidden = false; const [plus, ok] = b.querySelectorAll('.pied button'); plus.onclick = ressources; await new Promise(r => { ok.onclick = r; }); $('bilan').hidden = true;
@@ -1502,7 +1557,7 @@ const MAXP = 30, PREFIX = 'le-carrefour-2-', PS = /^(localhost|127\.)/.test(loca
 const netName = v => String(v || '').normalize('NFC').replace(/[^\p{L}\p{N} '-]/gu, '').trim().slice(0, 14);
 const codeLien = () => { const c = location.hash.slice(1).toUpperCase(); return /^[A-Z]{4}$/.test(c) ? c : ''; };
 const NET = {
-  on: false, isHost: false, k: 0, lus: new Set(), dur: 45, me: 0, P: new Map(), t: 0, n: 0, links: new Map(),
+  on: false, isHost: false, salle: null, k: 0, lus: new Set(), dur: 45, me: 0, P: new Map(), t: 0, n: 0, links: new Map(),
   async peer(id) {
     if (!window.Peer) await import('./lib/peerjs-1.5.4.min.js');
     const o = PS ? { host: 'localhost', port: PS, path: '/', secure: false } : {};
@@ -1538,9 +1593,62 @@ const NET = {
     if (this.isHost) { const me = this.P.get(0); me.x = player.p.x; me.z = player.p.z; this.all({ t: 'w', p: [...this.P].map(([id, v]) => [id, r(v.x), r(v.z)]), T: r(S.t), b: S.mode === 'barre' ? r(S.paves) : 0 }); }
     else this.send({ t: 'm', x: r(player.p.x), z: r(player.p.z) });
   },
-  place(id, x, z) { const v = this.P.get(id); if (!v || !isFinite(x) || !isFinite(z)) return; [v.x, v.z] = dedans(x, z); if (v.a) { if (v.a.p.distanceTo(new THREE.Vector3(v.x, 0, v.z)) > 6) v.a.p.set(v.x, 0, v.z); else v.a.go(v.x, v.z); } },
-  close() { this.on = false; this.shut = true; clearInterval(this.iv); this.pr?.destroy(); this.pr = this.up = null; this.links.clear(); this.P.forEach((v, id) => this.drop(id)); this.P.clear(); neighbors = []; }
+  place(id, x, z) { const v = this.P.get(id); if (!v || !isFinite(x) || !isFinite(z)) return; [v.x, v.z] = dedans(x, z, id); if (v.a) { if (v.a.p.distanceTo(new THREE.Vector3(v.x, 0, v.z)) > 6) v.a.p.set(v.x, 0, v.z); else v.a.go(v.x, v.z); } },
+  close() { this.on = false; this.salle = null; S.Q = null; $('quart').hidden = true; this.shut = true; clearInterval(this.iv); this.pr?.destroy(); this.pr = this.up = null; this.links.clear(); this.P.forEach((v, id) => this.drop(id)); this.P.clear(); neighbors = []; }
 };
+/* --- le 1er mai à plusieurs : chaque quartier sait une chose différente, choisit un délégué, lui donne un mandat, et peut le rappeler --- */
+const QUARTIERS = [
+  { n: 'Belleville', t: 'Hier, les défenseurs du fort d\'Issy l\'ont quitté, faute d\'ordres clairs. Il a fallu le reprendre.' },
+  { n: 'Montmartre', t: 'En 1793, un Comité de salut public avait tous les pouvoirs. Des milliers de gens ont été guillotinés.' },
+  { n: 'Les Batignolles', p: 'les Batignolles', t: 'Le Comité aurait cinq membres. L\'assemblée de la Commune garderait le droit de les remplacer.' }];
+const nomDe = id => NET.P.get(id)?.name || 'Quelqu\'un', monQ = () => S.Q ? S.Q.g.findIndex(l => l.includes(NET.me)) : -1, estDelegue = () => !!NET.salle?.includes(NET.me);
+function panneau() {
+  const q = S.Q, i = monQ(), box = $('quart'); if (!q || i < 0) { box.hidden = true; return; } box.hidden = false; box.className = ''; box.replaceChildren();
+  const el = (t, txt, c) => { const e = document.createElement(t); if (txt) e.textContent = txt; if (c) e.className = c; return e; }, bouton = (txt, on, f) => { const b = el('button', txt, on ? 'on' : ''); b.onclick = () => { sfx.tick(); f(); }; return b; };
+  const envoie = m => { if (NET.isHost) recoit(NET.me, m); else NET.send(m); };
+  if (S.mode === 'quartier') {
+    box.append(el('b', QUARTIERS[i].n), el('p', 'Vous êtes les seuls à savoir ceci. ' + QUARTIERS[i].t), el('p', 'Qui parlera pour vous ?', 'q')); const L = el('div', '', 'noms');
+    q.g[i].filter(id => NET.P.has(id)).forEach(id => L.append(bouton((id === NET.me ? 'Moi' : nomDe(id)) + (q.v[id] ? ' · ' + q.v[id] : ''), q.moi.d === id, () => { q.moi.d = id; envoie({ t: 'choix', d: id }); panneau(); }))); box.append(L, el('p', 'Que devra-t-il défendre ?', 'q'));
+    const M = el('div', '', 'noms'); for (const k of ['A', 'B']) M.append(bouton(D[k].n + (q.m[i]?.[k] ? ' · ' + q.m[i][k] : ''), q.moi.m === k, () => { q.moi.m = k; envoie({ t: 'choix', m: k }); panneau(); })); box.append(M);
+  } else {
+    const d = q.del[i], man = q.man[i];
+    if (d === NET.me) { box.classList.add('haut'); box.append(el('b', 'Tu parles pour ' + (QUARTIERS[i].p || QUARTIERS[i].n)), el('p', man ? 'Ton mandat : ' + D[man].do + '. Rien ne t\'empêche de changer d\'avis, sauf eux.' : 'Ton quartier est partagé : à toi de décider.')); q.g.forEach((_, j) => { if (j !== i) box.append(el('p', QUARTIERS[j].n + ' : ' + QUARTIERS[j].t, 'info')); }); }
+    else { const n = q.g[i].filter(id => id !== d && NET.P.has(id)).length, seuil = Math.floor(n / 2) + 1; box.append(el('b', nomDe(d) + ' parle pour ' + (QUARTIERS[i].p || QUARTIERS[i].n)), el('p', man ? 'Son mandat : ' + D[man].do + '.' : 'Sans mandat : votre quartier est partagé.'), bouton('Le rappeler · ' + (q.r[i] || 0) + ' / ' + seuil, q.moi.r === d, () => { q.moi.r = q.moi.r === d ? null : d; envoie({ t: 'rappel', d, v: q.moi.r === d }); panneau(); })); }
+  }
+}
+// chez l'hôte : on compte les choix et les rappels
+function recoit(id, m) {
+  const q = S.Q, i = q?.g.findIndex(l => l.includes(id)); if (!q || i < 0) return;
+  if (m.t === 'choix' && S.mode === 'quartier') { const c = q.c[id] ||= {}; if (q.g[i].includes(m.d)) c.d = m.d; if (m.m === 'A' || m.m === 'B') c.m = m.m; }
+  else if (m.t === 'rappel' && S.mode === 'delegues' && m.d === q.del[i] && id !== m.d) { const R = q.R[i] ||= new Set(); m.v ? R.add(id) : R.delete(id); const n = q.g[i].filter(x => x !== q.del[i] && NET.P.has(x)).length; if (R.size >= Math.floor(n / 2) + 1) suivant(i, true); }
+  compte();
+}
+function suivant(i, rappel) { const q = S.Q, o = q.ordre[i].filter(id => NET.P.has(id)), k = o.indexOf(q.del[i]); q.R[i] = new Set(); if (o.length < 2 && k >= 0) return; q.del[i] = o[(k + 1) % o.length]; if (rappel) q.rev++; }
+function compte() {
+  const q = S.Q, v = {}, mm = q.g.map(() => ({ A: 0, B: 0 })); for (const id in q.c) { const c = q.c[id], i = q.g.findIndex(l => l.includes(+id)); if (!NET.P.has(+id) || i < 0) continue; if (c.d !== undefined) v[c.d] = (v[c.d] || 0) + 1; if (c.m) mm[i][c.m]++; }
+  const m = { t: 'ec', v, m: mm, del: q.del, r: q.g.map((_, i) => q.R[i]?.size || 0) }; NET.all(m); ecoute(m);
+}
+function ecoute(m) {
+  const q = S.Q; if (!q) return; q.v = m.v; q.m = m.m; q.r = m.r; const avant = estDelegue();
+  if (S.mode === 'delegues' && m.del) { const change = m.del.findIndex((d, i) => d !== q.del0[i]); q.del = m.del; q.del0 = [...m.del]; NET.salle = [...m.del]; if (change >= 0) { sfx.bell(); $('goalS').textContent = QUARTIERS[change].n + ' a rappelé son délégué. ' + nomDe(m.del[change]) + ' prend sa place.'; q.dit = 4; q.moi.r = null; }
+    if (estDelegue() !== avant) { player.target = null; if (avant) { player.p.set(rand(-7, 7), 0, -7.5); $('args').hidden = true; } else player.p.set(0, 0, 8.4); } }
+  panneau();
+}
+function prepareQ(g) { S.Q = { g, v: {}, m: g.map(() => ({ A: 0, B: 0 })), r: [], del: [], del0: [], man: [], ordre: [], c: {}, R: {}, rev: 0, moi: {} }; }
+function quartierTick(dt) {
+  S.t += dt; const f = Math.min(1, S.t / NET.dur); $('bar').firstElementChild.style.width = f * 100 + '%';
+  if (!NET.isHost) return; const q = S.Q, tous = [...NET.P.keys()].every(id => q.c[id]?.d !== undefined && q.c[id]?.m); if (tous) S.t = Math.max(S.t, NET.dur - 2.5);
+  if (f >= 1) { S.mode = 'idle'; fire({}); }
+}
+function deleguesTick(dt) {
+  S.t += dt; const f = Math.min(1, S.t / NET.dur), q = S.Q; $('bar').firstElementChild.style.width = f * 100 + '%'; if (S.arg > 0) S.arg -= dt; if (q.dit > 0) q.dit -= dt;
+  const cote = id => id === NET.me ? playerSide() : (v => v?.a ? sideAt(v.a.p) : null)(NET.P.get(id)), L = NET.salle.map(cote), ps = estDelegue() ? playerSide() : null;
+  $('vA').lastElementChild.textContent = L.filter(x => x === 'A').length; $('vB').lastElementChild.textContent = L.filter(x => x === 'B').length; $('vA').classList.toggle('me', ps === 'A'); $('vB').classList.toggle('me', ps === 'B');
+  if (!(q.dit > 0)) $('goalS').textContent = estDelegue() ? (ps ? 'Convaincs les autres délégués' : 'Va te placer dans un cercle') : 'Ton délégué trahit son mandat ? Rappelle-le.';
+  if (ps !== S.argSide) { S.argSide = ps; $('args').hidden = !ps; PREUVE.hidden = true; if (ps) { $('args').className = ps; ARGS.forEach((e, i) => { e.textContent = D[ps].arg[i].replace(/ ([?!:;])/g, '\u00a0$1'); }); } } ARGS.forEach(e => { e.disabled = S.arg > 0; });
+  if (!NET.isHost) return; q.del.forEach((d, i) => { if (!NET.P.has(d)) { suivant(i); compte(); } });
+  if (f >= 1) { S.mode = 'idle'; fire({ L, del: [...q.del] }); }
+}
 const WHY = { 'peer-unavailable': 'Aucune séance avec ce code. Vérifie-le, et que la page de la personne qui l\'a créée est toujours ouverte.', 'server-error': 'Le serveur de rendez-vous ne répond pas. Réessaie dans un instant.', network: 'Pas de réseau, ou serveur de rendez-vous injoignable.', plein: 'Cette séance est complète (30 personnes).', lance: 'La séance a déjà commencé. Attends la prochaine.', fini: 'La personne qui a créé la séance l\'a quittée.' };
 async function seance() {
   const err = t => { $('merr').textContent = t || ''; };
@@ -1567,10 +1675,12 @@ async function seance() {
     setGoal(null); fire2();
   };
   /* une étape de la séance, jouée à l'identique chez tout le monde */
+  const installe = () => { setupClub(); NET.P.forEach(v => { v.a = null; }); NET.spawn(); setCut(player.m, TOUS[NET.me % TOUS.length]); };
   const etape = async m => {
+    if (m.ph !== 'dh') S.Q = null; NET.salle = null; $('quart').hidden = true;
     if (m.ph === 'q') {
       $('seance').hidden = true; $('bilan').hidden = true; $('card').hidden = true; $('fade').classList.remove('net', 'on'); D = DEBATS[m.d]; NET.on = true; NET.dur = m.dur;
-      if (!m.rejoue) { setupClub(); NET.P.forEach(v => { v.a = null; }); NET.spawn(); setCut(player.m, TOUS[NET.me % TOUS.length]); player.p.set(rand(-3, 3), 0, rand(7, 11)); }   // égalité : chacun garde sa place
+      if (!m.rejoue) { installe(); player.p.set(rand(-3, 3), 0, rand(7, 11)); }   // égalité : chacun garde sa place
       startVote(); S.input = true;
       setGoal(m.rejoue ? 'Égalité ! Encore ' + m.dur + ' secondes pour convaincre' : D.q, '', 'bar', 'vote');
     } else if (m.ph === 'r') {
@@ -1579,6 +1689,19 @@ async function seance() {
       const v = m.a === m.b ? 'Toujours égalité, ' + m.a + ' partout. La question reste ouverte.' : 'Le club choisit : ' + D[win].do + ', ' + Math.max(m.a, m.b) + ' voix contre ' + Math.min(m.a, m.b) + '. ' + you;
       await say([{ k: 'Résultat du vote', t: v }, { k: 'En vrai', t: D.vrai, img: D.img, b: NET.isHost ? (m.d < 2 ? 'Débat suivant' : 'La suite') : 'D\'accord' }]);
       attend();
+    } else if (m.ph === 'dq') {
+      setGoal(null); $('card').hidden = true; D = DEBATS[2]; NET.dur = m.dur; await fade(() => { installe(); prepareQ(m.g); const i = monQ(), x = m.g.length > 2 ? [-7, 0, 7][i] : [-5, 5][i]; player.p.set((x || 0) + rand(-1.6, 1.6), 0, rand(7.6, 10.8)); setDate(D.date); }); if (NET.shut) return;
+      S.t = 0; S.mode = 'quartier'; S.input = true; setGoal(D.q, 'Chaque quartier choisit un délégué et lui donne un ordre', 'bar'); panneau();
+    } else if (m.ph === 'dh') {
+      if (!S.Q) prepareQ(m.g); Object.assign(S.Q, { del: m.del, del0: [...m.del], man: m.man, ordre: m.ordre, moi: {} }); NET.salle = [...m.del]; NET.dur = m.dur; player.target = null; const j = m.del.indexOf(NET.me);
+      if (j >= 0) player.p.set((j - (m.del.length - 1) / 2) * 2, 0, 8.4); else player.p.set(rand(4.6, 9) * (Math.random() < .5 ? -1 : 1), 0, rand(-10, -3));
+      S.t = 0; S.arg = 0; S.argSide = undefined; S.mode = 'delegues'; S.input = true; sfx.bell(); setGoal(D.q, '', 'bar', 'vote'); $('vA').firstElementChild.textContent = D.A.n; $('vB').firstElementChild.textContent = D.B.n; panneau();
+    } else if (m.ph === 'dr') {
+      S.mode = 'idle'; S.input = false; player.target = null; setGoal(null); $('args').hidden = true; sfx.bell();
+      const dit = m.l.map(x => QUARTIERS[x.q].n + ', par ' + x.nom + ' : ' + (x.s ? (x.s === 'A' ? 'pour' : 'contre') + (x.m && x.m !== x.s ? ', malgré son mandat' : '') : 'n\'a pas choisi') + '.').join(' ');
+      await say([{ k: m.a === m.b ? 'Les délégués n\'ont rien décidé' : 'Les délégués ont tranché : ' + D[m.a > m.b ? 'A' : 'B'].do, t: dit },
+        { k: 'Élire, puis surveiller', t: (m.rev ? 'Vous avez rappelé un délégué en pleine séance. ' : 'Personne n\'a été rappelé. ') + 'Les communards tenaient à ce droit : un élu reçoit un mandat, il rend des comptes, et on peut le renvoyer.' },
+        { k: 'En vrai', t: D.vrai, img: D.img, b: NET.isHost ? 'La suite' : 'D\'accord' }]); attend();
     } else if (m.ph === 'b' || m.ph === 'f' || m.ph === 'ret') {
       setGoal(null); $('card').hidden = true; NET.dur = m.dur; const [pose, va] = { b: [setupBarricade, startBarricade], f: [setupFin, startFin], ret: [setupRetour, startRetour] }[m.ph]; await fade(pose); if (NET.shut) return;
       if (m.ph === 'ret') { S.input = false; await Promise.race([say([{ ...RETOUR, t: RETOUR.t.replace(' Tu en étais.', ' En 1880, une loi efface leurs peines. Vous rentrez.'), b: 'Rentrer' }]), sleep(9000)]); $('card').hidden = true; if (NET.shut) return; } va();
@@ -1593,9 +1716,20 @@ async function seance() {
     } else if (m.ph === 'fin') { setGoal(null); $('card').hidden = true; await bilan(m.res, 'Votre club et la Commune'); end(); }
   };
   let r2 = null; const fire2 = () => { const f = r2; r2 = null; f?.(); };
+  const delegation = async res => {
+    const ids = [...NET.P.keys()], n = ids.length >= 6 ? 3 : 2, g = Array.from({ length: n }, (_, i) => ids.filter((_, k) => k % n === i));
+    let m = { t: 'ph', ph: 'dq', dur: 40, g }; NET.all(m); etape(m); await until(); if (NET.shut) return;
+    const q = S.Q, voix = id => Object.entries(q.c).filter(([v, c]) => c.d === id && NET.P.has(+v)).length;
+    q.ordre = q.g.map(l => l.filter(id => NET.P.has(id)).sort((a, b) => voix(b) - voix(a) || Math.random() - .5)); if (q.ordre.some(o => !o.length)) { res.d3 = undefined; delete res.d3; return; }
+    const man = q.g.map(l => { const c = k => l.filter(id => q.c[id]?.m === k).length; return c('A') === c('B') ? '' : c('A') > c('B') ? 'A' : 'B'; });
+    m = { t: 'ph', ph: 'dh', dur: 50, g, del: q.ordre.map(o => o[0]), man, ordre: q.ordre }; NET.all(m); etape(m); const r = await until(); if (NET.shut) return;
+    const a = r.L.filter(x => x === 'A').length, b = r.L.filter(x => x === 'B').length; res.d3 = { a, b };
+    m = { t: 'ph', ph: 'dr', a, b, rev: S.Q.rev, l: r.L.map((s, i) => ({ q: i, nom: nomDe(r.del[i]), s, m: man[i] })) }; NET.all(m); await new Promise(f => { r2 = f; etape(m); });
+  };
   const conduire = async () => {   // l'hôte mène les trois débats, la barricade et la dernière nuit
     const res = {}; started = true;
     for (let d = 0; d < 3 && !NET.shut; d++) {
+      if (d === 2 && NET.P.size >= 4) { await delegation(res); break; }      // assez de monde : le dernier débat passe par des délégués
       let r, rejoue = false;
       for (;;) {
         const m = { t: 'ph', ph: 'q', d, dur: rejoue ? 15 : 45, rejoue }; NET.all(m); etape(m);
@@ -1622,7 +1756,7 @@ async function seance() {
         c.on('data', m => { if (!m || typeof m !== 'object') return;
           if (!id) { if (m.t !== 'hello') return; const no = started ? 'lance' : NET.P.size >= MAXP ? 'plein' : ''; if (no) { c.send({ t: 'non', w: no }); setTimeout(() => c.close(), 800); return; }
             id = ++NET.n; NET.links.set(id, c); NET.add(id, netName(m.name) || 'Invité'); c.seen = performance.now(); c.send({ t: 'toi', id, code }); NET.all({ t: 'qui', l: [...NET.P].map(([i, v]) => [i, v.name]) }); who(); return; }
-          c.seen = performance.now(); if (m.t === 'm') NET.place(id, +m.x, +m.z); else if (m.t === 'arg') NET.heard(m, id); else if (m.t === 'lu' && m.k === NET.k) NET.lus.add(id); });
+          c.seen = performance.now(); if (m.t === 'm') NET.place(id, +m.x, +m.z); else if (m.t === 'arg') NET.heard(m, id); else if (m.t === 'lu' && m.k === NET.k) NET.lus.add(id); else if (m.t === 'choix' || m.t === 'rappel') recoit(id, m); });
         const bye = () => { if (!id || !NET.links.delete(id)) return; NET.drop(id); NET.all({ t: 'qui', l: [...NET.P].map(([i, v]) => [i, v.name]) }); who(); }; c.on('close', bye); c.on('error', bye); c.bye = bye; });
       NET.iv = setInterval(() => { NET.all({ t: 'p' }); for (const c of [...NET.links.values()]) if (performance.now() - c.seen > 20000) { c.close(); c.bye(); } }, 4000);
     } catch (e) { busy(false); err(WHY[e?.type] || 'La séance n\'a pas pu s\'ouvrir. Réessaie.'); }
@@ -1639,8 +1773,8 @@ async function seance() {
         if (m.t === 'non') return rate(m.w);
         if (m.t === 'toi') { ok = true; clearTimeout(to); NET.me = m.id; err(''); lobby(code); NET.vu = performance.now(); NET.iv = setInterval(() => { if (c.open) c.send({ t: 'p' }); if (performance.now() - NET.vu > 14000) lost('fini'); }, 4000); }
         else if (m.t === 'qui') { const L = new Map(m.l); for (const id of [...NET.P.keys()]) if (!L.has(id)) NET.drop(id); for (const [id, v] of L) if (!NET.P.has(id)) NET.add(id, netName(v) || 'Invité'); who(); }
-        else if (m.t === 'w') { if (['vote', 'barre', 'fin', 'retour'].includes(S.mode) && Math.abs(S.t - m.T) > 1.5) S.t = +m.T || S.t; if (S.mode === 'barre' && +m.b > S.paves) S.paves = Math.min(PLEIN, +m.b); for (const [id, x, z] of m.p) if (id !== NET.me) NET.place(id, +x, +z); }
-        else if (m.t === 'arg') NET.heard(m); else if (m.t === 'ph') { NET.k = m.k; etape(m); } });
+        else if (m.t === 'w') { if (['vote', 'barre', 'fin', 'retour', 'quartier', 'delegues'].includes(S.mode) && Math.abs(S.t - m.T) > 1.5) S.t = +m.T || S.t; if (S.mode === 'barre' && +m.b > S.paves) S.paves = Math.min(PLEIN, +m.b); for (const [id, x, z] of m.p) if (id !== NET.me) NET.place(id, +x, +z); }
+        else if (m.t === 'arg') NET.heard(m); else if (m.t === 'ec') ecoute(m); else if (m.t === 'ph') { NET.k = m.k; etape(m); } });
       c.on('close', () => ok ? lost('fini') : rate('')); c.on('error', () => ok ? lost('fini') : rate(''));
     } catch (e) { rate(e?.type); }
   };
@@ -1653,7 +1787,7 @@ async function seance() {
 
 /* ---------- commandes ---------- */
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitP = new THREE.Vector3();
-const dedans = (x, z) => { z = clamp(z, S.barre && Math.abs(x) < 7.5 ? -11.4 : -12.5, 11.5); const b = bordX(z) - 1.4; return [clamp(x, -b, b), z]; };   // la place s'ouvre vers le public
+const dedans = (x, z, id = NET.me) => { z = clamp(z, S.barre && Math.abs(x) < 7.5 ? -11.4 : -12.5, 11.5); const b = bordX(z) - 1.4; if (NET.salle) z = NET.salle.includes(id) ? Math.max(z, -.4) : Math.min(z, -1.6); return [clamp(x, -b, b), z]; };   // la place s'ouvre vers le public
 canvas.addEventListener('pointerdown', e => {
   audio(); if (!S.input) return;
   const r = canvas.getBoundingClientRect();
@@ -1662,13 +1796,13 @@ canvas.addEventListener('pointerdown', e => {
   const vus = ray.intersectObjects([...murs.map(o => o.m).filter(m => m.visible), ...[...cuts].filter(c => c.userData.root.parent && c.userData.root.visible)]).find(h => h.object.visible), mur = vus && murs.find(o => o.m === vus.object);
   if (mur) return LOUPE.ouvre(mur.k);       // cliquer sur une affiche du mur, c'est la lire
   let tx = null, tz = null;
-  if (['wake', 'fin', 'retour'].includes(S.mode)) {
-    const h = ray.intersectObjects(doors.filter(d => ['asleep', 'refuge', 'attente'].includes(d.state)).map(d => d.hit))[0];
+  if (['wake', 'fin', 'retour', 'jour'].includes(S.mode)) {
+    const h = ray.intersectObjects(doors.filter(d => ['asleep', 'refuge', 'attente', 'lieu'].includes(d.state)).map(d => d.hit))[0];
     if (h) { const d = doors.find(d => d.hit === h.object); tx = d.stand.x; tz = d.stand.z; }
   }
   if (tx === null) {
     // la caméra est basse : cliquer sur quelqu'un, c'est aller le voir ; cliquer sur la pancarte d'un camp, c'est le rejoindre
-    const seul = ['barre', 'fin', 'retour'].includes(S.mode), but = ['vote', 'avis'].includes(S.mode) ? ray.intersectObjects(dyn.children.filter(o => o.userData.camp)).find(h => h.uv.y > .56) : null;
+    const seul = ['barre', 'fin', 'retour'].includes(S.mode), but = ['vote', 'avis', 'delegues'].includes(S.mode) ? ray.intersectObjects(dyn.children.filter(o => o.userData.camp)).find(h => h.uv.y > .56) : null;
     const qui = but || seul ? null : ray.intersectObjects([...cuts].filter(c => c.userData.root !== player.m && c.userData.root.parent && c.userData.root.visible)).find(h => h.object.visible);
     if (but) { const z = ZONE[but.object.userData.camp]; tx = z.x + rand(-1, 1); tz = z.z + rand(-.5, 1.5); }
     else if (qui) { const r = qui.object.userData.root.position; tx = r.x + (r.x > player.p.x ? -.9 : .9); tz = r.z + .7; }
@@ -1676,7 +1810,8 @@ canvas.addEventListener('pointerdown', e => {
     else { const o = ray.ray.origin, d = ray.ray.direction; tx = o.x + d.x * (-12 - o.z) / d.z; tz = -12; }
     [tx, tz] = dedans(tx, tz);
     if (S.mode === 'barre') { if (player.porte && tz < -5) { tx = clamp(tx, -5, 5); tz = -11.2; } else { const t = tas.find(t => Math.hypot(tx - t.x, tz - t.z) < 3); if (t) { tx = t.x; tz = t.z; } } }
-    if (['wake', 'fin', 'retour'].includes(S.mode)) for (const d of doors) if (['asleep', 'refuge', 'attente'].includes(d.state) && Math.hypot(tx - d.stand.x, tz - d.stand.z) < 2.6) { tx = d.stand.x; tz = d.stand.z; }
+    if (['wake', 'fin', 'retour', 'jour'].includes(S.mode)) for (const d of doors) if (['asleep', 'refuge', 'attente', 'lieu'].includes(d.state) && Math.hypot(tx - d.stand.x, tz - d.stand.z) < 2.6) { tx = d.stand.x; tz = d.stand.z; }
+    if (S.mode === 'livre' && Math.hypot(tx - S.but.a[0], tz - S.but.a[1]) < 2.4) [tx, tz] = S.but.a;
     if (S.mode === 'poster' && Math.hypot(tx - POSTER_STAND.x, tz - POSTER_STAND.z) < 3) { tx = POSTER_STAND.x; tz = POSTER_STAND.z; }
   }
   if (tx === null) return;
@@ -1794,12 +1929,12 @@ const VUES = {
 let cam = VUES.large.slice(), camSaute = true;
 function vue(d) { camSaute = d; }
 function cadre(dt) {
-  const V = VUES[{ wake: 'jeu', poster: 'jeu', barre: 'jeu', fin: 'jeu', retour: 'jeu', courrier: 'jeu', vote: 'vote', avis: butte.visible || camera.aspect < 1 ? 'butte' : 'vote', frat: 'foule' }[S.mode] || 'large'], k = camSaute ? 1 : 1 - Math.exp(-dt * 2.4);
+  const V = VUES[{ wake: 'jeu', poster: 'jeu', barre: 'jeu', fin: 'jeu', retour: 'jeu', courrier: 'jeu', jour: 'jeu', livre: 'jeu', quartier: 'vote', delegues: camera.aspect < 1 ? 'butte' : 'vote', vote: 'vote', avis: butte.visible || camera.aspect < 1 ? 'butte' : 'vote', frat: 'foule' }[S.mode] || 'large'], k = camSaute ? 1 : 1 - Math.exp(-dt * 2.4);
   cam = cam.map((v, i) => lerp(v, V[i], k));
   // écran étroit : caméra un peu plus haute, champ élargi, et on suit davantage le joueur
   const a = camera.aspect, t = clamp(1.5 - a, 0, 1), p = clamp((1 - a) * 2, 0, 1), [y, z, ly, lz, v, h, f] = cam;
   const demi = a > 1.8 ? Math.min(v, .45 / a) : Math.max(v, h * (1 - .36 * p) / a);
-  const tx = S.mode === 'title' ? Math.sin(performance.now() / 4000) * 3 : clamp(player.p.x * lerp(f, .72, p), -10, 10);
+  const tx = S.mode === 'title' ? Math.sin(performance.now() / 4000) * 3 : S.mode === 'delegues' && !estDelegue() ? 0 : clamp(player.p.x * lerp(f, .72, p), -10, 10);
   camX = lerp(camX, tx, camSaute ? 1 : Math.min(1, dt * 3)); camSaute = false;
   camera.fov = Math.atan(demi) * 360 / Math.PI; camera.updateProjectionMatrix();
   camera.position.set(camX, y * (1 + .8 * t), z * (1 - .1 * t)); camera.lookAt(camX * .9, lerp(ly, ly * .7, t), lz);
@@ -1871,8 +2006,8 @@ function update(dt) {
         if (n) { S.ecoute = n; n.cote = ps; n.sujet = Math.random() < .5 ? 0 : 1; n.target = null; n.decideAt = Math.max(n.decideAt, S.t + 7); bulle(n, D.doute[ps][n.sujet], ps === 'A' ? 'B' : 'A', 60); }
       }
     }
-    if (ps !== S.argSide) { S.argSide = ps; $('args').hidden = !ps; if (ps) { $('args').className = ps; [...$('args').children].forEach((e, i) => { e.textContent = D[ps].arg[i].replace(/ ([?!:;])/g, '\u00a0$1'); }); } }
-    [...$('args').children].forEach(e => { e.disabled = S.arg > 0 || !NET.on && !S.ecoute; });
+    if (ps !== S.argSide) { S.argSide = ps; $('args').hidden = !ps; if (ps) { $('args').className = ps; ARGS.forEach((e, i) => { e.textContent = D[ps].arg[i].replace(/ ([?!:;])/g, '\u00a0$1'); }); } }
+    ARGS.forEach(e => { e.disabled = S.arg > 0 || !NET.on && !S.ecoute; }); { const p = !NET.on && S.preuves?.find(p => p.side === ps && !p.use); PREUVE.hidden = !p; PREUVE.disabled = S.arg > 0; if (p) PREUVE.textContent = 'Raconter : « ' + p.dit + ' »'; }
     const a = neighbors.filter(n => n.side === 'A').length + (ps === 'A' ? 1 : 0), b = neighbors.filter(n => n.side === 'B').length + (ps === 'B' ? 1 : 0);
     $('vA').lastElementChild.textContent = a; $('vB').lastElementChild.textContent = b;
     $('vA').classList.toggle('me', ps === 'A'); $('vB').classList.toggle('me', ps === 'B');
@@ -1891,15 +2026,16 @@ function update(dt) {
     if (Math.hypot(player.p.x - POSTER_STAND.x, player.p.z - POSTER_STAND.z) < 1.4) { S.mode = 'idle'; player.look(POSTER_STAND.x, -14); fire(true); }
   }
   for (let i = bulles.length - 1; i >= 0; i--) { const b = bulles[i]; b.t -= dt; if (b.t <= 0) { scene.remove(b.s); b.s.material.map.dispose(); b.s.material.dispose(); bulles.splice(i, 1); } else b.s.position.set(b.a.p.x + (b.a.ox || 0), 5, b.a.p.z); }
-  if (S.mode === 'barre') barreTick(dt); if (S.mode === 'fin') finTick(dt); if (S.mode === 'retour') retourTick(dt); if (S.mode === 'courrier') courrierTick(); if (S.mode === 'avis') avisTick(dt); fleches(); if (S.barre) batBarricade(dt);
+  if (S.mode === 'barre') barreTick(dt); if (S.mode === 'fin') finTick(dt); if (S.mode === 'retour') retourTick(dt); if (S.mode === 'courrier') courrierTick(); if (S.mode === 'avis') avisTick(dt); if (S.mode === 'quartier') quartierTick(dt); if (S.mode === 'delegues') deleguesTick(dt); fleches(); if (S.barre) batBarricade(dt);
   NET.tick(dt);
+  if (S.jour) { jourTick(dt); if (S.soleil) { const q = S.soleil; q[2] = Math.min(1, q[2] + dt * .7); heure(H.day, H.chaud, lerp(q[0], q[1], q[2])); if (q[2] >= 1) S.soleil = null; } }
   const pench = cadre(dt);
   // les plaques de papier font face à la caméra et se retournent selon le sens de marche
   cuts.forEach(c => { const r = c.userData.root, v = Math.sin(r.rotation.y); if (Math.abs(v) > .35 && (r !== player.m || player.moving) && !r.userData.fusil) c.userData.dir = v > 0 ? -1 : 1;
     c.rotation.set(-pench * .55, -r.rotation.y, (c.userData.roulis || 0) * (c.userData.dir || 1));
     const d = c.userData.dir || 1, f = c.userData.face = clamp((c.userData.face ?? d) + d * dt * 9, -1, 1); c.scale.x = c.userData.h * (f < 0 ? -1 : 1) * Math.max(.07, Math.abs(f)); });      // le papier pivote, il ne saute pas d'un côté à l'autre
   // repères qui flottent
-  player.fleche.visible = player.m.visible && ['vote', 'poster', 'barre', 'fin', 'retour', 'courrier', 'avis'].includes(S.mode); player.fleche.position.set(player.p.x, 4.25 + Math.sin(performance.now() / 260) * .12, player.p.z);
+  player.fleche.visible = player.m.visible && ['vote', 'poster', 'barre', 'fin', 'retour', 'courrier', 'avis', 'jour', 'livre', 'quartier', 'delegues'].includes(S.mode); player.fleche.position.set(player.p.x, 4.25 + Math.sin(performance.now() / 260) * .12, player.p.z);
   const now = performance.now() / 1000;
   doors.forEach(d => { if (d.marker.visible) { const g = d.marker.children[0]; g.position.y = 4.4 + Math.sin(now * 3) * .25; g.rotation.y = now * 2; d.marker.children[1].scale.setScalar(1 + Math.sin(now * 3) * .08); } });
   // les écriteaux laissent voir l'orateur ; sur un écran étroit, ils se rapprochent pour rester lisibles
