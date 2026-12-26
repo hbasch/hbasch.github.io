@@ -9,6 +9,8 @@ La maquette de l'accueil est modélisée en code, éclairée et calculée dans B
 5. `gcc -O3 -shared -fPIC -o fusion.so fusion.c` (une fois), puis `python emballe.py ..` (paquets numpy, scipy, pillow, zopfli) : écrit `maquette.json`, `maquette.bin.gz` (bâtiments), `details.bin.gz` (tout le reste), `tex/` et `tex/p/` (miniatures). Ajouter `vite` pour un essai rapide, moins bien compressé.
 6. augmenter `V` dans `quartier/build.py`, puis `python3 quartier/build.py` depuis la racine.
 
+Pour ajouter un seul bâtiment sans tout recalculer : `greffe.py` (mode d'emploi en tête du fichier). C'est ainsi qu'a été posé le meuble à fiches des « Archives à jouer » ; son ombre au sol est dessinée dans `scene.js`.
+
 Mesurer la fluidité : dans la console du navigateur, `quartier.mesure()` donne le temps réel d'une image en millisecondes (moins de 16 = 60 images par seconde).
 
 ## Ordre de chargement (ne pas le casser)

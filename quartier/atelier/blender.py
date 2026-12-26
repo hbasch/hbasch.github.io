@@ -159,7 +159,7 @@ if INT:
     for q in J['lampes']: lampe(q['p'],q['e'],lin(q['c']),q['r'])
 else:
   for x,z in [[-5.9,5.8],[.4,6],[6.9,3],[2.6,11.8],[-8.2,-4.1],[7.1,-4.1],[-10,1.2],[-18.9,-4],[19,-4]]: lampe((x,1.78,z),52,chaud)
-  for x,y,z,e in [[-16.6,1.25,9.6,24],[-14.4,1.25,9.7,24],[-12.4,1.25,9.6,24],[-1.6,1.5,-3.4,42],[.7,1.5,-3.2,42],[3,1.5,-3.4,42],[11.4,1.6,-4.3,24],[14.2,1.6,-4.2,24],[17,1.6,-4.3,24],[-2.6,2.9,8.2,46],[-4.2,2.8,9.9,16],[-.9,2.8,9.9,16],[-4.2,2.8,6.6,16],[-.9,2.8,6.8,16],[3.05,1.9,6.9,12],[4.7,1.4,6.7,14],[12.2,3.9,12.1,30],[17,3.9,12.1,30],[14.4,4.6,7,40],[-16,2.9,-4.4,26],[-12.4,2.9,-4.4,26],[-9.7,2.6,-4.4,18]]: lampe((x,y,z),e*1.25,chaud,.2)
+  for x,y,z,e in [[-16.6,1.25,9.6,24],[-14.4,1.25,9.7,24],[-12.4,1.25,9.6,24],[-1.6,1.5,-3.4,42],[.7,1.5,-3.2,42],[3,1.5,-3.4,42],[11.4,1.6,-4.3,24],[14.2,1.6,-4.2,24],[17,1.6,-4.3,24],[-2.6,2.9,8.2,46],[-4.2,2.8,9.9,16],[-.9,2.8,9.9,16],[-4.2,2.8,6.6,16],[-.9,2.8,6.8,16],[3.05,1.9,6.9,12],[4.7,1.4,6.7,14],[12.2,3.9,12.1,30],[17,3.9,12.1,30],[14.4,4.6,7,40],[4.2,2,11.7,20],[6.4,2.4,9.9,11],[-16,2.9,-4.4,26],[-12.4,2.9,-4.4,26],[-9.7,2.6,-4.4,18]]: lampe((x,y,z),e*1.25,chaud,.2)
 aires=[]
 for p in J['plans']:
     if p['type']=='enseigne' or not p['w']>1.9: continue
@@ -178,7 +178,7 @@ if A and A[0]=='vue':
     def cadre(x,y,z,d,a,e): 
         p=Vector((x+math.sin(a)*math.cos(e)*d,-(z+math.cos(a)*math.cos(e)*d),y+math.sin(e)*d));co.location=p;co.rotation_euler=(Vector((x,-z,y))-p).to_track_quat('-Z','Y').to_euler()
     sc.render.resolution_x=1366;sc.render.resolution_y=768;sc.cycles.samples=int(A[1])
-    VU={'cinema':(-18,2.2,-.6,40,.16,.44),'cafe':(18,1.6,-.4,40,-.16,.5),'jeux':(13.6,3.6,-5.5,40,-.86,.4),'tout':(0,1.2,1.5,112,.5,.62),'sabotage':(-14.2,3.4,7.4,38,.34,.36),'films':(.7,4,-5.5,38,-.2,.32),'place':(-.5,1.6,7,34,.4,.5)}
+    VU={'cinema':(-18,2.2,-.6,40,.16,.44),'cafe':(18,1.6,-.4,40,-.16,.5),'jeux':(13.6,3.6,-5.5,40,-.86,.4),'tout':(0,1.2,1.5,112,.5,.62),'sabotage':(-14.2,3.4,7.4,38,.34,.36),'films':(.7,4,-5.5,38,-.2,.32),'place':(-.5,1.6,7,34,.4,.5),'archives':(4.2,2,9.7,17,.5,.36)}
     c.angle=2*math.atan(math.tan(math.radians(10))*1366/768)
     for v in A[2:]:
         n,h=v.split(':');heure(h=='nuit');cadre(*VU[n]);sc.render.filepath=f'/tmp/v_{n}_{h}.png';t=time.time();bpy.ops.render.render(write_still=True);print(v,round(time.time()-t),'s',flush=True)
@@ -186,7 +186,7 @@ if A and A[0]=='vue':
 if A and A[0]=='cuire':
     import os
     os.makedirs(CUIT,exist_ok=True);seul=A[1].split(',') if len(A)>1 and A[1]!='-' else None;ech=float(A[2]) if len(A)>2 else 1
-    TA={'sol':2560,'fond':768,'table':1024,'outils':1024,'maison':1024}
+    TA={'sol':2560,'fond':768,'table':1024,'outils':1024,'maison':1024,'archives':1024}
     def actif(o):
         bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
     # la marge de cuisson ne doit pas voir l'intérieur : rien à faire, faces cachées déjà à part

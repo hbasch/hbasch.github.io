@@ -4,7 +4,7 @@ import{creeSon}from'./son.js?v=2';
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const D=JSON.parse($('#donnees').textContent), LIEUX=D.lieux,TX=D.t;
 /* code couleur : une teinte par rubrique (c) et la couleur du texte posé dessus (e) */
-const COUL={sabotage:['#b9cdb8','#111'],films:['#f4b9b3','#111'],jeux:['#adc3e6','#111'],rien:['#f6dc94','#111'],unreal:['#ffbe98','#111'],outils:['#d8c3e4','#111'],maison:['#b0dad3','#111']};
+const COUL={sabotage:['#b9cdb8','#111'],films:['#f4b9b3','#111'],jeux:['#adc3e6','#111'],archives:['#d8c8ac','#111'],rien:['#f6dc94','#111'],unreal:['#ffbe98','#111'],outils:['#d8c3e4','#111'],maison:['#b0dad3','#111']};
 const peint=(el,id)=>{const q=COUL[id];if(q){el.style.setProperty('--c',q[0]);el.style.setProperty('--e',q[1])}else{el.style.removeProperty('--c');el.style.removeProperty('--e')}};
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* téléphone tenu debout : le panneau s'ouvre en bas ; sinon il s'ouvre à droite */
@@ -20,7 +20,7 @@ const cartes=l=>{const[a,b]=phares(l);return a.length?`<ul>${a.map(carte).join('
 const montre=id=>{
  const l=LIEUX.find(x=>x.id===id);ouvert=l;
  peint(pan,id);
- pan.innerHTML=`<div class="tete couleur"><button type="button" id="ferme">${esc(TX.retour)}</button><a href="${MAIL}">${esc(TX.ecrire)}</a></div><div class="bandeau"><h2 tabindex="-1">${esc(l.titre)}</h2><p class="intro">${esc(l.intro)}</p></div>${l.id==='maison'?`<p class="l"><a href="mailto:hadrienbasch@gmail.com">hadrienbasch@gmail.com</a><a href="${esc(D.da)}">${esc(TX.da)}</a><a href="${esc(D.cv)}">CV</a><a href="https://www.linkedin.com/in/hadrien-basch-390b62192/">LinkedIn</a><a href="https://www.artstation.com/hbasch">ArtStation</a></p>`:cartes(l)}`;
+ pan.innerHTML=`<div class="tete couleur"><button type="button" id="ferme">${esc(TX.retour)}</button><a href="${MAIL}">${esc(TX.ecrire)}</a></div><div class="bandeau"><h2 tabindex="-1">${esc(l.titre)}</h2><p class="intro">${esc(l.intro)}</p></div>${l.id==='archives'?`<p class="l"><a href="/archives/">${esc(TX.coll)}</a></p>`:''}${l.id==='maison'?`<p class="l"><a href="mailto:hadrienbasch@gmail.com">hadrienbasch@gmail.com</a><a href="${esc(D.da)}">${esc(TX.da)}</a><a href="${esc(D.cv)}">CV</a><a href="https://www.linkedin.com/in/hadrien-basch-390b62192/">LinkedIn</a><a href="https://www.artstation.com/hbasch">ArtStation</a></p>`:cartes(l)}`;
  pan.hidden=false;pan.classList.remove('tout');pan.scrollTop=0;document.body.classList.add('dedans');document.body.classList.remove('enliste');
  document.querySelectorAll('[data-lieu]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lieu===id));
  $('#ferme').onclick=()=>{location.hash=''};
@@ -223,7 +223,7 @@ const vol=[...Array(6)].map((_,i)=>{const g=new T.Group(),geo=new T.BufferGeomet
 /* le personnage : flèches, ZQSD ou un clic au sol */
 const moi=bonhomme(3,{bonnet:'#e2482d',echarpe:'#f5b91f',tenue:['#f2e7cf','#2c4f86','v','#3a2417','c','']});moi.scale.setScalar(1.3);ombre(moi,.8,.65,.08,-.04);S.add(moi);
 const pos=moi.position.set(.4,.14,12.2);moi.rotation.y=.6;let bonhommeN=null;const ech={value:1};let marche=false,phase=0,vit=0;
-const PORTES={sabotage:[-15.4,9.3],films:[.7,-4.3],jeux:[14.2,-4.3],unreal:[-10.6,-3.9],rien:[14.8,12],outils:[-2.6,10.2],maison:[2.7,7.9]};
+const PORTES={sabotage:[-15.4,9.3],films:[.7,-4.3],jeux:[14.2,-4.3],unreal:[-10.6,-3.9],rien:[14.8,12],outils:[-2.6,10.2],maison:[2.7,7.9],archives:[4.8,11.7]};
 let route_=null,entre=null,bute=0,passe=0,appris=0;
 const libre=(x,z)=>ok_(case_(x,z))&&(passe>0||!roule.some(q=>q.g.visible&&Math.abs(x-q.x)<1.2&&Math.abs(z-q.z)<.68&&!(Math.abs(pos.x-q.x)<1.2&&Math.abs(pos.z-q.z)<.68)));
 const vaVers=(x,z,porte)=>{route_=chemin(pos.x,pos.z,x,z);entre=route_?porte||null:null;bute=0;if(route_){const f=route_.at(-1);repere.position.set(f[0],(surTrot(f[0],f[1])?.14:0)+.04,f[1])}else if(porte)location.hash=porte};
@@ -261,6 +261,12 @@ let flocons=null;if(NEIGE){const n=petit?900:2200,p=new Float32Array(n*3),q=new 
  const x=3.6,z=12.35,b=assemble(f=>{const o=(r,y,h='#f6f8fb')=>f(new T.SphereGeometry(r,18,14),h,0,y,0);o(.36,.32);o(.26,.8);o(.18,1.16);f(new T.ConeGeometry(.032,.2,8),'#e8792b',0,1.15,.25,Math.PI/2);for(const k of[-1,1]){f(new T.SphereGeometry(.02,8,6),'#1b1b1d',k*.065,1.21,.165);f(new T.CylinderGeometry(.012,.016,.5,6),'#5a3a28',k*.4,.92,0,0,0,k*-1)}for(let i=0;i<3;i++)f(new T.SphereGeometry(.022,8,6),'#1b1b1d',0,.7+i*.1,.25);f(new T.TorusGeometry(.17,.045,8,20),'#c22f2a',0,1.01,0,Math.PI/2);f(new T.BoxGeometry(.08,.24,.03),'#c22f2a',.09,.88,.25,-.1,0,.1);f(new T.CylinderGeometry(.22,.22,.02,20),'#22262c',0,1.31,-.01,-.08);f(new T.CylinderGeometry(.13,.14,.2,18),'#22262c',0,1.42,-.02,-.08)});
  b.position.set(x,.14,z);b.rotation.y=.5;ombre(b,1.3,1,.15,-.1);S.add(b);bonhommeN=b;for(let j=-3;j<4;j++)for(let i=-3;i<4;i++){const k=case_(x+i*.2,z+j*.2);if(k>=0&&i*i+j*j<9)bits[k>>3]&=~(1<<(k&7))}}
 
+/* ombre au sol du meuble à fiches : ajouté après coup, il n'est pas dans la lumière calculée du trottoir */
+{const n=256,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),X0=1.4,Z0=5.2,L=8,q=(x,z)=>[(x-X0)/L*n,(z-Z0)/L*n],trace_=(pts,co,f)=>{g.filter=`blur(${f}px)`;g.fillStyle=co;g.beginPath();pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](...q(...p)));g.fill()};g.globalCompositeOperation='lighter';g.fillStyle='#000';g.fillRect(0,0,n,n);
+ const a=2.7,b=5.7,d=8.7,e=10.75,u=2.4,w=-2.15;trace_([[a,d],[a+u,d+w],[b+u,d+w],[b+u,e+w],[b,e],[a,e]],'#f00',2.5);trace_([[a-.1,d-.1],[b+.1,d-.1],[b+.1,e+.55],[a-.1,e+.55]],'#0f0',9);
+ const t_=new T.CanvasTexture(c),m=new T.Mesh(new T.PlaneGeometry(L,L),new T.ShaderMaterial({uniforms:{o:{value:t_},t:temps},transparent:true,depthWrite:false,blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.ZeroFactor,blendDst:T.SrcColorFactor,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D o;uniform float t;varying vec2 u;void main(){vec3 a=texture2D(o,u).rgb;gl_FragColor=vec4(mix(vec3(1.),vec3(.6,.67,.8),a.r*(1.-t))*mix(vec3(1.),vec3(.55,.57,.66),a.g*mix(.55,.8,t)),1.);}'}));
+ m.rotation.x=-Math.PI/2;m.position.set(X0+L/2,.212,Z0+L/2);m.renderOrder=1;S.add(m)}
+
 /* jour / nuit */
 const mel=(o,a,b,t)=>o.copy(a).lerp(b,t),cJ=new T.Color(0xffffff),cN=new T.Color(0x7f95e0),sJ=new T.Color(0xffedd0),sN=new T.Color(0x8ea6ff);
 const eclaire=()=>{temps.value=nuit;mel(fond.value,fondJ,fondN,nuit);mel(hemi.color,cJ,cN,nuit);hemi.intensity=1.7-1.05*nuit;mel(sun.color,sJ,sN,nuit);sun.intensity=2-1.65*nuit;om.opacity=1-.35*nuit;phare.opacity=.75*nuit;feuxA.material.opacity=.85*nuit;for(const q of roule)q.g.mat.reflectivity=.07-.05*nuit;if(bonhommeN)teinte(bonhommeN,3.6,12.35)};
@@ -269,7 +275,7 @@ bj.hidden=false;bj.onclick=async()=>{const v=1-cible;if(!pret2){bj.disabled=true
 
 /* caméra */
 let interieur=null;
-const VUES={films:[.7,4.1,-5.5,25,-.3,.4],jeux:[13.6,3.6,-5.5,27,-.86,.4],unreal:[-13.6,3,-5,28,.82,.5],sabotage:[-14.2,3.4,7.4,25],outils:[-2.6,1.6,8.4,13],maison:[3.9,1.9,5.4,15],rien:[14.8,3.4,9,28]};
+const VUES={films:[.7,4.1,-5.5,25,-.3,.4],jeux:[13.6,3.6,-5.5,27,-.86,.4],unreal:[-13.6,3,-5,28,.82,.5],sabotage:[-14.2,3.4,7.4,25],outils:[-2.6,1.6,8.4,13],maison:[3.4,1.7,5,14,-1.02,.44],archives:[4.2,2.1,9.9,17,.42,.34],rien:[14.8,3.4,9,28]};
 const v={x:0,y:1.6,z:0,d:112,a:.5,e:.6};let HV=0,tx=0,ty=0,mx=0,my=0,W=1,H=1;
 const taille=()=>{W=innerWidth;H=innerHeight;HV=0;cam.aspect=W/H};addEventListener('resize',taille);taille();
 const vise=()=>{const asp=W/H,pt=etroit();if(ouvert&&VUES[ouvert.id]){const q=interieur?PIECES[interieur].vue:VUES[ouvert.id];v.x=q[0];v.y=q[1];v.z=q[2];tx=pt?0:Math.min(620,W*.46)/2;v.d=q[3]*(pt?1.75*Math.max(1,.62/asp):1.5*Math.max(1,.72*H/(W-2*tx)))/zi;v.a=(q[4]??.34)+azi;v.e=q[5]??.36;ty=pt?H*.28:0}

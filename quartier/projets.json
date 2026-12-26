@@ -365,7 +365,85 @@
   "phare": 3
  },
  {
-  "lieu": "jeux",
+  "lieu": "archives",
+  "annee": "2026",
+  "image": "/img/le-fichier.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/le-fichier/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Le Fichier",
+    "infos": "Jeu · fiches de police d'Alphonse Bertillon",
+    "description": "Paris, 1891-1894. Tu photographies des suspects pour la préfecture de police et tu remplis leur fiche. Beaucoup n'ont rien fait. Les visages, les dates et les écritures sont vrais. Seul, une dizaine de minutes, sur ordinateur ou téléphone."
+   },
+   "en": {
+    "titre": "Le Fichier (The File)",
+    "infos": "Game · Alphonse Bertillon's police cards",
+    "description": "Paris, 1891-1894. You photograph suspects for the police headquarters and fill in their cards. Many of them have done nothing. The faces, dates and handwriting are real. Alone, about ten minutes, on computer or phone. In French."
+   },
+   "de": {
+    "titre": "Le Fichier (Die Kartei)",
+    "infos": "Spiel · Polizeikarten von Alphonse Bertillon",
+    "description": "Paris, 1891-1894. Du fotografierst Verdächtige für die Polizeipräfektur und füllst ihre Karteikarten aus. Viele haben nichts getan. Gesichter, Daten und Handschriften sind echt. Allein, etwa zehn Minuten, am Computer oder Handy. Auf Französisch."
+   },
+   "tr": {
+    "titre": "Le Fichier (Fişleme)",
+    "infos": "Oyun · Alphonse Bertillon'un polis fişleri",
+    "description": "Paris, 1891-1894. Emniyet müdürlüğü için şüphelilerin fotoğrafını çekiyor, fişlerini dolduruyorsun. Çoğu hiçbir şey yapmamış. Yüzler, tarihler ve el yazıları gerçek. Tek kişilik, yaklaşık on dakika, bilgisayarda ya da telefonda. Fransızca."
+   },
+   "pl": {
+    "titre": "Le Fichier (Kartoteka)",
+    "infos": "Gra · policyjne karty Alphonse'a Bertillona",
+    "description": "Paryż, 1891-1894. Fotografujesz podejrzanych dla prefektury policji i wypełniasz ich karty. Wielu z nich nic nie zrobiło. Twarze, daty i pismo są prawdziwe. Dla jednej osoby, około dziesięciu minut, na komputerze lub telefonie. Po francusku."
+   }
+  },
+  "phare": 1
+ },
+ {
+  "lieu": "archives",
+  "annee": "2026",
+  "image": "/img/rien-n-a-bouge.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/rien-n-a-bouge/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Rien n'a bougé",
+    "infos": "Jeu 3D · manuel de fouille de la Stasi",
+    "description": "Berlin-Est, 1984. Tu fouilles un tiroir pour la Stasi. Tu prends des Polaroids comme repères, tu cherches les preuves, puis tu remets tout à sa place avant le retour de l'occupante. Seul, sept minutes, mieux sur ordinateur."
+   },
+   "en": {
+    "titre": "Rien n'a bougé (Nothing Has Moved)",
+    "infos": "3D game · a Stasi search manual",
+    "description": "East Berlin, 1984. You search a drawer for the Stasi. You take Polaroids as a reference, look for evidence, then put everything back before the woman who lives there comes home. Alone, seven minutes, best on a computer. In French."
+   },
+   "de": {
+    "titre": "Rien n'a bougé (Nichts wurde bewegt)",
+    "infos": "3D-Spiel · ein Durchsuchungshandbuch der Stasi",
+    "description": "Ost-Berlin, 1984. Du durchsuchst für die Stasi eine Schublade. Du machst Polaroids als Vorlage, suchst nach Beweisen und legst dann alles zurück, bevor die Bewohnerin heimkommt. Allein, sieben Minuten, am besten am Computer. Auf Französisch."
+   },
+   "tr": {
+    "titre": "Rien n'a bougé (Hiçbir şey kımıldamadı)",
+    "infos": "3D oyun · bir Stasi arama kılavuzu",
+    "description": "Doğu Berlin, 1984. Stasi için bir çekmeceyi arıyorsun. Polaroid çekip referans alıyor, kanıt arıyor, sonra evde yaşayan kadın dönmeden her şeyi yerine koyuyorsun. Tek kişilik, yedi dakika, en iyisi bilgisayarda. Fransızca."
+   },
+   "pl": {
+    "titre": "Rien n'a bougé (Nic nie drgnęło)",
+    "infos": "Gra 3D · podręcznik przeszukań Stasi",
+    "description": "Berlin Wschodni, 1984. Przeszukujesz szufladę dla Stasi. Robisz polaroidy jako wzór, szukasz dowodów, a potem odkładasz wszystko na miejsce, zanim lokatorka wróci. Dla jednej osoby, siedem minut, najlepiej na komputerze. Po francusku."
+   }
+  },
+  "phare": 2
+ },
+ {
+  "lieu": "archives",
   "annee": "",
   "image": "/img/le-carrefour.jpg",
   "liens": [
@@ -406,7 +484,7 @@
     "description": "פּאַריז, 1871. אַ קרייצוועג אין בעלוויל בעת די 72 טעג פֿון דער קאָמונע: מע וועקט די שכנים, מע קלײַבט אַ צד אין קלוב, מע לייענט די אַפֿישן. אַ פּאַפּירענער טעאַטער אויסגעשניטן פֿון בילדער פֿון 19טן יאָרהונדערט. אַליין, אָדער אין דער נעץ מיט 4 ביז 30 מענטשן. פּראָטאָטיפּ, אויף פֿראַנצייזיש."
    }
   },
-  "phare": 4
+  "phare": 3
  },
  {
   "lieu": "jeux",

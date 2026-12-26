@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le Fichier</title>
-<meta name="claude:search" content="Jeu d'archives en français, une quinzaine de minutes, à la souris ou au doigt. On est photographe à la préfecture de police de Paris entre 1891 et 1894 : on photographie des suspects à la chambre, on développe la plaque, on remplit leur fiche. Fond noir, vraies photographies d'identité, vraies écritures, presse de l'époque et repères historiques. Jeu documentaire, serious game historique, façon Papers Please.">
 <meta name="description" content="Paris, 1891-1894. Tu photographies des suspects pour la police. Les visages, les fiches et les écritures sont vrais.">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hadrienbasch.com/le-fichier/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Le Fichier">
+<meta property="og:description" content="Paris, 1891-1894. Tu photographies des suspects pour la police. Les visages, les fiches et les écritures sont vrais.">
+<meta property="og:image" content="https://hadrienbasch.com/img/partage/le-fichier.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27/%3E%3Cg stroke=%27%23fff%27 stroke-width=%272%27 stroke-dasharray=%272 2%27%3E%3Cpath d=%27M4 9h24M4 16h24M4 23h24%27/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -62,8 +66,10 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 #haut button,#haut a{display:grid;place-items:center;min-height:44px;color:inherit;text-decoration:none;text-shadow:inherit;white-space:nowrap}
 #haut button:hover,#haut a:hover,#haut [aria-pressed=false]{text-decoration:underline dotted 1.6px;text-underline-offset:.28em}
 /* la lanterne rouge du laboratoire */
-#lampe{position:fixed;inset:0;z-index:8;pointer-events:none;background:#d3210c;mix-blend-mode:multiply;opacity:0;transition:opacity .5s}
+#lampe{position:fixed;inset:0;z-index:5;pointer-events:none;background:#d3210c;mix-blend-mode:multiply;opacity:0;transition:opacity .5s}
 #lampe.on{opacity:1}
+body:has(#lampe.on) :is(#texte,#consigne,#haut){color:#ffc9bd}
+body.mural #texte .bt:last-child{margin-top:.7em}
 #lueur{display:none}
 
 /* sous le voile : le verre dépoli */
@@ -189,6 +195,7 @@ dialog a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
   #texte .choix{margin-top:.5em}
   .bt{min-height:48px}
   .chambre{height:min(96cqh,118cqw);top:48%}
+  .mesure{height:min(84cqh,82cqw);left:46%}
   .poire{right:-17%;bottom:-9%;height:46%}
   .fiche{--l:min(76cqw,56cqh);top:48%}
   .doc img{-webkit-mask:linear-gradient(0deg,#0000,#000 22%);mask:linear-gradient(0deg,#0000,#000 22%)}

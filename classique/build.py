@@ -9,7 +9,7 @@ BASE='/classique/';FAITES=set()
 LG=('fr','en');SITE='https://hadrienbasch.com';VERSION='1'
 e=lambda s:html.escape(s,quote=True)
 S=json.load(open(R+'quartier/projets.json',encoding='utf-8'));LIENS={}
-COUL=dict(sabotage=('#b9cdb8','#111'),films=('#f4b9b3','#111'),jeux=('#adc3e6','#111'),rien=('#f6dc94','#111'),unreal=('#ffbe98','#111'),outils=('#d8c3e4','#111'))  # les mêmes que dans quartier/scene.js
+COUL=dict(sabotage=('#b9cdb8','#111'),films=('#f4b9b3','#111'),jeux=('#adc3e6','#111'),rien=('#f6dc94','#111'),unreal=('#ffbe98','#111'),outils=('#d8c3e4','#111'),archives=('#d8c8ac','#111'))  # les mêmes que dans quartier/scene.js
 CAT=dict(sabotage='jeux',rien='jeux');MAIL='mailto:hadrienbasch@gmail.com';LI='https://www.linkedin.com/in/hadrien-basch-390b62192/'
 def insec(s,l):return re.sub(r' ([:;?!»])','\u00a0\\1',re.sub(r'« ','«\u00a0',s)) if l=='fr' else s
 def taille(f):
@@ -91,7 +91,7 @@ def page(l,titre,desc,ici,corps,og,classe,autre,ld=''):
 <body class="{classe}">
 <a class="evite" href="#projets">{e(t['evite'])}</a>
 <header class="tete"><a class="nom" href="{h}">Hadrien Basch</a>
-<nav aria-label="{e(t['navl'])}"><a href="{h}#projets">{e(n[0])}</a><a class="pt" href="{h}#moi">{e(n[1])}</a><a class="pt" href="{t['cv']}">{e(n[2])}</a><a class="bt" href="{MAIL}">{e(n[3])}</a></nav>
+<nav aria-label="{e(t['navl'])}"><a href="{h}#projets">{e(n[0])}</a><a class="pt pa" href="{h}#archives">{e(t['arch'])}</a><a class="pt" href="{h}#moi">{e(n[1])}</a><a class="pt" href="{t['cv']}">{e(n[2])}</a><a class="bt" href="{MAIL}">{e(n[3])}</a></nav>
 <a class="q3" href="/{'' if l=='fr' else 'en/'}">{e(t['q3'])}</a>
 <div class="outils"><span class="lg" role="group" aria-label="{e(t['langue'])}">{lg}</span><button type="button" class="theme" data-j="{e(t['jn'][0])}" data-n="{e(t['jn'][1])}" aria-label="{e(t['jn'][0])}">{ICONE}</button></div></header>
 <main>
@@ -107,8 +107,10 @@ def page(l,titre,desc,ici,corps,og,classe,autre,ld=''):
 def ecrit(p,s):
     f=R+p.strip('/')+'/index.html';os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(s)
 for l in LG:
-    t=D.T[l];P=projets(l);L=list(P.values());nb=dict(jeux=0,unreal=0,films=0,outils=0)
-    for p in L:nb[p['cat']]+=1
+    t=D.T[l];P=projets(l);L=list(P.values());nb=dict(jeux=0,archives=0,unreal=0,films=0,outils=0)
+    cats=lambda p:'jeux archives' if p['cat']=='archives' else p['cat']  # un jeu d'archives est aussi un jeu
+    for p in L:
+        for c in cats(p).split():nb[c]+=1
     murs=''
     for i,(k,s) in enumerate(D.TEMPS):
         o=''
@@ -119,11 +121,14 @@ for l in LG:
     nom=lambda k:t['temps'].get(k) or t['t'+k]
     puces=''.join(f'<button type="button" aria-pressed="{"true" if not i else "false"}" data-t="{k}">{e(nom(k))}</button>' for i,(k,_) in enumerate(D.TEMPS))
     filtres=f'<button type="button" aria-pressed="true" data-c="">{e(t["tout"])} <span>{len(L)}</span></button>'+''.join(f'<button type="button" aria-pressed="false" data-c="{c}" style="--c:{COUL[c][0]};--e:{COUL[c][1]}">{e(t["cat"][c])} <span>{nb[c]}</span></button>' for c in nb)
-    grille=''.join(f'<li data-c="{p["cat"]}"><a class="v" href="{url(l,p)}" style="--c:{COUL[p["lieu"]][0]};--e:{COUL[p["lieu"]][1]}">{img(p,"(max-width:760px) 50vw, (max-width:1200px) 33vw, 25vw")}<span class="act">{e(geste(p,t,l))}</span><b>{e(p["t"])}</b><span class="m">{e(p["m"]+(", "+p["an"] if p["an"] else ""))}</span></a></li>' for p in L)
+    grille=''.join(f'<li data-c="{cats(p)}"><a class="v" href="{url(l,p)}" style="--c:{COUL[p["lieu"]][0]};--e:{COUL[p["lieu"]][1]}">{img(p,"(max-width:760px) 50vw, (max-width:1200px) 33vw, 25vw")}<span class="act">{e(geste(p,t,l))}</span><b>{e(p["t"])}</b><span class="m">{e(p["m"]+(", "+p["an"] if p["an"] else ""))}</span></a></li>' for p in L)
     corps=f'''<section class="ouv"><h1>{e(t['h1'])}</h1><p class="avant">{e(t['avant'])}</p>
 <div class="temps" role="group" aria-labelledby="q"><h2 id="q">{e(insec(t['q'],l))}</h2><div class="puces">{puces}</div></div></section>
 <div id="projets" tabindex="-1" aria-live="polite">
 {murs}</div>
+<section class="arch" id="archives"><div class="hd"><h2>{e(t['arch'])}</h2><p>{e(insec(t['archp'],l))}</p></div>
+<div class="mur a3">{''.join(enseigne(P[x],l,t,'(max-width:760px) 100vw, 34vw',surt=t['archd'][i]) for i,x in enumerate(D.ARCHIVES))}</div>
+<p class="bts"><a class="bt c" href="/archives/"{' hreflang="fr"' if l!='fr' else ''}>{e(t['archb'])}</a></p></section>
 <section class="tous" id="tous"><div class="hd"><h2>{e(t['tous'])}</h2><div class="puces f">{filtres}</div></div>
 <ul class="gr">{grille}</ul></section>
 <section class="qu"><a href="/{'' if l=='fr' else 'en/'}"><span class="im"><img src="{image("/img/da/quartier-nuit.webp")[0]}" srcset="{image("/img/da/quartier-nuit.webp")[1]}" sizes="(max-width:760px) 100vw, 60vw" width="1120" height="700" loading="lazy" decoding="async" alt="{e(t['qa'])}"></span><span class="tx"><b>{e(t['qt'])}</b><span>{e(insec(t['qp'],l))}</span><span class="bt">{e(t['qb'])}</span></span></a></section>

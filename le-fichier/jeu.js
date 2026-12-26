@@ -2,7 +2,7 @@
 import {Verre} from './verre.js';
 import {son,eveille,coupe} from './son.js';
 import {CARTES} from './cartes.js';
-import {QUI,TRENTE} from './qui.js';
+import {QUI,TRENTE,FUITE} from './qui.js';
 
 // ---------------------------------------------------------------- outils
 const $=(s,e=document)=>e.querySelector(s);
@@ -89,7 +89,7 @@ async function pose({img,cr=[0,0,1,1],mod={},aide='',entree=true}){
   return{t,flou,C,etat:flou>.012?'flou':t<1.15?'court':t>3.3?'long':'net',rect:()=>C.fen.getBoundingClientRect()};
 }
 const MOTS={flou:'Floue : ça a bougé pendant la pose.',court:'Pose trop courte : elle sera sombre.',long:'Pose trop longue : elle sera brûlée.',net:'Nette.'};
-const APRES={flou:'Il a bougé : elle est floue.',court:'Pose trop courte : elle est sombre.',long:'Pose trop longue : elle est brûlée.',net:'Elle est nette.'};
+const APRES={flou:'Ça a bougé : elle est floue.',court:'Pose trop courte : elle est sombre.',long:'Pose trop longue : elle est brûlée.',net:'Elle est nette.'};
 
 // ---------------------------------------------------------------- le bain
 async function bain(texte){
@@ -242,7 +242,7 @@ function ressemble(c,m){const w=36,H=48,q=h('canvas');q.width=w;q.height=H;const
 const TIROIR=['letellier','martin','schouppe','hebert','poirier','carteau','baerisvyl','pouget','duprat'];
 S.ricken=async()=>{
   await images('ricken_r');const f=fiche('ricken',{cache:false,verso:false});f.el.style.setProperty('--l','min(76cqw,62cqh)');const k=h('div','face');k.style.cssText='overflow:hidden;aspect-ratio:1/.98';const im=pic('ricken_r');im.style.cssText='width:118%;max-width:none;margin:-12% 0 0 -9%';k.append(im);f.recto.replaceWith(k);
-  await dis({nom:'ricken',date:'Mars 1893',titre:'Franz Ricken',texte:p('Arrêté dans un bar de Bruxelles. Il dit s\'appeler Franz Ricken.','On ne le croit pas. On le mesure.'),boutons:['Le mesurer']});son.metal();
+  await dis({nom:'ricken',date:'Mars 1893',titre:'Franz Ricken',texte:p('Arrêté dans un bar de Bruxelles. Il dit s\'appeler Franz Ricken.','On ne le croit pas. On fait venir ses mesures à Paris.'),boutons:['Lire ses mesures']});son.metal();
   const t={nom:'ricken',date:'Mars 1893',titre:'Franz Ricken',texte:p('Debout : <b>1 m 71</b>. Assis : <b>87 cm</b>.','Si on l\'a déjà mesuré, sa fiche est dans ce tiroir. Les tailles de 1 m 68 à 1 m 74. Cherche les mêmes chiffres.')};
   await images(...TIROIR.map(n=>n==='schouppe'?'schouppe_v':'t_'+n+'_v'));P.replaceChildren();son.bois();
   const B=h('div','tir'),L=TIROIR.map((n,i)=>{const c=h('div','carte');c.append(pic(n==='schouppe'?'schouppe_v':'t_'+n+'_v'));B.append(c);return c;});
@@ -273,14 +273,14 @@ S.reclus=async()=>{
 
 S.clotilde=async()=>{
   const id='clotilde',F=CARTES[id],base={nom:'clotilde',date:'7 janvier 1894',titre:'Clotilde Adnet'};let r,b,f;
-  dis({...base,texte:p("Le 1er janvier, à quatre heures du matin, les commissaires ont ouvert des enveloppes scellées. Dedans, des listes de noms. 552 perquisitions dans la journée.",'Clotilde a 19 ans. Elle est brodeuse.')});
+  dis({...base,texte:p("Le 1er janvier, à quatre heures du matin, les commissaires ont ouvert des enveloppes scellées. Dedans, des listes de noms. 552 perquisitions dans toute la France, le même jour.",'Clotilde a 19 ans. Elle est brodeuse.')});
   r=await pose({img:id+'_r',cr:F.vue,mod:{depart:1.6,calme:[2.9,3.6],bouge:[1.1,1.9]},aide:"Attends qu'elle ne bouge plus"});
   await dis({texte:p(`<b>${MOTS[r.etat]}</b>`)});await attend(700);
   b=await bain({...base,texte:p('Balance la cuvette. Sors la plaque quand le négatif est bien noir.')});
   await images(id+'_v',id+'_b',id+'_m',id+'_barbe');P.replaceChildren();f=fiche(id);const vi=pic(id+'_b','vierge');const mask=x=>{vi.style.webkitMaskImage=vi.style.maskImage=`linear-gradient(#0000 ${x-7}%,#000 ${x}%)`;};
   // sous le formulaire vierge, la vraie fiche, dont deux détails sont cachés
   const [bm,bb]=await images(id+'_m',id+'_barbe');const cm1=h('div','mot');pose100(cm1,F.mot);cm1.append(pic(id+'_m'));$('img',cm1).style.cssText='width:100%;height:100%';const cb=h('div','barbe');pose100(cb,F.barbe);cb.append(pic(id+'_barbe'));$('img',cb).style.cssText='width:100%;height:100%';f.verso.append(cm1,cb,vi);
-  await colle(f,b.rect,b.ex);dis({...base,texte:p('Ta photo.')});await vraie(f,'La vraie, 7 janvier 1894');
+  await colle(f,b.rect,b.ex);dis({...base,texte:p('Ta photo. '+(r.etat==='net'&&b.etat==='pale'?'Sortie trop tôt : elle est sombre.':APRES[r.etat]))});await vraie(f,'La vraie, 7 janvier 1894');
   await dis({...base,texte:p('La vraie est au musée. Quelqu\'un l\'a prise ce jour-là, à ta place.'),boutons:['Retourner la fiche']});
   f.retourne();await attend(800);dis({...base,texte:p('Un commis remplit le formulaire.')});let x=0,tp=0;await garde(new Promise(ok=>{const s=boucle(dt=>{x+=dt*30*VITE;tp-=dt;if(tp<=0){tp=.11;son.plume(.8);}mask(x);if(x>=108){s();vi.remove();ok();}});}));
   await attend(350);const z=innerWidth/innerHeight<1?1.55:1.7;f.zoome(.52,F.barbe[1]+.02,z);dis({...base,texte:p('Il te laisse deux lignes. La première : <b>Barbe</b>.','Le formulaire est fait pour des hommes.')});consigne('Barre « Barbe »');await attend(900);
@@ -293,16 +293,14 @@ S.clotilde=async()=>{
 };
 
 const RAFLE=[
-  ['cazal','28 février 1894','Antoinette Cazal','28 ans, couturière. La compagne d\'Ortiz, le cambrioleur. Elle a menti à la police.',{depart:1,calme:[2.8,3.4]}],
-  ['garnier','1er mars 1894','Anatole Garnier','18 ans, orfèvre.',{depart:1,calme:[2.5,3.1],force:1.15}],
+  ['cazal','28 février 1894','Antoinette Cazal','28 ans d\'après sa fiche, en fait 31. Couturière. La compagne d\'Ortiz, le cambrioleur. Elle a menti à la police.',{depart:1,calme:[2.8,3.4]}],
   ['veret','2 mars 1894','Octave Véret','19 ans, photographe. Il sait tenir une pose.',{fige:true}],
   ['hivon','4 mars 1894','Pierre Hivon','45 ans, lithographe.',null],
   ['guelle','7 mars 1894','Guelle, dit Saint-Denis','72 ans. Il fabrique des malles.',null],
-  ['barbichon','9 mars 1894','Jacques Barbichon','62 ans. Il vend du mouron pour les oiseaux.',null],
   ['bordes','9 mars 1894','Auguste Bordes','15 ans, garçon chez un marchand de vins.',{depart:1.4,calme:[3.2,4],force:.7}]];
 S.rafles=async()=>{
   await document_('doc_terminus',{ou:'46% 40%',cartel:'Arrestation d\'Émile Henry, gravure de presse, février 1894'});
-  await dis({date:'12 février 1894',titre:'Le Terminus',texte:p('Une semaine après l\'exécution de Vaillant, un homme de 21 ans commande une bière au café de la gare Saint-Lazare, puis jette une bombe sur l\'orchestre. Un mort, une vingtaine de blessés.','Il s\'appelle Émile Henry. Il visait n\'importe qui.'),boutons:['Voir sa fiche']});
+  await dis({date:'12 février 1894',titre:'Le Terminus',texte:p('On revient au début de 1894. Une semaine après l\'exécution de Vaillant, un homme de 21 ans commande une bière au café de la gare Saint-Lazare, puis jette une bombe sur l\'orchestre. Un mort, une vingtaine de blessés.','Il s\'appelle Émile Henry. Il visait n\'importe qui.'),boutons:['Voir sa fiche']});
   await images('h_henry_v');P.replaceChildren();const e0=fiche('h_henry',{cache:false,verso:false,recto:'h_henry_v'});son.papier();
   await dis({date:'12 février 1894',titre:'Émile Henry',texte:p('Lui a vraiment tué, et il est dans le fichier, au milieu des cordonniers. Au dos, le formulaire est resté vide.','Il est guillotiné en mai.'),boutons:['Continuer']});
   P.replaceChildren();const C=chambre(false);let t=0;const T=RAFLE.map(x=>x[0]);let I=await image('cazal_r');boucle(dt=>{t+=dt;V.vue(I,CARTES.cazal.vue,[0,0,0,1],{lum:.10+.05*Math.sin(t*2),flou:.02});});
@@ -310,16 +308,16 @@ S.rafles=async()=>{
   await dis({date:'Fin février 1894',titre:'Les rafles',texte:p("D'autres bombes, le 20 février. Alors on vide les cafés, les ateliers, les chambres.","On n'attend plus que les plaques soient sèches. Tu photographies, tu écris le motif, au suivant."),boutons:['Faire entrer']});
   for(const [id,date,titre,qui,mod] of RAFLE){
     const F=CARTES[id];P.replaceChildren();let f;dis({nom:id,date,titre,texte:p(qui)});
-    if(mod){const r=await pose({img:id+'_r',cr:F.vue,mod,aide:id==='cazal'?'Attends le calme, puis deux secondes':''});const de=r.rect();await images(id+'_v',id+'_m');P.replaceChildren();f=fiche(id);prepare(f,id);await colle(f,de,.0);for(const e of [f.fond,f.photo])e.animate([{opacity:1},{opacity:0}],{duration:600/VITE,fill:'forwards'});await attend(id==='bordes'?1500:750);}
+    if(mod){const r=await pose({img:id+'_r',cr:F.vue,mod,aide:id==='cazal'?'Attends le calme, puis deux secondes':''});const de=r.rect();if(r.etat!=='net')dis({texte:p(qui,`${APRES[r.etat]} Pas le temps de la refaire.`)});await images(id+'_v',id+'_m');P.replaceChildren();f=fiche(id);prepare(f,id);await colle(f,de,.0);for(const e of [f.fond,f.photo])e.animate([{opacity:1},{opacity:0}],{duration:600/VITE,fill:'forwards'});await attend(id==='bordes'?1500:750);}
     else{await images(id+'_r',id+'_v',id+'_m');f=fiche(id,{cache:false});prepare(f,id);son.papier();await attend(1150);}
     f.retourne();await attend(720);const z=innerWidth/innerHeight<1?1.45:1.55;f.zoome(borne(F.mot[0]+F.mot[2]/2,.42,.58),F.mot[1]+.03,z);consigne(id==='cazal'||id==='hivon'?'Motif : écris':'');await attend(620);
     const pl=await plume(f,F.mot,id+'_m');f.cache.remove();await pl.fini;consigne();await attend(id==='bordes'?1700:650);
   }
   await images('h_bordesp_r');P.replaceChildren();const lb=innerWidth/innerHeight<1?'46cqw':'min(45cqw,58cqh)',fa=fiche('bordes',{cache:false}),fb=fiche('h_bordesp',{cache:false,verso:false});fa.el.style.setProperty('--l',lb);fb.el.style.setProperty('--l',lb);fa.el.style.left='26%';fb.el.style.left='74%';son.papier();
-  await dis({nom:'bordes',date:'9 mars 1894',titre:'Auguste Bordes',texte:p('Il a quinze ans. Plus de quarante policiers sont entrés dans le cabaret où il se trouvait. Une vieille dame est allée dire au commissariat qu\'il n\'avait rien fait, et qu\'on l\'avait battu.','On le relâche. À droite, son père, fiché lui aussi. Au dos de sa carte, selon le musée : « pas de motif ».'),boutons:['Et ensuite']});
+  await dis({nom:'bordes',date:'9 mars 1894',titre:'Auguste Bordes',texte:p('Il a quinze ans. Plus de quarante policiers sont entrés dans le cabaret où il se trouvait. Une vieille dame est allée dire au commissariat qu\'il n\'avait rien fait, et qu\'on l\'avait battu.','On le relâche. À droite, son père, fiché lui aussi.'),boutons:['Et ensuite']});
   await dis({nom:'bordes',date:'Décembre 1896',titre:'Auguste Bordes',texte:p('Il meurt de maladie, deux ans plus tard. Il a dix-sept ans.'),boutons:['Continuer']});
   const n=await compte([1894,2,28],[1894,3,9]);
-  await dis({nom:'',date:'Du 28 février au 9 mars 1894',titre:`${n} fiches`,texte:p(`C'est ce qu'il nous reste de ces dix jours. Tu viens d'en faire sept. Beaucoup seront relâchés, mais la fiche reste.`),boutons:['Continuer']});
+  await dis({nom:'',date:'Du 28 février au 9 mars 1894',titre:`${n} fiches`,texte:p(`C'est ce qu'il nous reste de ces dix jours. Tu viens d'en faire cinq. Beaucoup seront relâchés, mais la fiche reste.`),boutons:['Continuer']});
 };
 function prepare(f,id){const F=CARTES[id],m=h('div','mot');pose100(m,F.mot);m.append(pic(id+'_m'));$('img',m).style.cssText='width:100%;height:100%';f.verso.append(m);f.cache=m;}
 let LISTE;const liste=()=>LISTE||(LISTE=fetch('fiches.json').then(r=>r.json()));
@@ -328,15 +326,18 @@ async function compte(a,b){const D=await garde(liste()),v=d=>d[0]*1e4+d[1]*100+d
 S.feneon=async()=>{
   const id='feneon',F=CARTES[id],base={nom:'feneon',date:'Avril 1894',titre:'Félix Fénéon'};
   dis({...base,texte:p('Félix Fénéon. Treize ans qu\'il est employé au ministère de la Guerre. À côté, il écrit sur la peinture, et défend des peintres que personne n\'achète.','Dans son bureau, on a trouvé un flacon de mercure et des détonateurs.')});
-  const r=await pose({img:id+'_r',cr:F.vue,mod:{depart:.9,calme:[4,5],force:.6},aide:''});const de=r.rect();await images(id+'_v',id+'_m');P.replaceChildren();const f=fiche(id);await colle(f,de);dis({...base,texte:p('Ta photo.')});await vraie(f,'La vraie');
+  const r=await pose({img:id+'_r',cr:F.vue,mod:{depart:.9,calme:[4,5],force:.6},aide:''});const de=r.rect();await images(id+'_v',id+'_m');P.replaceChildren();const f=fiche(id);await colle(f,de);dis({...base,texte:p('Ta photo. '+APRES[r.etat])});await vraie(f,'La vraie');
   f.retourne();await attend(900);const z=innerWidth/innerHeight<1?1.45:1.5;f.zoome(.52,F.mot[1]+.03,z);const pl=await plume(f,F.mot,id+'_m',{encre:true});consigne('Écris le motif, ou laisse en blanc');
   const ecrit=await Promise.race([pl.fini.then(()=>true),dis({...base,texte:p('Personne n\'a rempli sa fiche. Personne ne te dicte rien.','C\'est toi qui décides.'),boutons:['Laisser en blanc']}).then(()=>false)]);consigne();
   if(!ecrit)pl.range();await attend(ecrit?900:200);f.zoome(.5,.5,1);
   if(ecrit){pl.zone.animate([{opacity:1},{opacity:0}],{duration:2600,delay:500,fill:'forwards'});}
   await dis({...base,texte:p(ecrit?'Tu l\'as écrit. Sur sa vraie fiche, personne ne l\'a fait : le dos est resté blanc.':'Sur sa vraie fiche aussi, le dos est resté blanc.'),boutons:['Et ensuite']});
-  f.retourne(false);
-  await dis({nom:'',date:'Août 1894',titre:'Le procès des Trente',texte:p('Dix-neuf écrivains, journalistes et militants, et onze voleurs, dont Ortiz et Antoinette Cazal. On les juge ensemble, pour qu\'ils aient l\'air d\'une seule bande.','Le juge parle à Fénéon du mercure. Il répond que ça sert à faire des baromètres. On l\'a vu causer avec un anarchiste derrière un réverbère. Il demande de quel côté c\'est, derrière un réverbère.'),boutons:['Le verdict']});
-  await dis({date:'12 août 1894',titre:'Le procès des Trente',texte:p('Tout le monde est acquitté, sauf trois : deux cambrioleurs, et un homme qui portait une arme.','Fénéon perd quand même sa place au ministère. Plus tard, il vendra des tableaux.'),boutons:['Continuer']});
+};
+
+S.proces=async()=>{
+  await images('feneon_r','feneon_v');fiche('feneon',{cache:false});son.papier();
+  await dis({nom:'',date:'Août 1894',titre:'Le procès des Trente',texte:p('Fénéon attend depuis avril. Ils sont trente sur la liste : dix-neuf écrivains, journalistes et militants, et onze voleurs, dont Ortiz et Antoinette Cazal. On les juge ensemble, pour qu\'ils aient l\'air d\'une seule bande.','Le juge parle à Fénéon du mercure. Il répond que ça sert à faire des baromètres. On l\'a vu causer avec un anarchiste derrière un réverbère. Il demande de quel côté c\'est, derrière un réverbère.'),boutons:['Le verdict']});
+  await dis({date:'12 août 1894',titre:'Le procès des Trente',texte:p('Vingt-cinq accusés dans la salle. Vingt-deux sont acquittés, trois condamnés : deux cambrioleurs, et un homme qui portait une arme. Les cinq en fuite seront jugés sans eux.','Fénéon perd quand même sa place au ministère. Plus tard, il vendra des tableaux.'),boutons:['Continuer']});
 };
 
 S.juillet=async()=>{
@@ -357,19 +358,22 @@ S.mur=async()=>{
   document.body.classList.add('mural');TX.classList.add('part');const D=await garde(liste()),[A]=await images('mur'),n=D.f.length;let MO=null;image('motifs').then(i=>MO=i).catch(()=>{});
   const b=h('div','mur'),c=h('canvas');b.append(c);P.append(b);const g=c.getContext('2d');let G,surv=-1,filtre=null,mots=null,vm=0,rang=0,range=false,t=0,fige=false;const al=new Float32Array(n);
   // deux mises en page : tout l'écran d'abord, puis à côté du texte
-  const cases=(x,y,W,H)=>{let m=[1e9];for(let k=6;k<60;k++){const l=Math.ceil(n/k),e=Math.abs(Math.log((H/l)/(W/k)/1.25))+(k*l-n)/n*1.4;if(e<m[0])m=[e,k,l];}return{x,y,k:m[1],l:m[2],w:W/m[1],h:H/m[2]};};
+  const cases=(x,y,W,H,n)=>{let m=[1e9];for(let k=n<100?2:6;k<60;k++){const l=Math.ceil(n/k),e=Math.abs(Math.log((H/l)/(W/k)/1.25))+(k*l-n)/n*1.4;if(e<m[0])m=[e,k,l];}return{x,y,k:m[1],l:m[2],w:W/m[1],h:H/m[2]};};
   const lignes=(x,y,W,H,max)=>{const N=D.motifs.length;let k=2;while(k<max&&Math.ceil(N/k)*W/k/9>H)k++;const l=Math.min(Math.ceil(N/k),Math.floor(H/(W/k/9)));return{x,y,k,l,n:Math.min(N,k*l),w:W/k,h:H/l};};
-  const grille=()=>{const W=P.clientWidth,H=P.clientHeight,r=Math.min(2,devicePixelRatio||1),debout=W<=H,a=debout?[0,50,W,H*.40-50]:[W*.375,56,W*.625,H-56];c.width=W*r;c.height=H*r;G={r,A:cases(0,0,W,H),B:cases(...a),m:lignes(a[0]+(debout?8:0),a[1],a[2]-16,a[3]-8,debout?3:9)};fige=false;};grille();ecoute(window,'resize',grille);
+  const grille=()=>{const W=P.clientWidth,H=P.clientHeight,r=Math.min(2,devicePixelRatio||1),debout=W<=H,a=debout?[0,50,W,H*.40-50]:[W*.375,56,W*.625,H-56];c.width=W*r;c.height=H*r;G={r,a,debout,A:cases(0,0,W,H,n),B:cases(...a,n),m:lignes(a[0]+(debout?8:0),a[1],a[2]-16,a[3]-8,debout?3:9)};fige=false;petit();};
+  // sur un téléphone, les fiches choisies prennent toute la place
+  function petit(){G.F=null;if(!filtre||!G.debout)return;const q=[...filtre.keys()].filter(i=>filtre[i]);if(!q.length)return;const r=new Int16Array(n).fill(-1);q.forEach((i,k)=>r[i]=k);G.F={...cases(...G.a,q.length),q,r};al.fill(0);}
+  grille();ecoute(window,'resize',grille);
   const dessine=(i,x,y,w,H,a)=>{const sx=i%D.col*88,sy=Math.floor(i/D.col)*110,q=w/H,sw=q>.8?88:110*q,sh=q>.8?88/q:110;g.globalAlpha=a;g.drawImage(A,sx+(88-sw)/2+.6,sy+(110-sh)*.4+.6,sw-1.2,sh-1.2,x,y,w,H);};
   boucle(dt=>{if(fige)return;t+=dt*VITE;g.setTransform(G.r,0,0,G.r,0,0);g.globalAlpha=1;g.clearRect(0,0,c.width,c.height);let bouge=false;
     if(range&&rang<1){rang=Math.min(1,rang+dt*VITE/1.3);bouge=true;}
-    const a=G.A,z=G.B,e=rang<.5?4*rang**3:1-(2-2*rang)**3/2,l=(u,v)=>u+(v-u)*e,w=l(a.w,z.w),H=l(a.h,z.h);
-    for(let i=0;i<n;i++){const vis=t>i*.0062?1:0,cible=vis*(filtre&&!filtre[i]?.1:1),d=cible-al[i];if(Math.abs(d)>.004){al[i]+=d*Math.min(1,dt*7);bouge=true;}else al[i]=cible;if(al[i]>.01)dessine(i,l(a.x+i%a.k*a.w,z.x+i%z.k*z.w),l(a.y+Math.floor(i/a.k)*a.h,z.y+Math.floor(i/z.k)*z.h),w+.5,H+.5,al[i]);}
+    const a=G.A,z=G.F||G.B,ou=i=>G.F?G.F.r[i]:i,e=rang<.5?4*rang**3:1-(2-2*rang)**3/2,l=(u,v)=>u+(v-u)*e,w=l(a.w,z.w),H=l(a.h,z.h);
+    for(let i=0;i<n;i++){const vis=t>i*.0062?1:0,cible=vis*(filtre&&!filtre[i]?.1:1),d=cible-al[i];if(Math.abs(d)>.004){al[i]+=d*Math.min(1,dt*7);bouge=true;}else al[i]=cible;const o=ou(i);if(al[i]>.01&&o>=0)dessine(i,l(a.x+i%a.k*a.w,z.x+o%z.k*z.w),l(a.y+Math.floor(i/a.k)*a.h,z.y+Math.floor(o/z.k)*z.h),w+.5,H+.5,al[i]);}
     if(Math.abs(vm-(mots?1:0))>.003){vm+=((mots?1:0)-vm)*Math.min(1,dt*3.2);bouge=true;}
     if(vm>.01&&MO){const m=G.m;g.globalAlpha=1;g.fillStyle=`rgba(0,0,0,${vm})`;g.fillRect(0,0,c.width,c.height);for(let j=0;j<m.n;j++){const a=borne(vm*1.9-(j/m.n)*.9,0,1);if(a<=0)continue;g.globalAlpha=a;g.globalCompositeOperation='lighten';const lw=Math.min(m.w,m.h*9),lh=lw/7.09;g.drawImage(MO,j%12*312,Math.floor(j/12)*44,312,44,m.x+(j%m.k)*m.w+(m.w-lw)/2,m.y+Math.floor(j/m.k)*m.h+(m.h-lh)/2,lw,lh);}g.globalAlpha=1;g.globalCompositeOperation='source-over';}
-    if(surv>=0&&vm<.5&&rang>=1){const f=2.1,w=z.w*f,H=z.h*f,x=borne(z.x+(surv%z.k+.5)*z.w-w/2,0,P.clientWidth-w),y=borne(z.y+(Math.floor(surv/z.k)+.5)*z.h-H/2,0,P.clientHeight-H);g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=26*G.r;dessine(surv,x,y,w,H,1);g.shadowBlur=0;}
+    if(surv>=0&&vm<.5&&rang>=1&&!G.F){const f=2.1,w=z.w*f,H=z.h*f,x=borne(z.x+(surv%z.k+.5)*z.w-w/2,0,P.clientWidth-w),y=borne(z.y+(Math.floor(surv/z.k)+.5)*z.h-H/2,0,P.clientHeight-H);g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=26*G.r;dessine(surv,x,y,w,H,1);g.shadowBlur=0;}
     if(!bouge&&t>n*.0062+.2)fige=true;});
-  const qui=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,z=mots?G.m:rang<1?G.A:G.B,i=Math.floor((x-z.x)/z.w),j=Math.floor((y-z.y)/z.h);if(i<0||i>=z.k||j<0||j>=z.l)return -1;const q=i+j*z.k;return mots?(q<z.n?D.motifs[q]:-1):q<n?q:-1;};
+  const qui=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,z=mots?G.m:rang<1?G.A:G.F||G.B,i=Math.floor((x-z.x)/z.w),j=Math.floor((y-z.y)/z.h);if(i<0||i>=z.k||j<0||j>=z.l)return -1;const q=i+j*z.k;return mots?(q<z.n?D.motifs[q]:-1):z.q?z.q[q]??-1:q<n?q:-1;};
   ecoute(c,'pointermove',e=>{if(e.pointerType==='touch')return;const i=qui(e);c.style.cursor=i<0?'default':'pointer';if(i!==surv){surv=i;fige=false;}});ecoute(c,'pointerleave',()=>{surv=-1;fige=false;});ecoute(c,'click',e=>{const i=qui(e);if(i>=0)voir(D,i);});
   for(let k=0;k<14;k++)setTimeout(()=>jeton&&son.papier(.35),k*170/VITE);await attend(3300);range=true;fige=false;await attend(700);
   const F=D.filtres.map(x=>({...x}));F.splice(1,0,{nom:'Le procès des Trente',i:D.f.map((x,i)=>TRENTE.test(x.t)?i:-1).filter(i=>i>=0)});
@@ -377,17 +381,17 @@ S.mur=async()=>{
   for(;;){
     F[0].texte=`<b>${F[0].i.length} fiches sur ${n}</b> portent un seul motif : anarchiste. En voici ${G.m.n===200?'deux cents':G.m.n}, de la main des agents. Touche un mot pour voir de qui il parle.`;
     const T=choisi<0?p('Chacune tient dans une poche : 10 cm et demi sur 7. Elles sont au Metropolitan Museum de New York. Il en reste 462 autres à Paris, aux archives de la police.','Touche un visage pour ouvrir sa fiche.'):p(F[choisi].texte);
-    const q=await dis({nom:'',date:'Le fichier des anarchistes',titre:`${n} fiches`,texte:T,boutons:['Et Bertillon ?',...F.map(x=>x.nom)],pris:choisi<0?-1:choisi+1});if(q===0)break;
-    if(q>0){choisi=choisi===q-1?-1:q-1;mots=choisi===0&&MO&&D.motifs;filtre=choisi<=0?null:Uint8Array.from({length:n},(_,i)=>F[choisi].i.includes(i)?1:0);surv=-1;fige=false;son.tic();}
+    const q=await dis({nom:'',date:'Le fichier des anarchistes',titre:`${n} fiches`,texte:T,boutons:[...F.map(x=>x.nom),'Continuer : et Bertillon ?'],pris:choisi});if(q===F.length)break;
+    {choisi=choisi===q?-1:q;mots=choisi===0&&MO&&D.motifs;filtre=choisi<=0?null:Uint8Array.from({length:n},(_,i)=>F[choisi].i.includes(i)?1:0);petit();surv=-1;fige=false;son.tic();}
   }
-  mots=null;filtre=new Uint8Array(n);fige=false;await attend(700);document.body.classList.remove('mural');await document_('doc_bordereau',{entier:true,cartel:'Le bordereau, 1894'});
+  mots=null;filtre=new Uint8Array(n);G.F=null;fige=false;await attend(700);document.body.classList.remove('mural');await document_('doc_bordereau',{entier:true,cartel:'Le bordereau, 1894'});
   await dis({nom:'',date:'13 octobre 1894',titre:'Et Bertillon ?',texte:p('L\'armée lui apporte cette lettre, trouvée dans la corbeille à papier de l\'ambassade d\'Allemagne. Est-ce l\'écriture d\'un certain capitaine ? Il n\'est pas expert en écritures. Le soir même, il répond que oui.','Le capitaine s\'appelle Alfred Dreyfus. Il est innocent. Il faudra douze ans pour l\'admettre.'),boutons:['À ton tour']});
 };
 function voir(D,i){
   $('.voir')?.remove();const v=h('div','voir');v.setAttribute('role','dialog');v.setAttribute('aria-label','Fiche');v.innerHTML='<nav><button class="g" type="button">Précédente</button><button class="d" type="button">Suivante</button><i></i><button class="x" type="button">Fermer</button></nav><div class="duo"><div></div><div></div></div><div class="qui"></div>';document.body.append(v);
   const [r,d]=v.querySelectorAll('.duo div'),ac=new AbortController(),montre=()=>{const f=D.f[i],pl=`url(img/planche${String(Math.floor(i/10)).padStart(2,'0')}.webp)`,j=i%10*2;for(const [e,n] of [[r,j],[d,j+1]]){e.style.backgroundImage=pl;e.style.backgroundPosition=`${n%5/4*100}% ${Math.floor(n/5)/3*100}%`;}
     d.classList.toggle('sans',!f.v);if(!f.v)d.style.backgroundImage='none';d.textContent=f.v?'':'Le musée ne montre pas le dos de cette fiche.';
-    const b=QUI.find(q=>q[0].test(f.t)),t=TRENTE.test(f.t);$('.qui',v).innerHTML=p(f.t,b?b[1]:t?'Jugé au procès des Trente, en août 1894. Acquitté.':'On ne sait rien de plus ici que ce que dit la fiche.')+(f.v&&!D.deux.includes(i)?'<dl><dt>Aur., Pér.</dt><dd>couleur de l\'œil, au centre puis au bord</dd><dt>Pig., Sang.</dt><dd>teint : le pigment, puis le sang</dd><dt>1/7</dt><dd>réduction de la photo, toujours la même</dd></dl>':'');son.papier();};montre();
+    const b=QUI.find(q=>q[0].test(f.t)),t=TRENTE.test(f.t);$('.qui',v).innerHTML=p(f.t,b?b[1]:t?FUITE.test(f.t)?'En fuite pendant le procès des Trente, en août 1894.':'Jugé au procès des Trente, en août 1894. Acquitté.':'On ne sait rien de plus ici que ce que dit la fiche.')+(f.v&&!D.deux.includes(i)?'<dl><dt>Aur., Pér.</dt><dd>couleur de l\'œil, au centre puis au bord</dd><dt>Pig., Sang.</dt><dd>teint : le pigment, puis le sang</dd><dt>1/7</dt><dd>réduction de la photo, toujours la même</dd></dl>':'');son.papier();};montre();
   const va=s=>{i=(i+s+D.f.length)%D.f.length;montre();},ferme=()=>{ac.abort();v.remove();};$('.g',v).onclick=()=>va(-1);$('.d',v).onclick=()=>va(1);$('.duo',v).onclick=()=>va(1);$('.x',v).onclick=ferme;
   addEventListener('keydown',e=>{if(e.key==='Escape')ferme();if(e.key==='ArrowRight')va(1);if(e.key==='ArrowLeft')va(-1);},{signal:ac.signal});arret.signal.addEventListener('abort',ferme,{once:true});$('.x',v).focus({preventScroll:true});
 }
@@ -432,13 +436,13 @@ async function enregistreur(){
   return async(b,n)=>{const a=h('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);};}
 async function fin(assis){
   consigne();P.replaceChildren();const C=chambre(false),I=await image('chaise');let t=0;boucle(dt=>{t+=dt;V.vue(I,[.04,.05,.92,.92],[0,0,0,1],{lum:mix(1,.5,lisse(t/6))});});
-  const q=await dis({nom:'',date:'',titre:assis?'Au suivant':'Tu as refusé',texte:p(...(assis?['Tu as pu choisir ta tête, ton motif, et ce que ta fiche devient. Eux, non.']:['Tu as le choix. Eux ne l\'avaient pas.']),'Les trois lois de 1893 et 1894 sont restées dans le droit français jusqu\'en 1992.'),boutons:['Revoir les visages','Lire les repères','Recommencer']});
+  const q=await dis({nom:'',date:'',titre:assis?'Au suivant':'Tu as refusé',texte:p(...(assis?['Tu as pu choisir ta tête, ton motif, et ce que ta fiche devient. Eux, non.']:['Tu as le choix. Eux ne l\'avaient pas.']),'La loi qui nomme les anarchistes n\'a été abrogée qu\'en 1992. Le délit d\'association de malfaiteurs, lui, existe toujours.'),boutons:['Revoir les visages','Lire les repères','Recommencer']});
   if(q===2)return joue(0);if(q===0)return joue(NOMS.indexOf('mur'));ouvre('reperes');return fin(assis);
 }
 
 // ================================================================ le déroulé
-const NOMS=['titre','bertillon','ravachol','mathieu','ricken','reclus','clotilde','rafles','feneon','juillet','mur','atoi'];
-const AVANT={titre:['bertillon_face','poire0','poire1','cuvette'],bertillon:['h_ravachol_r','h_ravachol_v'],ravachol:['mathieu_va','mathieu_vb','crayon'],mathieu:['ricken_r','schouppe_v'],ricken:['doc_bombe','chaise','reclus_r'],reclus:['clotilde_r','clotilde_v','clotilde_b','plume'],clotilde:['doc_terminus','h_henry_v','cazal_r','cazal_v'],rafles:['feneon_r','feneon_v'],feneon:['doc_carnot','juillet'],juillet:['mur','motifs'],mur:['doc_bordereau','chaise'],atoi:[]};
+const NOMS=['titre','bertillon','ravachol','mathieu','ricken','reclus','clotilde','rafles','feneon','juillet','proces','mur','atoi'];
+const AVANT={titre:['bertillon_face','poire0','poire1','cuvette'],bertillon:['h_ravachol_r','h_ravachol_v'],ravachol:['mathieu_va','mathieu_vb','crayon'],mathieu:['ricken_r','schouppe_v'],ricken:['doc_bombe','chaise','reclus_r'],reclus:['clotilde_r','clotilde_v','clotilde_b','plume'],clotilde:['doc_terminus','h_henry_v','cazal_r','cazal_v'],rafles:['feneon_r','feneon_v'],feneon:['doc_carnot','juillet'],juillet:['feneon_r','mur'],proces:['mur','motifs'],mur:['doc_bordereau','chaise'],atoi:[]};
 async function joue(i){
   if(i>=NOMS.length)i=0;jeton++;const j=jeton,n=NOMS[i];numero=i;vide();$('#haut .nomj').classList.toggle('vu',i>0);$('#bpasse').textContent=i===NOMS.length-1?'Rejouer':'Passer';
   try{history.replaceState(null,'','#'+n);}catch(e){}

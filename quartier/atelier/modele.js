@@ -9,9 +9,9 @@ const M=M0;for(const k in M){M[k].nature=nature[k]||'peint'}
 const G=new T.Group();0;
 let cur=G;const zones={};
 // matières propres à chaque bâtiment : couleur d'accent (orange), mur, toit
-const STYLE={sabotage:{creme:0xf1e3c8,ardoise:0x74899a},films:{mur:0xf4dccb,creme:0xfbf0e2,ardoise:0xb8a49b},jeux:{mur:0xe3e8f4,creme:0xffffff,ardoise:0x9db4e6},rien:{creme:0xf3e3b4},unreal:{mur:0xd7a184,creme:0xf0dcc6,ardoise:0x8d99a2},outils:{creme:0xfff1f4},maison:{creme:0xfbf3df,ardoise:0xc4704d}};
+const STYLE={sabotage:{creme:0xf1e3c8,ardoise:0x74899a},films:{mur:0xf4dccb,creme:0xfbf0e2,ardoise:0xb8a49b},jeux:{mur:0xe3e8f4,creme:0xffffff,ardoise:0x9db4e6},rien:{creme:0xf3e3b4},unreal:{mur:0xd7a184,creme:0xf0dcc6,ardoise:0x8d99a2},outils:{creme:0xfff1f4},maison:{creme:0xfbf3df,ardoise:0xc4704d},archives:{}};
 const toutes=new Set(Object.values(M));let teinte=['#ff5b1c','#fff'];
-const lieu=(id,x,z,f)=>{const g=new T.Group();g.position.set(x,0,z);g.rotation.y=({sabotage:.012,films:-.009,jeux:.011,rien:-.014,unreal:.008,outils:.05,maison:-.03})[id]||0;g.userData.lieu=id;G.add(g);cur=g;const garde={...M},t0=teinte;if(COUL[id]){teinte=COUL[id];M.orange=std(new T.Color(teinte[0]));M.orange.nature='vif';for(const k in STYLE[id]){M[k]=std(STYLE[id][k]);M[k].nature=nature[k]||'peint'}Object.values(M).forEach(m=>toutes.add(m))}f(g);Object.assign(M,garde);teinte=t0;cur=G;if(id)zones[id]=g};
+const lieu=(id,x,z,f)=>{const g=new T.Group();g.position.set(x,0,z);g.rotation.y=({sabotage:.012,films:-.009,jeux:.011,rien:-.014,unreal:.008,outils:.05,maison:-.03,archives:.02})[id]||0;g.userData.lieu=id;G.add(g);cur=g;const garde={...M},t0=teinte;if(COUL[id]){teinte=COUL[id];M.orange=std(new T.Color(teinte[0]));M.orange.nature='vif';for(const k in STYLE[id]){M[k]=std(STYLE[id][k]);M[k].nature=nature[k]||'peint'}Object.values(M).forEach(m=>toutes.add(m))}f(g);Object.assign(M,garde);teinte=t0;cur=G;if(id)zones[id]=g};
 const ajoute=(geo,mat,x,y,z,arete)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;if(arete)m.add(new T.LineSegments(new T.EdgesGeometry(geo,25),M.trait));cur.add(m);return m};
 const boite=(w,h,d,x,y,z,mat=M.blanc,a=true)=>ajoute(new T.BoxGeometry(w,h,d),mat,x,y+h/2,z,a);
 const prisme=(pts,prof,x,y,z,mat=M.blanc)=>{const s=new T.Shape(pts.map(p=>new T.Vector2(...p)));const g=new T.ExtrudeGeometry(s,{depth:prof,bevelEnabled:false});return ajoute(g,mat,x,y,z,true)};
@@ -139,6 +139,27 @@ lieu('maison',3.9,4.6,()=>{
  enseigne('H. B.',.8,.3,.7,2.12,1.64,0,'#ffffff','#111');
  for(let i=0;i<12;i++)if(i!==3&&i!==4){plein(.1,.5,.05,-2.1+i*.38,.39,2.9)}plein(1.05,.05,.04,-1.68,.45,2.88);plein(2.75,.05,.04,.8,.45,2.88);for(let i=0;i<4;i++)plein(.5,.04,.24,-.85,.16,2+i*.34,M.gris);
  boite(.24,.7,.2,-1.55,.14,3.05,M.orange)});
+/* archives à jouer : un meuble à fiches grand comme une maison, deux tiroirs ouverts */
+lieu('archives',4.2,9.7,()=>{
+ const W=2.7,D=1.75,l1=.14+.24,cadre=std(0x7b4b2a),tir=std(0xb07a48),fond_=std(0x4a2d1a),laiton=std(0xd9ab4c),papier=std(0xf4ecd8),buvard=std(0xe3d3ae);cadre.nature=tir.nature=fond_.nature='bois';laiton.nature='peint';papier.nature=buvard.nature='peint';
+ plein(W+.36,.24,D+.36,0,.14+.12,0,M.gris);boite(W,3.1,D,0,l1,0,cadre);plein(W+.16,.14,D+.16,0,l1+.07,0,cadre);
+ plein(W+.22,.12,D+.22,0,l1+3.16,0,cadre);plein(W+.08,.1,D+.08,0,l1+3.27,0,tir);
+ const c=(W-.24)/4,h=.5,y0=l1+.42;
+ for(let j=0;j<5;j++)for(let i=0;i<4;i++){if(j<3&&(i===1||i===2))continue;const x=-W/2+.12+c*(i+.5),y=y0+j*(h+.05),ouv=(i===3&&j===4)?.95:(i===0&&j===1)?.55:0,z=D/2+ouv;
+  plein(c-.05,h,.09,x,y,z+.03,tir);plein(c*.52,.17,.03,x,y+.1,z+.085,laiton);plein(c*.44,.115,.03,x,y+.1,z+.093,papier);plein(.2,.05,.1,x,y-.1,z+.11,laiton);
+  if(ouv){plein(.05,h*.72,ouv,x-c/2+.06,y-.07,D/2+ouv/2,tir);plein(.05,h*.72,ouv,x+c/2-.06,y-.07,D/2+ouv/2,tir);plein(c-.1,.05,ouv,x,y-h*.4,D/2+ouv/2,fond_);
+   const n=Math.round(ouv/.1);for(let k=0;k<n;k++){const haut=(k===3||k===6)?.2:0,m=plein(c-.17,.44+(k%3)*.03,.028,x+(k%2?.012:-.01),y+.05+haut,D/2+.09+k*(ouv-.12)/n,k%4===1?buvard:papier);m.rotation.x=.13;if(k%4===2)plein(.12,.07,.03,x-.14+k%3*.12,y+.33+haut,D/2+.09+k*(ouv-.12)/n,M.orange)}}}
+ // la porte prend la place de six tiroirs
+ plein(c*2+.02,1.72,.1,0,l1+.98,D/2+.01,fond_);porte(0,D/2+.03,c*1.55,1.5,M.orange,0,l1+.02);
+ // marches, échelle de bibliothèque
+ plein(1.5,.12,.5,0,.2,D/2+.38,M.gris);
+ {const x=-W/2+.34,b=[x,.2,D/2+.98],t=[x,l1+3.2,D/2+.13];for(const k of[-.2,.2])barre([b[0]+k,b[1],b[2]],[t[0]+k,t[1],t[2]],.06,cadre);for(let i=1;i<10;i++){const u=i/10;plein(.4,.035,.06,x,b[1]+(t[1]-b[1])*u,b[2]+(t[2]-b[2])*u,tir)}}
+ // sur le toit : un paquet de fiches ficelé
+ for(let i=0;i<7;i++){const m=plein(.95,.06,.68,-.62,l1+3.36+i*.063,-.36,i%3?papier:buvard);m.rotation.y=.18+(i%2?.04:-.03)}plein(.05,.47,.72,-.62,l1+3.55,-.36,M.fl1).rotation.y=.18;
+ // côté : une affiche, éclairée la nuit ; fenêtre derrière
+ plein(.08,1.62,1.26,W/2+.03,l1+1.62,.05,fond_);image({lieu:'archives',k:0},1.12,1.48,W/2+.085,l1+1.62,.05,Math.PI/2);
+ for(const k of[-.8,.8])plein(.07,.4,.07,k,l1+3.42,D/2+.02,M.fer);plein(2.46,.6,.1,0,l1+3.68,D/2+.06,M.blanc);enseigne('@3',2.34,.5,0,l1+3.68,D/2+.125);
+});
 arbreGroupe();
 function arbreGroupe(){for(const[x,z,s]of[[-5.6,2.6,1.15],[-3.4,3.4,.95],[-.6,2.2,1.05],[1,9.6,1.1],[6.4,11,.95],[6.6,7.4,1.15],[-5.7,10.8,1.1],[-8,-12.6,1],[7.4,-12.4,1.1],[-18.8,11.6,1.05],[-10.4,11.4,.9]])arbre(x,z,s);
  for(const[x,z]of[[-5.9,5.8],[.4,6],[6.9,3],[2.6,11.8],[-8.2,-4.1],[7.1,-4.1],[-10,1.2],[-18.9,-4],[19,-4]])reverbere(x,z);

@@ -11,6 +11,8 @@ P={
 'Crue':dict(s='crue',g='j'),
 'Le Carrefour':dict(s='le-carrefour',g='j'),
 'Fuite en avant':dict(s='fuite-en-avant',g='j'),
+'Le Fichier':dict(s='le-fichier',g='j',d=600),
+"Rien n'a bougé":dict(s='rien-n-a-bouge',g='j',d=420),
 "T'es où ?":dict(s='tes-ou',g='j'),
 'Rangement Express':dict(s='rangement-express',g='j'),
 'Coup de pouce':dict(s='coup-de-pouce',g='o'),
@@ -47,18 +49,19 @@ P={
 TEMPS=[
  ('oeil',['sabotage','le-carrefour','chatterville','rien-de-grave','maquis','tes-ou','crue','primal-legacy','tout-reste-a-construire']),
  ('1',['svalbard','pendant-ce-temps','primal-legacy','the-last-plant','allende','skyrocket','nyc-deer','the-rock','midwest']),
- ('5',['strates','qui-arrivera-a-depenser','lighthouse','la-halle-turbine','le-rocher','les-tables-de-la-plaine']),
- ('15',['le-carrefour','crue','tes-ou','plus-rien-a-lire','lekeplass','place-au-chantier']),
+ ('5',['rien-n-a-bouge','strates','lighthouse','la-halle-turbine','le-rocher','les-tables-de-la-plaine']),
+ ('15',['le-carrefour','le-fichier','tes-ou','plus-rien-a-lire','lekeplass','place-au-chantier']),
  ('60',['maquis','chatterville','rien-de-grave','tout-reste-a-construire','place-garibaldi','lieux-infinis']),
 ]
-ORDRE=['sabotage','rien-de-grave','chatterville','le-carrefour','fuite-en-avant','maquis','crue','tes-ou','strates','pendant-ce-temps','qui-arrivera-a-depenser','svalbard','primal-legacy','allende','nyc-deer','the-last-plant','the-coup','lighthouse','skyrocket','ellis-island','immunotherapy-vr','the-wild-brain-project','midwest','ranhvalur','the-rock','mpl-presquiles','cern','tout-reste-a-construire','lieux-infinis','de-grands-travaux-nous-attendent','plus-rien-a-lire','lekeplass','place-garibaldi','place-au-chantier','la-halle-turbine','le-rocher','les-tables-de-la-plaine','coup-de-pouce','ma-commune-en-clair','objets-a-toucher','rangement-express']
+ARCHIVES=['le-fichier','rien-n-a-bouge','le-carrefour']
+ORDRE=['sabotage','rien-de-grave','chatterville','le-carrefour','le-fichier','rien-n-a-bouge','fuite-en-avant','maquis','crue','tes-ou','strates','pendant-ce-temps','qui-arrivera-a-depenser','svalbard','primal-legacy','allende','nyc-deer','the-last-plant','the-coup','lighthouse','skyrocket','ellis-island','immunotherapy-vr','the-wild-brain-project','midwest','ranhvalur','the-rock','mpl-presquiles','cern','tout-reste-a-construire','lieux-infinis','de-grands-travaux-nous-attendent','plus-rien-a-lire','lekeplass','place-garibaldi','place-au-chantier','la-halle-turbine','le-rocher','les-tables-de-la-plaine','coup-de-pouce','ma-commune-en-clair','objets-a-toucher','rangement-express']
 T={
 'fr':dict(titre='Hadrien Basch fabrique des jeux',
  desc="Hadrien Basch fabrique des jeux. {n} projets à jouer ou à regarder : jeux dans le navigateur, cinématiques Unreal Engine, films documentaires.",
  h1='Je fabrique des jeux.',avant='Avant ça, je réalisais des films. Tout est ici, à jouer ou à regarder.',
  nav=('Projets','Qui je suis','Mon CV',"M'écrire"),cv='/cv/Hadrien-Basch-CV.pdf',
  q='Tu as combien de temps ?',temps=dict(oeil="Juste un coup d'œil"),t1='1 minute',t5='5 minutes',t15="Un quart d'heure",t60='Une heure',
- g=dict(r='Regarder',j='Jouer',v='Voir',o='Ouvrir'),tous='Tous les projets',tout='Tout',cat=dict(jeux='Jeux',unreal='Unreal Engine',films='Films',outils='Outils web'),
+ g=dict(r='Regarder',j='Jouer',v='Voir',o='Ouvrir'),tous='Tous les projets',tout='Tout',arch='Archives à jouer',archp='Des polices et des ministères ont tout gardé : des fiches, des photos, des notes. De ces vraies archives politiques, je fais des jeux courts.',archd=['Paris, 1894','Berlin-Est, 1984','Paris, 1871'],archb='Voir toute la collection',cat=dict(archives='Archives à jouer',jeux='Jeux',unreal='Unreal Engine',films='Films',outils='Outils web'),
  q3='Le quartier en 3D',qt='Visite le quartier',qp="Les mêmes projets, rangés dans une petite ville en 3D : un bâtiment par rubrique, de jour comme de nuit.",qb='Entrer dans le quartier',qa='Le quartier en 3D vu du ciel, la nuit, sous la neige',
  moi='Qui je suis',moip=["J'ai commencé par le film documentaire, avant de passer à la 3D temps réel. Depuis huit ans, je fais des décors et de la lumière sous Unreal Engine. Aujourd'hui je fabrique des jeux, de la première idée à la version jouable.","Formé aux Gobelins, à Sciences Po Lille et à la réalisation documentaire à Lussas. Instructeur Unreal certifié par Epic Games."],
  pour="J'ai travaillé pour",refs=['Pavillon français, Biennale de Venise','Musée KORO, Tromsø','CERN','Blue Dot Games','The HUG','Jeu « 83 »','ICAN'],
@@ -70,7 +73,7 @@ T={
  h1='I make games.',avant='Before that, I directed films. It is all here, to play or to watch.',
  nav=('Projects','Who I am','My resume','Write to me'),cv='/cv/Hadrien-Basch-Resume-EN.pdf',
  q='How much time do you have?',temps=dict(oeil='Just a glance'),t1='1 minute',t5='5 minutes',t15='15 minutes',t60='An hour',
- g=dict(r='Watch',j='Play',v='View',o='Open'),tous='All projects',tout='All',cat=dict(films='Films',jeux='Games',unreal='Unreal Engine',outils='Web tools'),
+ g=dict(r='Watch',j='Play',v='View',o='Open'),tous='All projects',tout='All',arch='Playable archives',archp='Police forces and ministries kept everything: files, photos, notes. I turn these real political archives into short games.',archd=['Paris, 1894','East Berlin, 1984','Paris, 1871'],archb='See the whole collection (in French)',cat=dict(archives='Playable archives',films='Films',jeux='Games',unreal='Unreal Engine',outils='Web tools'),
  q3='The 3D neighbourhood',qt='Visit the neighbourhood',qp='The same projects, arranged in a small 3D town: one building per category, by day or by night.',qb='Step into the neighbourhood',qa='The 3D neighbourhood seen from above, at night, in the snow',
  moi='Who I am',moip=["I started out in documentary film before moving to real-time 3D. For eight years I have been building environments and lighting in Unreal Engine. Today I make games, from the first idea to the playable version.","Trained at Gobelins, Sciences Po Lille and in documentary filmmaking in Lussas. Unreal instructor authorised by Epic Games."],
  pour='I have worked for',refs=['French Pavilion, Venice Biennale','KORO museum, Tromsø','CERN','Blue Dot Games','The HUG','The game “83”','ICAN'],

@@ -1,5 +1,5 @@
 import fs from 'fs';import * as T from './three/build/three.module.js';import{modele}from'./modele.js';
-const COUL={sabotage:['#1f5c46','#fff'],films:['#c22f2a','#fff'],jeux:['#2b4fd8','#fff'],rien:['#f5b91f','#111'],unreal:['#ea7a35','#111'],outils:['#f09ab8','#111'],maison:['#54b9b0','#111']};
+const COUL={sabotage:['#1f5c46','#fff'],films:['#c22f2a','#fff'],jeux:['#2b4fd8','#fff'],rien:['#f5b91f','#111'],unreal:['#ea7a35','#111'],outils:['#f09ab8','#111'],maison:['#54b9b0','#111'],archives:['#e9c98f','#111']};
 const G=modele(T,COUL);const P=[],plans=[];const buf=[];let off=0;
 const v=new T.Vector3(),q=new T.Quaternion(),sc=new T.Vector3();
 const va=(o,z)=>{if(o.userData.lieu)z=o.userData.lieu;if(o.userData.plan){o.matrixWorld.decompose(v,q,sc);const e=new T.Euler().setFromQuaternion(q,'YXZ');plans.push({...o.userData.plan,zone:z,pos:v.toArray().map(a=>+a.toFixed(4)),ry:+e.y.toFixed(4)})}

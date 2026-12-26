@@ -7,7 +7,7 @@ const garde=(k,v)=>{try{history.replaceState({...history.state,[k]:v},'')}catch(
 const T=$$('[data-t]').filter(b=>b.closest('.temps')),temps=k=>{T.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));$$('.mur[id]').forEach(m=>m.hidden=m.id!=='t-'+k)};
 T.forEach(b=>b.onclick=()=>{const f=()=>temps(b.dataset.t);garde('t',b.dataset.t);document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(f):f()});
 // rubriques
-const C=$$('.f button'),rub=c=>{C.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));$$('.gr li').forEach(x=>x.hidden=!!c&&x.dataset.c!==c)};
+const C=$$('.f button'),rub=c=>{C.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));$$('.gr li').forEach(x=>x.hidden=!!c&&!x.dataset.c.split(' ').includes(c))};
 C.forEach(b=>b.onclick=()=>{rub(b.dataset.c);garde('c',b.dataset.c)});
 const h=history.state||{};if(T.length&&h.t)temps(h.t);if(C.length&&h.c)rub(h.c);
 // l'image cliquée devient la grande image de la page suivante
