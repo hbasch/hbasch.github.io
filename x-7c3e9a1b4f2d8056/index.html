@@ -11,8 +11,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-B57klIlZ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-LNYFaTDI.css">
+    <script type="module" crossorigin src="./assets/index-DegMV6Uz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CsQqzmCX.css">
   </head>
   <body>
     <canvas id="game-canvas"></canvas>
@@ -40,6 +40,7 @@
         <div class="controls-strip">
           <div><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> Déplacer</div>
           <div><kbd>SHIFT</kbd> Sprint</div>
+          <div><kbd>X</kbd> Discret</div>
           <div><kbd>ESPACE</kbd> Saut</div>
           <div><kbd>C</kbd> Roulade</div>
           <div><kbd>CLIC D</kbd> Viser</div>
@@ -60,6 +61,12 @@
       <div id="compass-wrap">
         <div id="compass-strip"></div>
         <div id="compass-caret">▼</div>
+      </div>
+
+      <!-- Stealth / Tension Readout -->
+      <div id="stealth-chip" class="calm">
+        <span id="stealth-label">DISCRET</span>
+        <div id="stealth-track"><div id="stealth-fill"></div></div>
       </div>
 
       <!-- Objective Tag -->
