@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>PORTA AZZURRA — Blue Gate Sector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-DxIY1vKO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-LNYFaTDI.css">
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Subtle analog vignette + film grain -->
+    <div id="film-grain"></div>
+    <div id="vignette"></div>
+    <div id="damage-flash"></div>
+
+    <!-- Title Screen (cinematic live valley background) -->
+    <div id="title-overlay">
+      <div class="title-top-bar">
+        <span>SECT. 04 // VAL D'ORCIA INFRA</span>
+        <span>REC ● 24FPS // 16MM</span>
+      </div>
+      <div class="title-center">
+        <div class="title-eyebrow">ARCHIVE OPÉRATIONNELLE — 1984</div>
+        <h1>PORTA <span>AZZURRA</span></h1>
+        <p class="title-sub">
+          Récupérez les <strong>3 boîtes noires analogiques</strong> dans la vallée, puis activez la balise devant la Porte Bleue.
+        </p>
+        <button id="btn-start" type="button">
+          <span class="btn-dot"></span> DÉPLOYER
+        </button>
+        <div class="controls-strip">
+          <div><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> Déplacer</div>
+          <div><kbd>SHIFT</kbd> Sprint</div>
+          <div><kbd>ESPACE</kbd> Saut</div>
+          <div><kbd>C</kbd> Roulade</div>
+          <div><kbd>CLIC D</kbd> Viser</div>
+          <div><kbd>CLIC G</kbd> Tirer</div>
+          <div><kbd>R</kbd> Recharger</div>
+          <div><kbd>E</kbd> Interagir</div>
+        </div>
+      </div>
+      <div class="title-bottom-bar">
+        <span>UNITÉ : R-07 FIELD RAIDER</span>
+        <span>MÉTÉO : FIN D'APRÈS-MIDI — 28°C</span>
+      </div>
+    </div>
+
+    <!-- Active Gameplay HUD (minimalist analog field-manual style) -->
+    <div id="hud" class="hidden">
+      <!-- Top Compass -->
+      <div id="compass-wrap">
+        <div id="compass-strip"></div>
+        <div id="compass-caret">▼</div>
+      </div>
+
+      <!-- Objective Tag -->
+      <div id="objective-box">
+        <div class="obj-label">ORDRE DE MISSION</div>
+        <div id="obj-text">MODULES : 0 / 3</div>
+        <div id="extract-timer" class="hidden">EXTRACTION : 25.0s</div>
+      </div>
+
+      <!-- Subtle Analog Reticle -->
+      <div id="reticle">
+        <span class="ret-line ret-t"></span>
+        <span class="ret-line ret-b"></span>
+        <span class="ret-line ret-l"></span>
+        <span class="ret-line ret-r"></span>
+        <span id="ret-dot"></span>
+        <span id="hit-marker"></span>
+      </div>
+
+      <!-- Interact Prompt -->
+      <div id="interact-prompt" class="hidden">
+        <kbd>E</kbd> <span id="interact-label">RÉCUPÉRER</span>
+      </div>
+
+      <!-- Boss / Alert notice -->
+      <div id="alert-banner" class="hidden"></div>
+
+      <!-- Bottom Left Vitals -->
+      <div id="vitals-panel">
+        <div class="meter-row">
+          <span class="meter-tag">PLAQUE</span>
+          <div class="meter-track"><div id="shield-bar"></div></div>
+          <span id="shield-val" class="meter-num">60</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-tag">SANTÉ</span>
+          <div class="meter-track"><div id="hp-bar"></div></div>
+          <span id="hp-val" class="meter-num">100</span>
+        </div>
+        <div class="meter-row small">
+          <span class="meter-tag">ENDUR</span>
+          <div class="meter-track slim"><div id="stam-bar"></div></div>
+        </div>
+      </div>
+
+      <!-- Bottom Right Ammo -->
+      <div id="ammo-panel">
+        <div class="weapon-name">CARABINE M-82 · 7.62MM</div>
+        <div class="ammo-readout">
+          <span id="ammo-cur">24</span><span class="ammo-sep">/</span><span id="ammo-res">120</span>
+        </div>
+        <div id="reload-tag" class="hidden">RECHARGEMENT…</div>
+      </div>
+
+      <!-- Pause / Pointer hint -->
+      <div id="pause-hint" class="hidden">
+        <div class="pause-card">
+          <div class="pause-title">TRANSMISSION EN PAUSE</div>
+          <p>Cliquez sur <strong>REPRENDRE</strong> pour verrouiller la caméra.</p>
+          <button id="btn-resume" type="button">REPRENDRE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="end-overlay" class="hidden">
+      <div class="end-card">
+        <div id="end-tag" class="end-tag">EXTRACTION RÉUSSIE</div>
+        <h2 id="end-title">RETOUR À L'ABRI</h2>
+        <div id="end-stats" class="end-stats"></div>
+        <button id="btn-restart" type="button">NOUVELLE SORTIE</button>
+      </div>
+    </div>
+
+  </body>
+</html>
