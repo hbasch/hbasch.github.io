@@ -11,8 +11,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Cu8K81F4.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CsQqzmCX.css">
+    <script type="module" crossorigin src="./assets/index-B498hlWg.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C9mQTM8k.css">
   </head>
   <body>
     <canvas id="game-canvas"></canvas>
@@ -22,36 +22,43 @@
     <div id="vignette"></div>
     <div id="damage-flash"></div>
 
-    <!-- Title Screen (cinematic live valley background) -->
+    <!-- SPERANZA Hub / Title Screen (ARC Raiders core loop!) -->
     <div id="title-overlay">
       <div class="title-top-bar">
-        <span>SECT. 04 // VAL D'ORCIA INFRA</span>
-        <span>REC ● 24FPS // 16MM</span>
+        <span>SPERANZA // BASE SOUTERRAINE</span>
+        <span id="stash-credits-top">◈ 120 CR · 0 EXTRACTIONS</span>
       </div>
       <div class="title-center">
-        <div class="title-eyebrow">ARCHIVE OPÉRATIONNELLE — 1984</div>
-        <h1>PORTA <span>AZZURRA</span></h1>
+        <div class="title-eyebrow">BLUE GATE — SURFACE &amp; TUNNELS</div>
+        <h1>ARC <span>BLUE GATE</span></h1>
         <p class="title-sub">
-          Récupérez les <strong>3 boîtes noires analogiques</strong> dans la vallée, puis activez la balise devant la Porte Bleue.
+          Fouillez la vallée et le <strong>tunnel souterrain</strong>, trouvez la <strong>Carte Sécurité</strong> (Villa) pour la <strong>Salle de Confiscation</strong>, puis appelez l'ascenseur <strong>EXT-04</strong> quand vous voulez. Tout le butin extrait est stocké à <strong>Speranza</strong>.
         </p>
+
+        <div id="speranza-shop" class="shop-row">
+          <button id="buy-rifle" class="shop-btn" type="button">CARABINE NV.<span id="lvl-rifle">1</span> · <em id="cost-rifle">150◈</em></button>
+          <button id="buy-shield" class="shop-btn" type="button">PLAQUE NV.<span id="lvl-shield">1</span> · <em id="cost-shield">140◈</em></button>
+          <button id="buy-med" class="shop-btn" type="button">+BANDAGE (<span id="own-med">2</span>) · <em>40◈</em></button>
+          <button id="buy-cell" class="shop-btn" type="button">+CELLULE (<span id="own-cell">2</span>) · <em>45◈</em></button>
+        </div>
+
         <button id="btn-start" type="button">
-          <span class="btn-dot"></span> DÉPLOYER
+          <span class="btn-dot"></span> DÉPLOYER — BLUE GATE
         </button>
         <div class="controls-strip">
           <div><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> Déplacer</div>
           <div><kbd>SHIFT</kbd> Sprint</div>
           <div><kbd>X</kbd> Discret</div>
-          <div><kbd>ESPACE</kbd> Saut</div>
           <div><kbd>C</kbd> Roulade</div>
-          <div><kbd>CLIC D</kbd> Viser</div>
-          <div><kbd>CLIC G</kbd> Tirer</div>
-          <div><kbd>R</kbd> Recharger</div>
-          <div><kbd>E</kbd> Interagir</div>
+          <div><kbd>1</kbd> Cellule</div>
+          <div><kbd>2</kbd> Bandage</div>
+          <div><kbd>E</kbd> Fouiller / Ascenseur</div>
+          <div><kbd>TAB</kbd> Épaule</div>
         </div>
       </div>
       <div class="title-bottom-bar">
-        <span>UNITÉ : R-07 FIELD RAIDER</span>
-        <span>MÉTÉO : FIN D'APRÈS-MIDI — 28°C</span>
+        <span>UNITÉ : RAIDER-07 · POCHE SÛRE ACTIVE</span>
+        <span>EXT-04 : DISPONIBLE À TOUT MOMENT</span>
       </div>
     </div>
 
@@ -71,9 +78,9 @@
 
       <!-- Objective Tag -->
       <div id="objective-box">
-        <div class="obj-label">MISSION : SILENCE</div>
-        <div id="obj-text">I. BANDES : 0 / 3</div>
-        <div id="extract-timer" class="hidden">EXTRACTION : 25.0s</div>
+        <div class="obj-label">SAC DE RAID · <span id="key-badge">PAS DE CARTE</span></div>
+        <div id="obj-text">◈ 0 CR · POCHE SÛRE VIDE</div>
+        <div id="extract-timer" class="hidden">ASCENSEUR : 15.0s</div>
       </div>
 
       <!-- Subtle Analog Reticle -->
@@ -94,7 +101,7 @@
       <!-- Boss / Alert notice -->
       <div id="alert-banner" class="hidden"></div>
 
-      <!-- Bottom Left Vitals -->
+      <!-- Bottom Left Vitals & Consumables -->
       <div id="vitals-panel">
         <div class="meter-row">
           <span class="meter-tag">PLAQUE</span>
@@ -109,6 +116,10 @@
         <div class="meter-row small">
           <span class="meter-tag">ENDUR</span>
           <div class="meter-track slim"><div id="stam-bar"></div></div>
+        </div>
+        <div class="consumables-row">
+          <span><kbd>1</kbd> CELL <strong id="hud-cells">2</strong></span>
+          <span><kbd>2</kbd> MED <strong id="hud-meds">2</strong></span>
         </div>
       </div>
 
