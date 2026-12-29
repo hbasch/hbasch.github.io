@@ -15,9 +15,9 @@ export const DIRECTIONS = { maquette: 'a', affiche: 'b', gouache: 'c' }, /* une 
   AIDES = ['en', 'fr', 'es', 'tr'].filter(a => offre(a).length);
 const toile = $('#toile'), R = new T.WebGLRenderer({ canvas: toile, antialias: true, stencil: true, powerPreference: 'high-performance' }); R.outputColorSpace = T.LinearSRGBColorSpace; R.toneMapping = T.NoToneMapping; R.sortObjects = true;
 const scene = new T.Scene(), E = { ville: null, dir: 'maquette', soir: false, aide: 'en' }, M = { hab: [], prom: [], cache: {} }; let W = 1, H = 1, cadre = null, persos = null, dpr = 1;
-const taille = () => { W = toile.clientWidth; H = toile.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt((commun.style.value < .5 ? 3.4e6 : 2.4e6) / Math.max(1, W * H))) * M_Q; /* changer la taille efface l'image : seulement s'il le faut */ if (toile.width === Math.floor(W * dpr) && toile.height === Math.floor(H * dpr)) return; R.setPixelRatio(dpr); R.setSize(W, H, false); };
-/* la finesse trouvée par « alleger » vaut pour toute la visite */
-let M_Q = 1; try { M_Q = Math.max(.6, Math.min(1, +sessionStorage.getItem('finesse') || 1)); } catch (e) { /* */ } addEventListener('resize', taille);
+const taille = () => { W = toile.clientWidth; H = toile.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt((ORDI ? 3.7e6 : commun.style.value < .5 ? 3.4e6 : 2.4e6) / Math.max(1, W * H))) * M_Q; /* changer la taille efface l'image : seulement s'il le faut */ if (toile.width === Math.floor(W * dpr) && toile.height === Math.floor(H * dpr)) return; R.setPixelRatio(dpr); R.setSize(W, H, false); };
+/* la finesse trouvée par « alleger » vaut pour toute la visite ; sur ordinateur, « doser » la cherche à chaque ouverture */
+const ORDI = !matchMedia('(pointer: coarse)').matches; let M_Q = 1; if (!ORDI) try { M_Q = Math.max(.6, Math.min(1, +sessionStorage.getItem('finesse') || 1)); } catch (e) { /* */ } addEventListener('resize', taille);
 
 /* ---------- l'air : fumées, feuilles ou pétales, halos des lanternes (un seul appel de dessin) ---------- */
 const NP = 170, air = { p: new Float32Array(NP * 3), c: new Float32Array(NP * 4), s: new Float32Array(NP), v: [] }, gA = new T.BufferGeometry(); gA.setAttribute('position', new T.BufferAttribute(air.p, 3)); gA.setAttribute('c', new T.BufferAttribute(air.c, 4)); gA.setAttribute('s', new T.BufferAttribute(air.s, 1));
@@ -178,14 +178,22 @@ export function pas(dt, t) {
 /* ---------- boucle et mesure ---------- */
 /* sous 50 images par seconde, on dessine un peu moins fin ; si ça n'accélère rien (téléphone bridé à 30, économie d'énergie), on revient à l'image nette et on n'y touche plus.
    La nouvelle taille se prend au début de l'image suivante : la changer après avoir dessiné montrerait une image vide. */
-let essai = null, fige = false, retaille = false; const finesse = q => { M_Q = q; retaille = true; try { sessionStorage.setItem('finesse', q); } catch (e) { /* */ } };
+let essai = null, fige = false, retaille = false; const finesse = q => { M_Q = q; retaille = true; if (!ORDI) try { sessionStorage.setItem('finesse', q); } catch (e) { /* */ } };
 function alleger(i) {
   if (essai) { essai.mieux = Math.max(essai.mieux, i); if (++essai.n < 3) return; if (essai.mieux < essai.ips * 1.08) { finesse(essai.q); fige = true; } essai = null; lent = 0; return; }
   if (fige || i >= 50) { lent = 0; return; } if (++lent > 1 && M_Q > .6) { essai = { q: M_Q, ips: i, mieux: 0, n: 0 }; finesse(Math.max(.6, M_Q - (i < 32 ? .25 : .15))); lent = 0; }
 }
+/* un ordinateur ralentit pour un temps (un autre logiciel, un enregistrement d'écran) : l'image baisse par crans (1, .8, .6 ; .6 seulement sous 32 images/s), puis on réessaie le cran du dessus.
+   Un essai raté double l'attente avant le suivant (de 6 s à 4 min) : une machine vraiment lente, ou bridée à 30, ne le voit presque pas. */
+let patience = 6, vite = 0, repos = 0; const cran = (q, i, monte) => { essai = { q: M_Q, ips: i, mieux: 0, n: 0, monte }; finesse(q); lent = vite = 0; };
+function doser(i) {
+  if (essai) { essai.mieux = Math.max(essai.mieux, i); if (++essai.n < 3) return; if (essai.monte ? essai.mieux < 50 : essai.mieux < essai.ips * 1.08) { finesse(essai.q); if (!essai.monte) repos = patience * 10; patience = Math.min(240, patience * 2); } essai = null; return; }
+  if (i >= 50) { lent = 0; if (M_Q < 1 && ++vite >= patience) cran(Math.min(1, Math.round(M_Q * 10 + 2) / 10), i, true); return; }
+  vite = 0; if (repos > 0) { repos--; return; } if (++lent > 1 && M_Q > (i < 32 ? .6 : .8)) cran(Math.round(M_Q * 10 - 2) / 10, i, false);
+}
 let t0 = 0, n = 0, somme = 0, lent = 0, cpu = 0, calme = 0; export const mesure = { ips: 0, dessins: 0, triangles: 0, cpu: 0 };
 function boucle(t) { requestAnimationFrame(boucle); if (window.ARRET) return; const dt = Math.min(.05, (t - t0) / 1000 || .016), brutdt = t - t0; t0 = t; if (retaille) { retaille = false; taille(); } const a = performance.now(); pas(dt, t / 1000); cpu += performance.now() - a; n++; somme += brutdt; if (brutdt > 250 || $('#charge').classList.contains('la') || document.visibilityState !== 'visible') calme = t + 1500; /* un chargement ne dit rien de la vitesse du téléphone */
-  if (somme > (t < 20000 ? 600 : 1000)) { const i = 1000 * n / somme; Object.assign(mesure, { ips: Math.round(i), dessins: E.dir === 'maquette' || !D?.compte ? R.info.render.calls : D.compte[0], triangles: E.dir === 'maquette' || !D?.compte ? R.info.render.triangles : D.compte[1], cpu: +(cpu / n).toFixed(1) }); $('#mesure').textContent = `${mesure.ips} images/s · ${mesure.dessins} dessins`; if (t > calme) alleger(i); n = 0; somme = 0; cpu = 0; } }
+  if (somme > (t < 20000 ? 600 : 1000)) { const i = 1000 * n / somme; Object.assign(mesure, { ips: Math.round(i), dessins: E.dir === 'maquette' || !D?.compte ? R.info.render.calls : D.compte[0], triangles: E.dir === 'maquette' || !D?.compte ? R.info.render.triangles : D.compte[1], cpu: +(cpu / n).toFixed(1) }); $('#mesure').textContent = `${mesure.ips} images/s · ${mesure.dessins} dessins · finesse ${Math.round(100 * dpr / (devicePixelRatio || 1))} %`; if (t > calme) (ORDI ? doser : alleger)(i); n = 0; somme = 0; cpu = 0; } }
 try { const l = localStorage.getItem('chatter_aide') || navigator.language.slice(0, 2); E.aide = AIDES.includes(l) ? l : AIDES[0]; } catch (e) { /* */ } taille(); const [v0, d0, m0, l0] = location.hash.slice(1).split('-'); if (DIRECTIONS[d0]) E.dir = d0; E.soir = m0 === 'soir'; if (/^ch\d$/.test(l0)) CH.choisir(v0, +l0[2]); ville(VILLES.includes(v0) ? v0 : VDE[premiere()], !!DIRECTIONS[d0]).then(() => { accueil(); if (l0 === 'maison') return maison(); if (QU.existe(v0, l0)) return ville(v0, true, null, l0); if (/^magasin[12]$/.test(l0)) return maison(l0[7] - 1); }).catch(e => { $('#charge').textContent = PANNE[E.aide]; console.error(e); }); requestAnimationFrame(boucle);
 Object.assign(window, { JEU: { E, M, cam, mesure, pas, ville, maison, sortir, direction, moment, parler, get D() { return D; }, get moi() { return moi; }, get sol() { return sol; }, get occupe() { return CH.occupe(); }, get attendu() { return CH.attendu(); }, R } });
 document.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => aide(b.dataset.a); }); /* accueil : « Je parle » puis « Je veux apprendre » */
