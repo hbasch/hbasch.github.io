@@ -1,0 +1,181 @@
+/* L'interface de Chatterville. Tout se mesure en rem : la taille de base suit l'écran (grand écran de PC comme téléphone). */
+@font-face{font-family:Figtree;src:url(polices/Figtree.ttf);font-weight:300 900;font-display:swap}
+@font-face{font-family:AbrilFatface;src:url(polices/AbrilFatface-Regular.ttf);font-display:swap}
+@font-face{font-family:Limelight;src:url(polices/Limelight-Regular.ttf);font-display:swap}
+/* le chinois : seulement les caractères du jeu (atelier/polices.py), chargés seulement quand il y en a à l'écran */
+@font-face{font-family:Chinois;src:url(polices/chinois.woff2) format('woff2');font-weight:700 800;font-display:swap;unicode-range:U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:Pinyin;src:url(polices/pinyin.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+1D0,U+1D2,U+1D4,U+1D6,U+1D8,U+1DA,U+1DC}
+@font-face{font-family:Pinceau;src:url(polices/pinceau.woff2) format('woff2');font-display:swap;unicode-range:U+4E00-9FFF}
+/* le japonais (atelier/polices_ja.py) : une police à lui, car ses kanji se dessinent autrement ; elle sert à toute la page tant que la ville est japonaise */
+@font-face{font-family:Japonais;src:url(polices/japonais.woff2) format('woff2');font-weight:700 800;font-display:swap;unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:PinceauJa;src:url(polices/pinceau-ja.woff2) format('woff2');font-display:swap;unicode-range:U+3040-30FF,U+4E00-9FFF}
+@font-face{font-family:Rye;src:url(polices/Rye-Regular.ttf);font-display:swap}
+
+/* ---------- trois habillages, un par style de ville ---------- */
+:root{--titre:AbrilFatface;--encre:#4b3a2c;--doux:#8a7563;--papier:#fffaf0;--creux:#f3e8d3;--rebord:#e0d0b4;--accent:#e2553f;--accent-bas:#b93d2b;--soleil:#ffc94a;--menthe:#2f9c95;--perso:var(--accent);
+  --rayon:1.5rem;--bord:0 solid transparent;--ombre:0 .5rem 1.4rem #2a1c1040;--pile:0 .3rem 0 var(--rebord)}
+:root[data-dir=affiche]{--encre:#1f1a42;--doux:#5b5687;--papier:#fff6e2;--creux:#f6e6c4;--rebord:#1f1a42;--accent:#e0452f;--accent-bas:#1f1a42;--soleil:#f7b733;--menthe:#1f8f86;
+  --rayon:.55rem;--bord:.16rem solid #1f1a42;--ombre:0 0 0 transparent;--pile:.3rem .3rem 0 #1f1a42}
+:root[data-dir=gouache]{--encre:#3a3128;--doux:#84735f;--papier:#f9f1df;--creux:#efe2c8;--rebord:#d9c6a3;--accent:#c25a36;--accent-bas:#96401f;--soleil:#f2c35a;--menthe:#4d8f7e;
+  --rayon:1.7rem 1.4rem 1.8rem 1.3rem;--ombre:0 .45rem 1.2rem #3a2a1a45}
+
+*{box-sizing:border-box}input,textarea{-webkit-user-select:text;user-select:text}
+[data-langue=ja] body,:lang(ja){font-family:Figtree,Japonais,'Hiragino Maru Gothic ProN','Hiragino Sans','Noto Sans JP',system-ui,sans-serif}
+html{font-size:clamp(16px,min(1.1vw,2.7vh),30px)}
+html,body{margin:0;height:100%;overflow:hidden;background:#1d1a26;color:var(--encre);font:600 1rem/1.4 Figtree,Pinyin,Chinois,system-ui,'PingFang SC','Noto Sans SC',sans-serif;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+#toile{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:.2rem solid var(--menthe);outline-offset:.15rem}
+svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:0 .4em;font:800 .85em/1 Figtree,sans-serif;color:var(--encre);background:var(--papier);border-radius:.4em;box-shadow:0 .15em 0 var(--rebord)}
+
+/* une carte de papier, posée sur l'image */
+#mission,#plaque,#barre,#bulle,.rep,#carte,#fin,#invite,.rond{background:var(--papier);border:var(--bord);border-radius:var(--rayon);box-shadow:var(--pile),var(--ombre)}
+/* un bouton qui s'enfonce */
+.rep,.rond,#partir,#encore,#invite,#carte div button,#micro button{transition:transform .12s,box-shadow .12s,background .15s,color .15s}
+:is(.rep,.rond,#partir,#encore,#invite,#carte div button,#micro button):active{transform:translateY(.2rem);box-shadow:0 .08rem 0 var(--rebord)}
+
+/* ---------- en haut à gauche : à faire ---------- */
+#mission{position:fixed;left:1rem;top:calc(1rem + env(safe-area-inset-top));display:flex;align-items:center;gap:.8rem;padding:.65rem 1.3rem .7rem .75rem;max-width:min(calc(100vw - 2rem),24rem);transition:opacity .3s,translate .3s}
+#mission svg{flex:none;width:2.5rem;height:2.5rem;padding:.5rem;border-radius:50%;background:var(--soleil);color:var(--encre)}
+#mission small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+#mission span{display:block;font-size:1.12rem;font-weight:800;line-height:1.2;text-wrap:balance}
+#mission.neuf{animation:neuf .7s cubic-bezier(.2,1.6,.4,1)}#mission.neuf svg{animation:tinte .7s}
+@keyframes neuf{0%{scale:.8;opacity:0}}@keyframes tinte{30%{rotate:-18deg}60%{rotate:14deg}}
+.parle #mission{opacity:0;translate:-1rem 0}
+
+/* ---------- en haut à droite ---------- */
+#coin{z-index:7;position:fixed;right:1rem;top:calc(1rem + env(safe-area-inset-top));display:flex;align-items:center;gap:.6rem;transition:opacity .3s}
+#plaque{padding:.45rem 1.1rem .5rem;text-align:right;line-height:1.15}#plaque b{display:block;font:400 1.15rem/1.1 var(--titre),serif}#plaque span{font-size:.75rem;font-weight:700;color:var(--doux)}
+.rond{width:3rem;height:3rem;display:grid;place-items:center;border-radius:50%;flex:none}.rond svg{width:1.45rem;height:1.45rem}
+#menu{width:auto;padding:0 1.1rem 0 .85rem;gap:.45rem;display:flex;align-items:center;border-radius:99px;font-weight:800;font-size:.95rem}.debut #menu{display:none}
+.rond:hover,.rond[aria-pressed=true],.rond[aria-expanded=true]{background:var(--soleil)}
+#moment{font-size:0}#moment:before{content:"";width:1.5rem;height:1.5rem;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;
+  --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z'/%3E%3C/svg%3E")}
+[data-moment=soir] #moment:before{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4.2' fill='%23000'/%3E%3Cpath d='M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6'/%3E%3C/svg%3E")}
+#moment[hidden]{display:none}.parle #coin,.debut #plaque,.debut #ensemble{opacity:0;pointer-events:none}.debut #plaque,.debut #ensemble{display:none}
+
+/* ---------- les réglages ---------- */
+#barre{position:fixed;right:1rem;top:calc(4.8rem + env(safe-area-inset-top));width:min(calc(100vw - 2rem),23rem);max-height:calc(100vh - 6rem);overflow:auto;padding:1rem 1.2rem 1.1rem;display:grid;gap:.8rem;visibility:hidden;opacity:0;translate:0 -.6rem;transition:.2s;z-index:5}
+.menu #barre{visibility:visible;opacity:1;translate:0}
+#barre h2{margin:0;font:400 1.5rem/1 var(--titre),serif;color:var(--accent)}
+.choix{display:flex;flex-wrap:wrap;gap:.35rem}.choix span{flex:0 0 100%;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
+.choix button{flex:1;min-height:2.6rem;padding:0 .7rem;border-radius:.8rem;background:var(--creux);font-weight:700;font-size:.92rem;white-space:nowrap}
+.choix button:hover{background:color-mix(in srgb,var(--soleil) 55%,var(--creux))}.choix [aria-pressed=true]{background:var(--encre);color:var(--papier)}
+#mesure{font-size:.78rem;color:var(--doux);font-variant-numeric:tabular-nums}#mesure:empty{display:none}
+
+/* ---------- le nom de la ville, à l'arrivée ---------- */
+#carton{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);text-align:center;color:#fff;pointer-events:none;opacity:0;transition:opacity .9s;text-shadow:0 .2rem 1.6rem #1a1424b0,0 .06rem .2rem #1a142480;white-space:nowrap}
+#carton.vu{opacity:1}#carton b{display:block;font:400 clamp(3.5rem,9vw,8rem)/1 var(--titre),serif}
+#carton span{display:inline-block;margin-top:.7rem;padding:.25rem 1.2rem .3rem;border-radius:99px;background:var(--accent);font-size:1.25rem;font-weight:800;text-shadow:none}
+
+/* ---------- sur la place : qui aller voir, à qui parler ---------- */
+/* le rond sous le pouce, et l'endroit touché */
+#manche{position:fixed;left:-3rem;top:-3rem;width:6rem;height:6rem;border-radius:50%;background:#fffaf02e;border:.16rem solid #fffaf0a8;box-shadow:0 0 0 .1rem #1a142433;pointer-events:none;opacity:0;transition:opacity .18s;will-change:transform;z-index:1}#manche.la{opacity:1}
+#manche i{position:absolute;left:1.7rem;top:1.7rem;width:2.28rem;height:2.28rem;border-radius:50%;background:#fffaf0d9;box-shadow:0 .15rem .5rem #1a142455}
+#trace{position:fixed;left:-1.3rem;top:-.75rem;pointer-events:none}#trace i{display:block;width:2.6rem;height:1.5rem;border-radius:50%;border:.2rem solid #fffaf0;box-shadow:0 0 0 .08rem #1a142444;opacity:0}#trace.la i{animation:trace .6s ease-out}@keyframes trace{0%{opacity:1;scale:.35}60%{opacity:.9}100%{opacity:0;scale:1.15}}
+.parle :is(#manche,#trace),.debut :is(#manche,#trace){display:none}
+#repere{will-change:transform;position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .25s}#repere.la{opacity:1}
+#repere i{position:absolute;left:-1.3rem;top:-3.1rem;width:2.6rem;height:2.6rem;display:grid;place-items:center;font:900 1.6rem/1 Figtree,sans-serif;color:var(--encre);background:var(--soleil);border:.2rem solid #fff;border-radius:50% 50% 50% .5rem;rotate:-45deg;animation:saut 1.2s ease-in-out infinite;box-shadow:0 .25rem .9rem #0004}
+#repere.loin i{top:-1.3rem}@keyframes saut{50%{translate:.35rem -.35rem}}
+#invite{position:fixed;left:0;top:0;display:flex;align-items:center;gap:.55rem;padding:.45rem 1.1rem .5rem .55rem;border-radius:99px;font-weight:800;font-size:1.05rem;white-space:nowrap;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;will-change:transform;animation:flotte 1.6s ease-in-out infinite}
+#invite.la{visibility:visible;opacity:1}#invite kbd{background:var(--soleil);box-shadow:0 .15em 0 color-mix(in srgb,var(--soleil) 70%,#000)}#invite:hover{background:var(--soleil)}
+#invite:after{content:"";position:absolute;left:50%;bottom:-.5rem;margin-left:-.5rem;border:.5rem solid transparent;border-top-color:var(--papier);border-bottom:0}
+@keyframes flotte{50%{translate:0 -.3rem}}
+.parle #invite,.debut #invite{display:none}
+
+/* ---------- le dialogue ---------- */
+#parole{position:fixed;left:50%;bottom:calc(1.4rem + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,34rem);display:flex;flex-direction:column;gap:.9rem;pointer-events:none}
+#bulle{position:relative;padding:1.5rem 1.7rem 1.2rem;opacity:0;visibility:hidden;pointer-events:auto;cursor:default}
+#bulle.la{opacity:1;visibility:visible;animation:pop .32s cubic-bezier(.2,1.5,.5,1)}@keyframes pop{from{opacity:0;scale:.9;translate:0 .8rem}}
+#qui{position:absolute;left:1.2rem;top:-1.05rem;padding:.2rem 1.1rem .28rem;border-radius:99px;background:var(--perso);color:#fff;font-size:1.05rem;font-weight:800;rotate:-3deg;box-shadow:0 .2rem 0 color-mix(in srgb,var(--perso) 68%,#000)}#qui:empty{display:none}
+#dit{margin:0;font-size:1.5rem;line-height:1.25;font-weight:800;text-wrap:pretty}#dit .reste{opacity:0}
+#trad{display:block;margin-top:.35rem;font-size:1rem;font-weight:600;color:var(--doux);transition:opacity .3s}#trad:empty{display:none}.ecrit #trad{opacity:0}
+/* la petite flèche : la phrase est finie, à toi */
+#bulle:after{content:"";position:absolute;right:1.2rem;bottom:.7rem;border:.5rem solid transparent;border-top:.65rem solid var(--perso);border-bottom:0;animation:flotte 1s ease-in-out infinite;transition:opacity .2s}.ecrit #bulle:after{opacity:0}
+
+#reponses{display:grid;gap:.6rem;pointer-events:auto;counter-reset:r;transition:opacity .25s}.ecrit #reponses{opacity:0;pointer-events:none}
+.rep{position:relative;padding:.7rem 1.3rem .75rem;text-align:left;font-size:1.2rem;line-height:1.25;font-weight:800;counter-increment:r;animation:monte .35s calc(var(--i)*70ms) both}
+.rep small{display:block;margin-top:.1rem;font-size:.9rem;font-weight:600;color:var(--doux)}
+.rep:hover,.rep:focus-visible{background:var(--soleil);transform:translateX(.45rem)}.rep:hover small,.rep.dite small{color:inherit}
+.rep.dite{background:var(--menthe);color:#fff;transform:scale(1.03)}
+@keyframes monte{from{opacity:0;translate:0 1rem}}
+@media(hover:hover){.rep{padding-left:3.5rem}.rep:before{content:counter(r);position:absolute;left:.9rem;top:50%;translate:0 -50%;width:1.8rem;height:1.8rem;display:grid;place-items:center;border-radius:.5rem;background:var(--creux);font-size:.95rem;box-shadow:0 .14rem 0 var(--rebord)}.rep:hover:before{background:var(--papier)}}
+
+#micro{display:grid;gap:.4rem;justify-items:center;margin-top:.1rem}
+#micro button{display:flex;align-items:center;gap:.7rem;background:var(--accent);color:#fff;border-radius:99px;padding:.75rem 1.7rem .8rem 1.3rem;font-weight:800;font-size:1.1rem;box-shadow:0 .3rem 0 var(--accent-bas),var(--ombre);animation:monte .35s .2s both}
+#micro button:hover{filter:brightness(1.07)}#micro svg{width:1.6rem;height:1.6rem;flex:none;stroke-width:2.2}#micro rect{fill:#fff}
+#micro p{margin:0;padding:.3rem .9rem;border-radius:.6rem;background:#1d1a26d9;color:#fff;font-size:.9rem;text-align:center;text-wrap:balance}#micro p:empty{display:none}
+#micro[data-etat=ecoute] button{box-shadow:0 .3rem 0 var(--accent-bas),0 0 0 calc(.3rem + var(--niveau,0)*1.2rem) color-mix(in srgb,var(--accent) 40%,transparent)}#micro[data-etat=envoie] button{opacity:.75}
+
+/* sur un écran large, les réponses se rangent à droite de la bulle : l'habitant reste bien visible */
+@media(min-aspect-ratio:3/2) and (min-width:900px){
+  #parole{width:min(94vw,62rem);flex-direction:row;align-items:flex-end;justify-content:center;gap:1.2rem}
+  #bulle{flex:0 1 34rem;min-height:8.2rem}#reponses{flex:0 1 25rem}#micro{justify-items:start}
+}
+
+/* ---------- la fin : tes mots du jour ---------- */
+#fin{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.94);width:min(92vw,32rem);max-height:88vh;overflow:auto;padding:0 1.8rem 1.6rem;text-align:center;visibility:hidden;opacity:0;transition:.4s cubic-bezier(.2,1.4,.4,1)}
+#fin.la{visibility:visible;opacity:1;transform:translate(-50%,-50%)}
+.ruban{margin:0 -1.8rem 1.1rem;padding:1.3rem 1rem 1.1rem;background:var(--accent);color:#fff;border-radius:var(--rayon);border-bottom-left-radius:0;border-bottom-right-radius:0;
+  background-image:radial-gradient(circle at 12% 30%,var(--soleil) 0 .28rem,transparent .3rem),radial-gradient(circle at 88% 62%,var(--soleil) 0 .22rem,transparent .24rem),radial-gradient(circle at 78% 22%,#fff8 0 .18rem,transparent .2rem),radial-gradient(circle at 20% 76%,#fff8 0 .16rem,transparent .18rem)}
+#fin h2{margin:0;font:400 2.1rem/1.05 var(--titre),serif}
+#mots{margin:0 0 1.3rem;display:grid;gap:.5rem;text-align:left}
+#mots div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.6rem 1rem;border-radius:.9rem;background:var(--creux)}
+#fin.la #mots div{animation:monte .4s calc(.25s + var(--i,0)*90ms) both}
+#mots dt{font-weight:800;font-size:1.2rem}#mots dd{margin:0;color:var(--doux);text-align:right}
+#encore,#partir{background:var(--accent);color:#fff;font-weight:800;font-size:1.2rem;min-height:3.2rem;padding:0 2.2rem;border-radius:99px;box-shadow:0 .3rem 0 var(--accent-bas),var(--ombre)}
+:is(#encore,#partir):hover{filter:brightness(1.07)}
+
+/* ---------- l'accueil ---------- */
+#accueil{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:max(4vh,1.2rem) 1rem max(4vh,1.2rem);pointer-events:none;background:linear-gradient(#1d1a2666,transparent 38%)}
+.debut #accueil{display:flex}.debut :is(#mission,#repere,#aide,#carton){display:none}
+#logo{text-align:center;color:#fff;text-shadow:0 .25rem 0 #1d1a2640,0 .3rem 1.8rem #1a1424a0;animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+#logo h1{margin:0;font:400 clamp(3rem,7.5vw,6.4rem)/1 var(--titre),serif;letter-spacing:.01em}
+#logo p{display:inline-block;margin:.7rem 0 0;padding:.3rem 1.3rem .38rem;border-radius:99px;background:var(--papier);color:var(--encre);font-size:1.1rem;font-weight:800;text-shadow:none;rotate:-1.5deg;box-shadow:var(--pile)}#logo p:empty{visibility:hidden}
+#carte{width:min(100%,36rem);padding:1.1rem 1.5rem 1.5rem;text-align:center;pointer-events:auto;animation:pop .6s .15s cubic-bezier(.2,1.4,.4,1) both}
+#carte p{margin:.5rem 0 .55rem;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+#carte div{display:flex;gap:.6rem;justify-content:center}
+#carte div button{flex:1;min-height:3.6rem;padding:.5rem .4rem .55rem;border-radius:1rem;background:var(--creux);box-shadow:0 .22rem 0 var(--rebord);font-weight:800;font-size:1.15rem;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#carte div button:hover{background:color-mix(in srgb,var(--soleil) 55%,var(--creux))}
+#carte div button[aria-pressed=true]{background:var(--encre);color:var(--papier);box-shadow:0 .22rem 0 #0006}
+/* « Je parle » : le bonjour de chaque langue ; « Je veux apprendre » : la ville où l'on part */
+#r1 button{font-size:.85rem!important;font-weight:700!important}#r1 button:before{font-size:1.3rem;font-weight:800}
+#r1 [lang=en]:before{content:"Hello!"}#r1 [lang=fr]:before{content:"Bonjour !"}#r1 [lang=es]:before{content:"¡Hola!"}#r1 [lang=tr]:before{content:"Merhaba!"}
+#r2 button:after{font-size:.82rem;font-weight:700;opacity:.75}
+#r2 [lang=en]:after{content:"Edinburgh"}#r2 [lang=fr]:after{content:"Paris, Montmartre"}#r2 [lang=es]:after{content:"Mexico, Coyoacán"}#r2 [lang=sv]:after{content:"Stockholm, Gamla Stan"}#r2 [lang=tr]:after{content:"Istanbul, Kuzguncuk"}#r2 [lang=it]:after{content:"Perugia"}#r2 [lang=pt]:after{content:"Paraty"}#r2 [lang=zh]:after{content:"Suzhou"}#r2 [lang=ja]:after{content:"Onomichi"}#r2 [lang=pl]:after{content:"Wrocław"}#r3 .seul{font-weight:700}
+#q4[hidden],#r4[hidden]{display:none!important}#carte #r4 button{flex:0 1 5rem;min-height:2.8rem}
+/* les langues se rangent sur autant de lignes qu'il faut : rien ne dépasse ni ne défile de côté, quel que soit leur nombre */
+#carte :is(#r1,#r2){flex-wrap:wrap}#carte :is(#r1,#r2) button{flex:1 1 max(5.6rem,22%);min-width:0}@media(min-width:761px) and (min-height:501px){.debut #carte{width:min(100%,44rem)}#carte #r2 button{flex-basis:18%;padding-inline:.2rem}}#r2 button:after{text-wrap:balance}#carte #r1 button{flex-basis:max(4.1rem,18%)}#r1 button:before{white-space:nowrap}
+#r2 button{position:relative}#r2 [data-encours]:before{content:"";position:absolute;right:-.2rem;top:-.25rem;width:.65rem;height:.65rem;border-radius:50%;background:var(--soleil);box-shadow:0 0 0 .15rem var(--papier)}
+.debut #recit,.debut #parole,.debut #fin{display:none}
+#partir{margin-top:1.2rem;min-width:60%;font-size:1.3rem;min-height:3.5rem;animation:bat 2s ease-in-out infinite}@keyframes bat{50%{box-shadow:0 .3rem 0 var(--accent-bas),0 0 0 .55rem color-mix(in srgb,var(--accent) 35%,transparent)}}
+
+/* ---------- en bas à gauche : les touches ---------- */
+#aide{position:fixed;left:1rem;bottom:calc(.9rem + env(safe-area-inset-bottom));margin:0;color:#fff;background:#1d1a26b8;border-radius:.9rem;padding:.45rem .9rem .5rem .55rem;font-size:.85rem;font-weight:700;pointer-events:none;transition:opacity .3s}
+#aide .clavier{display:flex;align-items:center;gap:.3rem}#aide .clavier span{margin:0 .7rem 0 .25rem}#aide .clavier span:last-child{margin-right:0}#aide .doigt{display:none;padding-left:.35rem}
+.parle #aide{opacity:0}
+@media(hover:none){#aide .clavier,#invite kbd{display:none}#aide .doigt{display:block}#invite{padding-left:1.1rem}}
+
+/* ---------- le chargement ---------- */
+#charge{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:1.2rem;background:#2b2438;color:#fff;visibility:hidden;opacity:0;transition:.5s;z-index:9}#charge.la{visibility:visible;opacity:1;transition:0s}
+#charge b{font:400 clamp(2.4rem,6vw,4.5rem)/1 var(--titre),serif}#charge span{display:flex;gap:.6rem}
+#charge i{width:.9rem;height:.9rem;border-radius:50%;background:var(--soleil);animation:rebond .9s ease-in-out infinite}#charge i:nth-child(2){animation-delay:.15s}#charge i:nth-child(3){animation-delay:.3s}@keyframes rebond{40%{translate:0 -.9rem}}
+
+/* ---------- téléphone ---------- */
+@media(max-width:760px){
+  #menu{width:2.75rem;padding:0;justify-content:center}#menu span{display:none}
+  #accueil{padding-top:calc(4.3rem + env(safe-area-inset-top))}
+  #plaque{display:none}#mission{max-width:calc(100vw - 14.2rem);padding:.5rem 1rem .55rem .55rem;gap:.6rem}#mission svg{width:2.1rem;height:2.1rem;padding:.4rem}#mission span{font-size:1rem}
+  .rond{width:2.75rem;height:2.75rem}#coin{gap:.45rem}#aide{display:none}
+  #bulle{padding:1.3rem 1.2rem 1rem}#dit{font-size:1.3rem}.rep{font-size:1.1rem}
+  #carte{padding:.8rem 1rem 1.2rem}#carte div{gap:.4rem}#carte div button{font-size:1rem}#r2 button:after{font-size:.72rem}#r1 button{padding-inline:.15rem!important;white-space:nowrap}#r1 button:before{font-size:1.05rem}
+}
+#carte{max-height:calc(100dvh - 2rem);overflow:hidden auto}
+/* si la carte doit défiler (petit écran, beaucoup de langues), « Commencer » reste en vue */
+#partir{position:sticky;bottom:.35rem;z-index:1;box-shadow:0 .3rem 0 var(--accent-bas),0 0 0 .35rem var(--papier)}
+@media(max-height:760px) and (min-width:761px){.debut #accueil{gap:.6rem;padding-block:1rem}}
+@media(min-width:761px) and (max-width:1080px){#menu,#chezmoi{padding:0 .8rem}#menu span,#chezmoi span{display:none}#mission{max-width:min(calc(100vw - 27rem),24rem)}}
+@media(max-height:760px){#carte{padding-block:.6rem 1rem}#carte p{margin:.35rem 0 .3rem}#carte div button{min-height:2.9rem;font-size:1.05rem}#carte #r4 button{min-height:2.3rem}#partir{margin-top:.8rem;min-height:3rem}}
+@media(max-height:560px){#logo h1{font-size:2.6rem}#carte div button{min-height:2.5rem}#logo p{display:none}#carte p{margin:.3rem 0}#partir{margin-top:.7rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
