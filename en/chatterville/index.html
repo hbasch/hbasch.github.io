@@ -4,16 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chatterville · Hadrien Basch</title>
-<meta name="description" content="Chatterville: a game for learning a language by living a story in a city, from Montmartre to Istanbul.">
-<meta property="og:title" content="Chatterville · Hadrien Basch">
-<meta property="og:description" content="Learn a language by living a story from Montmartre to Istanbul.">
+<meta name="description" content="Chatterville: learn a language by living a story in a little town. Ten languages, chapter 1 free in your browser.">
+<meta property="og:title" content="Chatterville: learn a language by living in it">
+<meta property="og:description" content="Ten little towns, ten languages. Chapter 1 is free in your browser.">
 <meta property="og:image" content="https://hadrienbasch.com/img/chatterville-edimbourg.jpg">
+<link rel="alternate" hreflang="fr" href="https://hadrienbasch.com/chatterville/">
+<link rel="alternate" hreflang="en" href="https://hadrienbasch.com/en/chatterville/">
+<link rel="alternate" hreflang="x-default" href="https://hadrienbasch.com/en/chatterville/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f5c46'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23fff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/polices/red-hat-display-latin.woff2">
 <link rel="stylesheet" href="/polices/polices.css">
 <link rel="stylesheet" href="../../style.css?v=33">
 <link rel="stylesheet" href="/pages.css?v=2">
 <script>(function(){var r=document.documentElement;try{var p=new URLSearchParams(location.search).get('palette')||localStorage.getItem('palette');if(p){localStorage.setItem('palette',p)}r.dataset.palette=p==='nuit'?'nuit':'jour'}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.theme');if(!b)return;var p=r.dataset.palette;var n=(!p||p==='nuit')?'jour':'nuit';r.dataset.palette=n;try{localStorage.setItem('palette',n)}catch(e){}})})()</script>
+<style>
+/* en anglais, Édimbourg passe en dernier : le lecteur parle déjà la langue */
+html[lang="en"] .villes li:first-child{order:1}
+.jouer{margin:26px 0 0}.jouer .bouton{font-size:19px;padding:16px 28px}
+.villes{margin-top:64px}.villes h2{font-size:clamp(28px,3.4vw,46px);font-weight:850;letter-spacing:-.035em;line-height:1;color:var(--c);margin:0 0 24px}html[data-palette="nuit"] .villes h2{color:var(--c-nuit)}
+.villes ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:34px 20px}
+.villes a{display:block;color:inherit;text-decoration:none}.villes img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.villes h3{font-size:21px;font-weight:800;margin:12px 0 4px;color:var(--encre)}.villes p{margin:0;font-size:16px;line-height:1.5}.villes a:hover h3{text-decoration:underline;text-underline-offset:5px}
+</style>
 </head>
 <body class="p-jeux">
 
@@ -34,18 +46,37 @@
 <p class="fil"><span><a href="../">Portfolio</a> / Chatterville</span><span>A game for learning a language</span></p>
 <h1 class="projet-titre">Chatterville</h1>
 <div class="chapeau">
-<p class="lede">A game for learning a language by living a story in a city: English in Edinburgh, Spanish in Coyoacán, French in Montmartre, Turkish in Istanbul and Swedish in Stockholm. You play in the browser, on phone or computer.</p>
+<div>
+<p class="lede">A game for learning a language by living a story in a little town. Ten languages to choose from. You play in the browser, on phone or computer, with no account and no download.</p>
+<p class="jouer"><a class="bouton" href="/chatterville/play/">Play chapter 1 for free</a></p>
+</div>
 <dl class="fiche">
 <div><dt>Role</dt><dd>Founder: design, code, 3D</dd></div>
 <div><dt>Year</dt><dd>2026</dd></div>
-<div><dt>Status</dt><dd>Chapter 1 is free in every city. The rest will be paid: €7.99 per city, once. Not on sale yet.</dd></div>
+<div><dt>Price</dt><dd>Chapter 1 is free in every town. The rest, soon: €7.99 per town, once.</dd></div>
 <div><dt>Platform</dt><dd>Browser, phone and computer</dd></div>
 <div><dt>Tech</dt><dd>three.js, Web Speech, Supabase</dd></div>
-<div><dt>Link</dt><dd><a href="https://hadrienbasch.com/chatterville/play/">Try the game ↗</a></dd></div>
+<div><dt>Follow</dt><dd><a href="https://www.instagram.com/chatterville_thegame/" data-suivre>Instagram ↗</a> · <a href="https://www.youtube.com/@chatterville_thegame" data-suivre>YouTube ↗</a></dd></div>
 </dl>
 </div>
 
 <img class="visuel" src="../../img/chatterville-edimbourg.jpg" alt="The Edinburgh square in Chatterville, with its fountain, shops and the castle in the background" width="1280" height="720">
+
+<section class="villes" id="villes">
+<h2>Pick your town</h2>
+<ul>
+<li><a href="/chatterville/play/#edimbourg"><img src="../../img/chatterville-edimbourg.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Edinburgh, in English</h3><p>Your grandfather left you his house. Your suitcase is stolen on arrival, with the keys inside.</p></a></li>
+<li><a href="/chatterville/play/#coyoacan"><img src="../../img/chatterville-coyoacan.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Coyoacán, in Spanish</h3><p>Your aunt hurts her foot and hands you her apron. From tomorrow, you run her little restaurant.</p></a></li>
+<li><a href="/chatterville/play/#paris"><img src="../../img/chatterville-montmartre.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Montmartre, in French</h3><p>You rented a flat with a sea view. In Paris. It doesn't exist.</p></a></li>
+<li><a href="/chatterville/play/#onomichi"><img src="../../img/chatterville-onomichi.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Onomichi, in Japanese</h3><p>A little port, cats, and a red umbrella. Pronunciation is written in Latin letters.</p></a></li>
+<li><a href="/chatterville/play/#perouse"><img src="../../img/chatterville-perugia.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Perugia, in Italian</h3><p>A letter promises you a job in a chocolate shop. It has been closed for a year.</p></a></li>
+<li><a href="/chatterville/play/#paraty"><img src="../../img/chatterville-paraty.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Paraty, in Brazilian Portuguese</h3><p>Every night, a light blinks three times on an empty island.</p></a></li>
+<li><a href="/chatterville/play/#suzhou"><img src="../../img/chatterville-suzhou.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Suzhou, in Mandarin Chinese</h3><p>Evening after evening, a lantern floats down the canal with a single character on it. Pinyin sits under every line.</p></a></li>
+<li><a href="/chatterville/play/#stockholm"><img src="../../img/chatterville-stockholm.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Stockholm, in Swedish</h3><p>It is Christmas Eve, your phone is dead, and a friend bets you can't last a day in Swedish.</p></a></li>
+<li><a href="/chatterville/play/#wroclaw"><img src="../../img/chatterville-wroclaw.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Wrocław, in Polish</h3><p>A red suitcase, a square of coloured houses, and nobody who speaks your language.</p></a></li>
+<li><a href="/chatterville/play/#istanbul"><img src="../../img/chatterville-istanbul.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Istanbul, in Turkish</h3><p>The samovar has vanished from the tea garden. For people who can already hold a conversation.</p></a></li>
+</ul>
+</section>
 
 <section class="bloc">
 <h2>The problem</h2>
@@ -54,26 +85,17 @@
 
 <section class="bloc">
 <h2>The idea</h2>
-<div class="corps"><p>You arrive in a city with a story of your own: a house inherited from a grandfather in Edinburgh, an aunt to find in Coyoacán, a building in Montmartre whose door code doesn't work. To move forward, you have to talk to the residents. Each mission earns a piece of furniture for your home. No ads, and speaking out loud is never compulsory.</p></div>
+<div class="corps"><p>You arrive in a city with a story of your own: a house inherited from a grandfather in Edinburgh, an aunt to find in Coyoacán, a building in Montmartre whose door code doesn't work. To move forward, you have to talk to the residents. No ads, no subscription, and speaking out loud is never compulsory.</p></div>
 </section>
-
-<div class="paire">
-<figure><img src="../../img/chatterville-coyoacan.jpg" alt="The Coyoacán square, with its bandstand and cacti, in a line-drawn style" loading="lazy"><figcaption>Coyoacán, in Spanish: bright colours and ink outlines.</figcaption></figure>
-<figure><img src="../../img/chatterville-montmartre.jpg" alt="The Montmartre square, with the fountain, the stairs and the advertising column" loading="lazy"><figcaption>Montmartre, in French: a gouache-like picture.</figcaption></figure>
-</div>
-<div class="paire">
-<figure><img src="../../img/chatterville-istanbul.jpg" alt="The Kuzguncuk square in Istanbul, with its big plane tree and wooden houses" loading="lazy"><figcaption>Istanbul, in Turkish: the Kuzguncuk neighbourhood, in gouache.</figcaption></figure>
-<figure><img src="../../img/chatterville-stockholm.jpg" alt="The main square of Stockholm's old town under the snow" loading="lazy"><figcaption>Stockholm, in Swedish: the old town as a scale model.</figcaption></figure>
-</div>
 
 <section class="bloc">
 <h2>What I built</h2>
 <div class="corps">
 <ol class="points">
-<li><span class="num">01</span><h3>Five cities, three styles</h3><p>A scale model for Edinburgh and Stockholm, a poster for Coyoacán, a gouache for Montmartre and Istanbul. Day and evening light is computed in advance in Blender, then displayed with three.js.</p></li>
+<li><span class="num">01</span><h3>Ten towns, three styles</h3><p>A scale model, a poster or a gouache, depending on the town. Day and evening light is computed in advance in Blender, then displayed with three.js.</p></li>
 <li><span class="num">02</span><h3>Voice at the centre</h3><p>Forgiving speech recognition that accepts close sounds and keeps listening when a sentence is unfinished. You can also answer by tapping.</p></li>
-<li><span class="num">03</span><h3>Missions worth telling</h3><p>A stolen suitcase, a missing recipe book, witnesses who lie: the words you learn help you investigate. In Edinburgh, Coyoacán and Montmartre, chapter 1 can be played at two levels; Istanbul is for people who can already hold a conversation, Stockholm for complete beginners.</p></li>
-<li><span class="num">04</span><h3>A home to furnish</h3><p>An attic, a rooftop room, a caretaker's lodge and its courtyard. Each object recalls who gave it and the sentence that earned it. Characters modelled with Meshy, ElevenLabs voices.</p></li>
+<li><span class="num">03</span><h3>Missions worth telling</h3><p>A stolen suitcase, a missing recipe book, witnesses who lie: the words you learn help you investigate. Nine towns welcome beginners; Istanbul is for people who can already hold a conversation.</p></li>
+<li><span class="num">04</span><h3>A home, shops and cats</h3><p>You earn money, go shopping, feed the stray cats and adopt one. In Edinburgh, Coyoacán and Montmartre you also furnish a home. The code, characters and voices are made with the help of AI.</p></li>
 </ol>
 </div>
 </section>
@@ -91,12 +113,12 @@
 <div class="corps">
 <div class="etapes">
 <div><p class="quand">November 2026</p><p>First prototype, in Edinburgh</p></div>
-<div><p class="quand">December 2026</p><p>New version: five cities, first chapters playable</p></div>
-<div><p class="quand">Next</p><p>Chapters 2 and 3 of each city</p></div>
+<div><p class="quand">December 2026</p><p>New version: ten towns, first chapters playable</p></div>
+<div><p class="quand">Next</p><p>The rest of each story, sold town by town</p></div>
 </div>
 <div class="actions">
-<a class="bouton" href="https://hadrienbasch.com/chatterville/play/">Try the game</a>
-<a class="bouton clair" href="https://github.com/hbasch/petite-ville">See the code</a>
+<a class="bouton" href="/chatterville/play/">Try the game</a>
+<a class="bouton clair" href="https://www.instagram.com/chatterville_thegame/" data-suivre>Follow on Instagram</a>
 </div>
 </div>
 </section>
@@ -119,5 +141,10 @@
 </div>
 </footer>
 
+<script src="/petite-ville/config.js"></script>
+<script type="module">
+/* le compteur du jeu (dépôt petite-ville, nouveau/moteur/compter.js) : des totaux par jour, sans cookie. La source suit le visiteur jusqu'au jeu. */
+import('/petite-ville/nouveau/moteur/compter.js').then(m => { m.compter('page', '', document.documentElement.lang); const d = m.source(); if (d !== 'direct' && d !== 'site') document.querySelectorAll('a[href^="/chatterville/play/"]').forEach(a => { const u = new URL(a.href); u.searchParams.set('de', d); a.href = u; }); }).catch(() => {});
+</script>
 </body>
 </html>
