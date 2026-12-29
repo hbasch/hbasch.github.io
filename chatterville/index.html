@@ -4,16 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chatterville · Hadrien Basch</title>
-<meta name="description" content="Chatterville : un jeu pour apprendre une langue en vivant une histoire dans une ville, de Montmartre à Istanbul.">
-<meta property="og:title" content="Chatterville · Hadrien Basch">
-<meta property="og:description" content="Apprendre une langue en vivant une histoire de Montmartre à Istanbul.">
+<meta name="description" content="Chatterville : apprendre une langue en vivant une histoire dans une petite ville. Dix langues, chapitre 1 gratuit dans le navigateur.">
+<meta property="og:title" content="Chatterville : apprendre une langue en y vivant">
+<meta property="og:description" content="Dix petites villes, dix langues. Chapitre 1 gratuit dans le navigateur.">
 <meta property="og:image" content="https://hadrienbasch.com/img/chatterville-edimbourg.jpg">
+<link rel="alternate" hreflang="fr" href="https://hadrienbasch.com/chatterville/">
+<link rel="alternate" hreflang="en" href="https://hadrienbasch.com/en/chatterville/">
+<link rel="alternate" hreflang="x-default" href="https://hadrienbasch.com/en/chatterville/">
+<script>/* un visiteur qui ne lit pas le français va sur la page anglaise, sauf s'il vient du site (il a choisi) */if(!/^fr/i.test(navigator.language)&&!/bot|crawl|spider/i.test(navigator.userAgent)&&document.referrer.indexOf(location.origin+'/')!==0)(function(){var q=new URLSearchParams(location.search),r=document.referrer,m=/instagram|youtube|tiktok|reddit|itch|google|bing|duckduckgo/.exec(r);if(!q.has('de'))q.set('de',!r?'direct':!m?'autre':{instagram:'insta',google:'recherche',bing:'recherche',duckduckgo:'recherche'}[m[0]]||m[0]);location.replace('/en/chatterville/?'+q+location.hash)})()</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f5c46'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23fff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/polices/red-hat-display-latin.woff2">
 <link rel="stylesheet" href="/polices/polices.css">
 <link rel="stylesheet" href="../style.css?v=33">
 <link rel="stylesheet" href="/pages.css?v=2">
 <script>(function(){var r=document.documentElement;try{var p=new URLSearchParams(location.search).get('palette')||localStorage.getItem('palette');if(p){localStorage.setItem('palette',p)}r.dataset.palette=p==='nuit'?'nuit':'jour'}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.theme');if(!b)return;var p=r.dataset.palette;var n=(!p||p==='nuit')?'jour':'nuit';r.dataset.palette=n;try{localStorage.setItem('palette',n)}catch(e){}})})()</script>
+<style>
+/* en anglais, Édimbourg passe en dernier : le lecteur parle déjà la langue */
+html[lang="en"] .villes li:first-child{order:1}
+.jouer{margin:26px 0 0}.jouer .bouton{font-size:19px;padding:16px 28px}
+.villes{margin-top:64px}.villes h2{font-size:clamp(28px,3.4vw,46px);font-weight:850;letter-spacing:-.035em;line-height:1;color:var(--c);margin:0 0 24px}html[data-palette="nuit"] .villes h2{color:var(--c-nuit)}
+.villes ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:34px 20px}
+.villes a{display:block;color:inherit;text-decoration:none}.villes img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.villes h3{font-size:21px;font-weight:800;margin:12px 0 4px;color:var(--encre)}.villes p{margin:0;font-size:16px;line-height:1.5}.villes a:hover h3{text-decoration:underline;text-underline-offset:5px}
+</style>
 </head>
 <body class="p-jeux">
 
@@ -34,18 +47,37 @@
 <p class="fil"><span><a href="../">Portfolio</a> / Chatterville</span><span>Jeu pour apprendre une langue</span></p>
 <h1 class="projet-titre">Chatterville</h1>
 <div class="chapeau">
-<p class="lede">Un jeu pour apprendre une langue en vivant une histoire dans une ville : l'anglais à Édimbourg, l'espagnol à Coyoacán, le français à Montmartre, le turc à Istanbul et le suédois à Stockholm. On joue dans le navigateur, sur téléphone ou ordinateur.</p>
+<div>
+<p class="lede">Un jeu pour apprendre une langue en vivant une histoire dans une petite ville. Dix langues au choix. On joue dans le navigateur, sur téléphone ou ordinateur, sans compte ni téléchargement.</p>
+<p class="jouer"><a class="bouton" href="/chatterville/play/">Jouer gratuitement au chapitre 1</a></p>
+</div>
 <dl class="fiche">
 <div><dt>Rôle</dt><dd>Fondateur : design, code, 3D</dd></div>
 <div><dt>Année</dt><dd>2026</dd></div>
-<div><dt>Statut</dt><dd>Chapitre 1 gratuit dans chaque ville. La suite sera payante : 7,99&nbsp;€ la ville, une seule fois. Pas encore en vente.</dd></div>
+<div><dt>Prix</dt><dd>Chapitre 1 gratuit dans chaque ville. La suite, bientôt : 7,99 € la ville, une seule fois.</dd></div>
 <div><dt>Plateforme</dt><dd>Navigateur, téléphone et ordinateur</dd></div>
 <div><dt>Technologies</dt><dd>three.js, Web Speech, Supabase</dd></div>
-<div><dt>Lien</dt><dd><a href="https://hadrienbasch.com/chatterville/play/">Essayer le jeu ↗</a></dd></div>
+<div><dt>Suivre</dt><dd><a href="https://www.instagram.com/chatterville_thegame/" data-suivre>Instagram ↗</a> · <a href="https://www.youtube.com/@chatterville_thegame" data-suivre>YouTube ↗</a></dd></div>
 </dl>
 </div>
 
 <img class="visuel" src="../img/chatterville-edimbourg.jpg" alt="La place d'Édimbourg dans Chatterville, avec sa fontaine, ses boutiques et le château au fond" width="1280" height="720">
+
+<section class="villes" id="villes">
+<h2>Choisis ta ville</h2>
+<ul>
+<li><a href="/chatterville/play/#edimbourg"><img src="../img/chatterville-edimbourg.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Édimbourg, en anglais</h3><p>Ton grand-père t'a laissé sa maison. On vole ta valise à l'arrivée, avec les clés dedans.</p></a></li>
+<li><a href="/chatterville/play/#coyoacan"><img src="../img/chatterville-coyoacan.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Coyoacán, en espagnol</h3><p>Ta tante s'est blessée au pied et te tend son tablier. Demain, le petit restaurant, c'est toi.</p></a></li>
+<li><a href="/chatterville/play/#paris"><img src="../img/chatterville-montmartre.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Montmartre, en français</h3><p>Tu as loué un appartement avec vue sur la mer. À Paris. Il n'existe pas.</p></a></li>
+<li><a href="/chatterville/play/#onomichi"><img src="../img/chatterville-onomichi.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Onomichi, en japonais</h3><p>Un petit port, des chats, un parapluie rouge. La prononciation est écrite en lettres latines.</p></a></li>
+<li><a href="/chatterville/play/#perouse"><img src="../img/chatterville-perugia.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Pérouse, en italien</h3><p>Une lettre te promet un travail dans une chocolaterie. Elle est fermée depuis un an.</p></a></li>
+<li><a href="/chatterville/play/#paraty"><img src="../img/chatterville-paraty.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Paraty, en portugais du Brésil</h3><p>Chaque nuit, une lumière clignote trois fois sur une île déserte.</p></a></li>
+<li><a href="/chatterville/play/#suzhou"><img src="../img/chatterville-suzhou.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Suzhou, en chinois</h3><p>Soir après soir, une lanterne descend le canal avec un seul caractère. Le pinyin est sous chaque phrase.</p></a></li>
+<li><a href="/chatterville/play/#stockholm"><img src="../img/chatterville-stockholm.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Stockholm, en suédois</h3><p>C'est la veille de Noël, ton téléphone est mort, et on te parie que tu ne tiendras pas un jour en suédois.</p></a></li>
+<li><a href="/chatterville/play/#wroclaw"><img src="../img/chatterville-wroclaw.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Wrocław, en polonais</h3><p>Une valise rouge, une place aux façades de toutes les couleurs, et personne qui parle ta langue.</p></a></li>
+<li><a href="/chatterville/play/#istanbul"><img src="../img/chatterville-istanbul.jpg" alt="" width="1280" height="720" loading="lazy"><h3>Istanbul, en turc</h3><p>Le samovar du jardin de thé a disparu. Pour ceux qui tiennent déjà une conversation.</p></a></li>
+</ul>
+</section>
 
 <section class="bloc">
 <h2>Le constat</h2>
@@ -54,26 +86,17 @@
 
 <section class="bloc">
 <h2>L'idée</h2>
-<div class="corps"><p>On arrive dans une ville avec une histoire à soi : une maison héritée d'un grand-père à Édimbourg, une tante à retrouver à Coyoacán, un immeuble à Montmartre dont le code ne marche pas. Pour avancer, il faut parler aux habitants. Chaque mission donne un meuble pour sa maison. Pas de publicité, et parler à voix haute n'est jamais obligatoire.</p></div>
+<div class="corps"><p>On arrive dans une ville avec une histoire à soi : une maison héritée d'un grand-père à Édimbourg, une tante à retrouver à Coyoacán, un immeuble à Montmartre dont le code ne marche pas. Pour avancer, il faut parler aux habitants. Pas de publicité, pas d'abonnement, et parler à voix haute n'est jamais obligatoire.</p></div>
 </section>
-
-<div class="paire">
-<figure><img src="../img/chatterville-coyoacan.jpg" alt="La place de Coyoacán, avec son kiosque et ses cactus, dessinée au trait" loading="lazy"><figcaption>Coyoacán, en espagnol : couleurs vives et contours à l'encre.</figcaption></figure>
-<figure><img src="../img/chatterville-montmartre.jpg" alt="La place de Montmartre, avec la fontaine, l'escalier et la colonne d'affiches" loading="lazy"><figcaption>Montmartre, en français : une image façon gouache.</figcaption></figure>
-</div>
-<div class="paire">
-<figure><img src="../img/chatterville-istanbul.jpg" alt="La place de Kuzguncuk à Istanbul, avec son grand platane et ses maisons de bois" loading="lazy"><figcaption>Istanbul, en turc : le quartier de Kuzguncuk, à la gouache.</figcaption></figure>
-<figure><img src="../img/chatterville-stockholm.jpg" alt="La grande place de la vieille ville de Stockholm sous la neige" loading="lazy"><figcaption>Stockholm, en suédois : la vieille ville en maquette.</figcaption></figure>
-</div>
 
 <section class="bloc">
 <h2>Ce que j'ai construit</h2>
 <div class="corps">
 <ol class="points">
-<li><span class="num">01</span><h3>Cinq villes, trois styles</h3><p>Une maquette pour Édimbourg et Stockholm, une affiche pour Coyoacán, une gouache pour Montmartre et Istanbul. La lumière du jour et du soir est calculée d'avance dans Blender, puis affichée avec three.js.</p></li>
+<li><span class="num">01</span><h3>Dix villes, trois styles</h3><p>Une maquette, une affiche ou une gouache selon la ville. La lumière du jour et du soir est calculée d'avance dans Blender, puis affichée avec three.js.</p></li>
 <li><span class="num">02</span><h3>La voix au centre</h3><p>Une reconnaissance vocale indulgente, qui accepte les sons proches et relance l'écoute quand une phrase n'est pas finie. On peut aussi répondre en touchant.</p></li>
-<li><span class="num">03</span><h3>Des missions à raconter</h3><p>Valise volée, cahier de recettes disparu, témoins qui mentent : les mots appris servent à mener l'enquête. À Édimbourg, Coyoacán et Montmartre, le chapitre 1 se joue en deux niveaux ; Istanbul s'adresse à ceux qui tiennent déjà une conversation, Stockholm à ceux qui partent de zéro.</p></li>
-<li><span class="num">04</span><h3>Une maison à meubler</h3><p>Un grenier, une chambre sur le toit, une loge et sa cour. Chaque objet rappelle qui l'a donné et la phrase qui l'a fait gagner. Personnages modélisés avec Meshy, voix ElevenLabs.</p></li>
+<li><span class="num">03</span><h3>Des missions à raconter</h3><p>Valise volée, cahier de recettes disparu, témoins qui mentent : les mots appris servent à mener l'enquête. Neuf villes sont ouvertes aux débutants ; Istanbul s'adresse à ceux qui tiennent déjà une conversation.</p></li>
+<li><span class="num">04</span><h3>Une maison, des magasins, des chats</h3><p>On gagne de l'argent, on fait ses courses, on nourrit les chats errants et on en adopte un. À Édimbourg, Coyoacán et Montmartre, on meuble aussi sa maison. Le code, les personnages et les voix sont faits avec l'aide de l'IA.</p></li>
 </ol>
 </div>
 </section>
@@ -91,12 +114,12 @@
 <div class="corps">
 <div class="etapes">
 <div><p class="quand">Novembre 2026</p><p>Premier prototype, à Édimbourg</p></div>
-<div><p class="quand">Décembre 2026</p><p>Nouvelle version : cinq villes, chapitres 1 jouables</p></div>
-<div><p class="quand">Ensuite</p><p>Chapitres 2 et 3 de chaque ville</p></div>
+<div><p class="quand">Décembre 2026</p><p>Nouvelle version : dix villes, chapitres 1 jouables</p></div>
+<div><p class="quand">Ensuite</p><p>La suite des histoires, en vente ville par ville</p></div>
 </div>
 <div class="actions">
-<a class="bouton" href="https://hadrienbasch.com/chatterville/play/">Essayer le jeu</a>
-<a class="bouton clair" href="https://github.com/hbasch/petite-ville">Voir le code</a>
+<a class="bouton" href="/chatterville/play/">Essayer le jeu</a>
+<a class="bouton clair" href="https://www.instagram.com/chatterville_thegame/" data-suivre>Suivre sur Instagram</a>
 </div>
 </div>
 </section>
@@ -119,5 +142,10 @@
 </div>
 </footer>
 
+<script src="/petite-ville/config.js"></script>
+<script type="module">
+/* le compteur du jeu (dépôt petite-ville, nouveau/moteur/compter.js) : des totaux par jour, sans cookie. La source suit le visiteur jusqu'au jeu. */
+import('/petite-ville/nouveau/moteur/compter.js').then(m => { m.compter('page', '', document.documentElement.lang); const d = m.source(); if (d !== 'direct' && d !== 'site') document.querySelectorAll('a[href^="/chatterville/play/"]').forEach(a => { const u = new URL(a.href); u.searchParams.set('de', d); a.href = u; }); }).catch(() => {});
+</script>
 </body>
 </html>
