@@ -1,0 +1,857 @@
+{
+ "langue": "en",
+ "aides": [
+  "fr",
+  "es"
+ ],
+ "objets": {
+  "lit": {
+   "mot": [
+    "the bed",
+    "le lit",
+    "la cama"
+   ],
+   "phrases": [
+    [
+     "Is the bed mine? Thank you, Tom.",
+     "Le lit est à moi ? Merci, Tom.",
+     "¿La cama es mía? Gracias, Tom."
+    ],
+    [
+     "Is the bed really for me? That's so kind.",
+     "Le lit est vraiment pour moi ? C'est si gentil.",
+     "¿La cama es para mí de verdad? Qué amable."
+    ]
+   ]
+  },
+  "tabouret": {
+   "mot": [
+    "the stool",
+    "le tabouret",
+    "el taburete"
+   ],
+   "phrases": [
+    [
+     "Can I use this stool?",
+     "Je peux prendre ce tabouret ?",
+     "¿Puedo usar este taburete?"
+    ],
+    [
+     "Would you mind if I used this stool?",
+     "Ça t'ennuie si je prends ce tabouret ?",
+     "¿Te importa si uso este taburete?"
+    ]
+   ]
+  },
+  "table": {
+   "mot": [
+    "the table",
+    "la table",
+    "la mesa"
+   ],
+   "phrases": [
+    [
+     "I need a table, please.",
+     "J'ai besoin d'une table, s'il te plaît.",
+     "Necesito una mesa, por favor."
+    ],
+    [
+     "Do you have a table I could borrow?",
+     "Tu aurais une table à me prêter ?",
+     "¿Tienes una mesa que me prestes?"
+    ]
+   ]
+  },
+  "chaise": {
+   "mot": [
+    "the chair",
+    "la chaise",
+    "la silla"
+   ],
+   "phrases": [
+    [
+     "I need a chair, please.",
+     "J'ai besoin d'une chaise, s'il te plaît.",
+     "Necesito una silla, por favor."
+    ],
+    [
+     "Is there a spare chair anywhere?",
+     "Il y aurait une chaise en trop quelque part ?",
+     "¿Hay alguna silla que sobre?"
+    ]
+   ]
+  },
+  "fauteuil": {
+   "mot": [
+    "the armchair",
+    "le fauteuil",
+    "el sillón"
+   ],
+   "phrases": [
+    [
+     "I'd like an armchair, please.",
+     "Je voudrais un fauteuil, s'il te plaît.",
+     "Quisiera un sillón, por favor."
+    ],
+    [
+     "I'd love an armchair to read in.",
+     "J'aimerais bien un fauteuil pour lire.",
+     "Me encantaría un sillón para leer."
+    ]
+   ]
+  },
+  "tapis": {
+   "mot": [
+    "the rug",
+    "le tapis",
+    "la alfombra"
+   ],
+   "phrases": [
+    [
+     "The floor is cold. I need a rug.",
+     "Le sol est froid. J'ai besoin d'un tapis.",
+     "El suelo está frío. Necesito una alfombra."
+    ],
+    [
+     "The floor is freezing. Do you have an old rug?",
+     "Le sol est glacé. Tu as un vieux tapis ?",
+     "El suelo está helado. ¿Tienes una alfombra vieja?"
+    ]
+   ]
+  },
+  "bibliotheque": {
+   "mot": [
+    "the bookcase",
+    "la bibliothèque",
+    "la estantería"
+   ],
+   "phrases": [
+    [
+     "I have a lot of books. I need a bookcase.",
+     "J'ai beaucoup de livres. Il me faut une bibliothèque.",
+     "Tengo muchos libros. Necesito una estantería."
+    ],
+    [
+     "My books are all on the floor. Could I have a bookcase?",
+     "Mes livres sont tous par terre. Je pourrais avoir une bibliothèque ?",
+     "Mis libros están en el suelo. ¿Me das una estantería?"
+    ]
+   ]
+  },
+  "coffre": {
+   "mot": [
+    "the chest",
+    "le coffre",
+    "el baúl"
+   ],
+   "phrases": [
+    [
+     "What is in the old chest?",
+     "Qu'est-ce qu'il y a dans le vieux coffre ?",
+     "¿Qué hay en el baúl viejo?"
+    ],
+    [
+     "Did this chest belong to my grandfather?",
+     "Ce coffre appartenait à mon grand-père ?",
+     "¿Este baúl era de mi abuelo?"
+    ]
+   ]
+  },
+  "armoire": {
+   "mot": [
+    "the wardrobe",
+    "l'armoire",
+    "el armario"
+   ],
+   "phrases": [
+    [
+     "I need a wardrobe for my clothes.",
+     "J'ai besoin d'une armoire pour mes vêtements.",
+     "Necesito un armario para mi ropa."
+    ],
+    [
+     "I've got nowhere to hang my clothes. Is there a wardrobe?",
+     "Je n'ai nulle part où pendre mes vêtements. Il y a une armoire ?",
+     "No tengo dónde colgar la ropa. ¿Hay un armario?"
+    ]
+   ]
+  },
+  "plante": {
+   "mot": [
+    "the plant",
+    "la plante",
+    "la planta"
+   ],
+   "phrases": [
+    [
+     "Can I have a plant for my room?",
+     "Je peux avoir une plante pour ma chambre ?",
+     "¿Me das una planta para mi cuarto?"
+    ],
+    [
+     "A plant would make this room feel alive.",
+     "Une plante donnerait de la vie à cette pièce.",
+     "Una planta le daría vida a este cuarto."
+    ]
+   ]
+  },
+  "theiere": {
+   "mot": [
+    "the teapot",
+    "la théière",
+    "la tetera"
+   ],
+   "phrases": [
+    [
+     "Do you have a teapot?",
+     "Tu as une théière ?",
+     "¿Tienes una tetera?"
+    ],
+    [
+     "I can't live here without a teapot.",
+     "Je ne peux pas vivre ici sans théière.",
+     "No puedo vivir aquí sin una tetera."
+    ]
+   ]
+  },
+  "radio": {
+   "mot": [
+    "the radio",
+    "la radio",
+    "la radio"
+   ],
+   "phrases": [
+    [
+     "Does the radio work?",
+     "La radio marche ?",
+     "¿Funciona la radio?"
+    ],
+    [
+     "Does that old radio still work?",
+     "Cette vieille radio marche encore ?",
+     "¿Todavía funciona esa radio vieja?"
+    ]
+   ]
+  },
+  "horloge": {
+   "mot": [
+    "the clock",
+    "l'horloge",
+    "el reloj"
+   ],
+   "phrases": [
+    [
+     "What time is it? I need a clock.",
+     "Quelle heure est-il ? J'ai besoin d'une horloge.",
+     "¿Qué hora es? Necesito un reloj."
+    ],
+    [
+     "I keep waking up late. I could use a clock.",
+     "Je me réveille toujours en retard. Une horloge m'aiderait.",
+     "Siempre me despierto tarde. Me vendría bien un reloj."
+    ]
+   ]
+  },
+  "tableau": {
+   "mot": [
+    "the painting",
+    "le tableau",
+    "el cuadro"
+   ],
+   "phrases": [
+    [
+     "I love this painting. Is it the castle?",
+     "J'adore ce tableau. C'est le château ?",
+     "Me encanta este cuadro. ¿Es el castillo?"
+    ],
+    [
+     "Who painted this picture of the castle? The painting is lovely.",
+     "Qui a peint ce château ? Le tableau est superbe.",
+     "¿Quién pintó el castillo? El cuadro es precioso."
+    ]
+   ]
+  },
+  "miroir": {
+   "mot": [
+    "the mirror",
+    "le miroir",
+    "el espejo"
+   ],
+   "phrases": [
+    [
+     "That's the one, Maya!",
+     "C'est celui-là, Maya !",
+     "¡Es ese, Maya!"
+    ],
+    [
+     "I know every word in this room now, Maya.",
+     "Je connais tous les mots de cette pièce maintenant, Maya.",
+     "Ya me sé todas las palabras de este cuarto, Maya."
+    ]
+   ]
+  },
+  "lampe": {
+   "mot": [
+    "the lamp",
+    "la lampe",
+    "la lámpara"
+   ],
+   "phrases": [
+    [
+     "How much is the lamp?",
+     "Combien coûte la lampe ?",
+     "¿Cuánto cuesta la lámpara?"
+    ],
+    [
+     "How much do you want for the lamp?",
+     "Tu veux combien pour la lampe ?",
+     "¿Cuánto quieres por la lámpara?"
+    ]
+   ]
+  },
+  "sac": {
+   "mot": [
+    "the flour sack",
+    "le sac de farine",
+    "el saco de harina"
+   ],
+   "phrases": [
+    [
+     "The flour sack, please.",
+     "Le sac de farine, s'il te plaît.",
+     "El saco de harina, por favor."
+    ],
+    [
+     "Shall I take the flour sack upstairs?",
+     "Je monte le sac de farine ?",
+     "¿Subo el saco de harina?"
+    ]
+   ]
+  },
+  "brosse": {
+   "mot": [
+    "the toothbrush",
+    "la brosse à dents",
+    "el cepillo de dientes"
+   ],
+   "phrases": [
+    [
+     "I need a toothbrush.",
+     "J'ai besoin d'une brosse à dents.",
+     "Necesito un cepillo de dientes."
+    ],
+    [
+     "I'm looking for a toothbrush.",
+     "Je cherche une brosse à dents.",
+     "Busco un cepillo de dientes."
+    ]
+   ]
+  },
+  "marmite": {
+   "mot": [
+    "the soup pot",
+    "la marmite",
+    "la olla"
+   ],
+   "phrases": [
+    [
+     "Look, my carrots are ready!",
+     "Regarde, mes carottes sont prêtes !",
+     "¡Mira, mis zanahorias están listas!"
+    ],
+    [
+     "I grew these carrots myself. Shall we make soup?",
+     "J'ai fait pousser ces carottes moi-même. On fait une soupe ?",
+     "Yo planté estas zanahorias. ¿Hacemos sopa?"
+    ]
+   ]
+  },
+  "panier": {
+   "mot": [
+    "the basket",
+    "le panier",
+    "la canasta"
+   ],
+   "phrases": [
+    [
+     "Look, my leeks are ready!",
+     "Regarde, mes poireaux sont prêts !",
+     "¡Mira, mis puerros están listos!"
+    ],
+    [
+     "I've got more leeks than I can eat. Would you like some?",
+     "J'ai plus de poireaux que je ne peux en manger. Tu en veux ?",
+     "Tengo más puerros de los que puedo comer. ¿Quieres?"
+    ]
+   ]
+  },
+  "vase": {
+   "mot": [
+    "the vase",
+    "le vase",
+    "el florero"
+   ],
+   "phrases": [
+    [
+     "Look, my roses are open!",
+     "Regarde, mes roses sont ouvertes !",
+     "¡Mira, mis rosas se abrieron!"
+    ],
+    [
+     "The yellow roses have opened, just like my grandfather's.",
+     "Les roses jaunes se sont ouvertes, comme celles de mon grand-père.",
+     "Las rosas amarillas se abrieron, como las de mi abuelo."
+    ]
+   ]
+  },
+  "portemanteau": {
+   "mot": [
+    "the coat stand",
+    "le portemanteau",
+    "el perchero"
+   ],
+   "phrases": [
+    [
+     "I hang my coat here.",
+     "J'accroche mon manteau ici.",
+     "Cuelgo mi abrigo aquí."
+    ],
+    [
+     "I always hang my coat up when I get home.",
+     "J'accroche toujours mon manteau en rentrant.",
+     "Siempre cuelgo mi abrigo cuando llego a casa."
+    ]
+   ]
+  },
+  "rosier": {
+   "mot": [
+    "the yellow rose",
+    "le rosier jaune",
+    "el rosal amarillo"
+   ],
+   "phrases": [
+    [
+     "This rose is from Arthur's garden.",
+     "Cette rose vient du jardin d'Arthur.",
+     "Esta rosa es del jardín de Arthur."
+    ],
+    [
+     "My grandfather used to grow roses like this one.",
+     "Mon grand-père faisait pousser des roses comme celle-ci.",
+     "Mi abuelo cultivaba rosas como esta."
+    ]
+   ]
+  },
+  "couchette": {
+   "mot": [
+    "the pet basket",
+    "le panier",
+    "la canasta"
+   ],
+   "phrases": [
+    [
+     "The cat sleeps in the basket.",
+     "Le chat dort dans le panier.",
+     "El gato duerme en la canasta."
+    ],
+    [
+     "He's supposed to sleep here, but he prefers my bed.",
+     "Il est censé dormir ici, mais il préfère mon lit.",
+     "Debería dormir aquí, pero prefiere mi cama."
+    ]
+   ]
+  },
+  "echiquier": {
+   "mot": [
+    "the chess table",
+    "la table d'échecs",
+    "la mesa de ajedrez"
+   ],
+   "phrases": [
+    [
+     "Do you play chess?",
+     "Tu joues aux échecs ?",
+     "¿Juegas ajedrez?"
+    ],
+    [
+     "Fancy a game? You can have the white pieces.",
+     "Une partie ? Tu peux prendre les blancs.",
+     "¿Jugamos una partida? Puedes llevar las blancas."
+    ]
+   ]
+  },
+  "magnetophone": {
+   "mot": [
+    "the tape recorder",
+    "le magnétophone",
+    "la grabadora"
+   ],
+   "phrases": [
+    [
+     "I listen to my grandfather's voice.",
+     "J'écoute la voix de mon grand-père.",
+     "Escucho la voz de mi abuelo."
+    ],
+    [
+     "I play the tape again and I understand a little more.",
+     "Je repasse la cassette et je comprends un peu plus.",
+     "Vuelvo a poner la cinta y entiendo un poco más."
+    ]
+   ]
+  },
+  "cadre": {
+   "mot": [
+    "the photo of Arthur",
+    "la photo d'Arthur",
+    "la foto de Arthur"
+   ],
+   "phrases": [
+    [
+     "This is my grandfather, Arthur.",
+     "C'est mon grand-père, Arthur.",
+     "Este es mi abuelo, Arthur."
+    ],
+    [
+     "That's Arthur, wearing his favourite hat.",
+     "C'est Arthur, avec son chapeau préféré.",
+     "Ese es Arthur, con su sombrero favorito."
+    ]
+   ]
+  },
+  "fanions": {
+   "mot": [
+    "the bunting",
+    "les fanions",
+    "los banderines"
+   ],
+   "phrases": [
+    [
+     "The party is over, but the bunting stays.",
+     "La fête est finie, mais les fanions restent.",
+     "La fiesta terminó, pero los banderines se quedan."
+    ],
+    [
+     "I can't bring myself to take the bunting down.",
+     "Je n'arrive pas à décrocher les fanions.",
+     "No me animo a quitar los banderines."
+    ]
+   ]
+  },
+  "cornemuse": {
+   "mot": [
+    "the bagpipes",
+    "la cornemuse",
+    "la gaita"
+   ],
+   "phrases": [
+    [
+     "Don't play the bagpipes at night!",
+     "Ne joue pas de la cornemuse la nuit !",
+     "¡No toques la gaita de noche!"
+    ],
+    [
+     "The neighbours asked me not to practise after six.",
+     "Les voisins m'ont demandé de ne pas m'entraîner après six heures.",
+     "Los vecinos me pidieron que no ensayara después de las seis."
+    ]
+   ]
+  },
+  "piano": {
+   "mot": [
+    "the piano",
+    "le piano",
+    "el piano"
+   ],
+   "phrases": [
+    [
+     "Can you play the piano?",
+     "Tu sais jouer du piano ?",
+     "¿Sabes tocar el piano?"
+    ],
+    [
+     "Arthur's piano is home again, and slightly out of tune.",
+     "Le piano d'Arthur est revenu à la maison, un peu désaccordé.",
+     "El piano de Arthur volvió a casa, un poco desafinado."
+    ]
+   ]
+  }
+ },
+ "couleurs": {
+  "red": {
+   "teinte": "#b8382f",
+   "mot": [
+    "red",
+    "rouge",
+    "rojo"
+   ]
+  },
+  "blue": {
+   "teinte": "#2f5f96",
+   "mot": [
+    "blue",
+    "bleu",
+    "azul"
+   ]
+  },
+  "green": {
+   "teinte": "#4d8248",
+   "mot": [
+    "green",
+    "vert",
+    "verde"
+   ]
+  },
+  "yellow": {
+   "teinte": "#d99a26",
+   "mot": [
+    "yellow",
+    "jaune",
+    "amarillo"
+   ]
+  },
+  "pink": {
+   "teinte": "#d5798c",
+   "mot": [
+    "pink",
+    "rose",
+    "rosa"
+   ]
+  },
+  "white": {
+   "teinte": "#ece3d0",
+   "mot": [
+    "white",
+    "blanc",
+    "blanco"
+   ]
+  },
+  "purple": {
+   "teinte": "#6e4f86",
+   "mot": [
+    "purple",
+    "violet",
+    "morado"
+   ]
+  },
+  "brown": {
+   "teinte": "#80543a",
+   "mot": [
+    "brown",
+    "marron",
+    "café"
+   ]
+  }
+ },
+ "hote": {
+  "bonjour": [
+   [
+    "Welcome home! You need furniture. Help people in the square!",
+    "Bienvenue chez toi ! Il te faut des meubles. Aide les gens de la place !",
+    "¡Te damos la bienvenida! Necesitas muebles. ¡Ayuda a la gente de la plaza!"
+   ],
+   [
+    "It's a bit bare in here, isn't it? Lend a hand in the square, and people will help you too.",
+    "C'est un peu vide ici, non ? Donne un coup de main sur la place, et les gens t'aideront aussi.",
+    "Está un poco vacío aquí, ¿no? Echa una mano en la plaza y la gente también te ayudará."
+   ]
+  ],
+  "merci": [
+   "Thank you, Tom!",
+   "Merci, Tom !",
+   "¡Gracias, Tom!"
+  ],
+  "rien": [
+   [
+    "You have everything now. It looks great!",
+    "Tu as tout maintenant. C'est superbe !",
+    "Ya lo tienes todo. ¡Se ve genial!"
+   ],
+   [
+    "You've earned every last piece. What a home!",
+    "Tu as gagné tous les meubles, jusqu'au dernier. Quelle maison !",
+    "Te ganaste cada mueble, hasta el último. ¡Qué casa!"
+   ]
+  ],
+  "recolte": {
+   "carrots": [
+    [
+     "What lovely carrots! This pot is for you. Let's make soup.",
+     "Quelles belles carottes ! Cette marmite est pour toi. Faisons une soupe.",
+     "¡Qué zanahorias tan bonitas! Esta olla es para ti. Hagamos sopa."
+    ],
+    [
+     "What lovely carrots! This pot is for you. Let's make soup.",
+     "Quelles belles carottes ! Cette marmite est pour toi. Faisons une soupe.",
+     "¡Qué zanahorias tan bonitas! Esta olla es para ti. Hagamos sopa."
+    ]
+   ],
+   "leeks": [
+    [
+     "Wonderful leeks! Take this basket.",
+     "De magnifiques poireaux ! Prends ce panier.",
+     "¡Qué buenos puerros! Toma esta canasta."
+    ],
+    [
+     "Wonderful leeks! Take this basket.",
+     "De magnifiques poireaux ! Prends ce panier.",
+     "¡Qué buenos puerros! Toma esta canasta."
+    ]
+   ],
+   "roses": [
+    [
+     "Yellow roses, like Arthur's. They need a vase.",
+     "Des roses jaunes, comme celles d'Arthur. Il leur faut un vase.",
+     "Rosas amarillas, como las de Arthur. Necesitan un florero."
+    ],
+    [
+     "Yellow roses, like Arthur's. They need a vase.",
+     "Des roses jaunes, comme celles d'Arthur. Il leur faut un vase.",
+     "Rosas amarillas, como las de Arthur. Necesitan un florero."
+    ]
+   ]
+  },
+  "lesquels": [
+   "What can I get?",
+   "Qu'est-ce que je peux avoir ?",
+   "¿Qué puedo conseguir?"
+  ],
+  "quoi": [
+   [
+    "What have you got there?",
+    "Qu'est-ce que tu as là ?",
+    "¿Qué tienes ahí?"
+   ],
+   [
+    "What have you got there?",
+    "Qu'est-ce que tu as là ?",
+    "¿Qué tienes ahí?"
+   ]
+  ]
+ },
+ "maya": {
+  "bonjour": [
+   [
+    "I love your place! Can you show me some things?",
+    "J'adore chez toi ! Tu me montres des choses ?",
+    "¡Me encanta tu casa! ¿Me enseñas unas cosas?"
+   ],
+   [
+    "You've made this place so cosy. Give me the tour!",
+    "C'est devenu si douillet ici. Fais-moi visiter !",
+    "Qué acogedor quedó esto. ¡Enséñame todo!"
+   ]
+  ],
+  "oui": [
+   "Of course!",
+   "Bien sûr !",
+   "¡Claro!"
+  ],
+  "plus_tard": [
+   "Later, sorry.",
+   "Plus tard, pardon.",
+   "Luego, perdón."
+  ],
+  "montre": [
+   "Show me {x}.",
+   "Montre-moi {x}.",
+   "Enséñame {x}."
+  ],
+  "fin": [
+   [
+    "You know them all! This mirror is for you.",
+    "Tu les connais tous ! Ce miroir est pour toi.",
+    "¡Te las sabes todas! Este espejo es para ti."
+   ],
+   [
+    "Not one mistake left. Here, a mirror for your wall.",
+    "Plus une seule erreur. Tiens, un miroir pour ton mur.",
+    "Ni un error. Toma, un espejo para tu pared."
+   ]
+  ],
+  "fin2": [
+   [
+    "You know them all! Well done.",
+    "Tu les connais tous ! Bravo.",
+    "¡Te las sabes todas! Muy bien."
+   ],
+   [
+    "You know them all! Well done.",
+    "Tu les connais tous ! Bravo.",
+    "¡Te las sabes todas! Muy bien."
+   ]
+  ],
+  "merci": [
+   "Thank you, Maya!",
+   "Merci, Maya !",
+   "¡Gracias, Maya!"
+  ]
+ },
+ "plantes": {
+  "carrots": {
+   "mot": [
+    "the carrots",
+    "les carottes",
+    "las zanahorias"
+   ],
+   "seme": [
+    "I'll plant carrots.",
+    "Je plante des carottes.",
+    "Voy a plantar zanahorias."
+   ],
+   "prix": "marmite",
+   "mots": [
+    "histoire",
+    0,
+    6
+   ]
+  },
+  "leeks": {
+   "mot": [
+    "the leeks",
+    "les poireaux",
+    "los puerros"
+   ],
+   "seme": [
+    "I'll plant leeks.",
+    "Je plante des poireaux.",
+    "Voy a plantar puerros."
+   ],
+   "prix": "panier",
+   "mots": [
+    "histoire",
+    6,
+    12
+   ]
+  },
+  "roses": {
+   "mot": [
+    "the yellow roses",
+    "les roses jaunes",
+    "las rosas amarillas"
+   ],
+   "seme": [
+    "I'll plant yellow roses.",
+    "Je plante des roses jaunes.",
+    "Voy a plantar rosas amarillas."
+   ],
+   "prix": "vase",
+   "mots": [
+    "objets",
+    0,
+    8
+   ]
+  }
+ },
+ "lieu": [
+  "Tom's attic",
+  "Le grenier de Tom",
+  "El ático de Tom"
+ ],
+ "arthur": {
+  "lieu": [
+   "Arthur's house",
+   "La maison d'Arthur",
+   "La casa de Arthur"
+  ]
+ }
+}

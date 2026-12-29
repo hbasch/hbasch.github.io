@@ -1,0 +1,838 @@
+{
+ "langue": "fr",
+ "aides": [
+  "en",
+  "es",
+  "tr"
+ ],
+ "objets": {
+  "cle": {
+   "mot": [
+    "la clé",
+    "the key",
+    "la llave",
+    "anahtar"
+   ]
+  },
+  "chaise": {
+   "mot": [
+    "la chaise",
+    "the chair",
+    "la silla",
+    "sandalye"
+   ]
+  },
+  "lampe": {
+   "mot": [
+    "la lampe",
+    "the lamp",
+    "la lámpara",
+    "lamba"
+   ]
+  },
+  "radio": {
+   "mot": [
+    "la radio",
+    "the radio",
+    "la radio",
+    "radyo"
+   ]
+  },
+  "fauteuil": {
+   "mot": [
+    "le fauteuil",
+    "the armchair",
+    "el sillón",
+    "koltuk"
+   ]
+  },
+  "table": {
+   "mot": [
+    "la table",
+    "the table",
+    "la mesa",
+    "masa"
+   ]
+  },
+  "lit": {
+   "modele": "matelas",
+   "mot": [
+    "le matelas",
+    "the mattress",
+    "el colchón",
+    "şilte"
+   ]
+  },
+  "bibliotheque": {
+   "mot": [
+    "la bibliothèque",
+    "the bookcase",
+    "la estantería",
+    "kitaplık"
+   ]
+  },
+  "tableau": {
+   "modele": "tableau_fr",
+   "mot": [
+    "le tableau",
+    "the painting",
+    "el cuadro",
+    "tablo"
+   ]
+  },
+  "tapis": {
+   "mot": [
+    "le tapis",
+    "the rug",
+    "la alfombra",
+    "halı"
+   ]
+  },
+  "horloge": {
+   "mot": [
+    "l'horloge",
+    "the clock",
+    "el reloj",
+    "duvar saati"
+   ]
+  },
+  "theiere": {
+   "mot": [
+    "la théière",
+    "the teapot",
+    "la tetera",
+    "çaydanlık"
+   ]
+  },
+  "armoire": {
+   "mot": [
+    "l'armoire",
+    "the wardrobe",
+    "el armario",
+    "dolap"
+   ]
+  },
+  "miroir": {
+   "mot": [
+    "le miroir",
+    "the mirror",
+    "el espejo",
+    "ayna"
+   ],
+   "phrases": [
+    [
+     "Quel joli miroir !",
+     "What a lovely mirror!",
+     "¡Qué espejo tan bonito!",
+     "Ne güzel bir ayna!"
+    ],
+    [
+     "Ce miroir est parfait ici.",
+     "This mirror looks perfect here.",
+     "Este espejo queda perfecto aquí.",
+     "Bu ayna buraya çok yakıştı."
+    ]
+   ]
+  },
+  "marmite": {
+   "mot": [
+    "la marmite",
+    "the cooking pot",
+    "la olla",
+    "tencere"
+   ],
+   "phrases": [
+    [
+     "Regardez, Rosa ! J'ai des haricots.",
+     "Look, Rosa! I have beans.",
+     "¡Mire, Rosa! Tengo judías verdes.",
+     "Bakın, Rosa! Fasulyem var."
+    ],
+    [
+     "Rosa, les haricots sont prêts. On les mange ce soir ?",
+     "Rosa, the beans are ready. Shall we eat them tonight?",
+     "Rosa, las judías están listas. ¿Las comemos esta noche?",
+     "Rosa, fasulyeler hazır. Bu akşam yiyelim mi?"
+    ]
+   ]
+  },
+  "panier": {
+   "modele": "panier_fr",
+   "mot": [
+    "le panier",
+    "the basket",
+    "la cesta",
+    "sepet"
+   ],
+   "phrases": [
+    [
+     "Regardez, Rosa ! Du raisin de Montmartre !",
+     "Look, Rosa! Grapes from Montmartre!",
+     "¡Mire, Rosa! ¡Uvas de Montmartre!",
+     "Bakın, Rosa! Montmartre üzümü!"
+    ],
+    [
+     "Rosa, ma vigne a donné du raisin. Vous en voulez ?",
+     "Rosa, my vine has given grapes. Would you like some?",
+     "Rosa, mi parra ha dado uvas. ¿Quiere?",
+     "Rosa, asmam üzüm verdi. İster misiniz?"
+    ]
+   ]
+  },
+  "vase": {
+   "mot": [
+    "le vase",
+    "the vase",
+    "el jarrón",
+    "vazo"
+   ],
+   "phrases": [
+    [
+     "Regardez, Rosa ! Mes radis sont prêts.",
+     "Look, Rosa! My radishes are ready.",
+     "¡Mire, Rosa! Mis rábanos están listos.",
+     "Bakın, Rosa! Turplarım hazır."
+    ],
+    [
+     "Rosa, voilà mes premiers radis. Ils sont pour vous.",
+     "Rosa, here are my first radishes. They're for you.",
+     "Rosa, aquí están mis primeros rábanos. Son para usted.",
+     "Rosa, işte ilk turplarım. Sizin için."
+    ]
+   ]
+  },
+  "portemanteau": {
+   "mot": [
+    "le portemanteau",
+    "the coat stand",
+    "el perchero",
+    "askı"
+   ],
+   "phrases": [
+    [
+     "Je mets mon manteau ici.",
+     "I put my coat here.",
+     "Pongo mi abrigo aquí.",
+     "Paltomu buraya asıyorum."
+    ],
+    [
+     "Monsieur Pemberton m'a donné son portemanteau. Il ne l'avouera jamais.",
+     "Mr Pemberton gave me his coat stand. He'll never admit it.",
+     "El señor Pemberton me dio su perchero. Nunca lo admitirá.",
+     "Bay Pemberton bana askısını verdi. Bunu asla itiraf etmez."
+    ]
+   ]
+  },
+  "chevalet": {
+   "mot": [
+    "le chevalet",
+    "the easel",
+    "el caballete",
+    "şövale"
+   ],
+   "phrases": [
+    [
+     "Le tableau n'est pas fini.",
+     "The picture isn't finished.",
+     "El cuadro no está terminado.",
+     "Resim bitmedi."
+    ],
+    [
+     "Un jour, je finirai ce tableau. Ou pas.",
+     "One day, I'll finish this picture. Or not.",
+     "Un día terminaré este cuadro. O no.",
+     "Bir gün bu resmi bitireceğim. Belki de bitirmem."
+    ]
+   ]
+  },
+  "guirlande": {
+   "mot": [
+    "la guirlande",
+    "the string of lights",
+    "la guirnalda de luces",
+    "ışık zinciri"
+   ],
+   "phrases": [
+    [
+     "Le soir, la guirlande est allumée.",
+     "In the evening, the lights are on.",
+     "Por la noche, la guirnalda está encendida.",
+     "Akşamları ışıklar yanıyor."
+    ],
+    [
+     "Avec cette guirlande, c'est la fête tous les soirs.",
+     "With these lights, every evening is a party.",
+     "Con esta guirnalda, todas las noches son una fiesta.",
+     "Bu ışıklarla her akşam bayram gibi."
+    ]
+   ]
+  },
+  "gramophone": {
+   "mot": [
+    "le gramophone",
+    "the gramophone",
+    "el gramófono",
+    "gramofon"
+   ],
+   "phrases": [
+    [
+     "J'écoute de la musique.",
+     "I listen to music.",
+     "Escucho música.",
+     "Müzik dinliyorum."
+    ],
+    [
+     "Le gramophone de Leo ne joue que du jazz. Évidemment.",
+     "Leo's gramophone only plays jazz. Of course.",
+     "El gramófono de Leo solo toca jazz. Por supuesto.",
+     "Leo'nun gramofonu sadece caz çalıyor. Tabii ki."
+    ]
+   ]
+  },
+  "couchette": {
+   "mot": [
+    "le panier du chat",
+    "the cat basket",
+    "la canasta del gato",
+    "kedi sepeti"
+   ],
+   "phrases": [
+    [
+     "Le chat dort ici.",
+     "The cat sleeps here.",
+     "El gato duerme aquí.",
+     "Kedi burada uyuyor."
+    ],
+    [
+     "Le chat a son panier, mais il préfère mon lit.",
+     "The cat has his basket, but he prefers my bed.",
+     "El gato tiene su canasta, pero prefiere mi cama.",
+     "Kedinin sepeti var ama yatağımı tercih ediyor."
+    ]
+   ]
+  },
+  "cadre": {
+   "modele": "cadre_fr",
+   "mot": [
+    "la photo des voisins",
+    "the photo of the neighbours",
+    "la foto de los vecinos",
+    "komşuların fotoğrafı"
+   ],
+   "phrases": [
+    [
+     "Ce sont mes voisins.",
+     "These are my neighbours.",
+     "Son mis vecinos.",
+     "Bunlar benim komşularım."
+    ],
+    [
+     "Sur cette photo, tout l'immeuble sourit. Même Edmond.",
+     "In this photo, the whole building is smiling. Even Edmond.",
+     "En esta foto, todo el edificio sonríe. Hasta Edmond.",
+     "Bu fotoğrafta bütün bina gülümsüyor. Edmond bile."
+    ]
+   ]
+  },
+  "tonneau": {
+   "mot": [
+    "le tonneau",
+    "the barrel",
+    "el barril",
+    "fıçı"
+   ],
+   "phrases": [
+    [
+     "C'est ma nouvelle table !",
+     "This is my new table!",
+     "¡Es mi nueva mesa!",
+     "Bu benim yeni masam!"
+    ],
+    [
+     "Ce tonneau est trop vieux pour le vin, mais parfait pour un café.",
+     "This barrel is too old for wine, but perfect for a coffee.",
+     "Este barril ya es viejo para el vino, pero perfecto para un café.",
+     "Bu fıçı şarap için çok eski ama kahve içmek için harika."
+    ]
+   ]
+  },
+  "mer": {
+   "mot": [
+    "le tableau de la mer",
+    "the painting of the sea",
+    "el cuadro del mar",
+    "deniz tablosu"
+   ],
+   "phrases": [
+    [
+     "Voilà ma vue sur la mer !",
+     "Here's my sea view!",
+     "¡Esta es mi vista al mar!",
+     "İşte deniz manzaram!"
+    ],
+    [
+     "Edmond vient regarder la mer tous les dimanches.",
+     "Edmond comes to look at the sea every Sunday.",
+     "Edmond viene a mirar el mar todos los domingos.",
+     "Edmond her pazar denize bakmaya geliyor."
+    ]
+   ]
+  }
+ },
+ "couleurs": {
+  "red": {
+   "teinte": "#b8382f",
+   "mot": [
+    "rouge",
+    "red",
+    "rojo",
+    "kırmızı"
+   ]
+  },
+  "blue": {
+   "teinte": "#2f5f96",
+   "mot": [
+    "bleu",
+    "blue",
+    "azul",
+    "mavi"
+   ]
+  },
+  "green": {
+   "teinte": "#4d8248",
+   "mot": [
+    "vert",
+    "green",
+    "verde",
+    "yeşil"
+   ]
+  },
+  "yellow": {
+   "teinte": "#d99a26",
+   "mot": [
+    "jaune",
+    "yellow",
+    "amarillo",
+    "sarı"
+   ]
+  },
+  "pink": {
+   "teinte": "#d5798c",
+   "mot": [
+    "rose",
+    "pink",
+    "rosa",
+    "pembe"
+   ]
+  },
+  "white": {
+   "teinte": "#ece3d0",
+   "mot": [
+    "blanc",
+    "white",
+    "blanco",
+    "beyaz"
+   ]
+  },
+  "purple": {
+   "teinte": "#6e4f86",
+   "mot": [
+    "violet",
+    "purple",
+    "morado",
+    "mor"
+   ]
+  },
+  "brown": {
+   "teinte": "#80543a",
+   "mot": [
+    "marron",
+    "brown",
+    "marrón",
+    "kahverengi"
+   ]
+  }
+ },
+ "hote": {
+  "bonjour": [
+   [
+    "Voilà la loge. Elle est vide ! Aidez les gens du quartier.",
+    "Here's the caretaker's room. It's empty! Help the people around here.",
+    "Esta es la portería. ¡Está vacía! Ayude a la gente del barrio.",
+    "İşte kapıcı dairesi. Bomboş! Mahalledekilere yardım edin."
+   ],
+   [
+    "C'est un peu vide, non ? Rendez service aux voisins, ils vous le rendront.",
+    "It's a bit empty, isn't it? Do the neighbours a favour and they'll return it.",
+    "Está un poco vacía, ¿no? Haga favores a los vecinos y se los devolverán.",
+    "Biraz boş, değil mi? Komşulara iyilik yapın, karşılığını verirler."
+   ]
+  ],
+  "lesquels": [
+   "Qu'est-ce que je peux avoir ?",
+   "What can I get?",
+   "¿Qué puedo conseguir?",
+   "Neler alabilirim?"
+  ],
+  "merci": [
+   "Merci, Rosa !",
+   "Thank you, Rosa!",
+   "¡Gracias, Rosa!",
+   "Teşekkürler, Rosa!"
+  ],
+  "rien": [
+   [
+    "C'est très joli ! Vous êtes chez vous.",
+    "It's very pretty! This is your home.",
+    "¡Qué bonito! Está en su casa.",
+    "Çok güzel olmuş! Burası sizin eviniz."
+   ],
+   [
+    "Eh bien, il ne manque plus rien ! On dirait que vous avez toujours habité ici.",
+    "Well, nothing's missing now! It looks as if you've always lived here.",
+    "Vaya, ¡ya no falta nada! Parece que siempre ha vivido aquí.",
+    "Vay, hiçbir eksik kalmamış! Sanki hep burada oturmuşsunuz."
+   ]
+  ],
+  "recolte": {
+   "radis": [
+    [
+     "Oh, merci ! Ce vase est pour vous.",
+     "Oh, thank you! This vase is for you.",
+     "¡Oh, gracias! Este jarrón es para usted.",
+     "Ah, teşekkürler! Bu vazo sizin için."
+    ],
+    [
+     "Avec du beurre et du sel, c'est parfait. Tenez, un vase avec des roses de la cour.",
+     "With butter and salt, they're perfect. Here, a vase with roses from the courtyard.",
+     "Con mantequilla y sal, son perfectos. Tenga, un jarrón con rosas del patio.",
+     "Tereyağı ve tuzla harika olur. Alın, içinde avlunun gülleriyle bir vazo."
+    ]
+   ],
+   "haricots": [
+    [
+     "Bravo ! Prenez cette marmite.",
+     "Well done! Take this cooking pot.",
+     "¡Bravo! Tome esta olla.",
+     "Bravo! Bu tencereyi alın."
+    ],
+    [
+     "Quelle récolte ! Prenez ma vieille marmite, elle vous servira.",
+     "What a harvest! Take my old pot, you'll need it.",
+     "¡Qué cosecha! Tome mi vieja olla, le servirá.",
+     "Ne hasat ama! Eski tenceremi alın, işinize yarar."
+    ]
+   ],
+   "vigne": [
+    [
+     "Du raisin, à Paris ! Prenez ce panier.",
+     "Grapes, in Paris! Take this basket.",
+     "¡Uvas, en París! Tome esta cesta.",
+     "Paris'te üzüm! Bu sepeti alın."
+    ],
+    [
+     "Il y a une vraie vigne à Montmartre, vous savez. Tenez, un panier.",
+     "There's a real vineyard in Montmartre, you know. Here, a basket.",
+     "En Montmartre hay un viñedo de verdad, ¿sabe? Tenga, una cesta.",
+     "Biliyor musunuz, Montmartre'da gerçek bir bağ var. Alın, bir sepet."
+    ]
+   ]
+  },
+  "quoi": [
+   [
+    "Qu'est-ce que vous avez là ?",
+    "What have you got there?",
+    "¿Qué tiene ahí?",
+    "Elinizdeki ne?"
+   ],
+   [
+    "Qu'est-ce que vous avez là ?",
+    "What have you got there?",
+    "¿Qué tiene ahí?",
+    "Elinizdeki ne?"
+   ]
+  ]
+ },
+ "maya": {
+  "bonjour": [
+   [
+    "J'aime bien ta loge ! Tu me montres des choses ?",
+    "I like your place! Will you show me some things?",
+    "¡Me gusta tu portería! ¿Me enseñas unas cosas?",
+    "Evini sevdim! Bana bir şeyler gösterir misin?"
+   ],
+   [
+    "C'est devenu super, chez toi ! Allez, fais-moi visiter.",
+    "Your place looks great now! Come on, show me round.",
+    "¡Tu casa ha quedado genial! Venga, enséñamela.",
+    "Evin harika olmuş! Hadi, bana gezdir."
+   ]
+  ],
+  "oui": [
+   "Bien sûr !",
+   "Of course!",
+   "¡Claro!",
+   "Tabii ki!"
+  ],
+  "plus_tard": [
+   "Plus tard, d'accord ?",
+   "Later, OK?",
+   "Más tarde, ¿vale?",
+   "Sonra, olur mu?"
+  ],
+  "montre": [
+   "Montre-moi {x}.",
+   "Show me {x}.",
+   "Enséñame {x}.",
+   "Bana şunu göster: {x}."
+  ],
+  "fin": [
+   [
+    "Très bien ! Ce miroir est pour toi.",
+    "Very good! This mirror is for you.",
+    "¡Muy bien! Este espejo es para ti.",
+    "Çok iyi! Bu ayna senin için."
+   ],
+   [
+    "Tu les connais tous ! Tiens, un miroir pour ton mur.",
+    "You know them all! Here, a mirror for your wall.",
+    "¡Te los sabes todos! Toma, un espejo para tu pared.",
+    "Hepsini biliyorsun! Al, duvarın için bir ayna."
+   ]
+  ],
+  "fin2": [
+   [
+    "Très bien ! Tu les connais tous.",
+    "Very good! You know them all.",
+    "¡Muy bien! Te los sabes todos.",
+    "Çok iyi! Hepsini biliyorsun."
+   ],
+   [
+    "Très bien ! Tu les connais tous.",
+    "Very good! You know them all.",
+    "¡Muy bien! Te los sabes todos.",
+    "Çok iyi! Hepsini biliyorsun."
+   ]
+  ],
+  "merci": [
+   "Merci, Maya !",
+   "Thank you, Maya!",
+   "¡Gracias, Maya!",
+   "Teşekkürler, Maya!"
+  ]
+ },
+ "plantes": {
+  "radis": {
+   "mot": [
+    "les radis",
+    "the radishes",
+    "los rábanos",
+    "turplar"
+   ],
+   "seme": [
+    "Je plante des radis.",
+    "I'll plant radishes.",
+    "Voy a plantar rábanos.",
+    "Turp ekiyorum."
+   ],
+   "prix": "vase",
+   "mots": [
+    "histoire",
+    0,
+    6
+   ]
+  },
+  "haricots": {
+   "mot": [
+    "les haricots",
+    "the beans",
+    "las judías verdes",
+    "fasulyeler"
+   ],
+   "seme": [
+    "Je plante des haricots.",
+    "I'll plant beans.",
+    "Voy a plantar judías verdes.",
+    "Fasulye ekiyorum."
+   ],
+   "prix": "marmite",
+   "mots": [
+    "histoire",
+    6,
+    13
+   ]
+  },
+  "vigne": {
+   "mot": [
+    "la vigne",
+    "the vine",
+    "la parra",
+    "asma"
+   ],
+   "seme": [
+    "Je plante une vigne.",
+    "I'll plant a vine.",
+    "Voy a plantar una parra.",
+    "Asma dikiyorum."
+   ],
+   "prix": "panier",
+   "mots": [
+    "objets",
+    0,
+    8
+   ]
+  }
+ },
+ "lieu": [
+  "La loge",
+  "The caretaker's room",
+  "La portería",
+  "Kapıcı dairesi"
+ ],
+ "apres": {
+  "des": [
+   2,
+   17
+  ],
+  "textes": {
+   "hote": {
+    "bonjour": [
+     [
+      "Voilà, tu es chez toi. Il manque des meubles ? Aide les gens du quartier.",
+      "There, this is your home. Need some furniture? Help the people around here.",
+      "Listo, estás en tu casa. ¿Faltan muebles? Ayuda a la gente del barrio.",
+      "İşte, burası senin evin. Eşya mı eksik? Mahalledekilere yardım et."
+     ],
+     [
+      "Il reste un peu de place, non ? Continue à rendre service, tes voisins te le rendront.",
+      "There's still some room, isn't there? Keep doing favours and your neighbours will return them.",
+      "Todavía queda sitio, ¿no? Sigue haciendo favores y tus vecinos te los devolverán.",
+      "Hâlâ biraz yer var, değil mi? İyilik yapmaya devam et, komşuların karşılığını verir."
+     ]
+    ],
+    "rien": [
+     [
+      "C'est très joli ! Tu es chez toi.",
+      "It's very pretty! This is your home.",
+      "¡Qué bonito! Estás en tu casa.",
+      "Çok güzel olmuş! Burası senin evin."
+     ],
+     [
+      "Eh bien, il ne manque plus rien ! On dirait que tu as toujours habité ici.",
+      "Well, nothing's missing now! It looks as if you've always lived here.",
+      "Vaya, ¡ya no falta nada! Parece que siempre has vivido aquí.",
+      "Vay, hiçbir eksik kalmamış! Sanki hep burada oturmuşsun."
+     ]
+    ],
+    "recolte": {
+     "radis": [
+      [
+       "Oh, merci ! Ce vase est pour toi.",
+       "Oh, thank you! This vase is for you.",
+       "¡Oh, gracias! Este jarrón es para ti.",
+       "Ah, teşekkürler! Bu vazo senin için."
+      ],
+      [
+       "Avec du beurre et du sel, c'est parfait. Tiens, un vase avec des roses de la cour.",
+       "With butter and salt, they're perfect. Here, a vase with roses from the courtyard.",
+       "Con mantequilla y sal, son perfectos. Ten, un jarrón con rosas del patio.",
+       "Tereyağı ve tuzla harika olur. Al, içinde avlunun gülleriyle bir vazo."
+      ]
+     ],
+     "haricots": [
+      [
+       "Bravo ! Prends cette marmite.",
+       "Well done! Take this cooking pot.",
+       "¡Bravo! Toma esta olla.",
+       "Bravo! Bu tencereyi al."
+      ],
+      [
+       "Quelle récolte ! Prends ma vieille marmite, elle te servira.",
+       "What a harvest! Take my old pot, you'll need it.",
+       "¡Qué cosecha! Toma mi vieja olla, te servirá.",
+       "Ne hasat ama! Eski tenceremi al, işine yarar."
+      ]
+     ],
+     "vigne": [
+      [
+       "Du raisin, à Paris ! Prends ce panier.",
+       "Grapes, in Paris! Take this basket.",
+       "¡Uvas, en París! Toma esta cesta.",
+       "Paris'te üzüm! Bu sepeti al."
+      ],
+      [
+       "Il y a une vraie vigne à Montmartre, tu sais. Tiens, un panier.",
+       "There's a real vineyard in Montmartre, you know. Here, a basket.",
+       "En Montmartre hay un viñedo de verdad, ¿sabes? Ten, una cesta.",
+       "Biliyor musun, Montmartre'da gerçek bir bağ var. Al, bir sepet."
+      ]
+     ]
+    },
+    "quoi": [
+     [
+      "Qu'est-ce que tu as là ?",
+      "What have you got there?",
+      "¿Qué tienes ahí?",
+      "Elindeki ne?"
+     ],
+     [
+      "Qu'est-ce que tu as là ?",
+      "What have you got there?",
+      "¿Qué tienes ahí?",
+      "Elindeki ne?"
+     ]
+    ]
+   },
+   "objets": {
+    "marmite": {
+     "phrases": [
+      [
+       "Regarde, Rosa ! J'ai des haricots.",
+       "Look, Rosa! I have beans.",
+       "¡Mira, Rosa! Tengo judías verdes.",
+       "Bak, Rosa! Fasulyem var."
+      ],
+      [
+       "Rosa, les haricots sont prêts. On les mange ce soir ?",
+       "Rosa, the beans are ready. Shall we eat them tonight?",
+       "Rosa, las judías están listas. ¿Las comemos esta noche?",
+       "Rosa, fasulyeler hazır. Bu akşam yiyelim mi?"
+      ]
+     ]
+    },
+    "panier": {
+     "phrases": [
+      [
+       "Regarde, Rosa ! Du raisin de Montmartre !",
+       "Look, Rosa! Grapes from Montmartre!",
+       "¡Mira, Rosa! ¡Uvas de Montmartre!",
+       "Bak, Rosa! Montmartre üzümü!"
+      ],
+      [
+       "Rosa, ma vigne a donné du raisin. Tu en veux ?",
+       "Rosa, my vine has given grapes. Would you like some?",
+       "Rosa, mi parra ha dado uvas. ¿Quieres?",
+       "Rosa, asmam üzüm verdi. İster misin?"
+      ]
+     ]
+    },
+    "vase": {
+     "phrases": [
+      [
+       "Regarde, Rosa ! Mes radis sont prêts.",
+       "Look, Rosa! My radishes are ready.",
+       "¡Mira, Rosa! Mis rábanos están listos.",
+       "Bak, Rosa! Turplarım hazır."
+      ],
+      [
+       "Rosa, voilà mes premiers radis. Ils sont pour toi.",
+       "Rosa, here are my first radishes. They're for you.",
+       "Rosa, aquí están mis primeros rábanos. Son para ti.",
+       "Rosa, işte ilk turplarım. Senin için."
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

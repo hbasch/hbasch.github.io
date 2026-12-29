@@ -1,0 +1,6745 @@
+{
+ "langue": "fr",
+ "aides": [
+  "en",
+  "es",
+  "tr"
+ ],
+ "repliques": {
+  "1.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Bonjour ! Vous cherchez quelqu'un ?",
+     "Hello! Are you looking for someone?",
+     "¡Hola! ¿Busca a alguien?",
+     "Merhaba! Birini mi arıyorsunuz?"
+    ],
+    [
+     "Bonjour ! Vous cherchez quelque chose ? Je peux vous aider ?",
+     "Hello! Are you looking for something? Can I help you?",
+     "¡Hola! ¿Busca algo? ¿Le puedo ayudar?",
+     "Merhaba! Bir şey mi arıyorsunuz? Yardımcı olabilir miyim?"
+    ]
+   ]
+  },
+  "1.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bonjour ! L'appartement, s'il vous plaît.",
+     "Hello! The flat, please.",
+     "¡Hola! El departamento, por favor.",
+     "Merhaba! Daire için gelmiştim, lütfen."
+    ],
+    [
+     "Bonjour ! J'ai loué un appartement ici, mais le code ne marche pas.",
+     "Hello! I've rented a flat here, but the code doesn't work.",
+     "¡Hola! Renté un departamento aquí, pero el código no funciona.",
+     "Merhaba! Burada bir daire kiraladım ama kapı kodu çalışmıyor."
+    ]
+   ]
+  },
+  "1.3": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Quel étage ?",
+     "Which floor?",
+     "¿Qué piso?",
+     "Kaçıncı kat?"
+    ],
+    [
+     "C'est bizarre. C'est à quel étage ?",
+     "That's strange. Which floor is it on?",
+     "Qué raro. ¿En qué piso está?",
+     "Tuhaf. Kaçıncı katta?"
+    ]
+   ]
+  },
+  "1.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Troisième étage.",
+     "Third floor.",
+     "Tercer piso.",
+     "Üçüncü kat."
+    ],
+    [
+     "Au troisième, avec vue sur la mer.",
+     "On the third, with a sea view.",
+     "En el tercero, con vista al mar.",
+     "Üçüncü katta, deniz manzaralı."
+    ]
+   ]
+  },
+  "1.5": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Le troisième ? C'est chez monsieur Pemberton.",
+     "The third? That's Mr Pemberton's place.",
+     "¿El tercero? Es la casa del señor Pemberton.",
+     "Üçüncü mü? Orası Bay Pemberton'ın evi."
+    ],
+    [
+     "Au troisième, il y a monsieur Pemberton. Il y habite depuis trente ans.",
+     "On the third, there's Mr Pemberton. He's lived there for thirty years.",
+     "En el tercero vive el señor Pemberton. Lleva treinta años ahí.",
+     "Üçüncü katta Bay Pemberton var. Otuz yıldır orada oturuyor."
+    ]
+   ]
+  },
+  "1.6": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "La mer ? À Paris ?",
+     "The sea? In Paris?",
+     "¿El mar? ¿En París?",
+     "Deniz mi? Paris'te mi?"
+    ],
+    [
+     "Et la mer… à Paris ? Elle est un peu loin.",
+     "And the sea… in Paris? It's a bit far.",
+     "Y el mar… ¿en París? Queda un poco lejos.",
+     "Hem deniz… Paris'te mi? Biraz uzak kalıyor."
+    ]
+   ]
+  },
+  "1.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Oh non…",
+     "Oh no…",
+     "Ay, no…",
+     "Olamaz…"
+    ],
+    [
+     "Oh non… J'ai déjà payé !",
+     "Oh no… I've already paid!",
+     "Ay, no… ¡Ya pagué!",
+     "Olamaz… Parasını ödedim bile!"
+    ]
+   ]
+  },
+  "1.8": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "C'est une fausse annonce. Je suis désolée.",
+     "It's a fake ad. I'm sorry.",
+     "Es un anuncio falso. Lo siento.",
+     "Bu sahte bir ilan. Üzgünüm."
+    ],
+    [
+     "Je suis désolée, c'est une fausse annonce. Ça arrive souvent.",
+     "I'm sorry, it's a fake ad. It happens a lot.",
+     "Lo siento, es un anuncio falso. Pasa mucho.",
+     "Üzgünüm, bu sahte bir ilan. Sık sık oluyor."
+    ]
+   ]
+  },
+  "1.9": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Vous avez faim ? Venez !",
+     "Are you hungry? Come!",
+     "¿Tiene hambre? ¡Venga!",
+     "Aç mısınız? Gelin!"
+    ],
+    [
+     "Venez, on va manger quelque chose. On réfléchit mieux après.",
+     "Come on, let's eat something. You think better afterwards.",
+     "Venga, vamos a comer algo. Después se piensa mejor.",
+     "Gelin, bir şeyler yiyelim. İnsan yedikten sonra daha iyi düşünür."
+    ]
+   ]
+  },
+  "2.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Un croissant, s'il vous plaît.",
+     "A croissant, please.",
+     "Un cruasán, por favor.",
+     "Bir kruvasan, lütfen."
+    ],
+    [
+     "Je voudrais un croissant, s'il vous plaît.",
+     "I'd like a croissant, please.",
+     "Quisiera un cruasán, por favor.",
+     "Bir kruvasan rica ediyorum, lütfen."
+    ]
+   ]
+  },
+  "2.2": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Bonjour !",
+     "Hello!",
+     "¡Buenos días!",
+     "Merhaba!"
+    ],
+    [
+     "Bonjour !",
+     "Hello!",
+     "¡Buenos días!",
+     "Merhaba!"
+    ]
+   ]
+  },
+  "2.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Un croissant ?",
+     "A croissant?",
+     "¿Un cruasán?",
+     "Bir kruvasan?"
+    ],
+    [
+     "Euh… un croissant, si c'est possible ?",
+     "Er… a croissant, if possible?",
+     "Eh… ¿un cruasán, si es posible?",
+     "Şey… bir kruvasan, mümkünse?"
+    ]
+   ]
+  },
+  "2.4": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Bon-jour !",
+     "Hel-lo!",
+     "¡Bue-nos dí-as!",
+     "Mer-ha-ba!"
+    ],
+    [
+     "On commence par quoi, chez nous ? Bon-jour !",
+     "What do we start with, around here? Hel-lo!",
+     "¿Con qué empezamos aquí? ¡Bue-nos dí-as!",
+     "Bizde söze neyle başlanır? Mer-ha-ba!"
+    ]
+   ]
+  },
+  "2.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bonjour ! Un croissant, s'il vous plaît.",
+     "Hello! A croissant, please.",
+     "¡Buenos días! Un cruasán, por favor.",
+     "Merhaba! Bir kruvasan, lütfen."
+    ],
+    [
+     "Bonjour, monsieur ! Je voudrais un croissant, s'il vous plaît.",
+     "Hello, sir! I'd like a croissant, please.",
+     "¡Buenos días, señor! Quisiera un cruasán, por favor.",
+     "Merhaba, efendim! Bir kruvasan rica ediyorum, lütfen."
+    ]
+   ]
+  },
+  "2.6": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Ah ! Bonjour ! Et avec ceci ?",
+     "Ah! Hello! Anything else?",
+     "¡Ah! ¡Buenos días! ¿Algo más?",
+     "Hah! Merhaba! Başka bir şey?"
+    ],
+    [
+     "Eh bien voilà ! Bonjour ! Il vous faut autre chose ?",
+     "There we go! Hello! Do you need anything else?",
+     "¡Eso es! ¡Buenos días! ¿Necesita algo más?",
+     "İşte oldu! Merhaba! Başka bir şey lazım mı?"
+    ]
+   ]
+  },
+  "2.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "C'est tout, merci.",
+     "That's all, thank you.",
+     "Es todo, gracias.",
+     "Hepsi bu, teşekkürler."
+    ],
+    [
+     "Non merci, ce sera tout.",
+     "No thank you, that'll be all.",
+     "No, gracias, eso es todo.",
+     "Hayır, teşekkürler, bu kadar."
+    ]
+   ]
+  },
+  "2.8": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Un euro trente, s'il vous plaît.",
+     "One euro thirty, please.",
+     "Un euro treinta, por favor.",
+     "Bir euro otuz sent, lütfen."
+    ],
+    [
+     "Ça vous fait un euro trente.",
+     "That comes to one euro thirty.",
+     "Es un euro treinta.",
+     "Bir euro otuz sent ediyor."
+    ]
+   ]
+  },
+  "2.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Voilà.",
+     "Here you are.",
+     "Aquí tiene.",
+     "Buyurun."
+    ],
+    [
+     "Tenez. Gardez la monnaie.",
+     "Here. Keep the change.",
+     "Tenga. Quédese con el cambio.",
+     "Alın. Üstü kalsın."
+    ]
+   ]
+  },
+  "2.10": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Merci. Vous habitez ici ?",
+     "Thank you. Do you live here?",
+     "Gracias. ¿Vive aquí?",
+     "Teşekkürler. Burada mı oturuyorsunuz?"
+    ],
+    [
+     "C'est gentil ! Vous venez d'emménager dans le quartier ?",
+     "That's kind! Have you just moved to the area?",
+     "¡Qué amable! ¿Se acaba de mudar al barrio?",
+     "Çok naziksiniz! Mahalleye yeni mi taşındınız?"
+    ]
+   ]
+  },
+  "2.11": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Non. L'appartement n'existe pas.",
+     "No. The flat doesn't exist.",
+     "No. El departamento no existe.",
+     "Hayır. O daire yok."
+    ],
+    [
+     "Pas vraiment. L'appartement de l'annonce n'existe pas.",
+     "Not really. The flat in the ad doesn't exist.",
+     "No exactamente. El departamento del anuncio no existe.",
+     "Pek sayılmaz. İlandaki daire aslında yok."
+    ]
+   ]
+  },
+  "2.12": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Aïe. Il faut voir Rosa.",
+     "Ouch. You need to see Rosa.",
+     "Ay. Hay que ver a Rosa.",
+     "Eyvah. Rosa'yla görüşmeniz lazım."
+    ],
+    [
+     "Aïe. Allez voir Rosa, elle s'occupe de l'immeuble.",
+     "Ouch. Go and see Rosa, she looks after the building.",
+     "Ay. Vaya a ver a Rosa, ella se encarga del edificio.",
+     "Eyvah. Gidip Rosa'yla görüşün, binaya o bakıyor."
+    ]
+   ]
+  },
+  "3.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Bonjour. Vous vous appelez comment ?",
+     "Hello. What's your name?",
+     "Buenos días. ¿Cómo se llama?",
+     "Merhaba. Adınız ne?"
+    ],
+    [
+     "Bonjour. Maya m'a tout raconté. Comment vous appelez-vous ?",
+     "Hello. Maya told me everything. What's your name?",
+     "Buenos días. Maya me contó todo. ¿Cómo se llama?",
+     "Merhaba. Maya bana her şeyi anlattı. Adınız nedir?"
+    ]
+   ]
+  },
+  "3.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Je m'appelle {n}.",
+     "My name is {n}.",
+     "Me llamo {n}.",
+     "Adım {n}."
+    ],
+    [
+     "Je m'appelle {n}.",
+     "My name is {n}.",
+     "Me llamo {n}.",
+     "Adım {n}."
+    ]
+   ]
+  },
+  "3.3": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Vous venez d'où ?",
+     "Where are you from?",
+     "¿De dónde viene?",
+     "Nereden geliyorsunuz?"
+    ],
+    [
+     "Et vous êtes d'où ?",
+     "And where are you from?",
+     "¿Y de dónde es?",
+     "Peki nerelisiniz?"
+    ]
+   ]
+  },
+  "3.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Je viens de {pays}.",
+     "I'm from {country}.",
+     "Vengo de {país}.",
+     "{ülke} geliyorum."
+    ],
+    [
+     "Je viens de {pays}. Je suis à Paris pour apprendre le français.",
+     "I'm from {country}. I'm in Paris to learn French.",
+     "Vengo de {país}. Estoy en París para aprender francés.",
+     "{ülke} geliyorum. Fransızca öğrenmek için Paris'teyim."
+    ]
+   ]
+  },
+  "3.5": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Voici la loge. Il n'y a pas de lit.",
+     "This is the caretaker's room. There's no bed.",
+     "Esta es la portería. No hay cama.",
+     "İşte kapıcı dairesi. Yatak yok."
+    ],
+    [
+     "Voici la loge du gardien. Elle est vide depuis un an, alors il n'y a pas de lit.",
+     "This is the caretaker's room. It's been empty for a year, so there's no bed.",
+     "Esta es la portería. Lleva un año vacía, así que no hay cama.",
+     "İşte kapıcı dairesi. Bir yıldır boş, o yüzden yatak yok."
+    ]
+   ]
+  },
+  "3.6": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Vous restez une semaine. Vous montez les colis. D'accord ?",
+     "You stay one week. You take the parcels up. OK?",
+     "Se queda una semana. Sube los paquetes. ¿De acuerdo?",
+     "Bir hafta kalırsınız. Paketleri yukarı çıkarırsınız. Tamam mı?"
+    ],
+    [
+     "Vous pouvez y dormir une semaine. En échange, vous distribuez les colis. Ça vous va ?",
+     "You can sleep here for a week. In exchange, you deliver the parcels. Does that suit you?",
+     "Puede dormir aquí una semana. A cambio, reparte los paquetes. ¿Le parece bien?",
+     "Bir hafta burada uyuyabilirsiniz. Karşılığında paketleri dağıtırsınız. Size uyar mı?"
+    ]
+   ]
+  },
+  "3.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "D'accord. Merci beaucoup !",
+     "OK. Thank you very much!",
+     "De acuerdo. ¡Muchas gracias!",
+     "Tamam. Çok teşekkür ederim!"
+    ],
+    [
+     "Ça me va très bien. Vous me sauvez la vie !",
+     "That suits me very well. You're saving my life!",
+     "Me parece muy bien. ¡Me salva la vida!",
+     "Bana çok uyar. Hayatımı kurtarıyorsunuz!"
+    ]
+   ]
+  },
+  "3.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Les colis ? Quels colis ?",
+     "The parcels? What parcels?",
+     "¿Los paquetes? ¿Qué paquetes?",
+     "Paketler mi? Hangi paketler?"
+    ],
+    [
+     "Attendez… il y en a combien, des colis ?",
+     "Wait… how many parcels are there?",
+     "Espere… ¿cuántos paquetes hay?",
+     "Durun… kaç tane paket var?"
+    ]
+   ]
+  },
+  "3.9": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Ces colis-là.",
+     "Those parcels.",
+     "Esos paquetes.",
+     "Şu paketler."
+    ],
+    [
+     "Quelques-uns.",
+     "A few.",
+     "Unos cuantos.",
+     "Birkaç tane."
+    ]
+   ]
+  },
+  "3.10": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Voici la clé. Bonne nuit !",
+     "Here's the key. Good night!",
+     "Aquí está la llave. ¡Buenas noches!",
+     "İşte anahtar. İyi geceler!"
+    ],
+    [
+     "Voici la clé. Ne la perdez pas, c'est la seule. Bonne nuit !",
+     "Here's the key. Don't lose it, it's the only one. Good night!",
+     "Aquí está la llave. No la pierda, es la única. ¡Buenas noches!",
+     "İşte anahtar. Kaybetmeyin, başka yok. İyi geceler!"
+    ]
+   ]
+  },
+  "4.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Le petit carton, c'est pour Leo, au quatrième.",
+     "The small box is for Leo, on the fourth.",
+     "La caja pequeña es para Leo, en el cuarto.",
+     "Küçük koli Leo için, dördüncü kata."
+    ],
+    [
+     "Le petit carton est pour Leo. Il habite au quatrième, porte de gauche.",
+     "The small box is for Leo. He lives on the fourth floor, left-hand door.",
+     "La caja pequeña es para Leo. Vive en el cuarto piso, puerta izquierda.",
+     "Küçük koli Leo için. Dördüncü katta oturuyor, soldaki kapı."
+    ]
+   ]
+  },
+  "4.2": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Le grand carton, c'est pour monsieur Okafor, au deuxième.",
+     "The big box is for Mr Okafor, on the second.",
+     "La caja grande es para el señor Okafor, en el segundo.",
+     "Büyük koli Bay Okafor için, ikinci kata."
+    ],
+    [
+     "Et le plus grand, c'est pour monsieur Okafor, au deuxième.",
+     "And the biggest one is for Mr Okafor, on the second.",
+     "Y la más grande es para el señor Okafor, en el segundo.",
+     "En büyüğü de Bay Okafor için, ikinci katta."
+    ]
+   ]
+  },
+  "4.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Pardon, quel étage ?",
+     "Sorry, which floor?",
+     "Perdón, ¿qué piso?",
+     "Pardon, kaçıncı kat?"
+    ],
+    [
+     "Pardon, vous pouvez répéter l'étage ?",
+     "Sorry, could you repeat the floor?",
+     "Perdón, ¿puede repetir el piso?",
+     "Pardon, katı tekrar söyler misiniz?"
+    ]
+   ]
+  },
+  "4.4": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Deuxième. Un, deux !",
+     "Second. One, two!",
+     "Segundo. ¡Uno, dos!",
+     "İkinci. Bir, iki!"
+    ],
+    [
+     "Au deuxième, juste en dessous de monsieur Pemberton.",
+     "On the second, just below Mr Pemberton.",
+     "En el segundo, justo debajo del señor Pemberton.",
+     "İkinci katta, Bay Pemberton'ın hemen altında."
+    ]
+   ]
+  },
+  "4.5": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Il est huit heures… Je dors…",
+     "It's eight o'clock… I'm sleeping…",
+     "Son las ocho… Estoy durmiendo…",
+     "Saat sekiz… Uyuyorum…"
+    ],
+    [
+     "Il est huit heures du matin… Vous n'avez pas lu le mot ?",
+     "It's eight in the morning… Didn't you read the note?",
+     "Son las ocho de la mañana… ¿No leyó la nota?",
+     "Sabahın sekizi… Notu okumadınız mı?"
+    ]
+   ]
+  },
+  "4.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Pardon, monsieur ! Votre colis.",
+     "Sorry, sir! Your parcel.",
+     "¡Perdón, señor! Su paquete.",
+     "Özür dilerim, efendim! Paketiniz."
+    ],
+    [
+     "Pardon pour le bruit, vraiment ! Voici votre colis.",
+     "I'm really sorry about the noise! Here's your parcel.",
+     "¡Lamento mucho el ruido! Aquí está su paquete.",
+     "Gürültü için gerçekten özür dilerim! Buyurun, paketiniz."
+    ]
+   ]
+  },
+  "4.7": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Merci pour le colis. Et merci pour le silence !",
+     "Thank you for the parcel. And thank you for the silence!",
+     "Gracias por el paquete. ¡Y gracias por el silencio!",
+     "Paket için teşekkürler. Sessizlik için de teşekkürler!"
+    ],
+    [
+     "Merci d'avoir laissé le colis sans sonner. J'ai dormi comme un bébé.",
+     "Thank you for leaving the parcel without ringing. I slept like a baby.",
+     "Gracias por dejar el paquete sin tocar el timbre. Dormí como un bebé.",
+     "Paketi zili çalmadan bıraktığınız için teşekkürler. Bebek gibi uyudum."
+    ]
+   ]
+  },
+  "4.8": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Entrez, entrez ! Vous aimez la musique ?",
+     "Come in, come in! Do you like music?",
+     "¡Pase, pase! ¿Le gusta la música?",
+     "Girin, girin! Müzik sever misiniz?"
+    ],
+    [
+     "Entrez, c'est ouvert ! Dites-moi, vous aimez le jazz ?",
+     "Come in, it's open! Tell me, do you like jazz?",
+     "¡Pase, está abierto! Dígame, ¿le gusta el jazz?",
+     "Girin, açık! Söyleyin bakalım, caz sever misiniz?"
+    ]
+   ]
+  },
+  "4.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Oui, j'aime beaucoup !",
+     "Yes, I like it a lot!",
+     "¡Sí, me gusta mucho!",
+     "Evet, çok severim!"
+    ],
+    [
+     "J'adore ça ! Vous jouez depuis longtemps ?",
+     "I love it! Have you been playing long?",
+     "¡Me encanta! ¿Toca desde hace mucho?",
+     "Bayılırım! Uzun zamandır mı çalıyorsunuz?"
+    ]
+   ]
+  },
+  "4.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Oui… mais pas la nuit.",
+     "Yes… but not at night.",
+     "Sí… pero no de noche.",
+     "Evet… ama gece değil."
+    ],
+    [
+     "J'aime bien, mais pas après dix heures du soir.",
+     "I quite like it, but not after ten in the evening.",
+     "Me gusta, pero no después de las diez de la noche.",
+     "Severim, ama gece ondan sonra değil."
+    ]
+   ]
+  },
+  "4.11": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Enfin ! Une personne de goût.",
+     "At last! A person of taste.",
+     "¡Por fin! Una persona con buen gusto.",
+     "Nihayet! Zevk sahibi biri."
+    ],
+    [
+     "Depuis soixante ans ! Enfin quelqu'un qui a de l'oreille.",
+     "For sixty years! At last, someone with an ear for music.",
+     "¡Desde hace sesenta años! Por fin alguien con buen oído.",
+     "Altmış yıldır! Nihayet müzik kulağı olan biri."
+    ]
+   ]
+  },
+  "4.12": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Ha ! Vous parlez comme Pemberton.",
+     "Ha! You sound like Pemberton.",
+     "¡Ja! Habla como Pemberton.",
+     "Ha! Pemberton gibi konuşuyorsunuz."
+    ],
+    [
+     "Ha ! On croirait entendre Pemberton.",
+     "Ha! You sound just like Pemberton.",
+     "¡Ja! Parece que oigo a Pemberton.",
+     "Ha! Sanki Pemberton konuşuyor."
+    ]
+   ]
+  },
+  "5.1": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Oui ? C'est pour quoi ?",
+     "Yes? What is it?",
+     "¿Sí? ¿Qué desea?",
+     "Evet? Ne vardı?"
+    ],
+    [
+     "Oui ? Je n'attends personne.",
+     "Yes? I'm not expecting anyone.",
+     "¿Sí? No espero a nadie.",
+     "Evet? Kimseyi beklemiyorum."
+    ]
+   ]
+  },
+  "5.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bonjour, monsieur. J'ai un colis pour vous.",
+     "Hello, sir. I have a parcel for you.",
+     "Buenos días, señor. Tengo un paquete para usted.",
+     "Merhaba, efendim. Size bir paket var."
+    ],
+    [
+     "Bonjour, monsieur. Excusez-moi de vous déranger, j'ai un colis pour vous.",
+     "Hello, sir. Sorry to disturb you, I have a parcel for you.",
+     "Buenos días, señor. Disculpe la molestia, tengo un paquete para usted.",
+     "Merhaba, efendim. Rahatsız ettiğim için özür dilerim, size bir paket var."
+    ]
+   ]
+  },
+  "5.3": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Et vous êtes ?",
+     "And you are?",
+     "¿Y usted es?",
+     "Peki siz kimsiniz?"
+    ],
+    [
+     "Et vous êtes, au juste ?",
+     "And who are you, exactly?",
+     "¿Y usted quién es, exactamente?",
+     "Siz tam olarak kimsiniz?"
+    ]
+   ]
+  },
+  "5.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Je suis dans la loge.",
+     "I'm in the caretaker's room.",
+     "Estoy en la portería.",
+     "Kapıcı dairesinde kalıyorum."
+    ],
+    [
+     "Je m'occupe des colis. Je loge en bas, pour une semaine.",
+     "I'm looking after the parcels. I'm staying downstairs for a week.",
+     "Me encargo de los paquetes. Me quedo abajo una semana.",
+     "Paketlerle ben ilgileniyorum. Bir haftalığına aşağıda kalıyorum."
+    ]
+   ]
+  },
+  "5.5": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Dans la loge ? Je ne suis pas d'accord.",
+     "In the caretaker's room? I don't agree.",
+     "¿En la portería? No estoy de acuerdo.",
+     "Kapıcı dairesinde mi? Ben buna razı değilim."
+    ],
+    [
+     "Dans la loge ? Personne ne m'a demandé mon avis !",
+     "In the caretaker's room? Nobody asked for my opinion!",
+     "¿En la portería? ¡Nadie me pidió mi opinión!",
+     "Kapıcı dairesinde mi? Kimse bana fikrimi sormadı!"
+    ]
+   ]
+  },
+  "5.6": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Et mon colis ?",
+     "And my parcel?",
+     "¿Y mi paquete?",
+     "Peki ya paketim?"
+    ],
+    [
+     "Et mon colis, vous comptez le garder ?",
+     "And my parcel, are you planning to keep it?",
+     "¿Y mi paquete? ¿Piensa quedárselo?",
+     "Peki paketim, onu kendinize mi saklayacaksınız?"
+    ]
+   ]
+  },
+  "6.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Le papier, c'est dans la jaune.",
+     "Paper goes in the yellow one.",
+     "El papel va en el amarillo.",
+     "Kâğıt, sarı kutuya."
+    ],
+    [
+     "Le papier et les cartons vont dans la poubelle jaune.",
+     "Paper and cardboard go in the yellow bin.",
+     "El papel y el cartón van en el bote amarillo.",
+     "Kâğıtlar ve kartonlar sarı çöp kutusuna atılır."
+    ]
+   ]
+  },
+  "6.2": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Le verre, dans la blanche.",
+     "Glass, in the white one.",
+     "El vidrio, en el blanco.",
+     "Cam, beyaz kutuya."
+    ],
+    [
+     "Les bouteilles en verre, c'est dans la blanche.",
+     "Glass bottles go in the white one.",
+     "Las botellas de vidrio van en el blanco.",
+     "Cam şişeler beyaz kutuya."
+    ]
+   ]
+  },
+  "6.3": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Le reste, dans la verte.",
+     "The rest, in the green one.",
+     "Lo demás, en el verde.",
+     "Geri kalanı, yeşil kutuya."
+    ],
+    [
+     "Et tout ce qui reste, dans la verte.",
+     "And everything else in the green one.",
+     "Y todo lo demás, en el verde.",
+     "Geri kalan her şey de yeşile."
+    ]
+   ]
+  },
+  "6.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "La bouteille, dans la jaune ?",
+     "The bottle, in the yellow one?",
+     "¿La botella, en el amarillo?",
+     "Şişe sarı kutuya mı?"
+    ],
+    [
+     "Et cette bouteille, je la mets dans la jaune ?",
+     "And this bottle, do I put it in the yellow one?",
+     "Y esta botella, ¿la pongo en el amarillo?",
+     "Peki bu şişe, onu sarıya mı atıyorum?"
+    ]
+   ]
+  },
+  "6.5": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Non ! Le verre, dans la blanche.",
+     "No! Glass, in the white one.",
+     "¡No! El vidrio, en el blanco.",
+     "Hayır! Cam, beyaz kutuya."
+    ],
+    [
+     "Non, elle est en verre. Regarde la couleur du couvercle !",
+     "No, it's glass. Look at the colour of the lid!",
+     "No, es de vidrio. ¡Mira el color de la tapa!",
+     "Hayır, o camdan. Kapağın rengine bak!"
+    ]
+   ]
+  },
+  "6.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "La bouteille, dans la blanche.",
+     "The bottle, in the white one.",
+     "La botella, en el blanco.",
+     "Şişe, beyaz kutuya."
+    ],
+    [
+     "Ah oui, je la mets dans la blanche.",
+     "Oh yes, I'll put it in the white one.",
+     "Ah, sí, la pongo en el blanco.",
+     "Ha evet, beyaza atıyorum."
+    ]
+   ]
+  },
+  "6.7": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Parfait ! On se dit « tu » ?",
+     "Perfect! Shall we use \"tu\"?",
+     "¡Perfecto! ¿Nos tuteamos?",
+     "Harika! Birbirimize “sen” diyelim mi?"
+    ],
+    [
+     "Parfait ! Au fait, on peut se tutoyer, non ?",
+     "Perfect! By the way, we can use \"tu\", can't we?",
+     "¡Perfecto! Por cierto, podemos tutearnos, ¿no?",
+     "Harika! Bu arada, birbirimize “sen” diyebiliriz, değil mi?"
+    ]
+   ]
+  },
+  "6.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Oui ! Tu habites à quel étage ?",
+     "Yes! Which floor do you live on?",
+     "¡Sí! ¿En qué piso vives?",
+     "Olur! Sen kaçıncı katta oturuyorsun?"
+    ],
+    [
+     "Avec plaisir ! Toi, tu habites à quel étage ?",
+     "With pleasure! Which floor do you live on?",
+     "¡Con gusto! Y tú, ¿en qué piso vives?",
+     "Memnuniyetle! Sen kaçıncı katta oturuyorsun?"
+    ]
+   ]
+  },
+  "6.9": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Au cinquième. Sans ascenseur !",
+     "On the fifth. No lift!",
+     "En el quinto. ¡Sin elevador!",
+     "Beşinci katta. Asansör yok!"
+    ],
+    [
+     "Au cinquième, sans ascenseur. C'est mon sport de la journée !",
+     "On the fifth, with no lift. It's my daily workout!",
+     "En el quinto, sin elevador. ¡Es mi ejercicio del día!",
+     "Beşinci katta, asansör de yok. Günlük sporum bu!"
+    ]
+   ]
+  },
+  "7.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bonjour, Leo. Je cherche un lit.",
+     "Hello, Leo. I'm looking for a bed.",
+     "Buenos días, Leo. Busco una cama.",
+     "Merhaba Leo. Bir yatak arıyorum."
+    ],
+    [
+     "Bonjour, Leo. Vous n'auriez pas un lit à me prêter ?",
+     "Hello, Leo. You wouldn't have a bed to lend me, would you?",
+     "Buenos días, Leo. ¿No tendría una cama que prestarme?",
+     "Merhaba Leo. Bana ödünç verebileceğiniz bir yatak var mı acaba?"
+    ]
+   ]
+  },
+  "7.2": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "J'ai un matelas. Vingt euros.",
+     "I have a mattress. Twenty euros.",
+     "Tengo un colchón. Veinte euros.",
+     "Bir şiltem var. Yirmi euro."
+    ],
+    [
+     "J'ai un vieux matelas à la cave. Je vous le laisse pour vingt euros.",
+     "I have an old mattress in the cellar. You can have it for twenty euros.",
+     "Tengo un colchón viejo en el sótano. Se lo dejo en veinte euros.",
+     "Bodrumda eski bir şiltem var. Yirmi euroya sizin olsun."
+    ]
+   ]
+  },
+  "7.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Vingt euros ? D'accord. Voilà.",
+     "Twenty euros? OK. Here you are.",
+     "¿Veinte euros? De acuerdo. Aquí tiene.",
+     "Yirmi euro mu? Tamam. Buyurun."
+    ],
+    [
+     "Vingt euros, ça me va. Tenez.",
+     "Twenty euros is fine with me. Here.",
+     "Veinte euros, me parece bien. Tenga.",
+     "Yirmi euro bana uyar. Alın."
+    ]
+   ]
+  },
+  "7.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Je n'ai pas vingt euros. Je peux vous aider ?",
+     "I don't have twenty euros. Can I help you?",
+     "No tengo veinte euros. ¿Puedo ayudarle?",
+     "Yirmi eurom yok. Size yardım edebilir miyim?"
+    ],
+    [
+     "C'est trop pour moi. Je peux vous rendre un service, plutôt ?",
+     "That's too much for me. Could I do you a favour instead?",
+     "Es demasiado para mí. ¿Mejor le hago un favor?",
+     "Bu benim için çok fazla. Onun yerine size bir iyilik yapsam?"
+    ]
+   ]
+  },
+  "7.5": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Oui ! Mes courses, s'il vous plaît. Du pain et trois pommes.",
+     "Yes! My shopping, please. Some bread and three apples.",
+     "¡Sí! Mis compras, por favor. Pan y tres manzanas.",
+     "Evet! Alışverişimi yapın, lütfen. Ekmek ve üç elma."
+    ],
+    [
+     "Volontiers ! Rapportez-moi du pain et trois pommes, pas trop vertes.",
+     "Gladly! Bring me some bread and three apples, not too green.",
+     "¡Con gusto! Tráigame pan y tres manzanas, no muy verdes.",
+     "Seve seve! Bana ekmek ve üç elma getirin, çok yeşil olmasınlar."
+    ]
+   ]
+  },
+  "7.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "C'est cher ! Il est vieux.",
+     "It's expensive! It's old.",
+     "¡Es caro! Es viejo.",
+     "Pahalı! Üstelik eski."
+    ],
+    [
+     "Vingt euros ? Il y a un trou au milieu !",
+     "Twenty euros? There's a hole in the middle!",
+     "¿Veinte euros? ¡Tiene un hoyo en medio!",
+     "Yirmi euro mu? Ortasında bir delik var!"
+    ]
+   ]
+  },
+  "7.7": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Vieux ? Miles Davis a dormi dessus !",
+     "Old? Miles Davis slept on it!",
+     "¿Viejo? ¡Miles Davis durmió en él!",
+     "Eski mi? Üstünde Miles Davis uyudu!"
+    ],
+    [
+     "Ce trou est historique. Miles Davis a dormi dessus !",
+     "That hole is historic. Miles Davis slept on it!",
+     "Ese hoyo es histórico. ¡Miles Davis durmió ahí!",
+     "O delik tarihî. Üstünde Miles Davis uyudu!"
+    ]
+   ]
+  },
+  "7.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "C'est vrai ?",
+     "Is that true?",
+     "¿Es verdad?",
+     "Gerçekten mi?"
+    ],
+    [
+     "Vous êtes sûr ? En quelle année ?",
+     "Are you sure? What year?",
+     "¿De verdad? ¿En qué año?",
+     "Emin misiniz? Hangi yıl?"
+    ]
+   ]
+  },
+  "7.9": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Non. Dix euros.",
+     "No. Ten euros.",
+     "No. Diez euros.",
+     "Hayır. On euro."
+    ],
+    [
+     "Bon, d'accord. Dix euros.",
+     "All right, all right. Ten euros.",
+     "Bueno, está bien. Diez euros.",
+     "Peki, tamam. On euro."
+    ]
+   ]
+  },
+  "7.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Merci, Leo ! Bonne journée !",
+     "Thank you, Leo! Have a good day!",
+     "¡Gracias, Leo! ¡Que tenga buen día!",
+     "Teşekkürler Leo! İyi günler!"
+    ],
+    [
+     "Merci, Leo ! Je vous dois un café.",
+     "Thank you, Leo! I owe you a coffee.",
+     "¡Gracias, Leo! Le debo un café.",
+     "Teşekkürler Leo! Size bir kahve borcum var."
+    ]
+   ]
+  },
+  "8.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "C'est pour vous. Des radis.",
+     "It's for you. Radishes.",
+     "Es para usted. Rábanos.",
+     "Bu sizin için. Turp tohumu."
+    ],
+    [
+     "Je vous ai apporté des graines de radis. Ça pousse vite.",
+     "I've brought you some radish seeds. They grow fast.",
+     "Le traje semillas de rábano. Crecen rápido.",
+     "Size turp tohumu getirdim. Çabuk büyür."
+    ]
+   ]
+  },
+  "8.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Merci ! C'est difficile ?",
+     "Thank you! Is it difficult?",
+     "¡Gracias! ¿Es difícil?",
+     "Teşekkürler! Zor mu?"
+    ],
+    [
+     "C'est très gentil ! Mais je n'ai jamais rien planté.",
+     "That's very kind! But I've never planted anything.",
+     "¡Qué amable! Pero nunca he plantado nada.",
+     "Çok naziksiniz! Ama ben hiç bir şey ekmedim."
+    ]
+   ]
+  },
+  "8.3": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Non. De la terre, de l'eau, du soleil.",
+     "No. Soil, water, sun.",
+     "No. Tierra, agua, sol.",
+     "Hayır. Toprak, su, güneş."
+    ],
+    [
+     "C'est simple : un peu de terre, un peu d'eau et beaucoup de soleil.",
+     "It's simple: a little soil, a little water and lots of sun.",
+     "Es sencillo: un poco de tierra, un poco de agua y mucho sol.",
+     "Çok basit: biraz toprak, biraz su ve bol güneş."
+    ]
+   ]
+  },
+  "8.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "De la terre, de l'eau… et du soleil à Paris ?",
+     "Soil, water… and sun in Paris?",
+     "Tierra, agua… ¿y sol en París?",
+     "Toprak, su… bir de güneş, Paris'te mi?"
+    ],
+    [
+     "Beaucoup de soleil ? À Paris ?",
+     "Lots of sun? In Paris?",
+     "¿Mucho sol? ¿En París?",
+     "Bol güneş mi? Paris'te mi?"
+    ]
+   ]
+  },
+  "8.5": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Un peu de patience, aussi.",
+     "A little patience, too.",
+     "Un poco de paciencia, también.",
+     "Biraz da sabır."
+    ],
+    [
+     "Alors, beaucoup de patience.",
+     "Lots of patience, then.",
+     "Entonces, mucha paciencia.",
+     "O zaman bol sabır."
+    ]
+   ]
+  },
+  "9.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Bonjour à tous. La semaine est finie.",
+     "Hello everyone. The week is over.",
+     "Hola a todos. La semana terminó.",
+     "Herkese merhaba. Hafta bitti."
+    ],
+    [
+     "Bonjour à tous. La semaine est terminée, il faut décider.",
+     "Hello everyone. The week is over, we have to decide.",
+     "Hola a todos. La semana terminó, hay que decidir.",
+     "Herkese merhaba. Hafta doldu, karar vermemiz gerek."
+    ]
+   ]
+  },
+  "9.2": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Qui est cette personne ?",
+     "Who is this person?",
+     "¿Quién es esta persona?",
+     "Bu kişi kim?"
+    ],
+    [
+     "Décider quoi ? Je ne connais même pas cette personne.",
+     "Decide what? I don't even know this person.",
+     "¿Decidir qué? Ni siquiera conozco a esta persona.",
+     "Neye karar vereceğiz? Bu kişiyi tanımıyorum bile."
+    ]
+   ]
+  },
+  "9.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bonjour. Je m'appelle {n}. J'habite dans la loge.",
+     "Hello. My name is {n}. I live in the caretaker's room.",
+     "Buenos días. Me llamo {n}. Vivo en la portería.",
+     "Merhaba. Adım {n}. Kapıcı dairesinde oturuyorum."
+    ],
+    [
+     "Alors je me présente. Je m'appelle {n} et j'habite dans la loge depuis une semaine.",
+     "Then let me introduce myself. My name is {n} and I've been living in the caretaker's room for a week.",
+     "Entonces me presento. Me llamo {n} y vivo en la portería desde hace una semana.",
+     "O zaman kendimi tanıtayım. Adım {n} ve bir haftadır kapıcı dairesinde oturuyorum."
+    ]
+   ]
+  },
+  "9.4": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Et vous faites quoi, ici ?",
+     "And what do you do here?",
+     "¿Y qué hace aquí?",
+     "Peki burada ne yapıyorsunuz?"
+    ],
+    [
+     "Et vous avez fait quoi, pendant cette semaine ?",
+     "And what have you done during this week?",
+     "¿Y qué hizo durante esta semana?",
+     "Peki bu hafta boyunca ne yaptınız?"
+    ]
+   ]
+  },
+  "9.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Je monte les colis. Je sors les poubelles.",
+     "I take the parcels up. I take the bins out.",
+     "Subo los paquetes. Saco la basura.",
+     "Paketleri yukarı çıkarıyorum. Çöpleri dışarı çıkarıyorum."
+    ],
+    [
+     "J'ai monté vos colis, j'ai sorti les poubelles et j'ai planté des radis.",
+     "I took up your parcels, took out the bins and planted radishes.",
+     "Subí sus paquetes, saqué la basura y planté rábanos.",
+     "Paketlerinizi yukarı taşıdım, çöpleri çıkardım ve turp ektim."
+    ]
+   ]
+  },
+  "9.6": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Et le matin, il n'y a pas de bruit. C'est formidable.",
+     "And in the morning, there's no noise. It's wonderful.",
+     "Y por la mañana no hay ruido. Es maravilloso.",
+     "Sabahları da hiç gürültü yok. Harika bir şey."
+    ],
+    [
+     "Et personne n'a sonné chez moi le matin. C'est la première fois en dix ans.",
+     "And nobody rang my bell in the morning. It's the first time in ten years.",
+     "Y nadie tocó mi timbre por la mañana. Es la primera vez en diez años.",
+     "Üstelik sabahları kimse zilimi çalmadı. On yıldır ilk kez."
+    ]
+   ]
+  },
+  "9.7": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Moi, je dis oui !",
+     "I say yes!",
+     "¡Yo digo que sí!",
+     "Ben evet diyorum!"
+    ],
+    [
+     "Moi, je vote oui. Et je propose un concert !",
+     "I vote yes. And I suggest a concert!",
+     "Yo voto que sí. ¡Y propongo un concierto!",
+     "Benim oyum evet. Bir de konser öneriyorum!"
+    ]
+   ]
+  },
+  "9.8": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Moi aussi !",
+     "Me too!",
+     "¡Yo también!",
+     "Ben de!"
+    ],
+    [
+     "Moi aussi, je vote oui. Sans le concert.",
+     "I vote yes too. Without the concert.",
+     "Yo también voto que sí. Sin el concierto.",
+     "Benim oyum da evet. Ama konsersiz."
+    ]
+   ]
+  },
+  "9.9": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Monsieur Pemberton ?",
+     "Mr Pemberton?",
+     "¿Señor Pemberton?",
+     "Bay Pemberton?"
+    ],
+    [
+     "Et vous, monsieur Pemberton ? On n'attend plus que vous.",
+     "And you, Mr Pemberton? We're only waiting for you.",
+     "¿Y usted, señor Pemberton? Solo falta usted.",
+     "Ya siz, Bay Pemberton? Bir tek sizi bekliyoruz."
+    ]
+   ]
+  },
+  "9.10": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Un mois. Pas plus.",
+     "One month. No more.",
+     "Un mes. No más.",
+     "Bir ay. Daha fazla değil."
+    ],
+    [
+     "Un mois. Pas plus. Et je veux mon courrier avant neuf heures.",
+     "One month. No more. And I want my post before nine o'clock.",
+     "Un mes. No más. Y quiero mi correo antes de las nueve.",
+     "Bir ay. Daha fazla değil. Postamı da saat dokuzdan önce isterim."
+    ]
+   ]
+  },
+  "10.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Oh non… De l'eau !",
+     "Oh no… Water!",
+     "Ay, no… ¡Agua!",
+     "Olamaz… Su!"
+    ],
+    [
+     "Oh non… Ça coule du plafond !",
+     "Oh no… It's dripping from the ceiling!",
+     "Ay, no… ¡Gotea del techo!",
+     "Olamaz… Tavandan su damlıyor!"
+    ]
+   ]
+  },
+  "10.2": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Qu'est-ce que c'est que ce bruit ?",
+     "What is that noise?",
+     "¿Qué es ese ruido?",
+     "Bu gürültü de ne?"
+    ],
+    [
+     "Mais enfin, qui fait couler de l'eau à cette heure-ci ?",
+     "Good grief, who's running water at this hour?",
+     "Pero bueno, ¿quién abre el agua a esta hora?",
+     "Yahu, bu saatte suyu kim akıtıyor?"
+    ]
+   ]
+  },
+  "11.1": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Bonjour. Qu'est-ce qui se passe ?",
+     "Hello. What's going on?",
+     "Buenos días. ¿Qué pasa?",
+     "Merhaba. Ne oldu?"
+    ],
+    [
+     "Bonjour. Vous voulez porter plainte ? Je vous écoute.",
+     "Hello. Do you want to report something? Go ahead.",
+     "Buenos días. ¿Quiere poner una denuncia? Le escucho.",
+     "Merhaba. Şikâyette mi bulunacaksınız? Sizi dinliyorum."
+    ]
+   ]
+  },
+  "11.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bonjour. J'ai payé une fausse annonce.",
+     "Hello. I paid for a fake ad.",
+     "Buenos días. Pagué un anuncio falso.",
+     "Merhaba. Sahte bir ilana para ödedim."
+    ],
+    [
+     "Bonjour. J'ai payé un appartement qui n'existe pas.",
+     "Hello. I paid for a flat that doesn't exist.",
+     "Buenos días. Pagué un departamento que no existe.",
+     "Merhaba. Aslında var olmayan bir daireye para ödedim."
+    ]
+   ]
+  },
+  "11.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bonjour. Deux croissants, s'il vous plaît.",
+     "Hello. Two croissants, please.",
+     "Buenos días. Dos cruasanes, por favor.",
+     "Merhaba. İki kruvasan, lütfen."
+    ],
+    [
+     "Bonjour. Deux croissants, s'il vous plaît.",
+     "Hello. Two croissants, please.",
+     "Buenos días. Dos cruasanes, por favor.",
+     "Merhaba. İki kruvasan, lütfen."
+    ]
+   ]
+  },
+  "11.4": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Des croissants ? Ici, c'est la police !",
+     "Croissants? This is the police!",
+     "¿Cruasanes? ¡Aquí es la policía!",
+     "Kruvasan mı? Burası polis!"
+    ],
+    [
+     "Des croissants ? Ici, c'est la police !",
+     "Croissants? This is the police!",
+     "¿Cruasanes? ¡Aquí es la policía!",
+     "Kruvasan mı? Burası polis!"
+    ]
+   ]
+  },
+  "11.5": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Ah. Combien ?",
+     "Ah. How much?",
+     "Ah. ¿Cuánto?",
+     "Ha. Ne kadar?"
+    ],
+    [
+     "Encore une ! Vous avez payé combien ?",
+     "Another one! How much did you pay?",
+     "¡Otro! ¿Cuánto pagó?",
+     "Bir tane daha! Ne kadar ödediniz?"
+    ]
+   ]
+  },
+  "11.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Quatre cents euros.",
+     "Four hundred euros.",
+     "Cuatrocientos euros.",
+     "Dört yüz euro."
+    ],
+    [
+     "Quatre cents euros.",
+     "Four hundred euros.",
+     "Cuatrocientos euros.",
+     "Dört yüz euro."
+    ]
+   ]
+  },
+  "11.7": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Votre prénom, s'il vous plaît ?",
+     "Your first name, please?",
+     "¿Su nombre, por favor?",
+     "Adınız, lütfen?"
+    ],
+    [
+     "Votre prénom, s'il vous plaît ?",
+     "Your first name, please?",
+     "¿Su nombre, por favor?",
+     "Adınız, lütfen?"
+    ]
+   ]
+  },
+  "11.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "{n}.",
+     "{n}.",
+     "{n}.",
+     "{n}."
+    ],
+    [
+     "Je m'appelle {n}.",
+     "My name is {n}.",
+     "Me llamo {n}.",
+     "Adım {n}."
+    ]
+   ]
+  },
+  "11.9": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Vous pouvez épeler ?",
+     "Can you spell it?",
+     "¿Puede deletrearlo?",
+     "Harf harf söyler misiniz?"
+    ],
+    [
+     "Comment ça s'écrit ?",
+     "How is that spelled?",
+     "¿Cómo se escribe?",
+     "Nasıl yazılıyor?"
+    ]
+   ]
+  },
+  "11.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "{sp}",
+     "Your first name, letter by letter",
+     "Su nombre, letra por letra",
+     "Adın, harf harf"
+    ],
+    [
+     "{sp}",
+     "Your first name, letter by letter",
+     "Su nombre, letra por letra",
+     "Adın, harf harf"
+    ]
+   ]
+  },
+  "11.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "{sw}",
+     "Your first name, letter by letter",
+     "Su nombre, letra por letra",
+     "Adın, harf harf"
+    ],
+    [
+     "{sw}",
+     "Your first name, letter by letter",
+     "Su nombre, letra por letra",
+     "Adın, harf harf"
+    ]
+   ]
+  },
+  "11.12": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Pardon ? Encore une fois.",
+     "Sorry? Once more.",
+     "¿Perdón? Otra vez.",
+     "Pardon? Bir kez daha."
+    ],
+    [
+     "Pardon ? Encore une fois.",
+     "Sorry? Once more.",
+     "¿Perdón? Otra vez.",
+     "Pardon? Bir kez daha."
+    ]
+   ]
+  },
+  "11.13": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Votre numéro : cinq, sept, deux.",
+     "Your number: five, seven, two.",
+     "Su número: cinco, siete, dos.",
+     "Numaranız: beş, yedi, iki."
+    ],
+    [
+     "Voici votre numéro de plainte : cinq, sept, deux. Gardez-le bien.",
+     "Here's your case number: five, seven, two. Keep it safe.",
+     "Este es su número de denuncia: cinco, siete, dos. Guárdelo bien.",
+     "İşte şikâyet numaranız: beş, yedi, iki. İyi saklayın."
+    ]
+   ]
+  },
+  "11.14": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cinq, sept, deux. Merci.",
+     "Five, seven, two. Thank you.",
+     "Cinco, siete, dos. Gracias.",
+     "Beş, yedi, iki. Teşekkürler."
+    ],
+    [
+     "Cinq, sept, deux. Merci.",
+     "Five, seven, two. Thank you.",
+     "Cinco, siete, dos. Gracias.",
+     "Beş, yedi, iki. Teşekkürler."
+    ]
+   ]
+  },
+  "11.15": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cinq, deux, sept ?",
+     "Five, two, seven?",
+     "¿Cinco, dos, siete?",
+     "Beş, iki, yedi?"
+    ],
+    [
+     "Cinq, deux, sept ?",
+     "Five, two, seven?",
+     "¿Cinco, dos, siete?",
+     "Beş, iki, yedi?"
+    ]
+   ]
+  },
+  "11.16": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Non : cinq, sept, deux.",
+     "No: five, seven, two.",
+     "No: cinco, siete, dos.",
+     "Hayır: beş, yedi, iki."
+    ],
+    [
+     "Non : cinq, sept, deux.",
+     "No: five, seven, two.",
+     "No: cinco, siete, dos.",
+     "Hayır: beş, yedi, iki."
+    ]
+   ]
+  },
+  "11.17": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "C'est la troisième annonce avec cette photo.",
+     "It's the third ad with this photo.",
+     "Es el tercer anuncio con esta foto.",
+     "Bu fotoğrafla verilen üçüncü ilan bu."
+    ],
+    [
+     "C'est la troisième plainte ce mois-ci, et c'est toujours la même photo.",
+     "It's the third complaint this month, and it's always the same photo.",
+     "Es la tercera denuncia de este mes, y siempre es la misma foto.",
+     "Bu ayki üçüncü şikâyet, fotoğraf da hep aynı."
+    ]
+   ]
+  },
+  "11.18": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "La même photo ?",
+     "The same photo?",
+     "¿La misma foto?",
+     "Aynı fotoğraf mı?"
+    ],
+    [
+     "La même photo ?",
+     "The same photo?",
+     "¿La misma foto?",
+     "Aynı fotoğraf mı?"
+    ]
+   ]
+  },
+  "11.19": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Oui. Regardez bien la photo.",
+     "Yes. Look closely at the photo.",
+     "Sí. Mire bien la foto.",
+     "Evet. Fotoğrafa iyi bakın."
+    ],
+    [
+     "Oui. Si vous reconnaissez quelque chose dessus, venez me voir.",
+     "Yes. If you recognise anything in it, come and see me.",
+     "Sí. Si reconoce algo en ella, venga a verme.",
+     "Evet. Üzerinde tanıdık bir şey görürseniz bana gelin."
+    ]
+   ]
+  },
+  "12.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Bonjour ! Vous cherchez du travail ?",
+     "Hello! Are you looking for work?",
+     "¡Buenos días! ¿Busca trabajo?",
+     "Merhaba! İş mi arıyorsunuz?"
+    ],
+    [
+     "Bonjour ! On m'a dit que vous cherchiez un peu d'argent. Vous savez servir ?",
+     "Hello! I heard you need a bit of money. Can you serve customers?",
+     "¡Buenos días! Me dijeron que necesita algo de dinero. ¿Sabe atender?",
+     "Merhaba! Biraz para lazımmış, öyle duydum. Servis yapmayı bilir misiniz?"
+    ]
+   ]
+  },
+  "12.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Oui ! Je commence quand ?",
+     "Yes! When do I start?",
+     "¡Sí! ¿Cuándo empiezo?",
+     "Evet! Ne zaman başlıyorum?"
+    ],
+    [
+     "Oui ! Je commence quand ?",
+     "Yes! When do I start?",
+     "¡Sí! ¿Cuándo empiezo?",
+     "Evet! Ne zaman başlıyorum?"
+    ]
+   ]
+  },
+  "12.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Maintenant ! Les prix sont sur l'ardoise.",
+     "Now! The prices are on the board.",
+     "¡Ahora! Los precios están en la pizarra.",
+     "Şimdi! Fiyatlar tahtada yazıyor."
+    ],
+    [
+     "Maintenant ! Les prix sont sur l'ardoise.",
+     "Now! The prices are on the board.",
+     "¡Ahora! Los precios están en la pizarra.",
+     "Şimdi! Fiyatlar tahtada yazıyor."
+    ]
+   ]
+  },
+  "12.4": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Bonjour ! Deux baguettes, s'il vous plaît.",
+     "Hello! Two baguettes, please.",
+     "¡Buenos días! Dos baguettes, por favor.",
+     "Merhaba! İki baget, lütfen."
+    ],
+    [
+     "Bonjour ! Il me faudrait deux baguettes, bien cuites.",
+     "Hello! I need two baguettes, well baked.",
+     "¡Buenos días! Necesito dos baguettes, bien doradas.",
+     "Merhaba! Bana iki baget lazım, iyi pişmiş olsun."
+    ]
+   ]
+  },
+  "12.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Voilà. Deux euros quarante, s'il vous plaît.",
+     "Here you are. Two euros forty, please.",
+     "Aquí tiene. Dos euros cuarenta, por favor.",
+     "Buyurun. İki euro kırk sent, lütfen."
+    ],
+    [
+     "Voilà. Deux euros quarante, s'il vous plaît.",
+     "Here you are. Two euros forty, please.",
+     "Aquí tiene. Dos euros cuarenta, por favor.",
+     "Buyurun. İki euro kırk sent, lütfen."
+    ]
+   ]
+  },
+  "12.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Voilà. Un euro vingt, s'il vous plaît.",
+     "Here you are. One euro twenty, please.",
+     "Aquí tiene. Un euro veinte, por favor.",
+     "Buyurun. Bir euro yirmi sent, lütfen."
+    ],
+    [
+     "Voilà. Un euro vingt, s'il vous plaît.",
+     "Here you are. One euro twenty, please.",
+     "Aquí tiene. Un euro veinte, por favor.",
+     "Buyurun. Bir euro yirmi sent, lütfen."
+    ]
+   ]
+  },
+  "12.7": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Pour deux baguettes ? Regardez l'ardoise !",
+     "For two baguettes? Look at the board!",
+     "¿Por dos baguettes? ¡Mire la pizarra!",
+     "İki baget için mi? Tahtaya bakın!"
+    ],
+    [
+     "Pour deux baguettes ? Regardez l'ardoise !",
+     "For two baguettes? Look at the board!",
+     "¿Por dos baguettes? ¡Mire la pizarra!",
+     "İki baget için mi? Tahtaya bakın!"
+    ]
+   ]
+  },
+  "12.8": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Merci ! Bonne journée !",
+     "Thank you! Have a good day!",
+     "¡Gracias! ¡Que tenga buen día!",
+     "Teşekkürler! İyi günler!"
+    ],
+    [
+     "Merci ! Bonne journée !",
+     "Thank you! Have a good day!",
+     "¡Gracias! ¡Que tenga buen día!",
+     "Teşekkürler! İyi günler!"
+    ]
+   ]
+  },
+  "12.9": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Bonjour ! Une tarte et un croissant.",
+     "Hello! A tart and a croissant.",
+     "¡Buenos días! Una tarta y un cruasán.",
+     "Merhaba! Bir turta ve bir kruvasan."
+    ],
+    [
+     "Tiens, vous êtes là ! Je prendrai une tarte et un croissant.",
+     "Oh, you're here! I'll have a tart and a croissant.",
+     "¡Vaya, está aquí! Me llevo una tarta y un cruasán.",
+     "Aa, siz buradasınız! Bir turta ve bir kruvasan alayım."
+    ]
+   ]
+  },
+  "12.10": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Non, non ! Une tarte et un croissant.",
+     "No, no! A tart and a croissant.",
+     "¡No, no! Una tarta y un cruasán.",
+     "Hayır, hayır! Bir turta ve bir kruvasan."
+    ],
+    [
+     "Non, non ! Une tarte et un croissant.",
+     "No, no! A tart and a croissant.",
+     "¡No, no! Una tarta y un cruasán.",
+     "Hayır, hayır! Bir turta ve bir kruvasan."
+    ]
+   ]
+  },
+  "12.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Quatre euros trente, s'il vous plaît.",
+     "Four euros thirty, please.",
+     "Cuatro euros treinta, por favor.",
+     "Dört euro otuz sent, lütfen."
+    ],
+    [
+     "Ça fait quatre euros trente, s'il vous plaît.",
+     "That's four euros thirty, please.",
+     "Son cuatro euros treinta, por favor.",
+     "Dört euro otuz sent ediyor, lütfen."
+    ]
+   ]
+  },
+  "12.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Trois euros, s'il vous plaît.",
+     "Three euros, please.",
+     "Tres euros, por favor.",
+     "Üç euro, lütfen."
+    ],
+    [
+     "Trois euros, s'il vous plaît.",
+     "Three euros, please.",
+     "Tres euros, por favor.",
+     "Üç euro, lütfen."
+    ]
+   ]
+  },
+  "12.13": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Et le croissant ? Il est gratuit ?",
+     "And the croissant? Is it free?",
+     "¿Y el cruasán? ¿Es gratis?",
+     "Ya kruvasan? Bedava mı?"
+    ],
+    [
+     "Et le croissant ? Il est gratuit ?",
+     "And the croissant? Is it free?",
+     "¿Y el cruasán? ¿Es gratis?",
+     "Ya kruvasan? Bedava mı?"
+    ]
+   ]
+  },
+  "12.14": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Voilà. Vous travaillez bien !",
+     "Here you are. You're doing well!",
+     "Aquí tiene. ¡Trabaja bien!",
+     "Buyurun. İyi çalışıyorsunuz!"
+    ],
+    [
+     "Voilà. Vous travaillez bien !",
+     "Here you are. You're doing well!",
+     "Aquí tiene. ¡Trabaja bien!",
+     "Buyurun. İyi çalışıyorsunuz!"
+    ]
+   ]
+  },
+  "12.15": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Bravo ! Voici vingt euros.",
+     "Well done! Here's twenty euros.",
+     "¡Bravo! Aquí tiene veinte euros.",
+     "Bravo! Buyurun, yirmi euro."
+    ],
+    [
+     "Bravo, on dirait que vous avez fait ça toute votre vie ! Voici vingt euros.",
+     "Well done, it's as if you'd done this all your life! Here's twenty euros.",
+     "¡Bravo, parece que lo ha hecho toda la vida! Aquí tiene veinte euros.",
+     "Bravo, sanki ömrünüz boyunca bu işi yapmışsınız! Buyurun, yirmi euro."
+    ]
+   ]
+  },
+  "12.16": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Merci, Tom ! À demain !",
+     "Thank you, Tom! See you tomorrow!",
+     "¡Gracias, Tom! ¡Hasta mañana!",
+     "Teşekkürler Tom! Yarın görüşürüz!"
+    ],
+    [
+     "Merci, Tom ! À demain !",
+     "Thank you, Tom! See you tomorrow!",
+     "¡Gracias, Tom! ¡Hasta mañana!",
+     "Teşekkürler Tom! Yarın görüşürüz!"
+    ]
+   ]
+  },
+  "13.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Montre la photo. Regarde la mer.",
+     "Show me the photo. Look at the sea.",
+     "Enséñame la foto. Mira el mar.",
+     "Fotoğrafı göster. Denize bak."
+    ],
+    [
+     "Montre-moi encore la photo. Tu ne trouves pas la mer bizarre ?",
+     "Show me the photo again. Don't you think the sea looks strange?",
+     "Enséñame otra vez la foto. ¿No te parece raro el mar?",
+     "Fotoğrafı bana bir daha göster. Sence de deniz biraz tuhaf değil mi?"
+    ]
+   ]
+  },
+  "13.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Elle est belle.",
+     "It's beautiful.",
+     "Es bonito.",
+     "Çok güzel."
+    ],
+    [
+     "Elle est belle.",
+     "It's beautiful.",
+     "Es bonito.",
+     "Çok güzel."
+    ]
+   ]
+  },
+  "13.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Elle ne bouge pas !",
+     "It isn't moving!",
+     "¡No se mueve!",
+     "Kıpırdamıyor!"
+    ],
+    [
+     "Elle a un cadre autour !",
+     "It has a frame around it!",
+     "¡Tiene un marco alrededor!",
+     "Etrafında çerçeve var!"
+    ]
+   ]
+  },
+  "13.4": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Oui, mais regarde bien !",
+     "Yes, but look closely!",
+     "Sí, ¡pero mira bien!",
+     "Evet, ama iyi bak!"
+    ],
+    [
+     "Oui, mais regarde bien !",
+     "Yes, but look closely!",
+     "Sí, ¡pero mira bien!",
+     "Evet, ama iyi bak!"
+    ]
+   ]
+  },
+  "13.5": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "C'est un tableau ! Il vient de la galerie.",
+     "It's a painting! It comes from the gallery.",
+     "¡Es un cuadro! Viene de la galería.",
+     "Bu bir tablo! Galeriden alınmış."
+    ],
+    [
+     "Exactement, c'est un tableau ! Et je l'ai déjà vu, à la galerie.",
+     "Exactly, it's a painting! And I've seen it before, at the gallery.",
+     "¡Exacto, es un cuadro! Y ya lo había visto, en la galería.",
+     "Aynen, bu bir tablo! Üstelik onu daha önce galeride gördüm."
+    ]
+   ]
+  },
+  "13.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Merci, Maya. J'y vais !",
+     "Thanks, Maya. I'm going there!",
+     "Gracias, Maya. ¡Voy para allá!",
+     "Teşekkürler Maya. Hemen gidiyorum!"
+    ],
+    [
+     "Merci, Maya. J'y vais !",
+     "Thanks, Maya. I'm going there!",
+     "Gracias, Maya. ¡Voy para allá!",
+     "Teşekkürler Maya. Hemen gidiyorum!"
+    ]
+   ]
+  },
+  "14.1": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Bonjour ! Vous aimez la peinture ?",
+     "Hello! Do you like painting?",
+     "¡Buenos días! ¿Le gusta la pintura?",
+     "Merhaba! Resim sever misiniz?"
+    ],
+    [
+     "Bonjour ! Je peux vous renseigner ?",
+     "Hello! Can I help you?",
+     "¡Buenos días! ¿Le puedo ayudar?",
+     "Merhaba! Size yardımcı olabilir miyim?"
+    ]
+   ]
+  },
+  "14.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bonjour. Vous connaissez ce tableau ?",
+     "Hello. Do you know this painting?",
+     "Buenos días. ¿Conoce este cuadro?",
+     "Merhaba. Bu tabloyu tanıyor musunuz?"
+    ],
+    [
+     "Bonjour. Vous connaissez ce tableau ?",
+     "Hello. Do you know this painting?",
+     "Buenos días. ¿Conoce este cuadro?",
+     "Merhaba. Bu tabloyu tanıyor musunuz?"
+    ]
+   ]
+  },
+  "14.3": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Oui ! La mer en Bretagne. Il est vendu.",
+     "Yes! The sea in Brittany. It's sold.",
+     "¡Sí! El mar en Bretaña. Está vendido.",
+     "Evet! Bretanya'da deniz. O satıldı."
+    ],
+    [
+     "Bien sûr, c'est la mer en Bretagne. Je l'ai vendu l'an dernier.",
+     "Of course, it's the sea in Brittany. I sold it last year.",
+     "Claro, es el mar en Bretaña. Lo vendí el año pasado.",
+     "Tabii, Bretanya'da deniz. Geçen yıl sattım."
+    ]
+   ]
+  },
+  "14.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "À qui ?",
+     "To whom?",
+     "¿A quién?",
+     "Kime?"
+    ],
+    [
+     "À qui ?",
+     "To whom?",
+     "¿A quién?",
+     "Kime?"
+    ]
+   ]
+  },
+  "14.5": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Ah non. C'est un secret.",
+     "Oh no. It's a secret.",
+     "Ah, no. Es un secreto.",
+     "Yo, hayır. Bu bir sır."
+    ],
+    [
+     "Désolée, je ne donne jamais le nom de mes clients.",
+     "Sorry, I never give out my customers' names.",
+     "Lo siento, nunca doy el nombre de mis clientes.",
+     "Üzgünüm, müşterilerimin adını asla vermem."
+    ]
+   ]
+  },
+  "14.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cette carte postale, c'est combien ?",
+     "How much is this postcard?",
+     "¿Cuánto cuesta esta postal?",
+     "Bu kartpostal ne kadar?"
+    ],
+    [
+     "Cette carte postale, c'est combien ?",
+     "How much is this postcard?",
+     "¿Cuánto cuesta esta postal?",
+     "Bu kartpostal ne kadar?"
+    ]
+   ]
+  },
+  "14.7": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Deux euros. Merci ! Bon… je vous aide.",
+     "Two euros. Thank you! Well… I'll help you.",
+     "Dos euros. ¡Gracias! Bueno… le ayudo.",
+     "İki euro. Teşekkürler! Peki… size yardım edeyim."
+    ],
+    [
+     "Deux euros. Merci ! Bon… je vous aide.",
+     "Two euros. Thank you! Well… I'll help you.",
+     "Dos euros. ¡Gracias! Bueno… le ayudo.",
+     "İki euro. Teşekkürler! Peki… size yardım edeyim."
+    ]
+   ]
+  },
+  "14.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ce cadre est lourd. Je vous aide ?",
+     "That frame is heavy. Shall I help you?",
+     "Ese marco pesa mucho. ¿Le ayudo?",
+     "Bu çerçeve ağır. Yardım edeyim mi?"
+    ],
+    [
+     "Ce cadre est lourd. Je vous aide ?",
+     "That frame is heavy. Shall I help you?",
+     "Ese marco pesa mucho. ¿Le ayudo?",
+     "Bu çerçeve ağır. Yardım edeyim mi?"
+    ]
+   ]
+  },
+  "14.9": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Oh oui, merci ! À gauche… Encore… Parfait !",
+     "Oh yes, thank you! To the left… A bit more… Perfect!",
+     "¡Ay, sí, gracias! A la izquierda… Más… ¡Perfecto!",
+     "Ah evet, teşekkürler! Sola… Biraz daha… Harika!"
+    ],
+    [
+     "Oh oui, merci ! À gauche… Encore… Parfait !",
+     "Oh yes, thank you! To the left… A bit more… Perfect!",
+     "¡Ay, sí, gracias! A la izquierda… Más… ¡Perfecto!",
+     "Ah evet, teşekkürler! Sola… Biraz daha… Harika!"
+    ]
+   ]
+  },
+  "14.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "On m'a volé quatre cents euros avec cette photo.",
+     "Someone stole four hundred euros from me with this photo.",
+     "Me robaron cuatrocientos euros con esta foto.",
+     "Bu fotoğrafla dört yüz euromu çaldılar."
+    ],
+    [
+     "On m'a volé quatre cents euros avec cette photo.",
+     "Someone stole four hundred euros from me with this photo.",
+     "Me robaron cuatrocientos euros con esta foto.",
+     "Bu fotoğrafla dört yüz euromu çaldılar."
+    ]
+   ]
+  },
+  "14.11": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Quatre cents euros ? C'est terrible !",
+     "Four hundred euros? That's terrible!",
+     "¿Cuatrocientos euros? ¡Es terrible!",
+     "Dört yüz euro mu? Bu korkunç!"
+    ],
+    [
+     "Quatre cents euros ? C'est terrible !",
+     "Four hundred euros? That's terrible!",
+     "¿Cuatrocientos euros? ¡Es terrible!",
+     "Dört yüz euro mu? Bu korkunç!"
+    ]
+   ]
+  },
+  "14.12": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Le tableau est chez monsieur Pemberton.",
+     "The painting is at Mr Pemberton's.",
+     "El cuadro está en casa del señor Pemberton.",
+     "Tablo Bay Pemberton'ın evinde."
+    ],
+    [
+     "Je ne vous ai rien dit, mais le tableau est chez monsieur Pemberton.",
+     "You didn't hear it from me, but the painting is at Mr Pemberton's.",
+     "Yo no le dije nada, pero el cuadro está en casa del señor Pemberton.",
+     "Benden duymuş olmayın ama tablo Bay Pemberton'ın evinde."
+    ]
+   ]
+  },
+  "15.1": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Encore vous ? Je n'ai pas de colis.",
+     "You again? I have no parcel.",
+     "¿Otra vez usted? No tengo ningún paquete.",
+     "Yine mi siz? Paket beklemiyorum."
+    ],
+    [
+     "Encore vous ? Je n'attends aucun colis aujourd'hui.",
+     "You again? I'm not expecting any parcel today.",
+     "¿Otra vez usted? Hoy no espero ningún paquete.",
+     "Yine mi siz? Bugün hiç paket beklemiyorum."
+    ]
+   ]
+  },
+  "15.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cette photo, c'est votre salon ?",
+     "This photo, is it your living room?",
+     "Esta foto, ¿es su sala?",
+     "Bu fotoğraftaki sizin salonunuz mu?"
+    ],
+    [
+     "Cette photo, c'est votre salon ?",
+     "This photo, is it your living room?",
+     "Esta foto, ¿es su sala?",
+     "Bu fotoğraftaki sizin salonunuz mu?"
+    ]
+   ]
+  },
+  "15.3": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Mon salon ? Non ! Pas du tout !",
+     "My living room? No! Not at all!",
+     "¿Mi sala? ¡No! ¡Para nada!",
+     "Benim salonum mu? Hayır! Hiç de değil!"
+    ],
+    [
+     "Mon salon ? Certainement pas ! Quelle idée !",
+     "My living room? Certainly not! What an idea!",
+     "¿Mi sala? ¡Desde luego que no! ¡Qué idea!",
+     "Benim salonum mu? Kesinlikle hayır! Nereden çıkardınız?"
+    ]
+   ]
+  },
+  "15.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Regardez le tableau. Il est à vous.",
+     "Look at the painting. It's yours.",
+     "Mire el cuadro. Es suyo.",
+     "Tabloya bakın. O sizin."
+    ],
+    [
+     "Pourtant, ce tableau est à vous. La galerie s'en souvient.",
+     "And yet this painting is yours. The gallery remembers it.",
+     "Sin embargo, este cuadro es suyo. La galería se acuerda.",
+     "Oysa bu tablo sizin. Galeri bunu hatırlıyor."
+    ]
+   ]
+  },
+  "15.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Pardon, monsieur. Au revoir.",
+     "Sorry, sir. Goodbye.",
+     "Perdón, señor. Adiós.",
+     "Özür dilerim, efendim. Hoşça kalın."
+    ],
+    [
+     "Pardon, monsieur. Au revoir.",
+     "Sorry, sir. Goodbye.",
+     "Perdón, señor. Adiós.",
+     "Özür dilerim, efendim. Hoşça kalın."
+    ]
+   ]
+  },
+  "15.6": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "C'est ça. Au revoir !",
+     "That's right. Goodbye!",
+     "Eso es. ¡Adiós!",
+     "Hah, öyle. Güle güle!"
+    ],
+    [
+     "C'est ça. Au revoir !",
+     "That's right. Goodbye!",
+     "Eso es. ¡Adiós!",
+     "Hah, öyle. Güle güle!"
+    ]
+   ]
+  },
+  "15.7": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Bon… Oui. C'est mon salon.",
+     "Well… Yes. It's my living room.",
+     "Bueno… Sí. Es mi sala.",
+     "Peki… Evet. Bu benim salonum."
+    ],
+    [
+     "Bon… D'accord. C'est bien mon salon. J'ai honte.",
+     "Well… All right. It is my living room. I'm ashamed.",
+     "Bueno… Está bien. Sí es mi sala. Me da vergüenza.",
+     "Peki… Tamam. Evet, benim salonum. Utanıyorum."
+    ]
+   ]
+  },
+  "15.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Qui a pris la photo ?",
+     "Who took the photo?",
+     "¿Quién tomó la foto?",
+     "Fotoğrafı kim çekti?"
+    ],
+    [
+     "Qui a pris la photo ?",
+     "Who took the photo?",
+     "¿Quién tomó la foto?",
+     "Fotoğrafı kim çekti?"
+    ]
+   ]
+  },
+  "15.9": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Un homme en ciré jaune. Il a dit : « C'est pour le chauffage. »",
+     "A man in a yellow raincoat. He said: \"It's for the heating.\"",
+     "Un hombre de impermeable amarillo. Dijo: «Es para la calefacción».",
+     "Sarı yağmurluklu bir adam. “Kalorifer için geldim.” dedi."
+    ],
+    [
+     "Un homme en ciré jaune. Il venait pour le chauffage, soi-disant. Il posait beaucoup de questions sur la loge.",
+     "A man in a yellow raincoat. He came about the heating, supposedly. He asked a lot of questions about the caretaker's room.",
+     "Un hombre de impermeable amarillo. Venía por la calefacción, supuestamente. Hacía muchas preguntas sobre la portería.",
+     "Sarı yağmurluklu bir adam. Sözde kalorifer için gelmişti. Kapıcı dairesi hakkında çok soru soruyordu."
+    ]
+   ]
+  },
+  "15.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Un ciré jaune ? Comme lui ?",
+     "A yellow raincoat? Like him?",
+     "¿Un impermeable amarillo? ¿Como él?",
+     "Sarı yağmurluk mu? Onunki gibi mi?"
+    ],
+    [
+     "Un ciré jaune ? Comme lui ?",
+     "A yellow raincoat? Like him?",
+     "¿Un impermeable amarillo? ¿Como él?",
+     "Sarı yağmurluk mu? Onunki gibi mi?"
+    ]
+   ]
+  },
+  "15.11": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "C'est lui ! C'est l'homme du chauffage !",
+     "It's him! It's the heating man!",
+     "¡Es él! ¡Es el hombre de la calefacción!",
+     "Bu o! Kaloriferci adam!"
+    ],
+    [
+     "C'est lui ! C'est l'homme du chauffage !",
+     "It's him! It's the heating man!",
+     "¡Es él! ¡Es el hombre de la calefacción!",
+     "Bu o! Kaloriferci adam!"
+    ]
+   ]
+  },
+  "16.1": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Bonjour ! C'est pour quel pays ?",
+     "Hello! Which country is it for?",
+     "¡Buenos días! ¿Para qué país es?",
+     "Merhaba! Hangi ülkeye gidecek?"
+    ],
+    [
+     "Bonjour ! Quelle jolie carte ! Elle part dans quel pays ?",
+     "Hello! What a pretty card! Which country is it going to?",
+     "¡Buenos días! ¡Qué bonita postal! ¿A qué país va?",
+     "Merhaba! Ne güzel bir kart! Hangi ülkeye gidiyor?"
+    ]
+   ]
+  },
+  "16.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Je viens de {pays}. C'est pour ma famille.",
+     "I'm from {country}. It's for my family.",
+     "Vengo de {país}. Es para mi familia.",
+     "{ülke} geliyorum. Ailem için."
+    ],
+    [
+     "Je viens de {pays}. C'est pour ma famille.",
+     "I'm from {country}. It's for my family.",
+     "Vengo de {país}. Es para mi familia.",
+     "{ülke} geliyorum. Ailem için."
+    ]
+   ]
+  },
+  "16.3": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Un timbre : deux euros, s'il vous plaît.",
+     "One stamp: two euros, please.",
+     "Un timbre: dos euros, por favor.",
+     "Bir pul: iki euro, lütfen."
+    ],
+    [
+     "Un timbre : deux euros, s'il vous plaît.",
+     "One stamp: two euros, please.",
+     "Un timbre: dos euros, por favor.",
+     "Bir pul: iki euro, lütfen."
+    ]
+   ]
+  },
+  "16.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Voilà.",
+     "Here you are.",
+     "Aquí tiene.",
+     "Buyurun."
+    ],
+    [
+     "Voilà.",
+     "Here you are.",
+     "Aquí tiene.",
+     "Buyurun."
+    ]
+   ]
+  },
+  "16.5": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Merci ! Écrivez votre carte ici.",
+     "Thank you! Write your card here.",
+     "¡Gracias! Escriba su postal aquí.",
+     "Teşekkürler! Kartınızı buraya yazın."
+    ],
+    [
+     "Merci ! Écrivez votre carte ici.",
+     "Thank you! Write your card here.",
+     "¡Gracias! Escriba su postal aquí.",
+     "Teşekkürler! Kartınızı buraya yazın."
+    ]
+   ]
+  },
+  "16.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Je vais bien.",
+     "I'm fine.",
+     "Estoy bien.",
+     "İyiyim."
+    ],
+    [
+     "Je vais bien.",
+     "I'm fine.",
+     "Estoy bien.",
+     "İyiyim."
+    ]
+   ]
+  },
+  "16.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Vous me manquez.",
+     "I miss you.",
+     "Los extraño.",
+     "Sizi özledim."
+    ],
+    [
+     "Vous me manquez.",
+     "I miss you.",
+     "Los extraño.",
+     "Sizi özledim."
+    ]
+   ]
+  },
+  "16.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "J'ai un peu froid.",
+     "I'm a bit cold.",
+     "Tengo un poco de frío.",
+     "Biraz üşüyorum."
+    ],
+    [
+     "J'ai un peu froid.",
+     "I'm a bit cold.",
+     "Tengo un poco de frío.",
+     "Biraz üşüyorum."
+    ]
+   ]
+  },
+  "16.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Paris est magnifique.",
+     "Paris is beautiful.",
+     "París es preciosa.",
+     "Paris muhteşem."
+    ],
+    [
+     "Paris est magnifique.",
+     "Paris is beautiful.",
+     "París es preciosa.",
+     "Paris muhteşem."
+    ]
+   ]
+  },
+  "16.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Il y a beaucoup d'escaliers !",
+     "There are a lot of stairs!",
+     "¡Hay muchas escaleras!",
+     "Çok merdiven var!"
+    ],
+    [
+     "Il y a beaucoup d'escaliers !",
+     "There are a lot of stairs!",
+     "¡Hay muchas escaleras!",
+     "Çok merdiven var!"
+    ]
+   ]
+  },
+  "16.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Le pain est très bon.",
+     "The bread is very good.",
+     "El pan es muy bueno.",
+     "Ekmek çok güzel."
+    ],
+    [
+     "Le pain est très bon.",
+     "The bread is very good.",
+     "El pan es muy bueno.",
+     "Ekmek çok güzel."
+    ]
+   ]
+  },
+  "16.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "J'habite dans une loge.",
+     "I live in a caretaker's room.",
+     "Vivo en una portería.",
+     "Bir kapıcı dairesinde oturuyorum."
+    ],
+    [
+     "J'habite dans une loge.",
+     "I live in a caretaker's room.",
+     "Vivo en una portería.",
+     "Bir kapıcı dairesinde oturuyorum."
+    ]
+   ]
+  },
+  "16.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "J'ai une nouvelle amie, Maya.",
+     "I have a new friend, Maya.",
+     "Tengo una nueva amiga, Maya.",
+     "Yeni bir arkadaşım var, Maya."
+    ],
+    [
+     "J'ai une nouvelle amie, Maya.",
+     "I have a new friend, Maya.",
+     "Tengo una nueva amiga, Maya.",
+     "Yeni bir arkadaşım var, Maya."
+    ]
+   ]
+  },
+  "16.14": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Très joli. Bonne journée !",
+     "Very nice. Have a good day!",
+     "Muy bonito. ¡Que tenga buen día!",
+     "Çok güzel olmuş. İyi günler!"
+    ],
+    [
+     "Très joli. Bonne journée !",
+     "Very nice. Have a good day!",
+     "Muy bonito. ¡Que tenga buen día!",
+     "Çok güzel olmuş. İyi günler!"
+    ]
+   ]
+  }
+ },
+ "bavardages": {
+  "maya": [
+   [
+    [
+     "Ça va ?",
+     "How are you?",
+     "¿Todo bien?",
+     "Nasılsınız?"
+    ],
+    [
+     "Alors, cette loge ? Vous avez réussi à dormir ?",
+     "So, how's the room? Did you manage to sleep?",
+     "¿Y la portería? ¿Pudo dormir?",
+     "Ee, kapıcı dairesi nasıl? Uyuyabildiniz mi?"
+    ]
+   ],
+   [
+    [
+     "Salut ! Tu vas bien ?",
+     "Hi! Are you well?",
+     "¡Hola! ¿Estás bien?",
+     "Selam! İyi misin?"
+    ],
+    [
+     "Salut ! Tu as mis la bouteille dans la bonne poubelle, j'espère.",
+     "Hi! I hope you put the bottle in the right bin.",
+     "¡Hola! Espero que hayas puesto la botella en el bote correcto.",
+     "Selam! Umarım şişeyi doğru çöp kutusuna atmışsındır."
+    ]
+   ],
+   [
+    [
+     "Bonne soirée ! À demain !",
+     "Have a good evening! See you tomorrow!",
+     "¡Buenas noches! ¡Hasta mañana!",
+     "İyi akşamlar! Yarın görüşürüz!"
+    ],
+    [
+     "Je monte mes cinq étages. Si je ne reviens pas, prends mon courrier.",
+     "I'm climbing my five floors. If I don't come back, take my post.",
+     "Voy a subir mis cinco pisos. Si no vuelvo, recoge mi correo.",
+     "Beş katımı çıkıyorum. Geri dönmezsem postamı al."
+    ]
+   ]
+  ],
+  "tom": [
+   [
+    [
+     "Bonjour ! Le pain est chaud.",
+     "Hello! The bread is hot.",
+     "¡Buenos días! El pan está caliente.",
+     "Merhaba! Ekmek sıcak."
+    ],
+    [
+     "Vous tombez bien, le pain sort du four.",
+     "Good timing, the bread's just out of the oven.",
+     "Llega en buen momento, el pan acaba de salir del horno.",
+     "Tam zamanında geldiniz, ekmek fırından yeni çıkıyor."
+    ]
+   ],
+   [
+    [
+     "Un croissant, comme hier ?",
+     "A croissant, like yesterday?",
+     "¿Un cruasán, como ayer?",
+     "Bir kruvasan, dünkü gibi?"
+    ],
+    [
+     "Ah, vous avez dit bonjour en entrant ! Vous êtes presque d'ici.",
+     "Ah, you said hello when you came in! You're almost a local.",
+     "¡Ah, saludó al entrar! Ya casi es de aquí.",
+     "Aa, girerken merhaba dediniz! Neredeyse buralı oldunuz."
+    ]
+   ],
+   [
+    [
+     "Il n'y a plus de pain. Désolé !",
+     "There's no bread left. Sorry!",
+     "Ya no hay pan. ¡Lo siento!",
+     "Ekmek kalmadı. Üzgünüm!"
+    ],
+    [
+     "Il ne me reste qu'une baguette. Pemberton la prend toujours à dix-neuf heures.",
+     "I've only got one baguette left. Pemberton always buys it at seven.",
+     "Solo me queda una baguette. Pemberton siempre la compra a las siete.",
+     "Sadece bir bagetim kaldı. Pemberton onu her akşam saat yedide alır."
+    ]
+   ]
+  ],
+  "rosa": [
+   [
+    [
+     "Vous avez la clé ?",
+     "Do you have the key?",
+     "¿Tiene la llave?",
+     "Anahtar sizde mi?"
+    ],
+    [
+     "La clé, vous l'avez toujours ? Je demande, c'est tout.",
+     "You've still got the key? Just asking.",
+     "¿Todavía tiene la llave? Solo pregunto.",
+     "Anahtar hâlâ sizde, değil mi? Sadece soruyorum."
+    ]
+   ],
+   [
+    [
+     "Et les radis ?",
+     "And the radishes?",
+     "¿Y los rábanos?",
+     "Ya turplar?"
+    ],
+    [
+     "N'arrosez pas trop les radis. Ils savent nager, mais pas longtemps.",
+     "Don't overwater the radishes. They can swim, but not for long.",
+     "No riegue demasiado los rábanos. Saben nadar, pero no mucho tiempo.",
+     "Turpları fazla sulamayın. Yüzme bilirler, ama uzun süre değil."
+    ]
+   ],
+   [
+    [
+     "Bonne nuit. Fermez la porte !",
+     "Good night. Close the door!",
+     "Buenas noches. ¡Cierre la puerta!",
+     "İyi geceler. Kapıyı kapatın!"
+    ],
+    [
+     "Fermez bien la porte de la cour, il y a du vent ce soir.",
+     "Close the courtyard door properly, it's windy tonight.",
+     "Cierre bien la puerta del patio, hay viento esta noche.",
+     "Avlu kapısını iyi kapatın, bu akşam rüzgâr var."
+    ]
+   ]
+  ],
+  "leo": [
+   [
+    [
+     "Bonjour ! Un café ?",
+     "Hello! A coffee?",
+     "¡Hola! ¿Un café?",
+     "Merhaba! Bir kahve?"
+    ],
+    [
+     "Vous avez cinq minutes ? Avec moi, ça veut dire une heure.",
+     "Have you got five minutes? With me, that means an hour.",
+     "¿Tiene cinco minutos? Conmigo, eso quiere decir una hora.",
+     "Beş dakikanız var mı? Bende bu, bir saat demektir."
+    ]
+   ],
+   [
+    [
+     "Vous dormez bien ?",
+     "Are you sleeping well?",
+     "¿Duerme bien?",
+     "İyi uyuyor musunuz?"
+    ],
+    [
+     "Alors, le matelas ? On entend presque la trompette, non ?",
+     "So, the mattress? You can almost hear the trumpet, can't you?",
+     "¿Y el colchón? Casi se oye la trompeta, ¿no?",
+     "Ee, şilte nasıl? Trompet neredeyse duyuluyor, değil mi?"
+    ]
+   ],
+   [
+    [
+     "Chut… Écoutez. C'est joli !",
+     "Shh… Listen. It's pretty!",
+     "Shh… Escuche. ¡Qué bonito!",
+     "Şşş… Dinleyin. Ne güzel!"
+    ],
+    [
+     "Je joue doucement ce soir. Enfin, doucement pour moi.",
+     "I'm playing softly tonight. Well, softly for me.",
+     "Hoy toco bajito. Bueno, bajito para mí.",
+     "Bu akşam hafif çalıyorum. Yani, bana göre hafif."
+    ]
+   ]
+  ],
+  "okafor": [
+   [
+    [
+     "Bonjour… Il est tôt.",
+     "Hello… It's early.",
+     "Buenos días… Es temprano.",
+     "Merhaba… Saat erken."
+    ],
+    [
+     "Je travaille la nuit. Pour moi, huit heures, c'est minuit.",
+     "I work nights. For me, eight o'clock is midnight.",
+     "Trabajo de noche. Para mí, las ocho son la medianoche.",
+     "Geceleri çalışıyorum. Benim için saat sekiz, gece yarısı demek."
+    ]
+   ],
+   [
+    [
+     "Bonjour ! Belle journée !",
+     "Hello! Lovely day!",
+     "¡Buenos días! ¡Qué bonito día!",
+     "Merhaba! Ne güzel bir gün!"
+    ],
+    [
+     "J'ai bien dormi, aujourd'hui. Leo devait être sorti.",
+     "I slept well today. Leo must have been out.",
+     "Hoy dormí bien. Leo debía de haber salido.",
+     "Bugün iyi uyudum. Leo dışarıda olmalı."
+    ]
+   ],
+   [
+    [
+     "Bonsoir. Je vais au travail.",
+     "Good evening. I'm going to work.",
+     "Buenas noches. Voy al trabajo.",
+     "İyi akşamlar. İşe gidiyorum."
+    ],
+    [
+     "Je pars au travail. Gardez bien l'immeuble, il est à vous jusqu'à demain.",
+     "I'm off to work. Look after the building, it's yours until tomorrow.",
+     "Me voy a trabajar. Cuide bien el edificio, es suyo hasta mañana.",
+     "İşe gidiyorum. Binaya iyi bakın, yarına kadar size emanet."
+    ]
+   ]
+  ],
+  "pemberton": [
+   [
+    [
+     "Oui ? Je lis.",
+     "Yes? I'm reading.",
+     "¿Sí? Estoy leyendo.",
+     "Evet? Kitap okuyorum."
+    ],
+    [
+     "Si c'est pour parler de la pluie, je suis au courant.",
+     "If it's to talk about the rain, I'm aware of it.",
+     "Si es para hablar de la lluvia, ya estoy enterado.",
+     "Yağmurdan söz edecekseniz, haberim var."
+    ]
+   ],
+   [
+    [
+     "Le colis ? Bien. Merci.",
+     "The parcel? Good. Thank you.",
+     "¿El paquete? Bien. Gracias.",
+     "Paket mi? İyi. Teşekkürler."
+    ],
+    [
+     "Mon colis est arrivé entier. C'est suspect.",
+     "My parcel arrived in one piece. That's suspicious.",
+     "Mi paquete llegó entero. Es sospechoso.",
+     "Paketim sapasağlam geldi. Bu şüpheli."
+    ]
+   ],
+   [
+    [
+     "Il est tard. Bonne nuit.",
+     "It's late. Good night.",
+     "Es tarde. Buenas noches.",
+     "Saat geç oldu. İyi geceler."
+    ],
+    [
+     "Bonne nuit. Et si vous croisez Leo, dites-lui que j'entends tout.",
+     "Good night. And if you see Leo, tell him I can hear everything.",
+     "Buenas noches. Y si ve a Leo, dígale que lo oigo todo.",
+     "İyi geceler. Leo'yu görürseniz, her şeyi duyduğumu söyleyin."
+    ]
+   ]
+  ],
+  "brodie": [
+   [
+    [
+     "Bonjour ! Une lettre ?",
+     "Hello! A letter?",
+     "¡Buenos días! ¿Una carta?",
+     "Merhaba! Bir mektup mu?"
+    ],
+    [
+     "Bonjour ! Prenez un ticket. Il n'y a personne, mais prenez un ticket.",
+     "Hello! Take a ticket. There's nobody here, but take a ticket.",
+     "¡Buenos días! Tome un número. No hay nadie, pero tome un número.",
+     "Merhaba! Bir numara alın. Kimse yok ama siz yine de alın."
+    ]
+   ],
+   [
+    [
+     "Votre carte est partie !",
+     "Your card has gone!",
+     "¡Su postal ya salió!",
+     "Kartınız yola çıktı!"
+    ],
+    [
+     "Votre carte est partie ce matin. J'ai choisi un joli timbre.",
+     "Your card left this morning. I chose a pretty stamp.",
+     "Su postal salió esta mañana. Elegí un timbre bonito.",
+     "Kartınız bu sabah yola çıktı. Güzel bir pul seçtim."
+    ]
+   ],
+   [
+    [
+     "La poste est fermée. Bonsoir !",
+     "The post office is closed. Good evening!",
+     "El correo está cerrado. ¡Buenas noches!",
+     "Postane kapalı. İyi akşamlar!"
+    ],
+    [
+     "C'est fermé. Même les lettres d'amour attendent demain.",
+     "It's closed. Even love letters wait until tomorrow.",
+     "Está cerrado. Hasta las cartas de amor esperan a mañana.",
+     "Kapalı. Aşk mektupları bile yarını bekler."
+    ]
+   ]
+  ]
+ },
+ "mots": {
+  "à demain": [
+   "see you tomorrow",
+   "hasta mañana",
+   "yarın görüşürüz"
+  ],
+  "a": [
+   "has",
+   "tiene, ha",
+   "var, -di (geçmiş)"
+  ],
+  "accord": [
+   "agreement; \"d'accord\": OK",
+   "acuerdo; « d'accord »: de acuerdo",
+   "anlaşma; « d'accord »: tamam"
+  ],
+  "adore": [
+   "love",
+   "adoro, adora",
+   "bayılırım, bayılır"
+  ],
+  "ah bon": [
+   "really?",
+   "¿ah, sí?",
+   "öyle mi?"
+  ],
+  "ah": [
+   "ah",
+   "ah",
+   "ah"
+  ],
+  "ai": [
+   "have",
+   "tengo, he",
+   "var, -dim (geçmiş)"
+  ],
+  "aide": [
+   "help",
+   "ayuda",
+   "yardım"
+  ],
+  "aider": [
+   "to help",
+   "ayudar",
+   "yardım etmek"
+  ],
+  "aïe": [
+   "ouch",
+   "ay",
+   "ah"
+  ],
+  "aime": [
+   "like, love",
+   "me gusta, quiero",
+   "severim, sever"
+  ],
+  "aimez": [
+   "you like",
+   "le gusta",
+   "seversiniz"
+  ],
+  "allez": [
+   "go, come on",
+   "vaya, vamos",
+   "gidin, hadi"
+  ],
+  "alors": [
+   "so, then",
+   "entonces",
+   "o zaman, yani"
+  ],
+  "amie": [
+   "friend (woman)",
+   "amiga",
+   "arkadaş (kadın)"
+  ],
+  "amour": [
+   "love",
+   "amor",
+   "aşk"
+  ],
+  "an": [
+   "year",
+   "año",
+   "yıl"
+  ],
+  "année": [
+   "year",
+   "año",
+   "yıl"
+  ],
+  "annonce": [
+   "ad, announces",
+   "anuncio, anuncia",
+   "ilan, duyuruyor"
+  ],
+  "ans": [
+   "years (old)",
+   "años",
+   "yaş, yıl"
+  ],
+  "appartement": [
+   "flat",
+   "departamento",
+   "daire"
+  ],
+  "appelez": [
+   "call",
+   "llame",
+   "arayın, çağırın"
+  ],
+  "appelle": [
+   "call; \"je m'appelle\": my name is",
+   "llamo; « je m'appelle »: me llamo",
+   "çağırıyorum; « je m'appelle »: adım"
+  ],
+  "apporté": [
+   "brought",
+   "traído",
+   "getirilmiş"
+  ],
+  "apprendre": [
+   "to learn",
+   "aprender",
+   "öğrenmek"
+  ],
+  "après": [
+   "after",
+   "después",
+   "sonra"
+  ],
+  "ardoise": [
+   "slate (board)",
+   "pizarra",
+   "yazı tahtası"
+  ],
+  "argent": [
+   "money",
+   "dinero",
+   "para"
+  ],
+  "arrive": [
+   "arrives, I'm coming",
+   "llega, ya voy",
+   "geliyor, geliyorum"
+  ],
+  "arrivé": [
+   "arrived, happened",
+   "llegado, pasado",
+   "gelmiş, olmuş"
+  ],
+  "arrosez": [
+   "water",
+   "riegue",
+   "sulayın"
+  ],
+  "as": [
+   "have",
+   "tienes, has",
+   "var, -din (geçmiş)"
+  ],
+  "ascenseur": [
+   "lift",
+   "elevador",
+   "asansör"
+  ],
+  "attend": [
+   "waits",
+   "espera",
+   "bekliyor"
+  ],
+  "attendent": [
+   "they wait",
+   "esperan",
+   "bekliyorlar"
+  ],
+  "attendez": [
+   "wait",
+   "espere",
+   "bekleyin"
+  ],
+  "attends": [
+   "wait",
+   "espera, espero",
+   "bekle, bekliyorum"
+  ],
+  "au juste": [
+   "exactly",
+   "exactamente",
+   "tam olarak"
+  ],
+  "au fait": [
+   "by the way",
+   "por cierto",
+   "bu arada"
+  ],
+  "au courant": [
+   "\"je suis au courant\": I've heard, I know",
+   "« je suis au courant »: ya lo sé",
+   "« je suis au courant »: haberim var"
+  ],
+  "au revoir": [
+   "goodbye",
+   "adiós",
+   "hoşça kalın"
+  ],
+  "au": [
+   "to the, at the",
+   "al, en el",
+   "-e, -de"
+  ],
+  "aucun": [
+   "none, no",
+   "ninguno",
+   "hiçbiri"
+  ],
+  "aujourd'hui": [
+   "today",
+   "hoy",
+   "bugün"
+  ],
+  "auriez": [
+   "you would have",
+   "tendría (usted)",
+   "olurdu (sizde)"
+  ],
+  "aussi": [
+   "also, too",
+   "también",
+   "de, da"
+  ],
+  "autour": [
+   "around",
+   "alrededor",
+   "çevresinde"
+  ],
+  "autre": [
+   "other",
+   "otro",
+   "başka"
+  ],
+  "avant": [
+   "before",
+   "antes",
+   "önce"
+  ],
+  "avec ceci": [
+   "(and with that) anything else?",
+   "(y con eso) ¿algo más?",
+   "(bununla) başka bir şey?"
+  ],
+  "avec": [
+   "with",
+   "con",
+   "ile"
+  ],
+  "avez": [
+   "you have",
+   "tiene, ha",
+   "var (sizde)"
+  ],
+  "avis": [
+   "opinion",
+   "opinión",
+   "fikir"
+  ],
+  "avoir": [
+   "to have",
+   "tener",
+   "sahip olmak"
+  ],
+  "à": [
+   "to, at",
+   "a, en",
+   "-e, -de"
+  ],
+  "baguette": [
+   "baguette",
+   "baguette",
+   "baget"
+  ],
+  "baguettes": [
+   "baguettes",
+   "baguettes",
+   "bagetler"
+  ],
+  "bas": [
+   "low, down",
+   "bajo, abajo",
+   "alçak, aşağı"
+  ],
+  "beaucoup": [
+   "a lot",
+   "mucho",
+   "çok"
+  ],
+  "bébé": [
+   "baby",
+   "bebé",
+   "bebek"
+  ],
+  "belle": [
+   "beautiful",
+   "bella, bonita",
+   "güzel"
+  ],
+  "bien sûr": [
+   "of course",
+   "claro que sí",
+   "tabii ki"
+  ],
+  "bien": [
+   "well, good",
+   "bien",
+   "iyi"
+  ],
+  "bizarre": [
+   "strange",
+   "raro",
+   "tuhaf"
+  ],
+  "blanche": [
+   "white",
+   "blanca",
+   "beyaz"
+  ],
+  "bon": [
+   "good",
+   "bueno",
+   "iyi"
+  ],
+  "bonjour": [
+   "hello, good morning",
+   "buenos días, hola",
+   "merhaba, günaydın"
+  ],
+  "bonne soirée": [
+   "have a nice evening",
+   "buenas noches",
+   "iyi akşamlar"
+  ],
+  "bonne journée": [
+   "have a nice day",
+   "que tenga un buen día",
+   "iyi günler"
+  ],
+  "bonne nuit": [
+   "good night",
+   "buenas noches",
+   "iyi geceler"
+  ],
+  "bonne": [
+   "good",
+   "buena",
+   "iyi"
+  ],
+  "bonsoir": [
+   "good evening",
+   "buenas noches",
+   "iyi akşamlar"
+  ],
+  "bouge": [
+   "moves",
+   "mueve",
+   "kımıldıyor"
+  ],
+  "bouteille": [
+   "bottle",
+   "botella",
+   "şişe"
+  ],
+  "bouteilles": [
+   "bottles",
+   "botellas",
+   "şişeler"
+  ],
+  "bravo": [
+   "well done",
+   "bravo",
+   "bravo"
+  ],
+  "bretagne": [
+   "Brittany",
+   "Bretaña",
+   "Bretanya"
+  ],
+  "bruit": [
+   "noise",
+   "ruido",
+   "gürültü"
+  ],
+  "c'": [
+   "it, that",
+   "eso, esto",
+   "bu, şu"
+  ],
+  "c'est ça": [
+   "that's right",
+   "eso es",
+   "aynen öyle"
+  ],
+  "ça vous va": [
+   "does that suit you?",
+   "¿le parece bien?",
+   "size uyar mı?"
+  ],
+  "ça me va": [
+   "that suits me",
+   "me parece bien",
+   "bana uyar"
+  ],
+  "ça fait": [
+   "that comes to",
+   "son (en total)",
+   "(toplam) … ediyor"
+  ],
+  "ça va": [
+   "I'm fine, how are you",
+   "estoy bien, qué tal",
+   "iyiyim, nasılsın"
+  ],
+  "cadre": [
+   "frame",
+   "marco",
+   "çerçeve"
+  ],
+  "café": [
+   "coffee, café",
+   "café",
+   "kahve, kafe"
+  ],
+  "carte": [
+   "card, menu, map",
+   "tarjeta, menú, mapa",
+   "kart, menü, harita"
+  ],
+  "carton": [
+   "cardboard box",
+   "caja de cartón",
+   "karton kutu"
+  ],
+  "cartons": [
+   "cardboard boxes",
+   "cajas de cartón",
+   "karton kutular"
+  ],
+  "cave": [
+   "cellar",
+   "sótano",
+   "bodrum"
+  ],
+  "ça": [
+   "that, it",
+   "eso, esto",
+   "bu, şu"
+  ],
+  "ce": [
+   "this, that",
+   "este, ese",
+   "bu, şu"
+  ],
+  "ceci": [
+   "this",
+   "esto",
+   "bu"
+  ],
+  "cents": [
+   "hundred",
+   "cientos",
+   "yüz"
+  ],
+  "certainement": [
+   "certainly",
+   "seguramente",
+   "kesinlikle"
+  ],
+  "ces": [
+   "these, those",
+   "estos, esos",
+   "bu, şu (çoğul)"
+  ],
+  "cette": [
+   "this, that",
+   "esta, esa",
+   "bu, şu"
+  ],
+  "chaud": [
+   "hot, warm",
+   "caliente",
+   "sıcak"
+  ],
+  "chauffage": [
+   "heating",
+   "calefacción",
+   "ısıtma"
+  ],
+  "cherche": [
+   "looks for, I'm looking for",
+   "busca, busco",
+   "arıyor, arıyorum"
+  ],
+  "cher": [
+   "dear, expensive",
+   "querido, caro",
+   "sevgili, pahalı"
+  ],
+  "cherchez": [
+   "you are looking for",
+   "busca (usted)",
+   "arıyorsunuz"
+  ],
+  "cherchiez": [
+   "you were looking for",
+   "buscaba (usted)",
+   "arıyordunuz"
+  ],
+  "chez": [
+   "at (someone's place)",
+   "en casa de",
+   "-in evinde, yanında"
+  ],
+  "choisi": [
+   "chosen",
+   "elegido",
+   "seçilmiş"
+  ],
+  "chose": [
+   "thing",
+   "cosa",
+   "şey"
+  ],
+  "chut": [
+   "shh",
+   "shh",
+   "şşt"
+  ],
+  "ci": [
+   "\"ce mois-ci\": this month",
+   "« ce mois-ci »: este mes",
+   "« ce mois-ci »: bu ay"
+  ],
+  "cinq": [
+   "five",
+   "cinco",
+   "beş"
+  ],
+  "cinquième": [
+   "fifth",
+   "quinto",
+   "beşinci"
+  ],
+  "ciré": [
+   "raincoat",
+   "impermeable",
+   "yağmurluk"
+  ],
+  "clé": [
+   "key",
+   "llave",
+   "anahtar"
+  ],
+  "clients": [
+   "customers",
+   "clientes",
+   "müşteriler"
+  ],
+  "code": [
+   "code",
+   "código",
+   "kod, şifre"
+  ],
+  "colis": [
+   "parcel",
+   "paquete",
+   "paket"
+  ],
+  "combien": [
+   "how much, how many",
+   "cuánto",
+   "ne kadar, kaç"
+  ],
+  "comme": [
+   "like, as",
+   "como",
+   "gibi"
+  ],
+  "commence": [
+   "begins",
+   "empieza",
+   "başlıyor"
+  ],
+  "comment": [
+   "how",
+   "cómo",
+   "nasıl"
+  ],
+  "comptez": [
+   "plan to",
+   "piensa",
+   "niyetindesiniz"
+  ],
+  "concert": [
+   "concert",
+   "concierto",
+   "konser"
+  ],
+  "connais": [
+   "know",
+   "conozco, conoces",
+   "tanıyorum, tanıyorsun"
+  ],
+  "connaissez": [
+   "you know",
+   "conoce (usted)",
+   "tanıyorsunuz"
+  ],
+  "coule": [
+   "leaks, runs",
+   "gotea, corre",
+   "akıyor"
+  ],
+  "couler": [
+   "to leak, to run",
+   "gotear, correr",
+   "akmak"
+  ],
+  "couleur": [
+   "colour",
+   "color",
+   "renk"
+  ],
+  "courant": [
+   "electricity",
+   "corriente",
+   "elektrik"
+  ],
+  "cour": [
+   "courtyard",
+   "patio",
+   "avlu"
+  ],
+  "courrier": [
+   "mail",
+   "correo",
+   "posta"
+  ],
+  "courses": [
+   "shopping",
+   "compras",
+   "alışveriş"
+  ],
+  "couvercle": [
+   "lid",
+   "tapa",
+   "kapak"
+  ],
+  "croirait": [
+   "\"on croirait\": it's just like",
+   "« on croirait »: parece",
+   "« on croirait »: sanki"
+  ],
+  "croisez": [
+   "you run into",
+   "se cruza con",
+   "rastlıyorsunuz"
+  ],
+  "croissant": [
+   "croissant",
+   "cruasán",
+   "kruvasan"
+  ],
+  "croissants": [
+   "croissants",
+   "cruasanes",
+   "kruvasanlar"
+  ],
+  "cuites": [
+   "baked, cooked",
+   "cocidas",
+   "pişmiş"
+  ],
+  "d'accord": [
+   "OK, agreed",
+   "de acuerdo",
+   "tamam"
+  ],
+  "d'": [
+   "of, from",
+   "de",
+   "-in, -den"
+  ],
+  "dans": [
+   "in",
+   "en, dentro de",
+   "içinde"
+  ],
+  "davis": [
+   "Davis",
+   "Davis",
+   "Davis"
+  ],
+  "décider": [
+   "to decide",
+   "decidir",
+   "karar vermek"
+  ],
+  "de": [
+   "of, from",
+   "de",
+   "-in, -den"
+  ],
+  "déjà": [
+   "already",
+   "ya",
+   "zaten, çoktan"
+  ],
+  "demain": [
+   "tomorrow",
+   "mañana",
+   "yarın"
+  ],
+  "demande": [
+   "asks, ask",
+   "pregunta, pide",
+   "soruyor, istiyorum"
+  ],
+  "demandé": [
+   "asked",
+   "pedido, preguntado",
+   "istemiş, sormuş"
+  ],
+  "depuis tout petit": [
+   "ever since he was little",
+   "desde niño",
+   "küçüklüğünden beri"
+  ],
+  "depuis": [
+   "since, for",
+   "desde",
+   "-den beri"
+  ],
+  "déranger": [
+   "to disturb",
+   "molestar",
+   "rahatsız etmek"
+  ],
+  "dernier": [
+   "last",
+   "último",
+   "son"
+  ],
+  "des": [
+   "some, of the",
+   "unos, de los",
+   "bazı, -lerin"
+  ],
+  "désolé": [
+   "sorry",
+   "perdón, lo siento",
+   "üzgünüm"
+  ],
+  "désolée": [
+   "sorry (woman)",
+   "perdón, lo siento",
+   "üzgünüm"
+  ],
+  "dessous": [
+   "underneath",
+   "debajo",
+   "altında"
+  ],
+  "dessus": [
+   "on top",
+   "encima",
+   "üstünde"
+  ],
+  "deux": [
+   "two",
+   "dos",
+   "iki"
+  ],
+  "deuxième": [
+   "second",
+   "segundo",
+   "ikinci"
+  ],
+  "devait": [
+   "had to, owed",
+   "debía",
+   "-meliydi, borçluydu"
+  ],
+  "difficile": [
+   "difficult",
+   "difícil",
+   "zor"
+  ],
+  "dirait": [
+   "\"on dirait\": it looks like",
+   "« on dirait »: parece",
+   "« on dirait »: gibi görünüyor"
+  ],
+  "dire": [
+   "to say",
+   "decir",
+   "demek, söylemek"
+  ],
+  "disant": [
+   "saying",
+   "diciendo",
+   "diyerek"
+  ],
+  "dis": [
+   "say, tell",
+   "digo, dices, di",
+   "diyorum, söyle"
+  ],
+  "distribuez": [
+   "hand out",
+   "reparta",
+   "dağıtın"
+  ],
+  "dit": [
+   "says, said",
+   "dice, dicho",
+   "diyor, dedi"
+  ],
+  "dites": [
+   "say, tell",
+   "diga",
+   "deyin, söyleyin"
+  ],
+  "dix": [
+   "ten",
+   "diez",
+   "on"
+  ],
+  "dix-neuf": [
+   "nineteen",
+   "diecinueve",
+   "on dokuz"
+  ],
+  "dois": [
+   "must, owe",
+   "debo, debes",
+   "-meliyim, borçluyum"
+  ],
+  "donne": [
+   "gives, give",
+   "da",
+   "veriyor, ver"
+  ],
+  "dormez": [
+   "you sleep, sleep",
+   "duerme (usted), duerma",
+   "uyuyorsunuz, uyuyun"
+  ],
+  "dormi": [
+   "slept",
+   "dormido",
+   "uyumuş"
+  ],
+  "dormir": [
+   "to sleep",
+   "dormir",
+   "uyumak"
+  ],
+  "dors": [
+   "sleep",
+   "duermo, duermes",
+   "uyuyorum, uyuyorsun"
+  ],
+  "doucement": [
+   "gently, softly",
+   "suavemente",
+   "yavaşça"
+  ],
+  "du": [
+   "of the, some",
+   "del, algo de",
+   "-in, biraz"
+  ],
+  "eau": [
+   "water",
+   "agua",
+   "su"
+  ],
+  "échange": [
+   "swap, exchanges",
+   "cambio, cambia",
+   "takas, değiştiriyor"
+  ],
+  "écoutez": [
+   "listen",
+   "escuche",
+   "dinleyin"
+  ],
+  "écoute": [
+   "listen, listens",
+   "escucha",
+   "dinle, dinliyor"
+  ],
+  "écrit": [
+   "writes, written",
+   "escribe, escrito",
+   "yazıyor, yazılmış"
+  ],
+  "écrivez": [
+   "write",
+   "escriba",
+   "yazın"
+  ],
+  "eh bien": [
+   "well",
+   "pues, bueno",
+   "eh, işte"
+  ],
+  "eh": [
+   "\"eh bien\": well",
+   "« eh bien »: pues",
+   "« eh bien »: eh, şey"
+  ],
+  "elle": [
+   "she, it",
+   "ella",
+   "o (kadın)"
+  ],
+  "emménager": [
+   "to move in",
+   "mudarse aquí",
+   "taşınmak"
+  ],
+  "en échange": [
+   "in exchange",
+   "a cambio",
+   "karşılığında"
+  ],
+  "en bas": [
+   "downstairs",
+   "abajo",
+   "aşağıda"
+  ],
+  "encore": [
+   "again, still",
+   "otra vez, todavía",
+   "yine, hâlâ"
+  ],
+  "en": [
+   "in; some, of it",
+   "en; de eso",
+   "-de; ondan"
+  ],
+  "enfin": [
+   "at last",
+   "por fin",
+   "nihayet"
+  ],
+  "entend": [
+   "hears",
+   "oye",
+   "duyuyor"
+  ],
+  "entendre": [
+   "to hear",
+   "oír",
+   "duymak"
+  ],
+  "entends": [
+   "hear",
+   "oigo, oyes",
+   "duyuyorum"
+  ],
+  "entier": [
+   "whole",
+   "entero",
+   "bütün"
+  ],
+  "entrant": [
+   "coming in",
+   "entrando",
+   "girerken"
+  ],
+  "entrez": [
+   "come in",
+   "entre, pase",
+   "girin"
+  ],
+  "épeler": [
+   "to spell",
+   "deletrear",
+   "hecelemek"
+  ],
+  "escaliers": [
+   "stairs",
+   "escaleras",
+   "merdivenler"
+  ],
+  "espère": [
+   "hope",
+   "espero",
+   "umarım"
+  ],
+  "est-ce que": [
+   "(makes a question)",
+   "(hace una pregunta)",
+   "(soru kurar)"
+  ],
+  "est": [
+   "is",
+   "es, está",
+   "-dir"
+  ],
+  "étages": [
+   "floors",
+   "pisos",
+   "katlar"
+  ],
+  "étage": [
+   "floor",
+   "piso",
+   "kat"
+  ],
+  "êtes": [
+   "you are",
+   "es, está (usted)",
+   "-siniz"
+  ],
+  "et": [
+   "and",
+   "y",
+   "ve"
+  ],
+  "être": [
+   "to be",
+   "ser, estar",
+   "olmak"
+  ],
+  "euh": [
+   "er, um",
+   "eh",
+   "ıı, şey"
+  ],
+  "euro": [
+   "euro",
+   "euro",
+   "avro"
+  ],
+  "euros": [
+   "euros",
+   "euros",
+   "avro"
+  ],
+  "exactement": [
+   "exactly",
+   "exactamente",
+   "tam olarak"
+  ],
+  "excusez": [
+   "excuse",
+   "disculpe",
+   "affedersiniz"
+  ],
+  "existe": [
+   "exists",
+   "existe",
+   "var"
+  ],
+  "faim": [
+   "hunger; \"j'ai faim\": I'm hungry",
+   "hambre",
+   "açlık; « j'ai faim »: açım"
+  ],
+  "fait couler": [
+   "is running (water)",
+   "deja correr (el agua)",
+   "(suyu) akıtıyor"
+  ],
+  "faites": [
+   "do, make",
+   "haga, hace (usted)",
+   "yapın, yapıyorsunuz"
+  ],
+  "fait": [
+   "does, done; \"il fait froid\": it's cold",
+   "hace, hecho",
+   "yapıyor, yapılmış"
+  ],
+  "famille": [
+   "family",
+   "familia",
+   "aile"
+  ],
+  "faudrait": [
+   "should",
+   "habría que",
+   "gerekirdi"
+  ],
+  "fausse": [
+   "false, fake",
+   "falsa",
+   "sahte"
+  ],
+  "faut": [
+   "\"il faut\": you need to",
+   "« il faut »: hay que",
+   "« il faut »: gerek, -meli"
+  ],
+  "fermée": [
+   "closed",
+   "cerrada",
+   "kapalı"
+  ],
+  "fermé": [
+   "closed",
+   "cerrado",
+   "kapalı"
+  ],
+  "fermez": [
+   "close",
+   "cierre",
+   "kapatın"
+  ],
+  "finie": [
+   "finished",
+   "terminada",
+   "bitmiş"
+  ],
+  "fois": [
+   "time (once)",
+   "vez",
+   "kez, defa"
+  ],
+  "formidable": [
+   "wonderful",
+   "formidable",
+   "harika"
+  ],
+  "four": [
+   "oven",
+   "horno",
+   "fırın"
+  ],
+  "français": [
+   "French",
+   "francés",
+   "Fransızca"
+  ],
+  "froid": [
+   "cold",
+   "frío",
+   "soğuk"
+  ],
+  "galerie": [
+   "gallery",
+   "galería",
+   "galeri"
+  ],
+  "garder": [
+   "to keep",
+   "guardar, quedarse con",
+   "saklamak, tutmak"
+  ],
+  "gardez": [
+   "keep",
+   "guarde",
+   "saklayın, tutun"
+  ],
+  "gardien": [
+   "caretaker",
+   "portero, conserje",
+   "kapıcı"
+  ],
+  "gauche": [
+   "left",
+   "izquierda",
+   "sol"
+  ],
+  "gentil": [
+   "kind",
+   "amable",
+   "nazik, iyi kalpli"
+  ],
+  "goût": [
+   "taste",
+   "gusto, sabor",
+   "tat"
+  ],
+  "graines": [
+   "seeds",
+   "semillas",
+   "tohumlar"
+  ],
+  "grand": [
+   "big, tall",
+   "grande, alto",
+   "büyük, uzun"
+  ],
+  "gratuit": [
+   "free",
+   "gratis",
+   "bedava"
+  ],
+  "habite": [
+   "lives, live",
+   "vive, vivo",
+   "oturuyor, oturuyorum"
+  ],
+  "habites": [
+   "you live",
+   "vives",
+   "oturuyorsun"
+  ],
+  "habitez": [
+   "you live",
+   "vive (usted)",
+   "oturuyorsunuz"
+  ],
+  "ha": [
+   "ha",
+   "ja",
+   "ha"
+  ],
+  "heure": [
+   "hour, time",
+   "hora",
+   "saat"
+  ],
+  "heures": [
+   "hours, o'clock",
+   "horas",
+   "saat"
+  ],
+  "hier soir": [
+   "last night",
+   "anoche",
+   "dün akşam"
+  ],
+  "hier": [
+   "yesterday",
+   "ayer",
+   "dün"
+  ],
+  "historique": [
+   "historic",
+   "histórico",
+   "tarihî"
+  ],
+  "homme": [
+   "man",
+   "hombre",
+   "adam"
+  ],
+  "honte": [
+   "shame",
+   "vergüenza",
+   "utanç"
+  ],
+  "hui": [
+   "\"aujourd'hui\": today",
+   "« aujourd'hui »: hoy",
+   "« aujourd'hui »: bugün"
+  ],
+  "huit": [
+   "eight",
+   "ocho",
+   "sekiz"
+  ],
+  "ici": [
+   "here",
+   "aquí",
+   "burada"
+  ],
+  "idée": [
+   "idea",
+   "idea",
+   "fikir"
+  ],
+  "il me faudrait": [
+   "I'd need, I'd like",
+   "necesitaría",
+   "bana lazım (kibarca)"
+  ],
+  "il me faut": [
+   "I need",
+   "necesito",
+   "bana lazım"
+  ],
+  "il nous faut": [
+   "we need",
+   "necesitamos",
+   "bize lazım"
+  ],
+  "il vous faut": [
+   "you need",
+   "usted necesita",
+   "size lazım"
+  ],
+  "il faut": [
+   "you have to, we must",
+   "hay que",
+   "gerek, -meli"
+  ],
+  "il y a": [
+   "there is, there are",
+   "hay",
+   "var"
+  ],
+  "il": [
+   "he, it",
+   "él",
+   "o (erkek)"
+  ],
+  "ils": [
+   "they",
+   "ellos",
+   "onlar"
+  ],
+  "immeuble": [
+   "block of flats",
+   "edificio",
+   "apartman"
+  ],
+  "j'": [
+   "I",
+   "yo",
+   "ben"
+  ],
+  "jamais": [
+   "never",
+   "nunca",
+   "asla, hiç"
+  ],
+  "jaune": [
+   "yellow",
+   "amarillo",
+   "sarı"
+  ],
+  "jazz": [
+   "jazz",
+   "jazz",
+   "caz"
+  ],
+  "je vais bien": [
+   "I'm fine",
+   "estoy bien",
+   "iyiyim"
+  ],
+  "je m'appelle": [
+   "my name is",
+   "me llamo",
+   "adım"
+  ],
+  "je": [
+   "I",
+   "yo",
+   "ben"
+  ],
+  "jolie": [
+   "pretty",
+   "bonita",
+   "güzel, hoş"
+  ],
+  "joli": [
+   "pretty",
+   "bonito",
+   "güzel, hoş"
+  ],
+  "joue": [
+   "plays",
+   "toca, juega",
+   "çalıyor, oynuyor"
+  ],
+  "jouez": [
+   "play",
+   "toque, juegue",
+   "çalın, oynayın"
+  ],
+  "jour": [
+   "day",
+   "día",
+   "gün"
+  ],
+  "journée": [
+   "day",
+   "día",
+   "gün"
+  ],
+  "jusqu'": [
+   "until, as far as",
+   "hasta",
+   "-e kadar"
+  ],
+  "juste": [
+   "just",
+   "justo",
+   "tam, hemen"
+  ],
+  "l'": [
+   "the, him, her, it",
+   "el, la, lo",
+   "onu (veya belirli tanımlık)"
+  ],
+  "laisse": [
+   "leaves, leave",
+   "deja",
+   "bırakıyor, bırak"
+  ],
+  "laissé": [
+   "left",
+   "dejado",
+   "bırakılmış"
+  ],
+  "la": [
+   "the, her, it",
+   "la",
+   "onu (veya belirli tanımlık)"
+  ],
+  "là": [
+   "there, here",
+   "ahí, aquí",
+   "orada, burada"
+  ],
+  "le": [
+   "the, him, it",
+   "el, lo",
+   "onu (veya belirli tanımlık)"
+  ],
+  "les": [
+   "the, them",
+   "los, las",
+   "onları (veya belirli tanımlık)"
+  ],
+  "lettre": [
+   "letter",
+   "carta",
+   "mektup"
+  ],
+  "lettres": [
+   "letters",
+   "cartas",
+   "mektuplar"
+  ],
+  "lis": [
+   "read",
+   "leo, lees",
+   "okuyorum"
+  ],
+  "lit": [
+   "bed",
+   "cama",
+   "yatak"
+  ],
+  "loge": [
+   "caretaker's flat",
+   "portería",
+   "kapıcı dairesi"
+  ],
+  "loin": [
+   "far",
+   "lejos",
+   "uzak"
+  ],
+  "longtemps": [
+   "a long time",
+   "mucho tiempo",
+   "uzun zaman"
+  ],
+  "loué": [
+   "rented",
+   "alquilado",
+   "kiralanmış"
+  ],
+  "lourd": [
+   "heavy",
+   "pesado",
+   "ağır"
+  ],
+  "lui": [
+   "him, to him, to her",
+   "él, le",
+   "o, ona"
+  ],
+  "lu": [
+   "read (past)",
+   "leído",
+   "okunmuş"
+  ],
+  "m'": [
+   "me",
+   "me",
+   "beni, bana"
+  ],
+  "magnifique": [
+   "magnificent",
+   "magnífico",
+   "muhteşem"
+  ],
+  "maintenant": [
+   "now",
+   "ahora",
+   "şimdi"
+  ],
+  "mais": [
+   "but",
+   "pero",
+   "ama"
+  ],
+  "ma": [
+   "my",
+   "mi",
+   "benim"
+  ],
+  "manger": [
+   "to eat",
+   "comer",
+   "yemek"
+  ],
+  "manquez": [
+   "you miss",
+   "se pierde (usted)",
+   "kaçırıyorsunuz"
+  ],
+  "marche": [
+   "works",
+   "funciona",
+   "çalışıyor"
+  ],
+  "matelas": [
+   "mattress",
+   "colchón",
+   "şilte"
+  ],
+  "matin": [
+   "morning",
+   "mañana",
+   "sabah"
+  ],
+  "me": [
+   "me, myself",
+   "me",
+   "beni, bana"
+  ],
+  "même": [
+   "same, even",
+   "mismo, incluso",
+   "aynı, bile"
+  ],
+  "merci": [
+   "thank you",
+   "gracias",
+   "teşekkürler"
+  ],
+  "mer": [
+   "sea",
+   "mar",
+   "deniz"
+  ],
+  "mes": [
+   "my",
+   "mis",
+   "benim (çoğul)"
+  ],
+  "mets": [
+   "put",
+   "pongo, pon",
+   "koyuyorum, koy"
+  ],
+  "mieux": [
+   "better",
+   "mejor",
+   "daha iyi"
+  ],
+  "miles": [
+   "Miles",
+   "Miles",
+   "Miles"
+  ],
+  "milieu": [
+   "middle",
+   "medio",
+   "orta"
+  ],
+  "minuit": [
+   "midnight",
+   "medianoche",
+   "gece yarısı"
+  ],
+  "minutes": [
+   "minutes",
+   "minutos",
+   "dakika"
+  ],
+  "mis": [
+   "put",
+   "puesto",
+   "koymuş"
+  ],
+  "moi": [
+   "me",
+   "yo, mí",
+   "ben, bana"
+  ],
+  "mois": [
+   "month, months",
+   "mes, meses",
+   "ay"
+  ],
+  "mon": [
+   "my",
+   "mi",
+   "benim"
+  ],
+  "monnaie": [
+   "change",
+   "cambio",
+   "para üstü"
+  ],
+  "monsieur": [
+   "sir, Mr",
+   "señor",
+   "beyefendi, Bay"
+  ],
+  "monte": [
+   "go up",
+   "subo",
+   "çıkıyorum"
+  ],
+  "monté": [
+   "gone up",
+   "subido",
+   "çıkmış"
+  ],
+  "montez": [
+   "go up",
+   "suba",
+   "çıkın"
+  ],
+  "montre": [
+   "shows, show, watch",
+   "muestra, reloj",
+   "gösteriyor, saat"
+  ],
+  "mot": [
+   "word",
+   "palabra",
+   "kelime"
+  ],
+  "musique": [
+   "music",
+   "música",
+   "müzik"
+  ],
+  "n'": [
+   "not (with \"pas\")",
+   "no (con « pas »)",
+   "değil (« pas » ile)"
+  ],
+  "nager": [
+   "to swim",
+   "nadar",
+   "yüzmek"
+  ],
+  "ne": [
+   "not (with \"pas\")",
+   "no (con « pas »)",
+   "değil (« pas » ile)"
+  ],
+  "neuf": [
+   "nine, new",
+   "nueve, nuevo",
+   "dokuz, yeni"
+  ],
+  "nom": [
+   "name",
+   "nombre, apellido",
+   "ad, soyad"
+  ],
+  "non plus": [
+   "neither, either",
+   "tampoco",
+   "da… değil"
+  ],
+  "non": [
+   "no",
+   "no",
+   "hayır"
+  ],
+  "nous": [
+   "we, us",
+   "nosotros, nos",
+   "biz, bizi"
+  ],
+  "nouvelle": [
+   "new, news",
+   "nueva, noticia",
+   "yeni, haber"
+  ],
+  "nuit": [
+   "night",
+   "noche",
+   "gece"
+  ],
+  "numéro": [
+   "number",
+   "número",
+   "numara"
+  ],
+  "occupe": [
+   "takes care of",
+   "se ocupa de, me ocupo de",
+   "ilgileniyor, ilgileniyorum"
+  ],
+  "oh": [
+   "oh",
+   "oh",
+   "ah"
+  ],
+  "on": [
+   "we, people",
+   "nosotros, uno",
+   "biz, insan"
+  ],
+  "oreille": [
+   "ear",
+   "oreja, oído",
+   "kulak"
+  ],
+  "où ça": [
+   "where?",
+   "¿dónde?",
+   "nerede?"
+  ],
+  "oui": [
+   "yes",
+   "sí",
+   "evet"
+  ],
+  "où": [
+   "where",
+   "dónde, donde",
+   "nerede, nereye"
+  ],
+  "ouvert": [
+   "open",
+   "abierto",
+   "açık"
+  ],
+  "pain": [
+   "bread",
+   "pan",
+   "ekmek"
+  ],
+  "papier": [
+   "paper",
+   "papel",
+   "kâğıt"
+  ],
+  "par jour": [
+   "a day",
+   "al día",
+   "günde"
+  ],
+  "pardon": [
+   "sorry, excuse me",
+   "perdón",
+   "pardon"
+  ],
+  "parfait": [
+   "perfect",
+   "perfecto",
+   "mükemmel"
+  ],
+  "paris": [
+   "Paris",
+   "París",
+   "Paris"
+  ],
+  "parler": [
+   "to speak",
+   "hablar",
+   "konuşmak"
+  ],
+  "parlez": [
+   "you speak, speak",
+   "habla (usted), hable",
+   "konuşuyorsunuz, konuşun"
+  ],
+  "par": [
+   "by, through",
+   "por",
+   "tarafından, -den"
+  ],
+  "pars": [
+   "leave",
+   "me voy, te vas",
+   "gidiyorum, gidiyorsun"
+  ],
+  "partie": [
+   "gone, left",
+   "salido, ido",
+   "gitmiş, yola çıkmış"
+  ],
+  "part": [
+   "goes, leaves",
+   "sale, va",
+   "gidiyor"
+  ],
+  "pas du tout": [
+   "not at all",
+   "para nada",
+   "hiç de değil"
+  ],
+  "pas": [
+   "not",
+   "no",
+   "değil"
+  ],
+  "passe": [
+   "comes by",
+   "pasa",
+   "uğruyor"
+  ],
+  "patience": [
+   "patience",
+   "paciencia",
+   "sabır"
+  ],
+  "payé": [
+   "paid",
+   "pagado",
+   "ödenmiş"
+  ],
+  "pays": [
+   "country",
+   "país",
+   "ülke"
+  ],
+  "peinture": [
+   "paint, painting",
+   "pintura",
+   "boya, resim"
+  ],
+  "pendant": [
+   "during, for",
+   "durante",
+   "sırasında, boyunca"
+  ],
+  "perdez": [
+   "you lose",
+   "pierde (usted)",
+   "kaybediyorsunuz"
+  ],
+  "personne": [
+   "nobody",
+   "nadie",
+   "hiç kimse"
+  ],
+  "petit": [
+   "small",
+   "pequeño",
+   "küçük"
+  ],
+  "peu": [
+   "little; \"un peu\": a bit",
+   "poco; « un peu »: un poco",
+   "az; « un peu »: biraz"
+  ],
+  "peut": [
+   "can",
+   "puede",
+   "-ebilir"
+  ],
+  "peut-être": [
+   "maybe",
+   "quizás",
+   "belki"
+  ],
+  "peux": [
+   "can",
+   "puedo, puedes",
+   "-ebilirim, -ebilirsin"
+  ],
+  "photo": [
+   "photo",
+   "foto",
+   "fotoğraf"
+  ],
+  "plafond": [
+   "ceiling",
+   "techo",
+   "tavan"
+  ],
+  "plainte": [
+   "complaint",
+   "queja, denuncia",
+   "şikâyet"
+  ],
+  "plaisir": [
+   "pleasure",
+   "gusto, placer",
+   "zevk"
+  ],
+  "plaît": [
+   "\"s'il vous plaît\": please",
+   "« s'il vous plaît »: por favor",
+   "« s'il vous plaît »: lütfen"
+  ],
+  "planté": [
+   "planted",
+   "plantado",
+   "dikilmiş"
+  ],
+  "pluie": [
+   "rain",
+   "lluvia",
+   "yağmur"
+  ],
+  "plus": [
+   "more",
+   "más",
+   "daha"
+  ],
+  "plutôt": [
+   "rather",
+   "más bien",
+   "daha çok, bence"
+  ],
+  "police": [
+   "police",
+   "policía",
+   "polis"
+  ],
+  "pommes": [
+   "apples",
+   "manzanas",
+   "elmalar"
+  ],
+  "porte": [
+   "door, carries, wears",
+   "puerta, lleva",
+   "kapı, taşıyor, giyiyor"
+  ],
+  "porter plainte": [
+   "to report it (to the police)",
+   "poner una denuncia",
+   "şikâyetçi olmak"
+  ],
+  "porter": [
+   "to carry, to wear",
+   "llevar",
+   "taşımak, giymek"
+  ],
+  "posait": [
+   "was asking (questions)",
+   "hacía (preguntas)",
+   "(soru) soruyordu"
+  ],
+  "possible": [
+   "possible",
+   "posible",
+   "mümkün"
+  ],
+  "postale": [
+   "postal",
+   "postal",
+   "posta"
+  ],
+  "poste": [
+   "post office",
+   "correo",
+   "postane"
+  ],
+  "poubelle": [
+   "bin",
+   "bote de basura",
+   "çöp kutusu"
+  ],
+  "poubelles": [
+   "bins",
+   "botes de basura",
+   "çöp kutuları"
+  ],
+  "pour de vrai": [
+   "for real",
+   "de verdad",
+   "gerçekten"
+  ],
+  "pour": [
+   "for, in order to",
+   "para, por",
+   "için"
+  ],
+  "pourtant": [
+   "yet, however",
+   "sin embargo",
+   "oysa"
+  ],
+  "pousse": [
+   "grows, push",
+   "crece, empuja",
+   "büyüyor, it"
+  ],
+  "pouvez": [
+   "you can",
+   "puede (usted)",
+   "-ebilirsiniz"
+  ],
+  "première": [
+   "first",
+   "primera",
+   "birinci, ilk"
+  ],
+  "prend": [
+   "takes",
+   "toma",
+   "alıyor"
+  ],
+  "prendrai": [
+   "will take",
+   "tomaré",
+   "alacağım"
+  ],
+  "prends": [
+   "take",
+   "tomo, toma",
+   "alıyorum, al"
+  ],
+  "prenez": [
+   "take",
+   "tome",
+   "alın"
+  ],
+  "prénom": [
+   "first name",
+   "nombre (de pila)",
+   "ad (ön ad)"
+  ],
+  "présente": [
+   "introduce, introduces",
+   "presento, presenta",
+   "tanıtıyorum, tanıtıyor"
+  ],
+  "presque": [
+   "almost",
+   "casi",
+   "neredeyse"
+  ],
+  "prêter": [
+   "to lend",
+   "prestar",
+   "ödünç vermek"
+  ],
+  "pris": [
+   "taken (a photo)",
+   "tomado (una foto)",
+   "(fotoğraf) çekmiş"
+  ],
+  "prix": [
+   "price",
+   "precio",
+   "fiyat"
+  ],
+  "propose": [
+   "suggests, offer",
+   "propone, propongo",
+   "öneriyor, öneriyorum"
+  ],
+  "qu'": [
+   "that, what",
+   "que",
+   "ki, ne"
+  ],
+  "qu'est-ce qui": [
+   "what",
+   "qué",
+   "ne"
+  ],
+  "qu'est-ce que": [
+   "what",
+   "qué",
+   "ne"
+  ],
+  "quand même": [
+   "anyway",
+   "de todos modos",
+   "yine de"
+  ],
+  "quand": [
+   "when",
+   "cuándo, cuando",
+   "ne zaman, -ince"
+  ],
+  "quarante": [
+   "forty",
+   "cuarenta",
+   "kırk"
+  ],
+  "quartier": [
+   "neighbourhood",
+   "barrio",
+   "mahalle"
+  ],
+  "quatre-vingt-dix-huit": [
+   "ninety-eight",
+   "noventa y ocho",
+   "doksan sekiz"
+  ],
+  "quatre": [
+   "four",
+   "cuatro",
+   "dört"
+  ],
+  "quatrième": [
+   "fourth",
+   "cuarto",
+   "dördüncü"
+  ],
+  "quelle": [
+   "which, what",
+   "qué, cuál",
+   "hangi, ne"
+  ],
+  "quelqu'": [
+   "\"quelqu'un\": someone",
+   "« quelqu'un »: alguien",
+   "« quelqu'un »: biri"
+  ],
+  "quelqu'un": [
+   "someone",
+   "alguien",
+   "biri"
+  ],
+  "quel": [
+   "which, what",
+   "qué, cuál",
+   "hangi, ne"
+  ],
+  "quelque": [
+   "some",
+   "algún, alguna",
+   "bir, birkaç"
+  ],
+  "quelques": [
+   "a few",
+   "algunos",
+   "birkaç"
+  ],
+  "quels": [
+   "which, what",
+   "qué, cuáles",
+   "hangi, ne"
+  ],
+  "que": [
+   "that, what, than",
+   "que",
+   "ki, ne, -den"
+  ],
+  "questions": [
+   "questions",
+   "preguntas",
+   "sorular"
+  ],
+  "qui": [
+   "who, that",
+   "quién, que",
+   "kim, ki"
+  ],
+  "quoi": [
+   "what",
+   "qué",
+   "ne"
+  ],
+  "raconté": [
+   "told",
+   "contado",
+   "anlatmış"
+  ],
+  "radis": [
+   "radishes",
+   "rábanos",
+   "turplar"
+  ],
+  "rapportez": [
+   "bring back",
+   "traiga de vuelta",
+   "geri getirin"
+  ],
+  "reconnaissez": [
+   "you recognise",
+   "reconoce (usted)",
+   "tanıyorsunuz"
+  ],
+  "réfléchit": [
+   "thinks it over",
+   "reflexiona",
+   "düşünüyor"
+  ],
+  "regarde": [
+   "look, looks at",
+   "mira",
+   "bak, bakıyor"
+  ],
+  "regardez": [
+   "look",
+   "mire",
+   "bakın"
+  ],
+  "rendre un service": [
+   "to do a favour",
+   "hacer un favor",
+   "bir iyilik yapmak"
+  ],
+  "rendre": [
+   "to give back",
+   "devolver",
+   "geri vermek"
+  ],
+  "renseigner": [
+   "to inform",
+   "informar",
+   "bilgi vermek"
+  ],
+  "répéter": [
+   "to repeat, to rehearse",
+   "repetir, ensayar",
+   "tekrarlamak, prova yapmak"
+  ],
+  "reste": [
+   "stay",
+   "quédate",
+   "kal"
+  ],
+  "restez": [
+   "stay",
+   "quédese",
+   "kalın"
+  ],
+  "réussi": [
+   "managed",
+   "logrado",
+   "başarmış"
+  ],
+  "reviens": [
+   "come back",
+   "vuelvo, vuelve",
+   "geri geliyorum, geri gel"
+  ],
+  "revoir": [
+   "to see again; \"au revoir\": goodbye",
+   "volver a ver; « au revoir »: adiós",
+   "yeniden görmek; « au revoir »: hoşça kal"
+  ],
+  "rien": [
+   "nothing",
+   "nada",
+   "hiçbir şey"
+  ],
+  "s'il vous plaît": [
+   "please",
+   "por favor",
+   "lütfen"
+  ],
+  "s'": [
+   "himself, herself; \"s'il\": if he",
+   "se; « s'il »: si él",
+   "kendini; « s'il »: eğer o"
+  ],
+  "salon": [
+   "living room",
+   "sala",
+   "oturma odası"
+  ],
+  "salut": [
+   "hi, bye",
+   "hola, adiós",
+   "selam"
+  ],
+  "sans": [
+   "without",
+   "sin",
+   "-siz, olmadan"
+  ],
+  "sauvez": [
+   "save",
+   "salve",
+   "kurtarın"
+  ],
+  "savent": [
+   "they know",
+   "saben",
+   "biliyorlar"
+  ],
+  "savez": [
+   "you know",
+   "sabe (usted)",
+   "biliyorsunuz"
+  ],
+  "secret": [
+   "secret",
+   "secreto",
+   "sır"
+  ],
+  "semaine": [
+   "week",
+   "semana",
+   "hafta"
+  ],
+  "sept": [
+   "seven",
+   "siete",
+   "yedi"
+  ],
+  "sera": [
+   "will be",
+   "será",
+   "olacak"
+  ],
+  "service": [
+   "service, favour",
+   "servicio, favor",
+   "hizmet, iyilik"
+  ],
+  "servir": [
+   "to serve",
+   "servir",
+   "servis etmek"
+  ],
+  "se": [
+   "himself, herself, oneself",
+   "se",
+   "kendini"
+  ],
+  "seule": [
+   "alone, only",
+   "sola, única",
+   "yalnız, tek"
+  ],
+  "silence": [
+   "silence",
+   "silencio",
+   "sessizlik"
+  ],
+  "simple": [
+   "simple",
+   "sencillo",
+   "basit"
+  ],
+  "si": [
+   "if",
+   "si",
+   "eğer"
+  ],
+  "soi-disant": [
+   "supposedly",
+   "supuestamente, según él",
+   "sözde"
+  ],
+  "soirée": [
+   "evening, party",
+   "velada, fiesta",
+   "akşam, parti"
+  ],
+  "soir": [
+   "evening",
+   "noche, tarde",
+   "akşam"
+  ],
+  "soi": [
+   "oneself; \"chez soi\": at home",
+   "uno mismo; « chez soi »: en casa",
+   "kendi; « chez soi »: evinde"
+  ],
+  "soixante": [
+   "sixty",
+   "sesenta",
+   "altmış"
+  ],
+  "soleil": [
+   "sun",
+   "sol",
+   "güneş"
+  ],
+  "sonner": [
+   "to ring",
+   "tocar el timbre, sonar",
+   "zili çalmak"
+  ],
+  "sonné": [
+   "rung",
+   "tocado el timbre",
+   "zili çalmış"
+  ],
+  "sont": [
+   "are",
+   "son, están",
+   "-dirler"
+  ],
+  "sors": [
+   "go out, take out",
+   "salgo, sal",
+   "çıkıyorum, çık"
+  ],
+  "sorti": [
+   "gone out",
+   "salido",
+   "çıkmış"
+  ],
+  "sort": [
+   "comes out",
+   "sale",
+   "çıkıyor"
+  ],
+  "souvent": [
+   "often",
+   "a menudo",
+   "sık sık"
+  ],
+  "souvient": [
+   "remembers",
+   "se acuerda",
+   "hatırlıyor"
+  ],
+  "sport": [
+   "sport",
+   "deporte",
+   "spor"
+  ],
+  "suis": [
+   "am, follow",
+   "soy, estoy",
+   "-im"
+  ],
+  "sur": [
+   "on",
+   "sobre, en",
+   "üzerinde"
+  ],
+  "sûr": [
+   "sure; \"bien sûr\": of course",
+   "seguro; « bien sûr »: claro",
+   "emin; « bien sûr »: tabii ki"
+  ],
+  "suspect": [
+   "suspicious",
+   "sospechoso",
+   "şüpheli"
+  ],
+  "tableau": [
+   "painting, board",
+   "cuadro, tablero",
+   "tablo, pano"
+  ],
+  "tard": [
+   "late",
+   "tarde",
+   "geç"
+  ],
+  "tarte": [
+   "tart, pie",
+   "tarta",
+   "tart, turta"
+  ],
+  "tenez": [
+   "here you are, hold",
+   "tenga",
+   "buyurun, tutun"
+  ],
+  "terminée": [
+   "finished",
+   "terminada",
+   "bitmiş"
+  ],
+  "terre": [
+   "earth, soil",
+   "tierra",
+   "toprak"
+  ],
+  "terrible": [
+   "terrible",
+   "terrible",
+   "korkunç"
+  ],
+  "ticket": [
+   "receipt, ticket",
+   "recibo, boleto",
+   "fiş, bilet"
+  ],
+  "tiens": [
+   "oh!, well!",
+   "¡vaya!",
+   "aa, bak sen"
+  ],
+  "timbre": [
+   "stamp",
+   "timbre (postal)",
+   "pul"
+  ],
+  "toi": [
+   "you",
+   "tú, ti",
+   "sen, sana"
+  ],
+  "tombez bien": [
+   "\"vous tombez bien\": good timing",
+   "« vous tombez bien »: llega en buen momento",
+   "« vous tombez bien »: tam zamanında geldiniz"
+  ],
+  "tombez": [
+   "you fall",
+   "cae (usted)",
+   "düşüyorsunuz"
+  ],
+  "tôt": [
+   "early",
+   "temprano",
+   "erken"
+  ],
+  "toujours": [
+   "always, still",
+   "siempre, todavía",
+   "her zaman, hâlâ"
+  ],
+  "tous": [
+   "all, everyone",
+   "todos",
+   "hepsi, bütün"
+  ],
+  "tout va bien": [
+   "everything's fine",
+   "todo va bien",
+   "her şey yolunda"
+  ],
+  "tout bas": [
+   "very quietly",
+   "muy bajito",
+   "çok hafif, kısık sesle"
+  ],
+  "toute": [
+   "all, whole",
+   "toda",
+   "bütün"
+  ],
+  "tout": [
+   "all, everything",
+   "todo",
+   "her şey, tüm"
+  ],
+  "travaille": [
+   "works, work",
+   "trabaja, trabajo",
+   "çalışıyor, çalışıyorum"
+  ],
+  "travaillez": [
+   "you work",
+   "trabaja (usted)",
+   "çalışıyorsunuz"
+  ],
+  "travail": [
+   "work",
+   "trabajo",
+   "iş"
+  ],
+  "trente": [
+   "thirty",
+   "treinta",
+   "otuz"
+  ],
+  "trente-neuf": [
+   "thirty-nine",
+   "treinta y nueve",
+   "otuz dokuz"
+  ],
+  "très": [
+   "very",
+   "muy",
+   "çok"
+  ],
+  "troisième": [
+   "third",
+   "tercero",
+   "üçüncü"
+  ],
+  "trois": [
+   "three",
+   "tres",
+   "üç"
+  ],
+  "trompette": [
+   "trumpet",
+   "trompeta",
+   "trompet"
+  ],
+  "trop": [
+   "too much, too",
+   "demasiado",
+   "fazla, çok"
+  ],
+  "trou": [
+   "hole",
+   "agujero",
+   "delik"
+  ],
+  "trouves": [
+   "you find",
+   "encuentras",
+   "buluyorsun"
+  ],
+  "tu vas bien": [
+   "are you well?",
+   "¿estás bien?",
+   "iyi misin?"
+  ],
+  "tutoyer": [
+   "to say \"tu\"",
+   "hablar de « tú »",
+   "« sen » diye hitap etmek"
+  ],
+  "tu": [
+   "you",
+   "tú",
+   "sen"
+  ],
+  "un peu": [
+   "a little, a bit",
+   "un poco",
+   "biraz"
+  ],
+  "une": [
+   "a, one",
+   "una",
+   "bir"
+  ],
+  "uns": [
+   "\"les uns\": some people",
+   "« les uns »: unos",
+   "« les uns »: bazıları"
+  ],
+  "un": [
+   "a, one",
+   "un, uno",
+   "bir"
+  ],
+  "vais": [
+   "go, am going to",
+   "voy",
+   "gidiyorum, -eceğim"
+  ],
+  "vas": [
+   "you go, are going to",
+   "vas",
+   "gidiyorsun, -eceksin"
+  ],
+  "va": [
+   "goes, is going to",
+   "va",
+   "gidiyor, -ecek"
+  ],
+  "vas-y": [
+   "go ahead",
+   "anda, ve",
+   "hadi, git"
+  ],
+  "venait": [
+   "was coming",
+   "venía",
+   "geliyordu"
+  ],
+  "vendu": [
+   "sold",
+   "vendido",
+   "satılmış"
+  ],
+  "venez": [
+   "come",
+   "venga",
+   "gelin"
+  ],
+  "vent": [
+   "wind",
+   "viento",
+   "rüzgâr"
+  ],
+  "verre": [
+   "glass (material)",
+   "vidrio",
+   "cam"
+  ],
+  "vertes": [
+   "green",
+   "verdes",
+   "yeşil"
+  ],
+  "verte": [
+   "green",
+   "verde",
+   "yeşil"
+  ],
+  "veut": [
+   "wants",
+   "quiere",
+   "istiyor"
+  ],
+  "veux": [
+   "want",
+   "quiero, quieres",
+   "istiyorum, istiyorsun"
+  ],
+  "vide": [
+   "empty",
+   "vacío",
+   "boş"
+  ],
+  "viens": [
+   "come",
+   "vengo, ven",
+   "geliyorum, gel"
+  ],
+  "vient": [
+   "comes",
+   "viene",
+   "geliyor"
+  ],
+  "vieux": [
+   "old",
+   "viejo",
+   "eski, yaşlı"
+  ],
+  "vie": [
+   "life",
+   "vida",
+   "hayat"
+  ],
+  "vingt": [
+   "twenty",
+   "veinte",
+   "yirmi"
+  ],
+  "vite": [
+   "quickly",
+   "rápido",
+   "çabuk"
+  ],
+  "voici": [
+   "here is",
+   "aquí está",
+   "işte"
+  ],
+  "voilà": [
+   "there you go, here is",
+   "aquí tiene, ahí está",
+   "işte, buyurun"
+  ],
+  "voir": [
+   "to see",
+   "ver",
+   "görmek"
+  ],
+  "volé": [
+   "stolen",
+   "robado",
+   "çalınmış"
+  ],
+  "volontiers": [
+   "gladly",
+   "con gusto",
+   "memnuniyetle"
+  ],
+  "vont": [
+   "they go, are going to",
+   "van",
+   "gidiyorlar, -ecekler"
+  ],
+  "vos": [
+   "your",
+   "sus (de usted)",
+   "sizin (çoğul)"
+  ],
+  "vote": [
+   "vote, votes",
+   "voto, vota",
+   "oy, oy veriyor"
+  ],
+  "votre": [
+   "your",
+   "su (de usted)",
+   "sizin"
+  ],
+  "voudrais": [
+   "would like",
+   "quisiera",
+   "isterdim, istiyorum"
+  ],
+  "voulez": [
+   "you want",
+   "quiere (usted)",
+   "istiyorsunuz"
+  ],
+  "vous": [
+   "you (polite, or several)",
+   "usted, ustedes",
+   "siz"
+  ],
+  "vraiment": [
+   "really",
+   "de verdad",
+   "gerçekten"
+  ],
+  "vrai": [
+   "true",
+   "verdadero, verdad",
+   "doğru, gerçek"
+  ],
+  "vue": [
+   "view",
+   "vista",
+   "manzara"
+  ],
+  "vu": [
+   "seen",
+   "visto",
+   "görmüş"
+  ],
+  "y": [
+   "there; \"il y a\": there is",
+   "ahí; « il y a »: hay",
+   "orada; « il y a »: var"
+  ]
+ },
+ "selon": {
+  "loge": [
+   [
+    "je loge",
+    "I'm staying",
+    "me alojo",
+    "kalıyorum"
+   ]
+  ],
+  "partie": [
+   [
+    "fais partie de",
+    "\"faire partie de\": to be part of",
+    "« faire partie de »: ser parte de",
+    "« faire partie de »: -in bir parçası olmak"
+   ]
+  ],
+  "pris": [
+   [
+    "pris un bain",
+    "had (a bath)",
+    "tomado (un baño)",
+    "(banyo) yapmış"
+   ],
+   [
+    "pris ma soirée",
+    "taken (the evening off)",
+    "tomado (la noche libre)",
+    "(akşam için izin) almış"
+   ]
+  ],
+  "fait": [
+   [
+    "ça vous fait",
+    "comes to",
+    "son (en total)",
+    "ediyor, tutuyor"
+   ],
+   [
+    "il fait un concert",
+    "is giving (a concert)",
+    "da (un concierto)",
+    "(konser) veriyor"
+   ],
+   [
+    "le jazz fait vendre",
+    "makes",
+    "hace",
+    "sattırıyor (« faire vendre »)"
+   ],
+   [
+    "que fait la police",
+    "is doing",
+    "hace",
+    "yapıyor"
+   ],
+   [
+    "fait quoi",
+    "done",
+    "hecho",
+    "yapmış"
+   ],
+   [
+    "fait ça",
+    "done",
+    "hecho",
+    "yapmış"
+   ]
+  ],
+  "il faut": [
+   [
+    "il faut quelqu'un",
+    "we need",
+    "hace falta",
+    "lazım"
+   ]
+  ],
+  "reste": [
+   [
+    "le reste",
+    "rest",
+    "resto",
+    "gerisi, kalanı"
+   ],
+   [
+    "ce qui reste",
+    "is left",
+    "queda",
+    "kalıyor"
+   ],
+   [
+    "il reste",
+    "there is… left",
+    "queda, quedan",
+    "kaldı, var"
+   ],
+   [
+    "il en reste",
+    "is left",
+    "queda",
+    "kaldı"
+   ],
+   [
+    "ne me reste",
+    "is left",
+    "queda",
+    "kaldı"
+   ],
+   [
+    "ne nous reste",
+    "are left",
+    "quedan",
+    "kaldı"
+   ]
+  ],
+  "que": [
+   [
+    "n'attend plus que",
+    "only (\"ne… que\")",
+    "solo (« ne… que »)",
+    "sadece (« ne… que »)"
+   ],
+   [
+    "livre que",
+    "only (\"ne… que\")",
+    "solo (« ne… que »)",
+    "sadece (« ne… que »)"
+   ],
+   [
+    "nous reste que",
+    "only (\"ne… que\")",
+    "solo (« ne… que »)",
+    "sadece (« ne… que »)"
+   ],
+   [
+    "manque que",
+    "only (\"ne… que\")",
+    "solo (« ne… que »)",
+    "sadece (« ne… que »)"
+   ],
+   [
+    "à personne que",
+    "that",
+    "que",
+    "ki, -diğini"
+   ],
+   [
+    "plus utile que",
+    "than",
+    "que",
+    "-den (daha)"
+   ],
+   [
+    "et que fait",
+    "what",
+    "qué",
+    "ne"
+   ]
+  ],
+  "qu'": [
+   [
+    "me reste qu'",
+    "only (\"ne… que\")",
+    "solo (« ne… que »)",
+    "sadece (« ne… que »)"
+   ],
+   [
+    "moins cher qu'",
+    "than",
+    "que",
+    "-den (daha)"
+   ],
+   [
+    "est-ce qu'il",
+    "that",
+    "que",
+    "ki"
+   ],
+   [
+    "ce qu'il",
+    "\"ce qu'\": what",
+    "« ce qu' »: lo que",
+    "« ce qu' »: -diği (şey)"
+   ]
+  ],
+  "plus": [
+   [
+    "le plus",
+    "most",
+    "más",
+    "en"
+   ],
+   [
+    "n'attend plus",
+    "\"n'attend plus que\": only waiting for",
+    "« n'attend plus que »: solo falta",
+    "« n'attend plus que »: sadece … bekleniyor"
+   ],
+   [
+    "y a plus",
+    "no more, no longer",
+    "ya no",
+    "artık yok"
+   ],
+   [
+    "parlent plus",
+    "no longer",
+    "ya no",
+    "artık (değil)"
+   ],
+   [
+    "dors plus",
+    "no longer",
+    "ya no",
+    "artık (değil)"
+   ],
+   [
+    "n'écoute plus",
+    "no longer",
+    "ya no",
+    "artık (değil)"
+   ],
+   [
+    "plus une seule",
+    "not (one more)",
+    "ni (una más)",
+    "artık (tek bir) … yok"
+   ],
+   [
+    "plus de trompette",
+    "no more",
+    "no más",
+    "artık yok"
+   ],
+   [
+    "plus pour longtemps",
+    "not (much longer)",
+    "no (por mucho tiempo)",
+    "(uzun) sürmez"
+   ]
+  ],
+  "à demain": [
+   [
+    "jusqu'à demain",
+    "(until) tomorrow",
+    "(hasta) mañana",
+    "yarın(a kadar)"
+   ]
+  ],
+  "si": [
+   [
+    "parle si mal",
+    "so",
+    "tan",
+    "o kadar"
+   ]
+  ],
+  "venez": [
+   [
+    "venez d'emménager",
+    "\"venir de\": to have just",
+    "« venir de »: acabar de",
+    "« venir de »: daha yeni … yapmış olmak"
+   ]
+  ],
+  "on": [
+   [
+    "on m'a",
+    "someone",
+    "alguien",
+    "biri, birileri"
+   ]
+  ],
+  "déjà": [
+   [
+    "numéro, déjà",
+    "again? (I've forgotten)",
+    "¿…, que se me olvidó?",
+    "neydi? (unuttum da)"
+   ]
+  ],
+  "enfin": [
+   [
+    "mais enfin",
+    "honestly!",
+    "¡pero bueno!",
+    "yahu, ama!"
+   ],
+   [
+    "enfin,",
+    "well, I mean",
+    "bueno, o sea",
+    "yani"
+   ],
+   [
+    "enfin…",
+    "well, I mean",
+    "bueno, o sea",
+    "yani"
+   ]
+  ],
+  "arrive": [
+   [
+    "ça arrive",
+    "happens",
+    "pasa, sucede",
+    "oluyor"
+   ]
+  ],
+  "avis": [
+   [
+    "changé d'avis",
+    "mind",
+    "(de) opinión",
+    "fikir"
+   ]
+  ],
+  "bien": [
+   [
+    "c'est bien mon salon",
+    "indeed, really",
+    "sí, en efecto",
+    "gerçekten"
+   ],
+   [
+    "faut bien que",
+    "(insists: \"I do have to\")",
+    "(insiste: « es que tengo que »)",
+    "(vurgular: « mecburum »)"
+   ]
+  ],
+  "bon": [
+   [
+    "bon…",
+    "well, right",
+    "bueno",
+    "peki, eh"
+   ],
+   [
+    "bon,",
+    "well, right",
+    "bueno",
+    "peki, eh"
+   ],
+   [
+    "^bon.",
+    "well, right",
+    "bueno",
+    "peki, eh"
+   ]
+  ],
+  "encore": [
+   [
+    "encore une !",
+    "another",
+    "otra",
+    "bir… daha"
+   ],
+   [
+    "sais pas encore",
+    "(not) yet",
+    "todavía",
+    "henüz"
+   ]
+  ],
+  "mot": [
+   [
+    "lu le mot",
+    "note",
+    "nota",
+    "not"
+   ]
+  ],
+  "passe": [
+   [
+    "se passe",
+    "\"qu'est-ce qui se passe ?\": what's going on?",
+    "« qu'est-ce qui se passe ? »: ¿qué pasa?",
+    "« qu'est-ce qui se passe ? »: ne oluyor?"
+   ]
+  ],
+  "personne": [
+   [
+    "une personne",
+    "person",
+    "persona",
+    "kişi, insan"
+   ],
+   [
+    "cette personne",
+    "person",
+    "persona",
+    "kişi"
+   ],
+   [
+    "même personne",
+    "person",
+    "persona",
+    "kişi"
+   ],
+   [
+    "seule personne",
+    "person",
+    "persona",
+    "kişi"
+   ]
+  ],
+  "sort": [
+   [
+    "sort sa trompette",
+    "takes out",
+    "saca",
+    "çıkarıyor"
+   ]
+  ],
+  "sors": [
+   [
+    "sors les poubelles",
+    "take out",
+    "saco",
+    "çıkarıyorum"
+   ]
+  ],
+  "sorti": [
+   [
+    "sorti les poubelles",
+    "taken out",
+    "sacado",
+    "çıkarmış"
+   ]
+  ],
+  "monté": [
+   [
+    "monté vos colis",
+    "taken upstairs",
+    "subido",
+    "yukarı taşımış"
+   ],
+   [
+    "monté six bouteilles",
+    "taken upstairs",
+    "subido",
+    "yukarı taşımış"
+   ]
+  ],
+  "monte": [
+   [
+    "monte les colis",
+    "take upstairs",
+    "subo",
+    "yukarı taşıyorum"
+   ]
+  ],
+  "montez": [
+   [
+    "montez les colis",
+    "take upstairs",
+    "sube (usted)",
+    "yukarı taşıyorsunuz"
+   ]
+  ],
+  "vue": [
+   [
+    "jamais vue",
+    "seen",
+    "visto",
+    "görmüş"
+   ]
+  ],
+  "bonne": [
+   [
+    "la bonne poubelle",
+    "right",
+    "correcta",
+    "doğru"
+   ]
+  ],
+  "de": [
+   [
+    "de l'eau",
+    "\"de l'eau\": some water",
+    "« de l'eau »: agua",
+    "« de l'eau »: (biraz) su"
+   ],
+   [
+    "de la terre",
+    "\"de la terre\": some soil",
+    "« de la terre »: tierra",
+    "« de la terre »: (biraz) toprak"
+   ],
+   [
+    "de la tarte",
+    "\"de la tarte\": some tart",
+    "« de la tarte »: tarta",
+    "« de la tarte »: (biraz) turta"
+   ]
+  ],
+  "là": [
+   [
+    "mais là,",
+    "right now",
+    "ahora",
+    "şu an"
+   ],
+   [
+    "colis-là",
+    "\"ces… -là\": those",
+    "« ces… -là »: esos",
+    "« ces… -là »: şu"
+   ]
+  ],
+  "où": [
+   [
+    "la journée où",
+    "when",
+    "en que",
+    "-diği (an)"
+   ]
+  ]
+ },
+ "remarques": {
+  "tu": [
+   "\"Tu\" for a friend or a child. \"Vous\" for everyone else, or for several people.",
+   "«Tu» para un amigo o un niño. «Vous» para los demás, o para varias personas.",
+   "« Tu » bir arkadaş ya da çocuk için. « Vous » diğer herkes ya da birkaç kişi için."
+  ],
+  "vous": [
+   "\"Vous\" to be polite, or for several people. \"Tu\" for a friend.",
+   "«Vous» para ser cortés, o para varias personas. «Tu» para un amigo.",
+   "Kibar olmak için ya da birkaç kişiye « vous ». Arkadaşa « tu »."
+  ],
+  "ne": [
+   "\"Ne… pas\" goes around the verb: je ne sais pas.",
+   "«Ne… pas» rodea el verbo: je ne sais pas.",
+   "« Ne… pas » fiilin iki yanına gelir: je ne sais pas."
+  ],
+  "n'": [
+   "\"Ne… pas\" goes around the verb: il n'est pas là. People often drop \"ne\" when speaking.",
+   "«Ne… pas» rodea el verbo: il n'est pas là. Al hablar, «ne» suele desaparecer.",
+   "« Ne… pas » fiilin iki yanına gelir: il n'est pas là. Konuşurken « ne » çoğu zaman düşer."
+  ],
+  "on": [
+   "In spoken French, \"on\" often replaces \"nous\".",
+   "En el francés hablado, «on» suele reemplazar a «nous».",
+   "Konuşma dilinde « on » çoğu zaman « nous » yerine geçer."
+  ],
+  "y": [
+   "\"Y\" stands for a place: j'y vais = I'm going there.",
+   "«Y» reemplaza un lugar: j'y vais = voy allí.",
+   "« Y » bir yerin yerine geçer: j'y vais = oraya gidiyorum."
+  ],
+  "en": [
+   "\"En\" can stand for \"some of it\": j'en veux = I want some.",
+   "«En» puede reemplazar una cantidad: j'en veux = quiero (de eso).",
+   "« En » bir miktarın yerine geçebilir: j'en veux = ondan istiyorum."
+  ],
+  "l'": [
+   "\"Le\" and \"la\" become \"l'\" before a vowel: l'escalier.",
+   "«Le» y «la» se vuelven «l'» antes de vocal: l'escalier.",
+   "« Le » ve « la » ünlüden önce « l' » olur: l'escalier."
+  ],
+  "c'": [
+   "C'est = it is, this is. The most useful words in French.",
+   "C'est = es, esto es. Lo más útil del francés.",
+   "C'est = bu …-dir. Fransızcanın en işe yarayan sözü."
+  ],
+  "au": [
+   "\"À\" + \"le\" makes \"au\": au troisième étage.",
+   "«À» + «le» forman «au»: au troisième étage.",
+   "« À » + « le », « au » olur: au troisième étage."
+  ],
+  "du": [
+   "\"De\" + \"le\" makes \"du\": la clé du facteur. Also \"some\": du pain.",
+   "«De» + «le» forman «du»: la clé du facteur. También cantidad: du pain.",
+   "« De » + « le », « du » olur: la clé du facteur. Miktar da anlatır: du pain."
+  ],
+  "est-ce que": [
+   "Put it first, and any sentence becomes a question.",
+   "Se pone al principio, y la frase se vuelve pregunta.",
+   "Cümlenin başına koyarsan soru olur."
+  ],
+  "voudrais": [
+   "Je voudrais: more polite than \"je veux\". Use it in every shop.",
+   "Je voudrais: más cortés que «je veux». Úsalo en cada tienda.",
+   "Je voudrais: « je veux »den daha kibar. Her dükkânda kullan."
+  ],
+  "bonjour": [
+   "In France, always say it first, before you ask anything.",
+   "En Francia, siempre se dice primero, antes de pedir algo.",
+   "Fransa'da bir şey istemeden önce hep bu söylenir."
+  ],
+  "chez": [
+   "Chez Tom: at Tom's place, or at his shop.",
+   "Chez Tom: en casa de Tom, o en su tienda.",
+   "Chez Tom: Tom'un evinde ya da dükkânında."
+  ],
+  "la": [
+   "\"Le\" for masculine words, \"la\" for feminine ones.",
+   "«Le» para lo masculino, «la» para lo femenino.",
+   "Eril kelimelere « le », dişil kelimelere « la »."
+  ],
+  "une": [
+   "\"Un\" for masculine words, \"une\" for feminine ones.",
+   "«Un» para lo masculino, «une» para lo femenino.",
+   "Eril kelimelere « un », dişil kelimelere « une »."
+  ],
+  "étage": [
+   "The ground floor doesn't count: \"premier étage\" is one flight up.",
+   "La planta baja no cuenta: «premier étage» es un piso arriba.",
+   "Zemin kat sayılmaz: « premier étage » bir üst kattır."
+  ],
+  "votre": [
+   "\"Votre\" goes with \"vous\", \"ton\" and \"ta\" with \"tu\".",
+   "«Votre» va con «vous»; «ton» y «ta», con «tu».",
+   "« Votre » « vous » ile, « ton » ve « ta » « tu » ile kullanılır."
+  ]
+ },
+ "voix": {
+  "maya|Bonjour ! Vous cherchez quelqu'un ?": "fr/maya-h01.mp3",
+  "maya|Bonjour ! Vous cherchez quelque chose ? Je peux vous aider ?": "fr/maya-h21.mp3",
+  "maya|Quel étage ?": "fr/maya-h02.mp3",
+  "maya|C'est bizarre. C'est à quel étage ?": "fr/maya-h22.mp3",
+  "maya|Le troisième ? C'est chez monsieur Pemberton.": "fr/maya-h03.mp3",
+  "maya|Au troisième, il y a monsieur Pemberton. Il y habite depuis trente ans.": "fr/maya-h23.mp3",
+  "maya|La mer ? À Paris ?": "fr/maya-h04.mp3",
+  "maya|Et la mer… à Paris ? Elle est un peu loin.": "fr/maya-h24.mp3",
+  "maya|C'est une fausse annonce. Je suis désolée.": "fr/maya-h05.mp3",
+  "maya|Je suis désolée, c'est une fausse annonce. Ça arrive souvent.": "fr/maya-h25.mp3",
+  "maya|Vous avez faim ? Venez !": "fr/maya-h06.mp3",
+  "maya|Venez, on va manger quelque chose. On réfléchit mieux après.": "fr/maya-h26.mp3",
+  "tom|Bonjour !": "fr/tom-h01.mp3",
+  "tom|Bon-jour !": "fr/tom-h02.mp3",
+  "tom|On commence par quoi, chez nous ? Bon-jour !": "fr/tom-h13.mp3",
+  "tom|Ah ! Bonjour ! Et avec ceci ?": "fr/tom-h03.mp3",
+  "tom|Eh bien voilà ! Bonjour ! Il vous faut autre chose ?": "fr/tom-h14.mp3",
+  "tom|Un euro trente, s'il vous plaît.": "fr/tom-h04.mp3",
+  "tom|Ça vous fait un euro trente.": "fr/tom-h36.mp3",
+  "tom|Merci. Vous habitez ici ?": "fr/tom-h05.mp3",
+  "tom|C'est gentil ! Vous venez d'emménager dans le quartier ?": "fr/tom-h15.mp3",
+  "maya|Non. L'appartement n'existe pas.": "fr/maya-h07.mp3",
+  "maya|Pas vraiment. L'appartement de l'annonce n'existe pas.": "fr/maya-h27.mp3",
+  "tom|Aïe. Il faut voir Rosa.": "fr/tom-h06.mp3",
+  "tom|Aïe. Allez voir Rosa, elle s'occupe de l'immeuble.": "fr/tom-h16.mp3",
+  "rosa|Bonjour. Vous vous appelez comment ?": "fr/rosa-h01.mp3",
+  "rosa|Bonjour. Maya m'a tout raconté. Comment vous appelez-vous ?": "fr/rosa-h18.mp3",
+  "rosa|Vous venez d'où ?": "fr/rosa-h02.mp3",
+  "rosa|Et vous êtes d'où ?": "fr/rosa-h19.mp3",
+  "rosa|Voici la loge. Il n'y a pas de lit.": "fr/rosa-h03.mp3",
+  "rosa|Voici la loge du gardien. Elle est vide depuis un an, alors il n'y a pas de lit.": "fr/rosa-h20.mp3",
+  "rosa|Vous restez une semaine. Vous montez les colis. D'accord ?": "fr/rosa-h04.mp3",
+  "rosa|Vous pouvez y dormir une semaine. En échange, vous distribuez les colis. Ça vous va ?": "fr/rosa-h21.mp3",
+  "rosa|Ces colis-là.": "fr/rosa-h05.mp3",
+  "rosa|Quelques-uns.": "fr/rosa-h22.mp3",
+  "rosa|Voici la clé. Bonne nuit !": "fr/rosa-h06.mp3",
+  "rosa|Voici la clé. Ne la perdez pas, c'est la seule. Bonne nuit !": "fr/rosa-h23.mp3",
+  "rosa|Le petit carton, c'est pour Leo, au quatrième.": "fr/rosa-h07.mp3",
+  "rosa|Le petit carton est pour Leo. Il habite au quatrième, porte de gauche.": "fr/rosa-h24.mp3",
+  "rosa|Le grand carton, c'est pour monsieur Okafor, au deuxième.": "fr/rosa-h08.mp3",
+  "rosa|Et le plus grand, c'est pour monsieur Okafor, au deuxième.": "fr/rosa-h25.mp3",
+  "rosa|Deuxième. Un, deux !": "fr/rosa-h09.mp3",
+  "rosa|Au deuxième, juste en dessous de monsieur Pemberton.": "fr/rosa-h26.mp3",
+  "okafor|Il est huit heures… Je dors…": "fr/okafor-h01.mp3",
+  "okafor|Il est huit heures du matin… Vous n'avez pas lu le mot ?": "fr/okafor-h07.mp3",
+  "okafor|Merci pour le colis. Et merci pour le silence !": "fr/okafor-h02.mp3",
+  "okafor|Merci d'avoir laissé le colis sans sonner. J'ai dormi comme un bébé.": "fr/okafor-h08.mp3",
+  "leo|Entrez, entrez ! Vous aimez la musique ?": "fr/leo-h01.mp3",
+  "leo|Entrez, c'est ouvert ! Dites-moi, vous aimez le jazz ?": "fr/leo-h16.mp3",
+  "leo|Enfin ! Une personne de goût.": "fr/leo-h02.mp3",
+  "leo|Depuis soixante ans ! Enfin quelqu'un qui a de l'oreille.": "fr/leo-h17.mp3",
+  "leo|Ha ! Vous parlez comme Pemberton.": "fr/leo-h03.mp3",
+  "leo|Ha ! On croirait entendre Pemberton.": "fr/leo-h18.mp3",
+  "pemberton|Oui ? C'est pour quoi ?": "fr/pemberton-h01.mp3",
+  "pemberton|Oui ? Je n'attends personne.": "fr/pemberton-h18.mp3",
+  "pemberton|Et vous êtes ?": "fr/pemberton-h02.mp3",
+  "pemberton|Et vous êtes, au juste ?": "fr/pemberton-h19.mp3",
+  "pemberton|Dans la loge ? Je ne suis pas d'accord.": "fr/pemberton-h03.mp3",
+  "pemberton|Dans la loge ? Personne ne m'a demandé mon avis !": "fr/pemberton-h20.mp3",
+  "pemberton|Et mon colis ?": "fr/pemberton-h04.mp3",
+  "pemberton|Et mon colis, vous comptez le garder ?": "fr/pemberton-h21.mp3",
+  "maya|Le papier, c'est dans la jaune.": "fr/maya-h08.mp3",
+  "maya|Le papier et les cartons vont dans la poubelle jaune.": "fr/maya-h28.mp3",
+  "maya|Le verre, dans la blanche.": "fr/maya-h09.mp3",
+  "maya|Les bouteilles en verre, c'est dans la blanche.": "fr/maya-h29.mp3",
+  "maya|Le reste, dans la verte.": "fr/maya-h10.mp3",
+  "maya|Et tout ce qui reste, dans la verte.": "fr/maya-h30.mp3",
+  "maya|Non ! Le verre, dans la blanche.": "fr/maya-h11.mp3",
+  "maya|Non, elle est en verre. Regarde la couleur du couvercle !": "fr/maya-h31.mp3",
+  "maya|Parfait ! On se dit « tu » ?": "fr/maya-h12.mp3",
+  "maya|Parfait ! Au fait, on peut se tutoyer, non ?": "fr/maya-h32.mp3",
+  "maya|Au cinquième. Sans ascenseur !": "fr/maya-h13.mp3",
+  "maya|Au cinquième, sans ascenseur. C'est mon sport de la journée !": "fr/maya-h33.mp3",
+  "leo|J'ai un matelas. Vingt euros.": "fr/leo-h04.mp3",
+  "leo|J'ai un vieux matelas à la cave. Je vous le laisse pour vingt euros.": "fr/leo-h19.mp3",
+  "leo|Oui ! Mes courses, s'il vous plaît. Du pain et trois pommes.": "fr/leo-h05.mp3",
+  "leo|Volontiers ! Rapportez-moi du pain et trois pommes, pas trop vertes.": "fr/leo-h20.mp3",
+  "leo|Vieux ? Miles Davis a dormi dessus !": "fr/leo-h06.mp3",
+  "leo|Ce trou est historique. Miles Davis a dormi dessus !": "fr/leo-h21.mp3",
+  "leo|Non. Dix euros.": "fr/leo-h07.mp3",
+  "leo|Bon, d'accord. Dix euros.": "fr/leo-h22.mp3",
+  "rosa|C'est pour vous. Des radis.": "fr/rosa-h10.mp3",
+  "rosa|Je vous ai apporté des graines de radis. Ça pousse vite.": "fr/rosa-h27.mp3",
+  "rosa|Non. De la terre, de l'eau, du soleil.": "fr/rosa-h11.mp3",
+  "rosa|C'est simple : un peu de terre, un peu d'eau et beaucoup de soleil.": "fr/rosa-h28.mp3",
+  "rosa|Un peu de patience, aussi.": "fr/rosa-h12.mp3",
+  "rosa|Alors, beaucoup de patience.": "fr/rosa-h29.mp3",
+  "rosa|Bonjour à tous. La semaine est finie.": "fr/rosa-h13.mp3",
+  "rosa|Bonjour à tous. La semaine est terminée, il faut décider.": "fr/rosa-h30.mp3",
+  "pemberton|Qui est cette personne ?": "fr/pemberton-h05.mp3",
+  "pemberton|Décider quoi ? Je ne connais même pas cette personne.": "fr/pemberton-h22.mp3",
+  "pemberton|Et vous faites quoi, ici ?": "fr/pemberton-h06.mp3",
+  "pemberton|Et vous avez fait quoi, pendant cette semaine ?": "fr/pemberton-h23.mp3",
+  "okafor|Et le matin, il n'y a pas de bruit. C'est formidable.": "fr/okafor-h03.mp3",
+  "okafor|Et personne n'a sonné chez moi le matin. C'est la première fois en dix ans.": "fr/okafor-h09.mp3",
+  "leo|Moi, je dis oui !": "fr/leo-h08.mp3",
+  "leo|Moi, je vote oui. Et je propose un concert !": "fr/leo-h23.mp3",
+  "maya|Moi aussi !": "fr/maya-h14.mp3",
+  "maya|Moi aussi, je vote oui. Sans le concert.": "fr/maya-h34.mp3",
+  "rosa|Monsieur Pemberton ?": "fr/rosa-h14.mp3",
+  "rosa|Et vous, monsieur Pemberton ? On n'attend plus que vous.": "fr/rosa-h31.mp3",
+  "pemberton|Un mois. Pas plus.": "fr/pemberton-h07.mp3",
+  "pemberton|Un mois. Pas plus. Et je veux mon courrier avant neuf heures.": "fr/pemberton-h24.mp3",
+  "pemberton|Qu'est-ce que c'est que ce bruit ?": "fr/pemberton-h08.mp3",
+  "pemberton|Mais enfin, qui fait couler de l'eau à cette heure-ci ?": "fr/pemberton-h25.mp3",
+  "jones|Bonjour. Qu'est-ce qui se passe ?": "fr/jones-h01.mp3",
+  "jones|Bonjour. Vous voulez porter plainte ? Je vous écoute.": "fr/jones-h11.mp3",
+  "jones|Des croissants ? Ici, c'est la police !": "fr/jones-h02.mp3",
+  "jones|Ah. Combien ?": "fr/jones-h03.mp3",
+  "jones|Encore une ! Vous avez payé combien ?": "fr/jones-h12.mp3",
+  "jones|Votre prénom, s'il vous plaît ?": "fr/jones-h04.mp3",
+  "jones|Vous pouvez épeler ?": "fr/jones-h05.mp3",
+  "jones|Comment ça s'écrit ?": "fr/jones-h13.mp3",
+  "jones|Pardon ? Encore une fois.": "fr/jones-h06.mp3",
+  "jones|Votre numéro : cinq, sept, deux.": "fr/jones-h07.mp3",
+  "jones|Voici votre numéro de plainte : cinq, sept, deux. Gardez-le bien.": "fr/jones-h14.mp3",
+  "jones|Non : cinq, sept, deux.": "fr/jones-h08.mp3",
+  "jones|C'est la troisième annonce avec cette photo.": "fr/jones-h09.mp3",
+  "jones|C'est la troisième plainte ce mois-ci, et c'est toujours la même photo.": "fr/jones-h15.mp3",
+  "jones|Oui. Regardez bien la photo.": "fr/jones-h10.mp3",
+  "jones|Oui. Si vous reconnaissez quelque chose dessus, venez me voir.": "fr/jones-h16.mp3",
+  "tom|Bonjour ! Vous cherchez du travail ?": "fr/tom-h07.mp3",
+  "tom|Bonjour ! On m'a dit que vous cherchiez un peu d'argent. Vous savez servir ?": "fr/tom-h17.mp3",
+  "tom|Maintenant ! Les prix sont sur l'ardoise.": "fr/tom-h08.mp3",
+  "sam|Bonjour ! Deux baguettes, s'il vous plaît.": "fr/sam-h01.mp3",
+  "sam|Bonjour ! Il me faudrait deux baguettes, bien cuites.": "fr/sam-h04.mp3",
+  "sam|Pour deux baguettes ? Regardez l'ardoise !": "fr/sam-h02.mp3",
+  "sam|Merci ! Bonne journée !": "fr/sam-h03.mp3",
+  "leo|Bonjour ! Une tarte et un croissant.": "fr/leo-h09.mp3",
+  "leo|Tiens, vous êtes là ! Je prendrai une tarte et un croissant.": "fr/leo-h24.mp3",
+  "leo|Non, non ! Une tarte et un croissant.": "fr/leo-h10.mp3",
+  "leo|Et le croissant ? Il est gratuit ?": "fr/leo-h11.mp3",
+  "leo|Voilà. Vous travaillez bien !": "fr/leo-h12.mp3",
+  "tom|Bravo ! Voici vingt euros.": "fr/tom-h09.mp3",
+  "tom|Bravo, on dirait que vous avez fait ça toute votre vie ! Voici vingt euros.": "fr/tom-h18.mp3",
+  "maya|Montre la photo. Regarde la mer.": "fr/maya-h15.mp3",
+  "maya|Montre-moi encore la photo. Tu ne trouves pas la mer bizarre ?": "fr/maya-h35.mp3",
+  "maya|Oui, mais regarde bien !": "fr/maya-h16.mp3",
+  "maya|C'est un tableau ! Il vient de la galerie.": "fr/maya-h17.mp3",
+  "maya|Exactement, c'est un tableau ! Et je l'ai déjà vu, à la galerie.": "fr/maya-h36.mp3",
+  "fiona|Bonjour ! Vous aimez la peinture ?": "fr/fiona-h01.mp3",
+  "fiona|Bonjour ! Je peux vous renseigner ?": "fr/fiona-h08.mp3",
+  "fiona|Oui ! La mer en Bretagne. Il est vendu.": "fr/fiona-h02.mp3",
+  "fiona|Bien sûr, c'est la mer en Bretagne. Je l'ai vendu l'an dernier.": "fr/fiona-h09.mp3",
+  "fiona|Ah non. C'est un secret.": "fr/fiona-h03.mp3",
+  "fiona|Désolée, je ne donne jamais le nom de mes clients.": "fr/fiona-h10.mp3",
+  "fiona|Deux euros. Merci ! Bon… je vous aide.": "fr/fiona-h04.mp3",
+  "fiona|Oh oui, merci ! À gauche… Encore… Parfait !": "fr/fiona-h05.mp3",
+  "fiona|Quatre cents euros ? C'est terrible !": "fr/fiona-h06.mp3",
+  "fiona|Le tableau est chez monsieur Pemberton.": "fr/fiona-h07.mp3",
+  "fiona|Je ne vous ai rien dit, mais le tableau est chez monsieur Pemberton.": "fr/fiona-h11.mp3",
+  "pemberton|Encore vous ? Je n'ai pas de colis.": "fr/pemberton-h09.mp3",
+  "pemberton|Encore vous ? Je n'attends aucun colis aujourd'hui.": "fr/pemberton-h26.mp3",
+  "pemberton|Mon salon ? Non ! Pas du tout !": "fr/pemberton-h10.mp3",
+  "pemberton|Mon salon ? Certainement pas ! Quelle idée !": "fr/pemberton-h27.mp3",
+  "pemberton|C'est ça. Au revoir !": "fr/pemberton-h11.mp3",
+  "pemberton|Bon… Oui. C'est mon salon.": "fr/pemberton-h12.mp3",
+  "pemberton|Bon… D'accord. C'est bien mon salon. J'ai honte.": "fr/pemberton-h28.mp3",
+  "pemberton|Un homme en ciré jaune. Il a dit : « C'est pour le chauffage. »": "fr/pemberton-h13.mp3",
+  "pemberton|Un homme en ciré jaune. Il venait pour le chauffage, soi-disant. Il posait beaucoup de questions sur la loge.": "fr/pemberton-h29.mp3",
+  "pemberton|C'est lui ! C'est l'homme du chauffage !": "fr/pemberton-h14.mp3",
+  "brodie|Bonjour ! C'est pour quel pays ?": "fr/brodie-h01.mp3",
+  "brodie|Bonjour ! Quelle jolie carte ! Elle part dans quel pays ?": "fr/brodie-h05.mp3",
+  "brodie|Un timbre : deux euros, s'il vous plaît.": "fr/brodie-h02.mp3",
+  "brodie|Merci ! Écrivez votre carte ici.": "fr/brodie-h03.mp3",
+  "brodie|Très joli. Bonne journée !": "fr/brodie-h04.mp3",
+  "maya|Ça va ?": "fr/maya-h18.mp3",
+  "maya|Alors, cette loge ? Vous avez réussi à dormir ?": "fr/maya-h37.mp3",
+  "maya|Salut ! Tu vas bien ?": "fr/maya-h19.mp3",
+  "maya|Salut ! Tu as mis la bouteille dans la bonne poubelle, j'espère.": "fr/maya-h38.mp3",
+  "maya|Bonne soirée ! À demain !": "fr/maya-h20.mp3",
+  "maya|Je monte mes cinq étages. Si je ne reviens pas, prends mon courrier.": "fr/maya-h39.mp3",
+  "tom|Bonjour ! Le pain est chaud.": "fr/tom-h10.mp3",
+  "tom|Vous tombez bien, le pain sort du four.": "fr/tom-h19.mp3",
+  "tom|Un croissant, comme hier ?": "fr/tom-h11.mp3",
+  "tom|Ah, vous avez dit bonjour en entrant ! Vous êtes presque d'ici.": "fr/tom-h20.mp3",
+  "tom|Il n'y a plus de pain. Désolé !": "fr/tom-h12.mp3",
+  "tom|Il ne me reste qu'une baguette. Pemberton la prend toujours à dix-neuf heures.": "fr/tom-h21.mp3",
+  "rosa|Vous avez la clé ?": "fr/rosa-h15.mp3",
+  "rosa|La clé, vous l'avez toujours ? Je demande, c'est tout.": "fr/rosa-h32.mp3",
+  "rosa|Et les radis ?": "fr/rosa-h16.mp3",
+  "rosa|N'arrosez pas trop les radis. Ils savent nager, mais pas longtemps.": "fr/rosa-h33.mp3",
+  "rosa|Bonne nuit. Fermez la porte !": "fr/rosa-h17.mp3",
+  "rosa|Fermez bien la porte de la cour, il y a du vent ce soir.": "fr/rosa-h34.mp3",
+  "leo|Bonjour ! Un café ?": "fr/leo-h13.mp3",
+  "leo|Vous avez cinq minutes ? Avec moi, ça veut dire une heure.": "fr/leo-h25.mp3",
+  "leo|Vous dormez bien ?": "fr/leo-h14.mp3",
+  "leo|Alors, le matelas ? On entend presque la trompette, non ?": "fr/leo-h26.mp3",
+  "leo|Chut… Écoutez. C'est joli !": "fr/leo-h15.mp3",
+  "leo|Je joue doucement ce soir. Enfin, doucement pour moi.": "fr/leo-h27.mp3",
+  "okafor|Bonjour… Il est tôt.": "fr/okafor-h04.mp3",
+  "okafor|Je travaille la nuit. Pour moi, huit heures, c'est minuit.": "fr/okafor-h10.mp3",
+  "okafor|Bonjour ! Belle journée !": "fr/okafor-h05.mp3",
+  "okafor|J'ai bien dormi, aujourd'hui. Leo devait être sorti.": "fr/okafor-h11.mp3",
+  "okafor|Bonsoir. Je vais au travail.": "fr/okafor-h06.mp3",
+  "okafor|Je pars au travail. Gardez bien l'immeuble, il est à vous jusqu'à demain.": "fr/okafor-h12.mp3",
+  "pemberton|Oui ? Je lis.": "fr/pemberton-h15.mp3",
+  "pemberton|Si c'est pour parler de la pluie, je suis au courant.": "fr/pemberton-h30.mp3",
+  "pemberton|Le colis ? Bien. Merci.": "fr/pemberton-h16.mp3",
+  "pemberton|Mon colis est arrivé entier. C'est suspect.": "fr/pemberton-h31.mp3",
+  "pemberton|Il est tard. Bonne nuit.": "fr/pemberton-h17.mp3",
+  "pemberton|Bonne nuit. Et si vous croisez Leo, dites-lui que j'entends tout.": "fr/pemberton-h32.mp3",
+  "brodie|Bonjour ! Une lettre ?": "fr/brodie-h06.mp3",
+  "brodie|Bonjour ! Prenez un ticket. Il n'y a personne, mais prenez un ticket.": "fr/brodie-h07.mp3",
+  "brodie|Votre carte est partie !": "fr/brodie-h08.mp3",
+  "brodie|Votre carte est partie ce matin. J'ai choisi un joli timbre.": "fr/brodie-h09.mp3",
+  "brodie|La poste est fermée. Bonsoir !": "fr/brodie-h10.mp3",
+  "brodie|C'est fermé. Même les lettres d'amour attendent demain.": "fr/brodie-h11.mp3"
+ }
+}

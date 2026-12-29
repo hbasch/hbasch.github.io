@@ -1,0 +1,45 @@
+/* Ce que les chapitres ajoutent à l'interface : narration, objets à toucher. Couleurs, formes et tailles viennent de style.css. */
+#recit{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:1.2rem;background:#1a142466;animation:recit .3s}@keyframes recit{from{opacity:0}}
+#recit>div{width:min(92vw,34rem);max-height:86vh;overflow:auto;background:var(--papier);border:var(--bord);border-radius:var(--rayon);box-shadow:var(--pile),var(--ombre);padding:1.8rem 2rem;text-align:center}
+#recit p{margin:0 0 1.3rem;font-size:1.35rem;line-height:1.4;font-weight:700;text-wrap:pretty}#recit small{display:block;font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+#recit>div>button,#reponses .pret{min-height:3.1rem;padding:0 2.2rem;border-radius:99px;background:var(--accent);color:#fff;box-shadow:0 .3rem 0 var(--accent-bas);font-weight:800;font-size:1.15rem}
+#recit input{display:block;width:100%;min-height:3.4rem;margin:0 0 1.3rem;padding:0 1rem;font:700 1.5rem Figtree,system-ui,sans-serif;text-align:center;color:inherit;background:var(--creux);border:.15rem solid var(--rebord);border-radius:1rem}
+.liste{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}.liste button{min-height:3rem;padding:0 1.1rem;border-radius:1rem;font-weight:700;font-size:1.1rem;background:var(--creux);box-shadow:0 .2rem 0 var(--rebord)}.liste button:hover{background:var(--soleil)}
+.gain{height:6rem}.gain svg{height:6rem;stroke:none}.gain span{font-size:5rem;line-height:6rem}
+.plateau{display:grid;gap:.8rem;justify-items:center;pointer-events:auto}.objets{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+.objet{position:relative;display:grid;place-items:center;min-width:5.4rem;height:5.4rem;padding:0 .7rem;font-size:1.5rem;font-weight:800;background:var(--papier);border:var(--bord);border-radius:var(--rayon);box-shadow:var(--pile),var(--ombre)}.objet svg{width:3.7rem;height:3.7rem;stroke:none}.objet span{font-size:3.1rem;line-height:1}.objet:hover{background:var(--soleil)}.objet:active{transform:translateY(.2rem)}.objet:disabled{opacity:.6;cursor:default}
+.objet[data-nombre]:not([data-nombre=""]):after{content:attr(data-nombre);position:absolute;right:-.5rem;top:-.6rem;min-width:1.9rem;height:1.9rem;padding:0 .4rem;border-radius:1rem;background:var(--accent);color:#fff;font:800 1.1rem/1.9rem Figtree,system-ui,sans-serif}
+.montre{display:grid;place-items:center;width:4.8rem;height:4.8rem;border-radius:50%;background:var(--soleil);box-shadow:var(--ombre)}.montre svg{width:3.2rem;height:3.2rem;stroke:none}.montre span{font-size:2.7rem;line-height:1}
+.secoue{animation:secoue .4s!important}@keyframes secoue{25%{margin-left:-.8rem}50%{margin-left:.7rem}75%{margin-left:-.4rem}}
+#chapitresuivant{display:block;margin:0 auto .8rem;min-height:3.2rem;padding:0 2.2rem;border-radius:99px;background:var(--soleil);color:var(--encre);font-weight:800;font-size:1.2rem;box-shadow:0 .3rem 0 var(--rebord),var(--ombre)}
+#rejouer{display:block;margin:.8rem auto 0;padding:.4rem;text-decoration:underline;font-weight:700}
+@media(max-width:760px){.objet{min-width:4.4rem;height:4.6rem}.objet svg{width:3rem;height:3rem}.objet span{font-size:2.6rem}}
+.ardoise{display:grid;grid-template-columns:auto auto;gap:.2rem .8rem;align-items:center;width:max-content;margin:0 0 .4rem;padding:.7rem 1.1rem;border-radius:var(--rayon);border:.35rem solid #a8733f;background:#2f3a36;color:#fdf6e3;font-weight:800;font-size:1.2rem;box-shadow:var(--ombre)}.ardoise dd{margin:0}.ardoise svg{display:block;width:1.8rem;height:1.8rem;stroke:none}.ardoise span{font-size:1.5rem;line-height:1.2}
+#recit .don{font-size:1.1rem;font-weight:500;margin-top:-.7rem}
+/* prononciation écrite et réécoute, pour un grand débutant */
+#selit,.rep em{display:block;margin-top:.25rem;font-style:normal;font-size:1rem;font-weight:700;color:var(--accent)}#selit:empty{display:none}.ecrit #selit{opacity:0}.rep em{font-size:.92rem;margin-top:.05rem}.rep:hover em,.rep.dite em{color:inherit}
+.oreille{display:grid;place-items:center;width:2.9rem;height:2.9rem;flex:none;border-radius:50%;background:var(--soleil);box-shadow:0 .2rem 0 var(--rebord)}.oreille svg{width:1.5rem;height:1.5rem}.oreille.lent:after{content:"½";position:absolute;margin:1.9rem 0 0 1.9rem;font-size:.95rem;font-weight:800}
+#redire{position:absolute;right:1rem;top:-1.45rem}#redire[hidden]{display:none}.avecson{display:flex;gap:.6rem;align-items:center}.avecson .rep{flex:1}
+/* la carte de fin : les mots sur deux colonnes, pour que le bouton du chapitre suivant se voie sans défiler */
+#fin{z-index:7}@media(min-width:720px){#fin{width:min(94vw,48rem)}#fin #mots{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .7rem}#fin #mots div{margin:0}}
+/* l'histoire jusqu'ici, et le journal des missions */
+#mission{cursor:pointer}#mission:focus-visible{outline:.2rem solid var(--accent);outline-offset:.2rem}
+#recit h2{margin:0 0 1rem;font-size:1.5rem;line-height:1.2}#recit .resume{font-size:1.1rem;font-weight:500;line-height:1.5;text-align:left;margin-top:.5rem}
+.journal{margin:0 0 1.4rem;padding:0;list-style:none;text-align:left;font-size:1.05rem;line-height:1.35}.journal li{position:relative;padding:.35rem 0 .35rem 2rem}.journal li::before{position:absolute;left:.2rem;content:'✓';font-weight:900;color:var(--accent)}.journal .fait{opacity:.72}.journal .encours{font-weight:800}.journal .encours::before{content:'➜'}
+/* dans les réglages : repartir du début du chapitre */
+#recommencer{min-height:2.6rem;padding:.3rem .8rem;border-radius:.8rem;background:var(--creux);font-weight:700;font-size:.92rem}#recommencer:hover{background:color-mix(in srgb,var(--soleil) 55%,var(--creux))}#recommencer.sur{background:var(--accent);color:#fff}.maison #recommencer,#recommencer[hidden]{display:none}
+/* le calendrier de la semaine */
+.semaine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;width:min(94vw,34rem)}.jour{position:relative;display:grid;align-content:center;justify-items:center;min-width:0;height:5.4rem;padding:1rem .2rem .2rem;background:linear-gradient(var(--accent) 0 .9rem,var(--papier) 0);border:var(--bord);border-radius:.9rem;box-shadow:var(--pile),var(--ombre);overflow:hidden}.jour b{font-size:1.1rem}.jour small{opacity:.7;font-size:.85rem}
+.jour.place,.jour[aria-pressed=true]{background:linear-gradient(var(--accent) 0 .9rem,var(--creux) 0)}.jour.place{opacity:.72}.jour.place:after,.jour[aria-pressed=true]:after{content:'';position:absolute;left:8%;right:8%;top:58%;height:.3rem;border-radius:1rem;background:var(--accent);transform:rotate(-18deg)}
+@media(max-width:760px){.semaine{gap:.45rem}.jour{height:4rem}.jour b{font-size:.92rem}}
+/* ce que le joueur sait faire maintenant, en tête de ses mots */
+#fin #mots .sais{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .5rem;padding:.7rem .9rem .85rem;background:color-mix(in srgb,var(--menthe) 16%,var(--papier))}#mots .sais dt{flex-basis:100%;text-align:center}#mots .sais dd{padding:.2rem .8rem .28rem .6rem;border-radius:99px;background:var(--menthe);color:#fff;font-size:.95rem;font-weight:700;text-align:left}.sais dd:before{content:"✓ ";font-weight:900}
+@media(max-width:719px),(max-height:600px){#fin #mots .sais{gap:.3rem;padding:.4rem .6rem .55rem}#mots .sais dt{font-size:1rem}#mots .sais dd{font-size:.85rem;padding:.1rem .6rem .18rem .45rem}}
+.objet.lu{align-content:center;line-height:1.15}.objet em{font-style:normal;font-size:.95rem;font-weight:700;color:var(--accent)}
+/* un pays écrit en chinois : son pinyin et sa traduction, dessous, en minuscules */
+#recit .liste button small{display:block;margin-top:.1rem;text-transform:none;letter-spacing:0;font-weight:600;opacity:.8}
+
+/* « Le chapitre 1 est gratuit… », à l'accueil et à la fin du chapitre */
+.gratuit,#carte .gratuit{margin:.9rem auto 0;max-width:30rem;font:500 .95rem/1.4 var(--texte,inherit);font-family:inherit;letter-spacing:0;text-transform:none;text-wrap:balance;color:var(--encre)}#fin .gratuit{margin:.2rem auto .8rem;align-self:center}
+@media(max-height:760px){#carte .gratuit{margin-top:.55rem;font-size:.85rem;line-height:1.3}#fin .gratuit{font-size:.85rem;margin-bottom:.55rem}}
+@media(max-height:560px) and (orientation:landscape){#carte .gratuit{grid-column:2;grid-row:3/5;align-self:center;margin:0 auto}#fin .gratuit{grid-column:2;grid-row:2;max-width:15rem;margin:0}}

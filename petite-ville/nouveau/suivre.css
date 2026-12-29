@@ -1,0 +1,11 @@
+/* Les liens vers Instagram et YouTube : en haut à gauche de l'accueil, dans les réglages et sur la page de fin d'un chapitre */
+.suivre{display:flex;align-items:center;gap:.5rem;margin:0;font-weight:800}
+.suivre a{display:grid;place-items:center;width:2.9rem;height:2.9rem;border-radius:50%;background:var(--creux);color:var(--encre)}
+.suivre a:hover{background:var(--soleil)}.suivre a:focus-visible{outline:.2rem solid var(--accent);outline-offset:.15rem}
+.suivre svg{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#accueil .suivre{position:fixed;left:max(1rem,env(safe-area-inset-left));top:calc(1rem + env(safe-area-inset-top));pointer-events:auto}#accueil .suivre span{display:none}
+#accueil .suivre a{background:var(--papier);box-shadow:var(--ombre)}#accueil .suivre a:hover{background:var(--soleil)}
+#barre .suivre{justify-content:space-between}#barre .suivre span{margin-right:auto}
+#fin .suivre{justify-content:center;margin-top:.8rem}
+/* téléphone couché : pas la place, les liens restent dans les réglages */
+@media(max-height:500px){#fin .suivre,#accueil .suivre{display:none}}
