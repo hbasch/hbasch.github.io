@@ -3,7 +3,7 @@
 <link rel="canonical" href="https://hadrienbasch.com/sabotage/jouer/">
 <meta property="og:title" content="Sabotage, le jeu"><meta property="og:description" content="Paris, Montmartre, 1939-1944. Suzanne sert des cafés, et elle écoute."><meta property="og:type" content="website"><meta property="og:url" content="https://hadrienbasch.com/sabotage/jouer/"><meta property="og:image" content="https://hadrienbasch.com/sabotage/jouer/partage.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0a09'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-weight='800' font-size='40' fill='%23f3d5b8' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<style>.site{color:#f3d5b8;text-underline-offset:.25em;text-decoration-color:#f3d5b866}#garde{display:grid;gap:1.1rem;justify-items:center;max-width:26rem;margin:0 auto;padding:0 6vw}#garde button{padding:.7rem 1.2rem;border:1px solid #f3d5b888}#charge.garde #barre{display:none}</style>
+<style>#charge{justify-items:center}.site{color:#f3d5b8;text-underline-offset:.25em;text-decoration-color:#f3d5b866}#garde{display:grid;gap:1.1rem;justify-items:center;max-width:26rem;margin:0 auto;padding:0 6vw}#garde button{padding:.7rem 1.2rem;border:1px solid #f3d5b888}#charge.garde #barre{display:none}</style>
 <style>
 @font-face{font-family:"Bebas Neue";src:url(polices/bebas-neue-latin-400-normal.woff2)}@font-face{font-family:Inter;src:url(polices/inter-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:600;src:url(polices/inter-latin-600-normal.woff2)}@font-face{font-family:"La Belle Aurore";src:url(polices/la-belle-aurore-latin-400-normal.woff2)}@font-face{font-family:"Old Standard";src:url(polices/old-standard-tt-latin-400-normal.woff2)}@font-face{font-family:"Special Elite";src:url(polices/special-elite-latin-400-normal.woff2)}
 *{box-sizing:border-box;margin:0}html,body{height:100%;background:#0b0a09;color:#efe7d8;font:17px/1.5 Inter,sans-serif;overflow:hidden}#toile,#toile canvas{position:fixed;inset:0;display:block}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:focus-visible{outline:2px solid #f3d5b8;outline-offset:3px}
@@ -28,7 +28,7 @@
 <div id="fps" style="position:fixed;right:8px;bottom:6px;font-size:12px;color:#fffb;pointer-events:none"></div><div id="charge" class="ui v"><h1>Sabotage</h1><div id="barre"><i></i></div><p></p></div><script>
 (function(){
  var p=document.querySelector('#charge p'), c=document.querySelector('#charge');
- function jouer(){ c.classList.remove('garde'); p.textContent='175 Mo au premier chargement. Le jeu s’ouvre à la moitié, le reste suit.'; import('./jeu.js?v=a4f84f3aab').catch(function(e){ p.textContent='Le chargement a échoué : '+e.message; }); }
+ function jouer(){ c.classList.remove('garde'); p.textContent='175 Mo au premier chargement. Le jeu s’ouvre à la moitié, le reste suit.'; import('./jeu.js?v=ce26ea66e1').catch(function(e){ p.textContent='Le chargement a échoué : '+e.message; }); }
  var gl=false; try{ gl=!!document.createElement('canvas').getContext('webgl2'); }catch(e){}
  var tactile=matchMedia('(hover:none) and (pointer:coarse)').matches;
  if(gl&&!tactile) return jouer();
