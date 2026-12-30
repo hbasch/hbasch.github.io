@@ -17,5 +17,9 @@ export const PROPRES = {
   paraty: {
     lit: { l: 1.2, p: 2.1, h: 1.18, teint: 1, c: 'blue' }, table: { l: 1.24, p: .82, h: .73, plateau: .7295, teint: 1, c: 'blue' }, chaise: { l: .68, p: .7, h: 1.02, teint: 1, c: 'yellow' }, coffre: { l: .94, p: .52, h: .57, plateau: .56, teint: 1, c: 'green' }, lampe: { l: .5, p: .5, h: 1.45, teint: 1, c: 'red', eclaire: 1.24 }, tapis: { l: 1.8, p: 1.8, h: .03, pose: 'tapis', teint: 1, c: 'red' },
     coador: dessus(.44, .28, .46, { teint: 1, c: 'blue' }), fruteira: dessus(.43, .43, .26), filtro: dessus(.34, .39, .58, { teint: 1, c: 'blue' }), lanterna: dessus(.22, .22, .43, { teint: 1, c: 'red', eclaire: .17 }), bateau: dessus(.56, .2, .43), tableau: mur(.92, .66), boia: mur(.66, .62, { teint: 1, c: 'red' }), miroir: mur(.72, .72, { teint: 1, c: 'blue' }), vase: dessus(.4, .4, .68, { teint: 1, c: 'blue' }), mortaio: { l: .34, p: .34, h: .82 }, marmite: dessus(.48, .38, .34)
+  },
+  suzhou: {
+    lit: { l: 1.3, p: 2.14, h: 2.08, teint: 1, c: 'red' }, table: { l: 1.28, p: .84, h: .776, plateau: .776, teint: 1, c: 'yellow' }, chaise: { l: .62, p: .54, h: .98, teint: 1, c: 'blue' }, tabouret: { l: .4, p: .4, h: .5, teint: 1, c: 'red' }, lampe: { l: .52, p: .42, h: 1.7, teint: 1, c: 'red', eclaire: 1.24 }, tapis: { l: 2.12, p: 1.34, h: .03, pose: 'tapis', teint: 1, c: 'blue' },
+    theiere: dessus(.46, .3, .2, { teint: 1, c: 'green' }), bol: dessus(.38, .3, .16, { teint: 1, c: 'blue' }), thermos: dessus(.26, .2, .46, { teint: 1, c: 'red' }), pinceau: dessus(.44, .3, .36, { teint: 1, c: 'blue' }), chapeau: mur(.66, .66, { teint: 1, c: 'red' }), tableau: mur(.54, .98), horloge: mur(.5, .78, { teint: 1, c: 'green' }), miroir: mur(.6, .75, { teint: 1, c: 'red' }), vase: dessus(.4, .36, .84, { teint: 1, c: 'blue' }), marmite: dessus(.5, .4, .28, { teint: 1, c: 'brown' }), panier: { l: .42, p: .42, h: .54, teint: 1, c: 'red' }
   }
 };

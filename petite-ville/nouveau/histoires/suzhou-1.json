@@ -453,7 +453,16 @@
     },
     "2.10",
     "2.11",
-    "2.12"
+    "2.12",
+    {
+     "maison": "theiere",
+     "nom": "茶壶",
+     "recit": {
+      "fr": "Li nainai pose une petite théière de terre dans tes mains. Dans cette maison, personne ne dort sans la sienne.",
+      "en": "Li nainai puts a little clay teapot in your hands. In this house, nobody sleeps without their own.",
+      "es": "Li nainai te pone una pequeña tetera de barro en las manos. En esta casa, nadie duerme sin la suya."
+     }
+    }
    ]
   },
   {
@@ -485,7 +494,16 @@
      }
     },
     "3.6",
-    "3.7"
+    "3.7",
+    {
+     "maison": "tapis",
+     "nom": "地毯",
+     "recit": {
+      "fr": "Dans ta chambre, le parquet est froid. Maya te prête son tapis de soie, et oublie aussitôt de le reprendre.",
+      "en": "The floor in your room is cold. Maya lends you her silk rug, and promptly forgets to take it back.",
+      "es": "El suelo de tu habitación está frío. Maya te presta su alfombra de seda y enseguida se olvida de pedírtela."
+     }
+    }
    ],
    "avant": {
     "recit": {
@@ -538,7 +556,16 @@
     "4.9",
     "4.10",
     "4.11",
-    "4.12"
+    "4.12",
+    {
+     "maison": "bol",
+     "nom": "碗",
+     "recit": {
+      "fr": "Wang shifu te laisse le bol. « Reviens avec, il sera toujours plein. »",
+      "en": "Wang shifu lets you keep the bowl. “Bring it back whenever you like, it will always be filled.”",
+      "es": "Wang shifu te deja el cuenco. «Vuelve con él, siempre estará lleno»."
+     }
+    }
    ]
   },
   {
@@ -578,7 +605,16 @@
     "5.9",
     "5.10",
     "5.11",
-    "5.12"
+    "5.12",
+    {
+     "maison": "lampe",
+     "nom": "灯笼",
+     "recit": {
+      "fr": "Xiao Mei allume une lanterne de ta couleur et te la donne : la tienne sera neuve.",
+      "en": "Xiao Mei lights a lantern in your colour and gives it to you: yours will be new.",
+      "es": "Xiao Mei enciende un farolillo de tu color y te lo da: el tuyo será nuevo."
+     }
+    }
    ]
   },
   {
@@ -616,6 +652,15 @@
       "fr": "Il s'en va si vite qu'il oublie son chapeau. Lui aussi, ces lettres lui font peur.",
       "en": "He leaves so fast that he forgets his hat. Those characters scare him, too.",
       "es": "Se va tan deprisa que se olvida el sombrero. A él también le dan miedo esos caracteres."
+     }
+    },
+    {
+     "maison": "chapeau",
+     "nom": "帽子",
+     "recit": {
+      "fr": "Le lendemain, tu lui rapportes son chapeau. Il refuse de le reprendre : il en a six autres.",
+      "en": "The next day, you take his hat back to him. He won't have it: he has six more.",
+      "es": "Al día siguiente le devuelves el sombrero. No lo quiere: tiene otros seis."
      }
     }
    ],
@@ -664,7 +709,16 @@
     "7.9",
     "7.10",
     "7.11",
-    "7.12"
+    "7.12",
+    {
+     "maison": "tableau",
+     "nom": "书法",
+     "recit": {
+      "fr": "Avant ton départ, il trempe son pinceau et trace deux caractères : 平安, « la paix ». C'est le nom du pont.",
+      "en": "Before you leave, he dips his brush and draws two characters: 平安, “peace”. It's the name of the bridge.",
+      "es": "Antes de que te vayas, moja el pincel y traza dos caracteres: 平安, «paz». Es el nombre del puente."
+     }
+    }
    ]
   },
   {
@@ -690,7 +744,16 @@
     "8.6",
     "8.7",
     "8.8",
-    "8.9"
+    "8.9",
+    {
+     "maison": "thermos",
+     "nom": "热水瓶",
+     "recit": {
+      "fr": "Le docteur Ou te tend un thermos à fleurs. Pour le chat, pour toi, pour tout : de l'eau chaude.",
+      "en": "Doctor Ou hands you a flowery thermos flask. For the cat, for you, for everything: hot water.",
+      "es": "El doctor Ou te da un termo de flores. Para el gato, para ti, para todo: agua caliente."
+     }
+    }
    ],
    "avant": {
     "recit": {
@@ -749,7 +812,16 @@
     "9.9",
     "9.10",
     "9.11",
-    "9.12"
+    "9.12",
+    {
+     "maison": "tabouret",
+     "nom": "凳子",
+     "recit": {
+      "fr": "Liu ayi ajoute son tabouret de bambou. Elle ne s'assoit jamais, de toute façon.",
+      "en": "Liu ayi throws in her bamboo stool. She never sits down anyway.",
+      "es": "Liu ayi añade su taburete de bambú. De todas formas, nunca se sienta."
+     }
+    }
    ],
    "avant": {
     "recit": {
@@ -827,7 +899,16 @@
      "dessin": "pinceau"
     },
     "10.9",
-    "10.10"
+    "10.10",
+    {
+     "maison": "horloge",
+     "nom": "钟",
+     "recit": {
+      "fr": "L'agent Zhang te confie l'horloge du poste. Elle s'est arrêtée à huit heures, forcément.",
+      "en": "Officer Zhang gives you the clock from the station. It has stopped at eight o'clock, of course.",
+      "es": "El agente Zhang te confía el reloj de la comisaría. Se ha parado a las ocho, cómo no."
+     }
+    }
    ]
   },
   {
@@ -882,7 +963,16 @@
     "11.11",
     "11.12",
     "11.13",
-    "11.14"
+    "11.14",
+    {
+     "maison": "pinceau",
+     "nom": "毛笔",
+     "recit": {
+      "fr": "Xiao Long te donne ses vieux pinceaux et un peu d'encre. « Pour écrire à quelqu'un. »",
+      "en": "Xiao Long gives you his old brushes and a little ink. “To write to someone.”",
+      "es": "Xiao Long te da sus viejos pinceles y un poco de tinta. «Para escribirle a alguien»."
+     }
+    }
    ]
   },
   {
@@ -1023,7 +1113,16 @@
      }
     },
     "13.15",
-    "13.16"
+    "13.16",
+    {
+     "maison": "chaise",
+     "nom": "椅子",
+     "recit": {
+      "fr": "Quand tu remontes, un fauteuil t'attend près de ta table. Li nainai en a gardé un pour elle, et un pour A Yue.",
+      "en": "When you go back upstairs, an armchair is waiting by your table. Li nainai has kept one for herself, and one for A Yue.",
+      "es": "Cuando vuelves arriba, un sillón te espera junto a la mesa. Li nainai se ha quedado uno para ella y otro para A Yue."
+     }
+    }
    ],
    "avant": {
     "recit": {
