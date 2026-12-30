@@ -1,22 +1,28 @@
 /* Les villes achetées. La boutique (dossier boutique/, sur son propre site) vend la suite d'une ville ; ici on ouvre ce qui est payé.
    Au retour, l'adresse du jeu porte « #achat=<numéro> » : le service dit si c'est payé, et relie l'achat au code de la partie, pour les autres appareils.
    Réglages : config.js, clé « boutique ». Sans elle (versions itch.io), rien de tout cela n'apparaît.
-     adresse  la boutique ; service  false = répétition sans Stripe ; visible  false = le bouton d'achat ne se montre qu'aux appareils passés par « ?boutique ».
+     adresse  la boutique ; service  false = répétition sans Stripe. Avant l'ouverture, « ?boutique » montre la vente sur cet appareil seulement (« ?boutique=non » arrête).
      prives  true = les chapitres payants ne sont plus sur le site : le service ne les envoie qu'avec un numéro d'achat valable (outils/site/LISEZMOI.md).
      ailleurs, devise  la démo d'itch.io (outils/itch) : une page de vente par ville, en dollars, ouverte à côté du jeu.
    Tant que « prives » est à false, on peut lire les chapitres 2 et 3 sans payer. À passer à true avant d'ouvrir. */
-import { texteJson } from './reseau.js';
+import { texteJson } from './reseau.js'; import { compter } from './compter.js';
 const CFG = window.PV_CONFIG || {}, B = CFG.boutique, CLE = 'chatter_achats', VILLE = /^[a-z]{2,20}$/;
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
-if (B && /[?&]boutique\b/.test(location.search)) garder('chatter_boutique', 1);
+if (B && /[?&]boutique\b/.test(location.search)) garder('chatter_boutique', /[?&]boutique=non\b/.test(location.search) ? 0 : 1);
 /* { ville : [numéro d'achat, 1 si relié à la partie en ligne] } ; un essai ne vaut que pendant la répétition */
 const achats = () => lire(CLE, {}), vaut = a => !!a && (B?.service ? a[0].startsWith('cs_') : a[0].startsWith('essai_'));
 /* la version à télécharger (itch.io) garde ses chapitres avec elle */
 export const prives = !!B?.prives && location.hostname === 'hadrienbasch.com';
 export const possede = v => !!B && vaut(achats()[v]);
-export const vend = !!B, enVente = () => !!B && (B.visible || !!lire('chatter_boutique', 0));
-export const ailleurs = !!B?.ailleurs, lien = (v, aide) => ailleurs ? B.ailleurs[v] : `${B.adresse}?l=${aide}&ville=${v}`;
-export const prix = aide => new Intl.NumberFormat({ en: 'en-IE', fr: 'fr-FR', es: 'es-ES', tr: 'tr-TR' }[aide] || 'en-IE', { style: 'currency', currency: B.devise || 'EUR', currencyDisplay: 'narrowSymbol' }).format(B.prix);
+/* les réglages de la vente, un seul fichier pour le jeu, la boutique et le paiement : boutique/vente.json { ouverte, villes en vente, prix, missions_gratuites }. Gardés d'une visite à l'autre ; sans eux, rien n'est en vente et aucun prix ne s'affiche.
+   La version d'itch.io les porte dans config.js (« prix », « visible »), et son chapitre 1 est gratuit en entier. */
+let R = B?.prix ? { ouverte: B.visible, prix: B.prix } : lire('chatter_vente', null);
+const regles = B && !B.prix ? fetch(B.adresse + 'vente.json', { signal: AbortSignal.timeout(4000) }).then(r => r.ok ? r.json() : null).then(v => { if (v?.prix > 0 && Array.isArray(v.villes)) garder('chatter_vente', R = v); }).catch(() => { /* on garde les derniers connus */ }) : null;
+export const vend = () => !!R, enVente = v => !!R && (!R.villes || R.villes.includes(v)) && (R.ouverte || !!lire('chatter_boutique', 0));
+/* dans une ville en vente et pas achetée, l'histoire s'arrête après ce nombre de missions. Avant l'ouverture, le chapitre 1 reste entier : on n'arrête personne qui ne peut pas acheter. */
+export const arret = v => R?.villes && enVente(v) && !possede(v) ? R.missions_gratuites : Infinity;
+export const ailleurs = !!B?.ailleurs, lien = (v, aide) => ailleurs ? B.ailleurs[v] : `${B.adresse}?l=${aide}&ville=${v}${R?.ouverte ? '' : '&essai'}`;
+export const prix = aide => new Intl.NumberFormat({ en: 'en-IE', fr: 'fr-FR', es: 'es-ES', tr: 'tr-TR' }[aide] || 'en-IE', { style: 'currency', currency: B.devise || 'EUR', currencyDisplay: 'narrowSymbol' }).format(R.prix);
 
 async function appeler(corps, ms) {
   const r = await fetch(`${CFG.url}/functions/v1/boutique`, { method: 'POST', headers: { apikey: CFG.key, 'Content-Type': 'application/json' }, body: JSON.stringify(corps), signal: AbortSignal.timeout(ms) });
@@ -50,11 +56,11 @@ export function chapitre(v, n) {
 }
 /* avant le jeu, après sauvegarde.js qui a posé la partie */
 export async function debut() {
-  if (!B) return; const m = /^#achat=(cs_\w+|essai_[a-z]+)$/.exec(location.hash), l = new URLSearchParams(location.search).get('l'); if (/^(en|fr|es)$/.test(l || '') && !localStorage.getItem('chatter_aide')) localStorage.setItem('chatter_aide', l);
+  if (!B) return; if (!R) await regles; const m = /^#achat=(cs_\w+|essai_[a-z]+)$/.exec(location.hash), l = new URLSearchParams(location.search).get('l'); if (/^(en|fr|es)$/.test(l || '') && !localStorage.getItem('chatter_aide')) localStorage.setItem('chatter_aide', l);
   if (m) {
     history.replaceState(null, '', location.pathname + location.search); let v = null; for (let n = 0; n < 2 && !v; n++) try { v = await verifier(m[1], 8000); break; } catch (e) { /* on redemande une fois */ }
     /* le chapitre 1 est fini : on entre dans le deuxième */
-    if (v) { history.replaceState(null, '', location.pathname + location.search + '#' + v); if (lire('chatter_fini_' + v, 0) && lire('chatter_chapitre_' + v, 1) < 2) garder('chatter_chapitre_' + v, 2); }
+    if (v) { compter('achat', v, l || ''); history.replaceState(null, '', location.pathname + location.search + '#' + v); if (lire('chatter_fini_' + v, 0) && lire('chatter_chapitre_' + v, 1) < 2) garder('chatter_chapitre_' + v, 2); }
   }
   if (B.service) rapporter().catch(() => {});
 }

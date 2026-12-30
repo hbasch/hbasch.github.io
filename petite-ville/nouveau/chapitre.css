@@ -47,3 +47,5 @@
 /* le carnet : relier deux phrases qui ne vont pas ensemble */
 .notes{width:100%;box-sizing:border-box;max-height:56vh;max-height:56dvh;overflow:auto;align-content:start;padding:.9rem;border-radius:var(--rayon);background:var(--papier);box-shadow:var(--pile),var(--ombre)}.notes p{margin:0;font-weight:700;text-align:center}.carnet{display:grid;gap:.5rem;width:100%}
 .note{display:grid;gap:.1rem;width:100%;min-height:3rem;padding:.5rem .9rem;text-align:left;font-size:1.1rem;color:inherit;background:var(--creux);border:.15rem solid var(--rebord);border-radius:1rem}.note b{font-size:.88rem;color:var(--accent)}.note[aria-pressed=true]{background:var(--soleil);border-color:var(--accent)}
+/* la fin de la partie gratuite */
+#recit .offre{font-size:1.15rem;font-weight:500}#recit>div>button.pret{padding:0 1.2rem}#recit>div>button.plus{display:block;margin:.7rem auto 0;background:none;box-shadow:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.25em}
