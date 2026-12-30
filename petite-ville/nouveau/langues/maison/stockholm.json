@@ -1,0 +1,591 @@
+{
+ "langue": "sv",
+ "aides": [
+  "fr",
+  "en",
+  "es"
+ ],
+ "selit": "fr",
+ "objets": {
+  "lit": {
+   "mot": [
+    "sängen",
+    "le lit",
+    "the bed",
+    "la cama",
+    "SÈNG-enn"
+   ],
+   "phrases": [
+    [
+     "Min säng är varm.",
+     "Mon lit est chaud.",
+     "My bed is warm.",
+     "Mi cama está calentita.",
+     "minn SÈNG è VARM"
+    ],
+    [
+     "Min säng är varm.",
+     "Mon lit est chaud.",
+     "My bed is warm.",
+     "Mi cama está calentita.",
+     "minn SÈNG è VARM"
+    ]
+   ]
+  },
+  "lampe": {
+   "mot": [
+    "stjärnan",
+    "l'étoile",
+    "the star",
+    "la estrella",
+    "CHÈR-nan"
+   ],
+   "phrases": [
+    [
+     "Titta, en stjärna!",
+     "Regarde, une étoile !",
+     "Look, a star!",
+     "¡Mira, una estrella!",
+     "TIT-ta, enn CHÈR-na"
+    ],
+    [
+     "Titta, en stjärna!",
+     "Regarde, une étoile !",
+     "Look, a star!",
+     "¡Mira, una estrella!",
+     "TIT-ta, enn CHÈR-na"
+    ]
+   ]
+  },
+  "kaffe": {
+   "mot": [
+    "kaffepannan",
+    "la cafetière",
+    "the coffee pot",
+    "la cafetera",
+    "KA-fé-pan-nan"
+   ]
+  },
+  "table": {
+   "mot": [
+    "bordet",
+    "la table",
+    "the table",
+    "la mesa",
+    "BOUR-dèt"
+   ]
+  },
+  "gungstol": {
+   "mot": [
+    "gungstolen",
+    "la chaise à bascule",
+    "the rocking chair",
+    "la mecedora",
+    "GUNNG-stou-lenn"
+   ]
+  },
+  "tapis": {
+   "mot": [
+    "mattan",
+    "le tapis",
+    "the rug",
+    "la alfombra",
+    "MAT-tan"
+   ]
+  },
+  "chandelier": {
+   "mot": [
+    "ljusstaken",
+    "le chandelier",
+    "the candle holder",
+    "el candelabro",
+    "YUS-sta-kenn"
+   ]
+  },
+  "tableau": {
+   "mot": [
+    "tavlan",
+    "le tableau",
+    "the picture",
+    "el cuadro",
+    "TAV-lan"
+   ]
+  },
+  "cheval": {
+   "mot": [
+    "dalahästen",
+    "le cheval de Dalécarlie",
+    "the Dala horse",
+    "el caballo de Dalecarlia",
+    "DA-la-hès-tenn"
+   ]
+  },
+  "cle": {
+   "mot": [
+    "nyckeln",
+    "la clé",
+    "the key",
+    "la llave",
+    "NUK-kèln"
+   ]
+  },
+  "soffa": {
+   "mot": [
+    "soffan",
+    "le canapé",
+    "the sofa",
+    "el sofá",
+    "SOF-fan"
+   ]
+  },
+  "miroir": {
+   "mot": [
+    "spegeln",
+    "le miroir",
+    "the mirror",
+    "el espejo",
+    "SPÉ-guèln"
+   ],
+   "phrases": [
+    [
+     "Vad fin spegeln är!",
+     "Comme il est beau, le miroir !",
+     "What a nice mirror!",
+     "¡Qué bonito es el espejo!",
+     "va FINN SPÉ-guèln è"
+    ],
+    [
+     "Vad fin spegeln är!",
+     "Comme il est beau, le miroir !",
+     "What a nice mirror!",
+     "¡Qué bonito es el espejo!",
+     "va FINN SPÉ-guèln è"
+    ]
+   ]
+  },
+  "vase": {
+   "mot": [
+    "vasen",
+    "le vase",
+    "the vase",
+    "el jarrón",
+    "VA-senn"
+   ],
+   "phrases": [
+    [
+     "Titta, jordgubbar!",
+     "Regarde, des fraises !",
+     "Look, strawberries!",
+     "¡Mira, fresas!",
+     "TIT-ta, YOURD-gub-bar"
+    ],
+    [
+     "Titta, jordgubbar!",
+     "Regarde, des fraises !",
+     "Look, strawberries!",
+     "¡Mira, fresas!",
+     "TIT-ta, YOURD-gub-bar"
+    ]
+   ]
+  },
+  "marmite": {
+   "mot": [
+    "grytan",
+    "la marmite",
+    "the pot",
+    "la olla",
+    "GRU-tan"
+   ],
+   "phrases": [
+    [
+     "Jag har fem morötter!",
+     "J'ai cinq carottes !",
+     "I have five carrots!",
+     "¡Tengo cinco zanahorias!",
+     "ya HAR FÈMM MOU-reut-ter"
+    ],
+    [
+     "Jag har fem morötter!",
+     "J'ai cinq carottes !",
+     "I have five carrots!",
+     "¡Tengo cinco zanahorias!",
+     "ya HAR FÈMM MOU-reut-ter"
+    ]
+   ]
+  },
+  "panier": {
+   "mot": [
+    "korgen",
+    "le panier",
+    "the basket",
+    "la cesta",
+    "KOR-yenn"
+   ],
+   "phrases": [
+    [
+     "Vill du ha en purjolök?",
+     "Tu veux un poireau ?",
+     "Do you want a leek?",
+     "¿Quieres un puerro?",
+     "vill du HA enn PUR-yo-leuk"
+    ],
+    [
+     "Vill du ha en purjolök?",
+     "Tu veux un poireau ?",
+     "Do you want a leek?",
+     "¿Quieres un puerro?",
+     "vill du HA enn PUR-yo-leuk"
+    ]
+   ]
+  }
+ },
+ "couleurs": {
+  "red": {
+   "teinte": "#b8382f",
+   "mot": [
+    "rött",
+    "rouge",
+    "red",
+    "rojo",
+    "REUTT"
+   ]
+  },
+  "blue": {
+   "teinte": "#2f5f96",
+   "mot": [
+    "blått",
+    "bleu",
+    "blue",
+    "azul",
+    "BLOTT"
+   ]
+  },
+  "green": {
+   "teinte": "#4d8248",
+   "mot": [
+    "grönt",
+    "vert",
+    "green",
+    "verde",
+    "GREUNT"
+   ]
+  },
+  "yellow": {
+   "teinte": "#d99a26",
+   "mot": [
+    "gult",
+    "jaune",
+    "yellow",
+    "amarillo",
+    "GULT"
+   ]
+  },
+  "white": {
+   "teinte": "#ece3d0",
+   "mot": [
+    "vitt",
+    "blanc",
+    "white",
+    "blanco",
+    "VITT"
+   ]
+  },
+  "purple": {
+   "teinte": "#6e4f86",
+   "mot": [
+    "lila",
+    "violet",
+    "purple",
+    "morado",
+    "LI-la"
+   ]
+  },
+  "pink": {
+   "teinte": "#d5798c",
+   "mot": [
+    "rosa",
+    "rose",
+    "pink",
+    "rosa",
+    "RO-ssa"
+   ]
+  },
+  "brown": {
+   "teinte": "#80543a",
+   "mot": [
+    "brunt",
+    "marron",
+    "brown",
+    "marrón",
+    "BRUNNT"
+   ]
+  }
+ },
+ "hote": {
+  "bonjour": [
+   [
+    "Välkommen hem! Det är ditt rum.",
+    "Bienvenue chez toi ! C'est ta chambre.",
+    "Welcome home! This is your room.",
+    "¡Bienvenido a casa! Es tu cuarto.",
+    "VÈL-kom-menn HÈMM. dé è DITT RUM"
+   ],
+   [
+    "Välkommen hem! Det är ditt rum.",
+    "Bienvenue chez toi ! C'est ta chambre.",
+    "Welcome home! This is your room.",
+    "¡Bienvenido a casa! Es tu cuarto.",
+    "VÈL-kom-menn HÈMM. dé è DITT RUM"
+   ]
+  ],
+  "lesquels": [
+   "Vad kan jag få?",
+   "Qu'est-ce que je peux avoir ?",
+   "What can I get?",
+   "¿Qué puedo conseguir?",
+   "va KANN ya FO"
+  ],
+  "merci": [
+   "Tack, Tom!",
+   "Merci, Tom !",
+   "Thank you, Tom!",
+   "¡Gracias, Tom!",
+   "TAK, Tom"
+  ],
+  "rien": [
+   [
+    "Så fint! Här bor du nu.",
+    "C'est si beau ! Maintenant, tu habites ici.",
+    "So nice! You live here now.",
+    "¡Qué bonito! Ahora vives aquí.",
+    "so FINNT. HÈR BOUR du NU"
+   ],
+   [
+    "Så fint! Här bor du nu.",
+    "C'est si beau ! Maintenant, tu habites ici.",
+    "So nice! You live here now.",
+    "¡Qué bonito! Ahora vives aquí.",
+    "so FINNT. HÈR BOUR du NU"
+   ]
+  ],
+  "recolte": {
+   "jordgubbar": [
+    [
+     "Jordgubbar i december! Vasen är till dig.",
+     "Des fraises en décembre ! Le vase est pour toi.",
+     "Strawberries in December! The vase is for you.",
+     "¡Fresas en diciembre! El jarrón es para ti.",
+     "YOURD-gub-bar i dé-SÈMM-ber. VA-senn è till DÈY"
+    ],
+    [
+     "Jordgubbar i december! Vasen är till dig.",
+     "Des fraises en décembre ! Le vase est pour toi.",
+     "Strawberries in December! The vase is for you.",
+     "¡Fresas en diciembre! El jarrón es para ti.",
+     "YOURD-gub-bar i dé-SÈMM-ber. VA-senn è till DÈY"
+    ]
+   ],
+   "carrots": [
+    [
+     "Bra! Vi lagar soppa. Här är en gryta!",
+     "Bien ! On fait de la soupe. Voici une marmite !",
+     "Good! We'll make soup. Here's a pot!",
+     "¡Bien! Hacemos sopa. ¡Aquí tienes una olla!",
+     "BRA. vi LA-gar SOP-pa. HÈR è enn GRU-ta"
+    ],
+    [
+     "Bra! Vi lagar soppa. Här är en gryta!",
+     "Bien ! On fait de la soupe. Voici une marmite !",
+     "Good! We'll make soup. Here's a pot!",
+     "¡Bien! Hacemos sopa. ¡Aquí tienes una olla!",
+     "BRA. vi LA-gar SOP-pa. HÈR è enn GRU-ta"
+    ]
+   ],
+   "leeks": [
+    [
+     "Ja, tack! Korgen är till dig.",
+     "Oui, merci ! Le panier est pour toi.",
+     "Yes, please! The basket is for you.",
+     "¡Sí, gracias! La cesta es para ti.",
+     "YA, TAK. KOR-yenn è till DÈY"
+    ],
+    [
+     "Ja, tack! Korgen är till dig.",
+     "Oui, merci ! Le panier est pour toi.",
+     "Yes, please! The basket is for you.",
+     "¡Sí, gracias! La cesta es para ti.",
+     "YA, TAK. KOR-yenn è till DÈY"
+    ]
+   ]
+  },
+  "quoi": [
+   [
+    "Vad har du där?",
+    "Qu'est-ce que tu as là ?",
+    "What have you got there?",
+    "¿Qué tienes ahí?",
+    "va HAR du DÈR"
+   ],
+   [
+    "Vad har du där?",
+    "Qu'est-ce que tu as là ?",
+    "What have you got there?",
+    "¿Qué tienes ahí?",
+    "va HAR du DÈR"
+   ]
+  ]
+ },
+ "maya": {
+  "bonjour": [
+   [
+    "Vilket fint rum! Vad är det?",
+    "Quelle belle chambre ! C'est quoi, tout ça ?",
+    "What a nice room! What's all this?",
+    "¡Qué cuarto tan bonito! ¿Qué es todo esto?",
+    "VILL-kètt FINNT RUM. va È dé"
+   ],
+   [
+    "Vilket fint rum! Vad är det?",
+    "Quelle belle chambre ! C'est quoi, tout ça ?",
+    "What a nice room! What's all this?",
+    "¡Qué cuarto tan bonito! ¿Qué es todo esto?",
+    "VILL-kètt FINNT RUM. va È dé"
+   ]
+  ],
+  "oui": [
+   "Ja, titta!",
+   "Oui, regarde !",
+   "Yes, look!",
+   "¡Sí, mira!",
+   "YA, TIT-ta"
+  ],
+  "plus_tard": [
+   "Inte nu, tack.",
+   "Pas maintenant, merci.",
+   "Not now, thanks.",
+   "Ahora no, gracias.",
+   "INN-té NU, TAK"
+  ],
+  "montre": [
+   "Var är {x}?",
+   "Où est : {x} ?",
+   "Where is: {x}?",
+   "¿Dónde está: {x}?",
+   "VAR è {x}"
+  ],
+  "fin": [
+   [
+    "Bra! Spegeln är till dig!",
+    "Bien ! Le miroir est pour toi !",
+    "Good! The mirror is for you!",
+    "¡Bien! ¡El espejo es para ti!",
+    "BRA. SPÉ-guèln è till DÈY"
+   ],
+   [
+    "Bra! Spegeln är till dig!",
+    "Bien ! Le miroir est pour toi !",
+    "Good! The mirror is for you!",
+    "¡Bien! ¡El espejo es para ti!",
+    "BRA. SPÉ-guèln è till DÈY"
+   ]
+  ],
+  "fin2": [
+   [
+    "Bra! Du kan svenska!",
+    "Bien ! Tu sais parler suédois !",
+    "Good! You can speak Swedish!",
+    "¡Bien! ¡Sabes hablar sueco!",
+    "BRA. du KANN SVÈNN-ska"
+   ],
+   [
+    "Bra! Du kan svenska!",
+    "Bien ! Tu sais parler suédois !",
+    "Good! You can speak Swedish!",
+    "¡Bien! ¡Sabes hablar sueco!",
+    "BRA. du KANN SVÈNN-ska"
+   ]
+  ],
+  "merci": [
+   "Tack, Maya!",
+   "Merci, Maya !",
+   "Thank you, Maya!",
+   "¡Gracias, Maya!",
+   "TAK, Maya"
+  ]
+ },
+ "plantes": {
+  "jordgubbar": {
+   "mot": [
+    "jordgubbarna",
+    "les fraises",
+    "the strawberries",
+    "las fresas",
+    "YOURD-gub-bar-na"
+   ],
+   "seme": [
+    "Jag planterar jordgubbar.",
+    "Je plante des fraises.",
+    "I'll plant strawberries.",
+    "Planto fresas.",
+    "ya plann-TÉ-rar YOURD-gub-bar"
+   ],
+   "prix": "vase",
+   "mots": [
+    "histoire",
+    0,
+    8
+   ]
+  },
+  "carrots": {
+   "mot": [
+    "morötterna",
+    "les carottes",
+    "the carrots",
+    "las zanahorias",
+    "MOU-reut-ter-na"
+   ],
+   "seme": [
+    "Jag planterar morötter.",
+    "Je plante des carottes.",
+    "I'll plant carrots.",
+    "Planto zanahorias.",
+    "ya plann-TÉ-rar MOU-reut-ter"
+   ],
+   "prix": "marmite",
+   "mots": [
+    "histoire",
+    8,
+    16
+   ]
+  },
+  "leeks": {
+   "mot": [
+    "purjolöken",
+    "les poireaux",
+    "the leeks",
+    "los puerros",
+    "PUR-yo-leu-kenn"
+   ],
+   "seme": [
+    "Jag planterar purjolök.",
+    "Je plante des poireaux.",
+    "I'll plant leeks.",
+    "Planto puerros.",
+    "ya plann-TÉ-rar PUR-yo-leuk"
+   ],
+   "prix": "panier",
+   "mots": [
+    "objets",
+    0,
+    8
+   ]
+  }
+ },
+ "lieu": [
+  "Rummet ovanför Toms Kafé",
+  "La chambre au-dessus de Toms Kafé",
+  "The room above Toms Kafé",
+  "El cuarto encima de Toms Kafé",
+  "RUM-mèt O-vann-feur Toms ka-FÉ"
+ ]
+}
