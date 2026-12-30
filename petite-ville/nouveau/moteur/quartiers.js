@@ -33,13 +33,13 @@ export function installer(q, jeu) {
   J = jeu; Q = q || null; if (!C) return; posee = true; n = 0; const c = q ? C.quartiers[q] : C; for (const s of c.stands || []) pose(s);
   if (q) L = [endroit('passage-' + q, ...c.sortie, { passage: q })];
   else for (const p of C.passages) { const e = endroit('passage-' + p.id, p.x, p.y, { passage: p.id }); e.p = p; L.push(e); const [x, y, cap] = p.barriere; e.barriere = pose({ o: 'barriere', x, y, cap, z: 0 }); }
-  J.D.ombrer(M.map(m => ({ geo: m.geometry, matrice: m.matrixWorld, centre: m.u.centre.value }))); ME.installer(q, J, L); J.M.hab.push(...L); for (const p of J.M.hab) if (!q && C.habitants.some(h => h.cache && h.id === p.id)) p.cache = true; etat(); eclairer(); J.refaireSol(); nommer();
+  J.D.ombrer(M.map(m => ({ geo: m.geometry, matrice: m.matrixWorld, centre: m.u.centre.value }))); ME.installer(q, J, L); J.M.hab.push(...L); for (const p of J.M.hab) if (!q && C.habitants.some(h => h.cache && h.id === p.id) && !CH.attend(p.id)) p.cache = true; etat(); eclairer(); J.refaireSol(); nommer();
 }
 export function nommer() { for (const e of L) if (e.c.passage) e.c.invite = Q ? ME.u('retour') : ouvert(e.p) ? ME.u('vers', { x: ME.nomLieu(e.p.id) }) : ME.u('ferme'); ME.nommer(); }
 
 /* ---------- les chemins ---------- */
 export const avance = n => CH.numero(V) > 1 || CH.etapeDe(V, 1) >= n;
-const ouvert = p => !!ME.memoire().vu[p.id] || (p.apres != null ? avance(p.apres) : ME.faites() >= p.activites);
+const ouvert = p => CH.ou() === p.id || !!ME.memoire().vu[p.id] || (p.apres != null ? avance(p.apres) : ME.faites() >= p.activites);
 function etat() { for (const e of L) if (e.barriere) { const o = ouvert(e.p); e.barriere.visible = e.barriere.rond.visible = !o; e.barriere.libre = o; } }
 export async function franchir(e) {
   if (Q) return J.ville(V, true, C.quartiers[Q].retour); const p = e.p; if (!ouvert(p)) return ME.carte(ME.u('ferme_' + p.id, { n: ME.faites() })); ME.memoire().vu[p.id] = 1; AC.sauver(); return J.ville(V, true, null, p.id);
