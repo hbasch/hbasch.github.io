@@ -109,19 +109,19 @@ let ecoute = null; const taire = () => { if (ecoute) { ecoute.annuler(); ecoute 
 function boutonMicro(l, direct) {
   const u = UI[E.aide].micro, d = document.createElement('div'), b = document.createElement('button'), t = document.createElement('span'), m = document.createElement('p'); d.id = 'micro'; d.lang = E.aide; m.setAttribute('role', 'status'); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>'; b.append(t); t.textContent = u.dire; let su = null; try { su = localStorage.getItem('chatter_micro'); } catch (e) { /* */ } const nav = micro.parNavigateur(); m.textContent = nav ? (su === 'nav' ? '' : u.info_nav) : su === '1' ? '' : u.info; d.append(b, m);
   const demander = async releve => {
-    if (ecoute) return ecoute.stop(); if (son) son.pause(); if (!releve) m.textContent = ''; const phrases = l.map(q => q[0][0]), e = ecoute = micro.ecouter({ langue: M.langue.code, phrases, etat: (n, v) => { d.dataset.etat = n; t.textContent = u[n]; b.style.setProperty('--niveau', v.toFixed(2)); } });
+    if (ecoute) return ecoute.stop(); if (son) son.pause(); if (!releve) m.textContent = ''; const phrases = l.map(q => q[0][0]), e = ecoute = micro.ecouter({ langue: M.langue.code, phrases, etat: (n, v) => { if (d.dataset.etat !== n) { d.dataset.etat = n; setTimeout(AIR.ajuster); } t.textContent = u[n]; b.style.setProperty('--niveau', v.toFixed(2)); } });
     const r = await e.fini; if (ecoute !== e) return; ecoute = null; delete d.dataset.etat; t.textContent = u.dire; if (r.erreur === 'annule') return;
     if (r.erreur === 'relais') { m.textContent = u.relais; return demander(true); } /* le navigateur prend la suite sans nouvel appui */
     if (r.erreur) { if (!releve || r.erreur !== 'refus') m.textContent = u[r.erreur]; return; } /* refusé sans appui (iPhone) : le message invite déjà à redire */
     try { localStorage.setItem('chatter_micro', micro.parNavigateur() ? 'nav' : 1); } catch (x) { /* */ } const noms = M.hab.map(p => p.c.nom), i = [r.texte, ...(r.autres || [])].map(q => comprendre(q, phrases, M.langue.code, noms)).find(q => q >= 0) ?? -1; if (i < 0) { m.textContent = u.pas_compris.replace('{x}', r.texte); return; }
-    if (direct) return l[i][1](true); const c = document.querySelectorAll('#reponses .rep')[i]; c.classList.add('dite'); setTimeout(() => { if (c.isConnected) l[i][1](true); }, 700);
+    if (direct) return l[i][1](true); const c = document.querySelectorAll('#reponses .rep')[i]; c.classList.add('dite'); setTimeout(() => { if (c.isConnected) l[i][1](true); }, 300);
   }; b.onclick = () => demander(false); return d;
 }
 function fermer() { if (!dlg) return; const { p } = dlg; H_().arreter(); ME.arreter(); CT.arreter(); for (const q of dlg.vus || []) { q.regarde = null; q.cap = q.cap0; } taire(); micro.rendre(); p.regarde = null; p.parle = 0; p.cap = p.cap0; moi.regarde = null; if (son) son.pause(); dlg = null; $('#bulle').classList.remove('la'); $('#reponses').replaceChildren(); document.body.classList.remove('parle'); }
 function finir() { const L = M.langue; $('#mots').replaceChildren(...CH.mots().map(([m, s]) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = m; a.lang = L.code; b.textContent = s; d.append(a, b); return d; })); $('#fin').classList.add('la'); saluer(M.hab.find(p => p.id === 'maya')); CH.boutonRejouer(); $('#encore').focus({ preventScroll: true }); }
 
 /* la musique et les bruits de la place suivent la partie */
-AIR.suivre(() => ({ ville: E.quartier || E.ville, soir: E.soir, dedans: MA.actif(), parle: !!dlg, voix: !!son && !son.paused && !son.ended, ecoute: !!ecoute, x: E.quartier ? 0 : moi?.x || 0, y: moi?.y || 0 }));
+AIR.suivre(() => ({ ville: E.quartier || E.ville, soir: E.soir, dedans: MA.actif(), parle: !!dlg, voix: !!son && !son.paused && !son.ended, ecoute: !!ecoute && document.querySelector('#micro')?.dataset.etat !== 'envoie', x: E.quartier ? 0 : moi?.x || 0, y: moi?.y || 0 }));
 
 /* ---------- commandes ---------- */
 const T_ = {}; const FL = { arrowup: 'h', w: 'h', z: 'h', arrowdown: 'b', s: 'b', arrowleft: 'g', a: 'g', q: 'g', arrowright: 'd', d: 'd' };

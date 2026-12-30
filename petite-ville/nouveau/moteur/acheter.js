@@ -3,6 +3,7 @@
    Réglages : config.js, clé « boutique ». Sans elle (versions itch.io), rien de tout cela n'apparaît.
      adresse  la boutique ; service  false = répétition sans Stripe ; visible  false = le bouton d'achat ne se montre qu'aux appareils passés par « ?boutique ».
      prives  true = les chapitres payants ne sont plus sur le site : le service ne les envoie qu'avec un numéro d'achat valable (outils/site/LISEZMOI.md).
+     ailleurs, devise  la démo d'itch.io (outils/itch) : une page de vente par ville, en dollars, ouverte à côté du jeu.
    Tant que « prives » est à false, on peut lire les chapitres 2 et 3 sans payer. À passer à true avant d'ouvrir. */
 import { texteJson } from './reseau.js';
 const CFG = window.PV_CONFIG || {}, B = CFG.boutique, CLE = 'chatter_achats', VILLE = /^[a-z]{2,20}$/;
@@ -14,8 +15,8 @@ const achats = () => lire(CLE, {}), vaut = a => !!a && (B?.service ? a[0].starts
 export const prives = !!B?.prives && location.hostname === 'hadrienbasch.com';
 export const possede = v => !!B && vaut(achats()[v]);
 export const vend = !!B, enVente = () => !!B && (B.visible || !!lire('chatter_boutique', 0));
-export const lien = (v, aide) => `${B.adresse}?l=${aide}&ville=${v}`;
-export const prix = aide => new Intl.NumberFormat({ en: 'en-IE', fr: 'fr-FR', es: 'es-ES', tr: 'tr-TR' }[aide] || 'en-IE', { style: 'currency', currency: 'EUR' }).format(B.prix);
+export const ailleurs = !!B?.ailleurs, lien = (v, aide) => ailleurs ? B.ailleurs[v] : `${B.adresse}?l=${aide}&ville=${v}`;
+export const prix = aide => new Intl.NumberFormat({ en: 'en-IE', fr: 'fr-FR', es: 'es-ES', tr: 'tr-TR' }[aide] || 'en-IE', { style: 'currency', currency: B.devise || 'EUR', currencyDisplay: 'narrowSymbol' }).format(B.prix);
 
 async function appeler(corps, ms) {
   const r = await fetch(`${CFG.url}/functions/v1/boutique`, { method: 'POST', headers: { apikey: CFG.key, 'Content-Type': 'application/json' }, body: JSON.stringify(corps), signal: AbortSignal.timeout(ms) });
@@ -33,6 +34,11 @@ async function verifier(a, ms) {
 /* un chapitre payant : { h: le déroulé, t: les répliques }, demandé une fois par visite. « refuse » : l'achat ne vaut plus rien, la ville se referme. */
 const recus = {}, sons = {};
 export const son = f => sons[f];
+/* la démo d'itch.io n'a droit qu'à mille fichiers : les voix d'une langue y tiennent dans un seul, « audio/<langue>.bin », et leur place dans « audio/<langue>.json » */
+export async function voixGroupees(l) {
+  if (!window.PV_GROUPE || recus['voix-' + l]) return; recus['voix-' + l] = 1;
+  try { const [ou, tout] = await Promise.all(['json', 'blob'].map((t, i) => fetch(`../audio/${l}.${i ? 'bin' : 'json'}`).then(r => { if (!r.ok) throw new Error(r.status); return r[t](); }))); for (const [f, [a, b]] of Object.entries(ou)) sons[f] = URL.createObjectURL(tout.slice(a, b, 'audio/mpeg')); } catch (e) { delete recus['voix-' + l]; }
+}
 export function chapitre(v, n) {
   const k = v + '-' + n, demander = async () => {
     for (let i = 0; ; i++) try {
