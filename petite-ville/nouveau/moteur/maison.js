@@ -14,7 +14,8 @@ export const MAISONS = {
   coyoacan: { porte: ['Fonda Lupita', .9, -1], ouvre: 4, debut: [] }, paris: { porte: ['GALERIE', -2, -1], ouvre: 3, debut: [] },
   istanbul: { porte: ['Çınaraltı', 1.2, -1], ouvre: 3, debut: [{ o: 'lit', x: -4.9, y: 2.6, r: 3, c: 'red' }] },
   stockholm: { porte: ['Toms Kafé', -1.1, -1], ouvre: 10, debut: [{ o: 'lit', x: -4.9, y: 2.5, r: 3, c: 'blue' }, { o: 'lampe', x: -1.35, y: 4.65, r: 0 }] },
-  perouse: { porte: ['Cioccolateria Rosa', -1.4, -1], ouvre: 12, debut: [{ o: 'lit', x: 4.9, y: 2.45, r: 1, c: 'blue' }, { o: 'credenza', x: 5.68, y: 0.95, r: 3, c: 'green' }, { o: 'lampe', x: 3.65, y: 4.6, r: 0, c: 'green' }] }
+  perouse: { porte: ['Cioccolateria Rosa', -1.4, -1], ouvre: 12, debut: [{ o: 'lit', x: 4.9, y: 2.45, r: 1, c: 'blue' }, { o: 'credenza', x: 5.68, y: 0.95, r: 3, c: 'green' }, { o: 'lampe', x: 3.65, y: 4.6, r: 0, c: 'green' }] },
+  paraty: { porte: ['Pousada Rosa', 1.9, -1], ouvre: 3, debut: [{ o: 'lit', x: -4.6, y: 1.5, r: 1, c: 'blue' }, { o: 'coffre', x: -3.3, y: 4.6, r: 0, c: 'green' }, { o: 'lampe', x: -1.0, y: 4.6, r: 0, c: 'red' }] }
 };
 const etape = v => CH.etapeDe(v, CH.numero(v));
 /* une étape [chapitre, étape] est-elle derrière nous ? « apres » (langues/maison) change alors des textes, « chat » (plan.json) fait venir le chat de l'histoire */
@@ -119,7 +120,7 @@ export function geste(type, e, pince) {
   if (!V || J.dlg || $('#recit')) return false; if (pince > 1) { if (prise) lacher(false); return true; }
   if (type === 'down') { if (cherche || J.sous(e.clientX, e.clientY)) return false; const ray = rayon(e), m = vise(ray); if (!m) return false; const p = m.pose, a = genre(p) === 'mur' ? auMur(ray) : auSol(ray, p.z || 0); prise = { m, p, x0: e.clientX, y0: e.clientY, dec: a ? [p.x - a[0], (genre(p) === 'mur' ? p.z : p.y) - a[1]] : [0, 0], avant: S.poses.map(q => ({ ...q })), suit: dessus(p).map(q => [q, q.x - p.x, q.y - p.y]), va: false }; return true; }
   if (type === 'move') { if (!prise) { if (e.pointerType === 'mouse') { const m = !cherche && !J.sous(e.clientX, e.clientY) && vise(rayon(e)); survol(m || null); if (m) { J.D.R.domElement.style.cursor = 'grab'; return true; } } return false; } if (!prise.va && Math.hypot(e.clientX - prise.x0, e.clientY - prise.y0) < 7) return true; if (!prise.va) { prise.va = true; choisir(prise.p); } glisser(rayon(e)); return true; }
-  if (type === 'up') { if (cherche) { const m = vise(rayon(e)); if (m && !J.sous(e.clientX, e.clientY)) { montrer(m); return true; } return false; } if (prise) { const va = prise.va, p = prise.p; if (va) lacher(true); else { prise = null; choisir(p); } return true; } if (choisi) { choisir(null); return true; } }
+  if (type === 'up') { if (cherche) { const m = vise(rayon(e)); if (m && (m.pose.o === cherche.l[cherche.i] /* quelqu'un peut être devant */ || !J.sous(e.clientX, e.clientY))) { montrer(m); return true; } return false; } if (prise) { const va = prise.va, p = prise.p; if (va) lacher(true); else { prise = null; choisir(p); } return true; } if (choisi) { choisir(null); return true; } }
   return false;
 }
 function survol(m) { for (const k of M3) k.vise = k === m; }

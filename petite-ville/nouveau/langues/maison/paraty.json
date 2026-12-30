@@ -1,0 +1,554 @@
+{
+ "langue": "pt",
+ "aides": [
+  "fr",
+  "en",
+  "es"
+ ],
+ "objets": {
+  "lit": {
+   "mot": [
+    "a rede",
+    "le hamac",
+    "the hammock",
+    "la hamaca"
+   ],
+   "phrases": [
+    [
+     "Eu durmo na rede.",
+     "Je dors dans le hamac.",
+     "I sleep in the hammock.",
+     "Duermo en la hamaca."
+    ],
+    [
+     "Eu durmo na rede.",
+     "Je dors dans le hamac.",
+     "I sleep in the hammock.",
+     "Duermo en la hamaca."
+    ]
+   ]
+  },
+  "coffre": {
+   "mot": [
+    "o baú",
+    "le coffre",
+    "the chest",
+    "el baúl"
+   ],
+   "phrases": [
+    [
+     "O baú é bonito!",
+     "Le coffre est beau !",
+     "The chest is lovely!",
+     "¡El baúl es bonito!"
+    ],
+    [
+     "O baú é bonito!",
+     "Le coffre est beau !",
+     "The chest is lovely!",
+     "¡El baúl es bonito!"
+    ]
+   ]
+  },
+  "table": {
+   "mot": [
+    "a mesa",
+    "la table",
+    "the table",
+    "la mesa"
+   ]
+  },
+  "chaise": {
+   "mot": [
+    "a cadeira",
+    "la chaise",
+    "the chair",
+    "la silla"
+   ]
+  },
+  "lampe": {
+   "mot": [
+    "a luminária",
+    "la lampe",
+    "the lamp",
+    "la lámpara"
+   ],
+   "phrases": [
+    [
+     "A luz é muito bonita!",
+     "La lumière est très belle !",
+     "The light is lovely!",
+     "¡La luz es muy bonita!"
+    ],
+    [
+     "A luz é muito bonita!",
+     "La lumière est très belle !",
+     "The light is lovely!",
+     "¡La luz es muy bonita!"
+    ]
+   ]
+  },
+  "tapis": {
+   "mot": [
+    "o tapete",
+    "le tapis",
+    "the rug",
+    "la alfombra"
+   ]
+  },
+  "coador": {
+   "mot": [
+    "o coador",
+    "le filtre à café",
+    "the coffee filter",
+    "el colador de café"
+   ]
+  },
+  "fruteira": {
+   "mot": [
+    "a fruteira",
+    "la coupe de fruits",
+    "the fruit bowl",
+    "el frutero"
+   ]
+  },
+  "filtro": {
+   "mot": [
+    "o filtro de água",
+    "le filtre à eau",
+    "the water filter",
+    "el filtro de agua"
+   ]
+  },
+  "tableau": {
+   "mot": [
+    "o quadro",
+    "le tableau",
+    "the painting",
+    "el cuadro"
+   ]
+  },
+  "boia": {
+   "mot": [
+    "a boia",
+    "la bouée",
+    "the lifebuoy",
+    "el salvavidas"
+   ]
+  },
+  "lanterna": {
+   "mot": [
+    "a lanterna",
+    "la lanterne",
+    "the lantern",
+    "la linterna"
+   ]
+  },
+  "bateau": {
+   "mot": [
+    "o barquinho",
+    "le petit bateau",
+    "the little boat",
+    "el barquito"
+   ]
+  },
+  "miroir": {
+   "mot": [
+    "o espelho",
+    "le miroir",
+    "the mirror",
+    "el espejo"
+   ],
+   "phrases": [
+    [
+     "O espelho parece o sol!",
+     "Le miroir ressemble au soleil !",
+     "The mirror looks like the sun!",
+     "¡El espejo parece el sol!"
+    ],
+    [
+     "O espelho parece o sol!",
+     "Le miroir ressemble au soleil !",
+     "The mirror looks like the sun!",
+     "¡El espejo parece el sol!"
+    ]
+   ]
+  },
+  "vase": {
+   "mot": [
+    "o vaso",
+    "le vase",
+    "the vase",
+    "el jarrón"
+   ],
+   "phrases": [
+    [
+     "Olha, o meu abacaxi!",
+     "Regarde, mon ananas !",
+     "Look, my pineapple!",
+     "¡Mira, mi piña!"
+    ],
+    [
+     "Olha, o meu abacaxi!",
+     "Regarde, mon ananas !",
+     "Look, my pineapple!",
+     "¡Mira, mi piña!"
+    ]
+   ]
+  },
+  "mortaio": {
+   "mot": [
+    "o pilão",
+    "le mortier",
+    "the mortar",
+    "el mortero"
+   ],
+   "phrases": [
+    [
+     "As pimentas são fortes!",
+     "Les piments sont forts !",
+     "The chillies are hot!",
+     "¡Los chiles pican mucho!"
+    ],
+    [
+     "As pimentas são fortes!",
+     "Les piments sont forts !",
+     "The chillies are hot!",
+     "¡Los chiles pican mucho!"
+    ]
+   ]
+  },
+  "marmite": {
+   "mot": [
+    "a panela",
+    "la marmite",
+    "the pot",
+    "la olla"
+   ],
+   "phrases": [
+    [
+     "Eu tenho muito feijão!",
+     "J'ai beaucoup de haricots !",
+     "I have lots of beans!",
+     "¡Tengo muchos frijoles!"
+    ],
+    [
+     "Eu tenho muito feijão!",
+     "J'ai beaucoup de haricots !",
+     "I have lots of beans!",
+     "¡Tengo muchos frijoles!"
+    ]
+   ]
+  }
+ },
+ "couleurs": {
+  "red": {
+   "teinte": "#b8382f",
+   "mot": [
+    "vermelho",
+    "rouge",
+    "red",
+    "rojo"
+   ]
+  },
+  "blue": {
+   "teinte": "#2f5f96",
+   "mot": [
+    "azul",
+    "bleu",
+    "blue",
+    "azul"
+   ]
+  },
+  "green": {
+   "teinte": "#4d8248",
+   "mot": [
+    "verde",
+    "vert",
+    "green",
+    "verde"
+   ]
+  },
+  "yellow": {
+   "teinte": "#d99a26",
+   "mot": [
+    "amarelo",
+    "jaune",
+    "yellow",
+    "amarillo"
+   ]
+  },
+  "white": {
+   "teinte": "#ece3d0",
+   "mot": [
+    "branco",
+    "blanc",
+    "white",
+    "blanco"
+   ]
+  },
+  "purple": {
+   "teinte": "#6e4f86",
+   "mot": [
+    "roxo",
+    "violet",
+    "purple",
+    "morado"
+   ]
+  },
+  "pink": {
+   "teinte": "#d5798c",
+   "mot": [
+    "rosa",
+    "rose",
+    "pink",
+    "rosa"
+   ]
+  },
+  "brown": {
+   "teinte": "#80543a",
+   "mot": [
+    "marrom",
+    "marron",
+    "brown",
+    "marrón"
+   ]
+  }
+ },
+ "hote": {
+  "bonjour": [
+   [
+    "Este é o seu quarto! É pequeno, mas tem vista para o mar!",
+    "Voici ta chambre ! Elle est petite, mais elle a vue sur la mer !",
+    "This is your room! It's small, but it has a sea view!",
+    "¡Esta es tu habitación! Es pequeña, ¡pero tiene vista al mar!"
+   ],
+   [
+    "Este é o seu quarto! É pequeno, mas tem vista para o mar!",
+    "Voici ta chambre ! Elle est petite, mais elle a vue sur la mer !",
+    "This is your room! It's small, but it has a sea view!",
+    "¡Esta es tu habitación! Es pequeña, ¡pero tiene vista al mar!"
+   ]
+  ],
+  "lesquels": [
+   "O que eu posso ter?",
+   "Qu'est-ce que je peux avoir ?",
+   "What can I get?",
+   "¿Qué puedo conseguir?"
+  ],
+  "merci": [
+   "Muito legal, Rosa!",
+   "C'est super, Rosa !",
+   "That's great, Rosa!",
+   "¡Qué bien, Rosa!"
+  ],
+  "rien": [
+   [
+    "Que lindo, meu bem! Agora esta é a sua casa.",
+    "Que c'est beau, mon petit cœur ! Maintenant, c'est chez toi.",
+    "How lovely, my dear! This is your home now.",
+    "¡Qué bonito, cariño! Ahora esta es tu casa."
+   ],
+   [
+    "Que lindo, meu bem! Agora esta é a sua casa.",
+    "Que c'est beau, mon petit cœur ! Maintenant, c'est chez toi.",
+    "How lovely, my dear! This is your home now.",
+    "¡Qué bonito, cariño! Ahora esta es tu casa."
+   ]
+  ],
+  "recolte": {
+   "abacaxi": [
+    [
+     "Que doce! Este vaso é para você.",
+     "Qu'il est sucré ! Ce vase est pour toi.",
+     "It's so sweet! This vase is for you.",
+     "¡Qué dulce! Este jarrón es para ti."
+    ],
+    [
+     "Que doce! Este vaso é para você.",
+     "Qu'il est sucré ! Ce vase est pour toi.",
+     "It's so sweet! This vase is for you.",
+     "¡Qué dulce! Este jarrón es para ti."
+    ]
+   ],
+   "chiles": [
+    [
+     "Ai, que forte! O pilão é para você.",
+     "Aïe, que c'est fort ! Le mortier est pour toi.",
+     "Ouch, that's hot! The mortar is for you.",
+     "¡Ay, cómo pica! El mortero es para ti."
+    ],
+    [
+     "Ai, que forte! O pilão é para você.",
+     "Aïe, que c'est fort ! Le mortier est pour toi.",
+     "Ouch, that's hot! The mortar is for you.",
+     "¡Ay, cómo pica! El mortero es para ti."
+    ]
+   ],
+   "haricots": [
+    [
+     "Que bonito! Hoje tem feijoada. A panela é para você!",
+     "Qu'ils sont beaux ! Aujourd'hui, c'est feijoada. La marmite est pour toi !",
+     "Lovely! It's feijoada today. The pot is for you!",
+     "¡Qué bonitos! Hoy hay feijoada. ¡La olla es para ti!"
+    ],
+    [
+     "Que bonito! Hoje tem feijoada. A panela é para você!",
+     "Qu'ils sont beaux ! Aujourd'hui, c'est feijoada. La marmite est pour toi !",
+     "Lovely! It's feijoada today. The pot is for you!",
+     "¡Qué bonitos! Hoy hay feijoada. ¡La olla es para ti!"
+    ]
+   ]
+  },
+  "quoi": [
+   [
+    "O que você tem aí?",
+    "Qu'est-ce que tu as là ?",
+    "What have you got there?",
+    "¿Qué tienes ahí?"
+   ],
+   [
+    "O que você tem aí?",
+    "Qu'est-ce que tu as là ?",
+    "What have you got there?",
+    "¿Qué tienes ahí?"
+   ]
+  ]
+ },
+ "maya": {
+  "bonjour": [
+   [
+    "Que quarto bonito! O que tem aqui?",
+    "Quelle belle chambre ! Qu'est-ce qu'il y a ici ?",
+    "What a nice room! What have you got here?",
+    "¡Qué bonita habitación! ¿Qué hay aquí?"
+   ],
+   [
+    "Que quarto bonito! O que tem aqui?",
+    "Quelle belle chambre ! Qu'est-ce qu'il y a ici ?",
+    "What a nice room! What have you got here?",
+    "¡Qué bonita habitación! ¿Qué hay aquí?"
+   ]
+  ],
+  "oui": [
+   "Sim, olha!",
+   "Oui, regarde !",
+   "Yes, look!",
+   "¡Sí, mira!"
+  ],
+  "plus_tard": [
+   "Mais tarde, está bem?",
+   "Plus tard, d'accord ?",
+   "Later, OK?",
+   "Más tarde, ¿vale?"
+  ],
+  "montre": [
+   "Onde está {x}?",
+   "Où est : {x} ?",
+   "Where is: {x}?",
+   "¿Dónde está: {x}?"
+  ],
+  "fin": [
+   [
+    "Muito bem! Este espelho é para você.",
+    "Très bien ! Ce miroir est pour toi.",
+    "Very good! This mirror is for you.",
+    "¡Muy bien! Este espejo es para ti."
+   ],
+   [
+    "Muito bem! Este espelho é para você.",
+    "Très bien ! Ce miroir est pour toi.",
+    "Very good! This mirror is for you.",
+    "¡Muy bien! Este espejo es para ti."
+   ]
+  ],
+  "fin2": [
+   [
+    "Muito bem! Você fala português!",
+    "Très bien ! Tu parles portugais !",
+    "Very good! You speak Portuguese!",
+    "¡Muy bien! ¡Hablas portugués!"
+   ],
+   [
+    "Muito bem! Você fala português!",
+    "Très bien ! Tu parles portugais !",
+    "Very good! You speak Portuguese!",
+    "¡Muy bien! ¡Hablas portugués!"
+   ]
+  ],
+  "merci": [
+   "Valeu, Maya!",
+   "Merci, Maya !",
+   "Thank you, Maya!",
+   "¡Gracias, Maya!"
+  ]
+ },
+ "plantes": {
+  "abacaxi": {
+   "mot": [
+    "o abacaxi",
+    "l'ananas",
+    "the pineapple",
+    "la piña"
+   ],
+   "seme": [
+    "Eu planto abacaxi.",
+    "Je plante des ananas.",
+    "I'll plant pineapples.",
+    "Planto piñas."
+   ],
+   "prix": "vase",
+   "mots": [
+    "histoire",
+    0,
+    6
+   ]
+  },
+  "chiles": {
+   "mot": [
+    "a pimenta",
+    "les piments",
+    "the chillies",
+    "los chiles"
+   ],
+   "seme": [
+    "Eu planto pimenta.",
+    "Je plante des piments.",
+    "I'll plant chillies.",
+    "Planto chiles."
+   ],
+   "prix": "mortaio",
+   "mots": [
+    "histoire",
+    6,
+    13
+   ]
+  },
+  "haricots": {
+   "mot": [
+    "o feijão",
+    "les haricots",
+    "the beans",
+    "los frijoles"
+   ],
+   "seme": [
+    "Eu planto feijão.",
+    "Je plante des haricots.",
+    "I'll plant beans.",
+    "Planto frijoles."
+   ],
+   "prix": "marmite",
+   "mots": [
+    "objets",
+    0,
+    8
+   ]
+  }
+ },
+ "lieu": [
+  "O quarto da Pousada Rosa",
+  "La chambre de la Pousada Rosa",
+  "The room at Pousada Rosa",
+  "La habitación de la Pousada Rosa"
+ ]
+}
