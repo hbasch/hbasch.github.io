@@ -103,6 +103,8 @@ const proposer = (l, parlee = true) => attendre(ok => { J.reponses(l.map((t, i) 
 const repondre = async r => { if (!AP.rappel(r.k, r.textes) || await attendre(ok => AP.composer(r.k, r.textes, ok)) === 'voir') await proposer([r.textes]); AP.vue(r.k, r.textes[0]); };
 const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre || s?.barre || s?.reste !== undefined || s?.demande;
 
+/* maison.js donne ici de quoi photographier le vrai meuble, dans les villes qui ont les leurs */
+let portrait = async () => null; export const peindre = f => { portrait = f; };
 /* ce que l'histoire donne pour la maison */
 function gagner(pas, v = C.ville) { if (!pas.some(s => s.maison)) return; const m = lire('chatter_maison', {}); m[v] = [...new Set([...(m[v] || []), ...pas.filter(s => s.maison).map(s => s.maison)])]; garder('chatter_maison', m); }
 async function jouer(pas, e, apres) {
@@ -120,7 +122,7 @@ async function jouer(pas, e, apres) {
     else if (s.touche || s.panier || s.ordre) await toucher(s);
     else if (s.barre || s.reste !== undefined) await calendrier(s);
     else if (s.demande) await demander(s.demande);
-    else if (s.maison) { gagner([s]); bruit('cadeau'); await carte(el('div', { className: 'gain', innerHTML: dessin(s.maison) }), el('small', { textContent: UI[J.E.aide].maison }), el('p', { textContent: s.nom, lang: C.t.langue }), ...(s.recit ? [el('p', { className: 'don', textContent: trad(s.recit) })] : [])); }
+    else if (s.maison) { gagner([s]); bruit('cadeau'); const vrai = await portrait(C.ville, s.maison, J.D).catch(() => null); await carte(vrai ? el('div', { className: 'gain achat' }, el('img', { src: vrai, alt: '' })) : el('div', { className: 'gain', innerHTML: dessin(s.maison) }), el('small', { textContent: UI[J.E.aide].maison }), el('p', { textContent: s.nom, lang: C.t.langue }), ...(s.recit ? [el('p', { className: 'don', textContent: trad(s.recit) })] : [])); }
     else if (s.met) C.retient[s.met] = 1;
     else if (s.si) await jouer(C.retient[s.si] ? s.alors : s.sinon, e, puis);
     else throw new Error('pas inconnu : ' + JSON.stringify(s));
