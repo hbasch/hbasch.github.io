@@ -64,9 +64,11 @@ const aller = (p, x, y, v = 1.7) => { p.trajet = J.sol.aller([p.x, p.y], [x, y])
 export function pas(dt) {
   t += dt; if (!J || !T) return;
   marcheurs = marcheurs.filter(m => { const { p } = m; let r = m.v * dt; while (p.trajet?.length && r > 0) { const [x, y] = p.trajet[0], d = Math.hypot(x - p.x, y - p.y), q = Math.min(r, d); if (d > 1e-3) { p.cap = p.cap0 = Math.atan2(x - p.x, -(y - p.y)); p.x += (x - p.x) / d * q; p.y += (y - p.y) / d * q; } r -= q; if (q >= d - 1e-6) p.trajet.shift(); } const va = !!p.trajet?.length; p.vit += ((va ? m.v : 0) - p.vit) * Math.min(1, dt * 8); if (va) return true; p.cap = p.cap0 = 0; p.vit = 0; m.ok(); return false; });
-  for (const m of canards) { m.position.set(m.x0 + Math.sin(t * .21 + m.ph) * .35, -.72 + Math.sin(t * 1.7 + m.ph) * .012, -(m.y0 + Math.cos(t * .17 + m.ph) * .25)); m.rotation.y += Math.sin(t * .3 + m.ph) * dt * .25; } if (bouchon) bouchon.position.y = -.72 + Math.sin(t * 2.2) * .02 - (bouchon.tire ? .1 + .05 * Math.sin(t * 17) : 0);
+  for (const m of canards) { m.position.set(m.x0 + Math.sin(t * .21 + m.ph) * .35, -.72 + Math.sin(t * 1.7 + m.ph) * .012, -(m.y0 + Math.cos(t * .17 + m.ph) * .25)); m.rotation.y += Math.sin(t * .3 + m.ph) * dt * .25; } ronds(); if (bouchon) bouchon.position.y = -.72 + Math.sin(t * 2.2) * .02 - (bouchon.tire ? .1 + .05 * Math.sin(t * 17) : 0);
   etiquettes();
 }
+/* les ronds dans l'eau autour des canards et du bouchon (eau.js) */
+function ronds() { const R = J.D?.eau.ronds.value; if (!R) return; const l = [...canards, bouchon].filter(m => m && !m.cachee); R.forEach((v, i) => { const m = l[i]; if (m) v.set(m.position.x, m.position.z, m === bouchon ? m.tire ? 1.6 : .55 : 1); else v.z = 0; }); }
 /* une étiquette jaune au-dessus de chaque activité */
 function etiquettes() {
   const l = Q ? Object.entries(QUI).map(([id, k]) => [hab(id), k]) : [[S.vendre, 'vendre'], [S.livrer, 'livrer']], oui = !J.dlg && !MI && !affiche && !$('#recit') && !document.body.classList.contains('debut') && ouvertes();
