@@ -13,7 +13,8 @@ export const MAISONS = {
   edimbourg: { porte: ["Tom's Bakery", 1.25, -1], ouvre: 2, /* « suite » : à partir de cette étape d'un chapitre, on habite ailleurs, avec ses meubles */ suite: { ch: 2, etape: 15, dossier: 'arthur', porte: [null, -.4, 6.6] }, debut: [{ o: 'lit', x: -4, y: 3.9, r: 0, c: 'blue' }, { o: 'coffre', x: -4, y: 2.45, r: 0, c: 'green' }] },
   coyoacan: { porte: ['Fonda Lupita', .9, -1], ouvre: 4, debut: [] }, paris: { porte: ['GALERIE', -2, -1], ouvre: 3, debut: [] },
   istanbul: { porte: ['Çınaraltı', 1.2, -1], ouvre: 3, debut: [{ o: 'lit', x: -4.9, y: 2.6, r: 3, c: 'red' }] },
-  stockholm: { porte: ['Toms Kafé', -1.1, -1], ouvre: 10, debut: [{ o: 'lit', x: -4.9, y: 2.5, r: 3, c: 'blue' }, { o: 'lampe', x: -1.35, y: 4.65, r: 0 }] }
+  stockholm: { porte: ['Toms Kafé', -1.1, -1], ouvre: 10, debut: [{ o: 'lit', x: -4.9, y: 2.5, r: 3, c: 'blue' }, { o: 'lampe', x: -1.35, y: 4.65, r: 0 }] },
+  perouse: { porte: ['Cioccolateria Rosa', -1.4, -1], ouvre: 12, debut: [{ o: 'lit', x: 4.9, y: 2.45, r: 1, c: 'blue' }, { o: 'credenza', x: 5.68, y: 0.95, r: 3, c: 'green' }, { o: 'lampe', x: 3.65, y: 4.6, r: 0, c: 'green' }] }
 };
 const etape = v => CH.etapeDe(v, CH.numero(v));
 /* une étape [chapitre, étape] est-elle derrière nous ? « apres » (langues/maison) change alors des textes, « chat » (plan.json) fait venir le chat de l'histoire */
