@@ -78,14 +78,20 @@ function deplacer(place) {
 }
 /* la dernière valeur de « signal » donnée par les étapes : elle dure jusqu'à la suivante */
 export const signal = () => C ? C.h.etapes.slice(0, C.etape + 1).reduce((n, e) => e.signal ?? n, 0) : 0;
+/* la partie gratuite est finie (acheter.js, « arret ») : le chapitre 1 attend l'achat ; qui était déjà plus loin finit son chapitre */
+const barre = () => C.n === 1 && !fini() && C.etape === ACH.arret(C.ville), acheter = () => { compter('boutique', C.ville, J.E.aide); const l = ACH.lien(C.ville, J.E.aide); if (ACH.ailleurs) open(l, '_blank'); else location.href = l; };
+async function barriere() {
+  compter('arret', C.ville, J.E.aide); const u = UI[J.E.aide], [titre, texte, plus] = u.barriere, b = el('button', { type: 'button', className: 'pret', textContent: u.acheter.replace('{p}', ACH.prix(J.E.aide)), onclick: acheter });
+  try { const lue = carte(el('h2', { textContent: titre }), el('p', { className: 'offre', textContent: texte.replace('{c}', COMBIEN[C.ville]).replace('{p}', ACH.prix(J.E.aide)) }), b); Object.assign($('#recit > div > button:last-child'), { textContent: plus, className: 'plus' }); await lue; } catch (x) { if (x !== ARRET) throw x; }
+}
 async function ouvrir() {
-  const t = tour, e = etape(); J.noir(e?.noir ?? 0); J.objectif(); if (!e || !ici()) return; if (e.soir !== undefined && e.soir !== J.E.soir) { recit = true; await J.moment(e.soir); if (t !== tour) return; recit = false; }
+  const t = tour, e = etape(); J.noir(e?.noir ?? 0); J.objectif(); if (!e || !ici()) return; if (barre()) return barriere(); if (e.soir !== undefined && e.soir !== J.E.soir) { recit = true; await J.moment(e.soir); if (t !== tour) return; recit = false; }
   if ((e.avant || !C.etape && C.h.resume) && !C.vu[C.etape]) { C.vu[C.etape] = 1; try { if (!C.etape && C.h.resume) await carte(titreResume(), resume()); if (e.avant) await narrer(e.avant.recit, e.avant.dessin); } catch (x) { if (x !== ARRET) throw x; } }
 }
-async function suivante() { C.etape++; sauver(); if (fini()) compter('fin' + C.n, C.ville, J.E.aide); else if (C.n === 1 && (C.etape === 1 || C.etape === 5)) compter('mission' + C.etape, C.ville, J.E.aide); reglage(); if (fini()) { J.objectif(); J.finir(); return; } const e = etape(); if (!ici()) { if (J.E.quartier) await J.ville(C.ville, true, J.retour(J.E.quartier)); else await ouvrir(); return; } porter(e.tient); if (e.dresse !== undefined) dresser(e.dresse); if (e.place) { deplacer(e.place); J.refaireSol(); } await ouvrir(); }
+async function suivante() { C.etape++; sauver(); if (fini()) compter('fin' + C.n, C.ville, J.E.aide); else if (C.n === 1) compter('mission' + C.etape, C.ville, J.E.aide); reglage(); if (fini()) { J.objectif(); J.finir(); return; } const e = etape(); if (!ici()) { if (J.E.quartier) await J.ville(C.ville, true, J.retour(J.E.quartier)); else await ouvrir(); return; } porter(e.tient); if (e.dresse !== undefined) dresser(e.dresse); if (e.place) { deplacer(e.place); J.refaireSol(); } await ouvrir(); }
 /* le joueur aborde un habitant : l'étape si c'est lui qu'on cherche, sinon un bavardage */
 export async function parler(p) {
-  tour++; AP.conversation(); if (fini() || etape().qui !== p.id || !ici()) return bavarder(p); const e = etape();
+  tour++; AP.conversation(); if (fini() || etape().qui !== p.id || !ici()) return bavarder(p); if (barre()) { J.fermer(); return barriere(); } const e = etape();
   try { await jouer(e.suite, e); } catch (x) { if (x === ARRET) return; throw x; } J.fermer(); await suivante();
 }
 function bavarder(p) {
@@ -236,11 +242,11 @@ function reglage() {
 export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } AP.bilan(C, J.E.aide); b.textContent = UI[J.E.aide].rejouer; b.onclick = recommencer;
   annoncer(C.ville, J.E.aide, $('#encore'));
   /* le chapitre d'après, s'il existe */
-  let s = $('#chapitresuivant'); garder('chatter_fini_' + C.ville, 1); const vendu = C.n >= chapitres(C.ville) && C.n < (COMBIEN?.[C.ville] || 1) && ACH.enVente(); if (C.n >= chapitres(C.ville) && !vendu) return s?.remove(); if (!s) { s = el('button', { id: 'chapitresuivant', type: 'button' }); $('#encore').before(s); } s.textContent = vendu ? UI[J.E.aide].acheter.replace('{p}', ACH.prix(J.E.aide)) : UI[J.E.aide].suivant.replace('{c}', C.n + 1); s.onclick = () => { if (vendu) { const l = ACH.lien(C.ville, J.E.aide); if (ACH.ailleurs) open(l, '_blank'); else location.href = l; return; } choisir(C.ville, C.n + 1); relancer(); }; }
-/* le premier chapitre est gratuit, la suite se paie : dit en court à l'accueil et en entier à la fin du chapitre (« gratuit » : [avant la vente, en vente, et les deux en court]), pour une ville dont la suite n'est pas ouverte */
+  let s = $('#chapitresuivant'); garder('chatter_fini_' + C.ville, 1); const vendu = C.n >= chapitres(C.ville) && C.n < (COMBIEN?.[C.ville] || 1) && ACH.enVente(C.ville); if (C.n >= chapitres(C.ville) && !vendu) return s?.remove(); if (!s) { s = el('button', { id: 'chapitresuivant', type: 'button' }); $('#encore').before(s); } s.textContent = vendu ? UI[J.E.aide].acheter.replace('{p}', ACH.prix(J.E.aide)) : UI[J.E.aide].suivant.replace('{c}', C.n + 1); s.onclick = () => { if (vendu) return acheter(); choisir(C.ville, C.n + 1); relancer(); }; }
+/* ce qui est gratuit et ce qui se paie : dit en court à l'accueil et en entier à la fin du chapitre (« gratuit » : [avant la vente, en vente, les deux en court, et en court quand seules les premières missions sont gratuites]), pour une ville dont la suite n'est pas ouverte */
 function annoncer(v, aide, avant) {
-  const id = avant.id + '-gratuit'; let p = $('#' + id); if (!ACH.vend || chapitres(v) >= (COMBIEN?.[v] || 1)) return p?.remove();
-  if (!p) { p = el('p', { id, className: 'gratuit' }); avant.before(p); } p.lang = aide; p.textContent = UI[aide].gratuit[(ACH.enVente() ? 1 : 0) + (avant.id === 'partir' ? 2 : 0)].replace('{p}', ACH.prix(aide));
+  const id = avant.id + '-gratuit'; let p = $('#' + id); if (!ACH.vend() || chapitres(v) >= (COMBIEN?.[v] || 1)) return p?.remove();
+  if (!p) { p = el('p', { id, className: 'gratuit' }); avant.before(p); } p.lang = aide; p.textContent = UI[aide].gratuit[avant.id === 'partir' && ACH.arret(v) < Infinity ? 4 : (ACH.enVente(v) ? 1 : 0) + (avant.id === 'partir' ? 2 : 0)].replace('{p}', ACH.prix(aide));
 }
 /* le choix du chapitre, sous « Mon niveau », pour une ville qui en a plusieurs ; « change » recharge la ville */
 /* une ville de plus de trois chapitres se range par niveaux du cadre européen, trois chapitres chacun : A1, A2, B1, B2. Ils remplacent alors « Je débute / Je me débrouille » ; « A1+ » joue les mêmes chapitres que A1 avec les phrases naturelles */
