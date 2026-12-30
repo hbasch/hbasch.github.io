@@ -1,0 +1,609 @@
+{
+ "langue": "zh",
+ "aides": [
+  "fr",
+  "en",
+  "es"
+ ],
+ "selit": "*",
+ "objets": {
+  "lit": {
+   "mot": [
+    "床",
+    "le lit",
+    "the bed",
+    "la cama",
+    "chuáng"
+   ],
+   "phrases": [
+    [
+     "我的床很大。",
+     "Mon lit est grand.",
+     "My bed is big.",
+     "Mi cama es grande.",
+     "Wǒ de chuáng hěn dà."
+    ],
+    [
+     "我的床很大。",
+     "Mon lit est grand.",
+     "My bed is big.",
+     "Mi cama es grande.",
+     "Wǒ de chuáng hěn dà."
+    ]
+   ]
+  },
+  "table": {
+   "mot": [
+    "桌子",
+    "la table",
+    "the table",
+    "la mesa",
+    "zhuōzi"
+   ],
+   "phrases": [
+    [
+     "我在这里喝茶。",
+     "Je bois du thé ici.",
+     "I drink tea here.",
+     "Aquí bebo té.",
+     "Wǒ zài zhèlǐ hē chá."
+    ],
+    [
+     "我在这里喝茶。",
+     "Je bois du thé ici.",
+     "I drink tea here.",
+     "Aquí bebo té.",
+     "Wǒ zài zhèlǐ hē chá."
+    ]
+   ]
+  },
+  "chaise": {
+   "mot": [
+    "椅子",
+    "la chaise",
+    "the chair",
+    "la silla",
+    "yǐzi"
+   ]
+  },
+  "tabouret": {
+   "mot": [
+    "凳子",
+    "le tabouret",
+    "the stool",
+    "el taburete",
+    "dèngzi"
+   ]
+  },
+  "lampe": {
+   "mot": [
+    "灯笼",
+    "la lanterne",
+    "the lantern",
+    "el farolillo",
+    "dēnglong"
+   ]
+  },
+  "tapis": {
+   "mot": [
+    "地毯",
+    "le tapis",
+    "the rug",
+    "la alfombra",
+    "dìtǎn"
+   ]
+  },
+  "theiere": {
+   "mot": [
+    "茶壶",
+    "la théière",
+    "the teapot",
+    "la tetera",
+    "cháhú"
+   ]
+  },
+  "bol": {
+   "mot": [
+    "碗",
+    "le bol",
+    "the bowl",
+    "el cuenco",
+    "wǎn"
+   ]
+  },
+  "chapeau": {
+   "mot": [
+    "帽子",
+    "le chapeau",
+    "the hat",
+    "el sombrero",
+    "màozi"
+   ]
+  },
+  "tableau": {
+   "mot": [
+    "书法",
+    "la calligraphie",
+    "the calligraphy",
+    "la caligrafía",
+    "shūfǎ"
+   ]
+  },
+  "thermos": {
+   "mot": [
+    "热水瓶",
+    "le thermos",
+    "the thermos flask",
+    "el termo",
+    "rèshuǐpíng"
+   ]
+  },
+  "horloge": {
+   "mot": [
+    "钟",
+    "l'horloge",
+    "the clock",
+    "el reloj",
+    "zhōng"
+   ]
+  },
+  "pinceau": {
+   "mot": [
+    "毛笔",
+    "les pinceaux",
+    "the brushes",
+    "los pinceles",
+    "máobǐ"
+   ]
+  },
+  "miroir": {
+   "mot": [
+    "镜子",
+    "le miroir",
+    "the mirror",
+    "el espejo",
+    "jìngzi"
+   ],
+   "phrases": [
+    [
+     "镜子很漂亮！",
+     "Le miroir est très beau !",
+     "The mirror is beautiful!",
+     "¡El espejo es muy bonito!",
+     "Jìngzi hěn piàoliang!"
+    ],
+    [
+     "镜子很漂亮！",
+     "Le miroir est très beau !",
+     "The mirror is beautiful!",
+     "¡El espejo es muy bonito!",
+     "Jìngzi hěn piàoliang!"
+    ]
+   ]
+  },
+  "vase": {
+   "mot": [
+    "花瓶",
+    "le vase",
+    "the vase",
+    "el jarrón",
+    "huāpíng"
+   ],
+   "phrases": [
+    [
+     "你看，我的萝卜！",
+     "Regarde, mes radis !",
+     "Look, my radishes!",
+     "¡Mira, mis rábanos!",
+     "Nǐ kàn, wǒ de luóbo!"
+    ],
+    [
+     "你看，我的萝卜！",
+     "Regarde, mes radis !",
+     "Look, my radishes!",
+     "¡Mira, mis rábanos!",
+     "Nǐ kàn, wǒ de luóbo!"
+    ]
+   ]
+  },
+  "marmite": {
+   "mot": [
+    "锅",
+    "la marmite",
+    "the pot",
+    "la olla",
+    "guō"
+   ],
+   "phrases": [
+    [
+     "我做青菜汤。",
+     "Je fais une soupe de légumes verts.",
+     "I'm making greens soup.",
+     "Hago sopa de verduras.",
+     "Wǒ zuò qīngcài tāng."
+    ],
+    [
+     "我做青菜汤。",
+     "Je fais une soupe de légumes verts.",
+     "I'm making greens soup.",
+     "Hago sopa de verduras.",
+     "Wǒ zuò qīngcài tāng."
+    ]
+   ]
+  },
+  "panier": {
+   "mot": [
+    "篮子",
+    "le panier",
+    "the basket",
+    "la cesta",
+    "lánzi"
+   ],
+   "phrases": [
+    [
+     "你喜欢豆角吗？",
+     "Tu aimes les haricots ?",
+     "Do you like beans?",
+     "¿Te gustan las judías?",
+     "Nǐ xǐhuan dòujiǎo ma?"
+    ],
+    [
+     "你喜欢豆角吗？",
+     "Tu aimes les haricots ?",
+     "Do you like beans?",
+     "¿Te gustan las judías?",
+     "Nǐ xǐhuan dòujiǎo ma?"
+    ]
+   ]
+  }
+ },
+ "couleurs": {
+  "red": {
+   "teinte": "#b8382f",
+   "mot": [
+    "红色",
+    "rouge",
+    "red",
+    "rojo",
+    "hóngsè"
+   ]
+  },
+  "blue": {
+   "teinte": "#2f5f96",
+   "mot": [
+    "蓝色",
+    "bleu",
+    "blue",
+    "azul",
+    "lánsè"
+   ]
+  },
+  "green": {
+   "teinte": "#4d8248",
+   "mot": [
+    "绿色",
+    "vert",
+    "green",
+    "verde",
+    "lǜsè"
+   ]
+  },
+  "yellow": {
+   "teinte": "#d99a26",
+   "mot": [
+    "黄色",
+    "jaune",
+    "yellow",
+    "amarillo",
+    "huángsè"
+   ]
+  },
+  "white": {
+   "teinte": "#ece3d0",
+   "mot": [
+    "白色",
+    "blanc",
+    "white",
+    "blanco",
+    "báisè"
+   ]
+  },
+  "purple": {
+   "teinte": "#6e4f86",
+   "mot": [
+    "紫色",
+    "violet",
+    "purple",
+    "morado",
+    "zǐsè"
+   ]
+  },
+  "pink": {
+   "teinte": "#d5798c",
+   "mot": [
+    "粉红色",
+    "rose",
+    "pink",
+    "rosa",
+    "fěnhóngsè"
+   ]
+  },
+  "brown": {
+   "teinte": "#80543a",
+   "mot": [
+    "棕色",
+    "marron",
+    "brown",
+    "marrón",
+    "zōngsè"
+   ]
+  }
+ },
+ "hote": {
+  "bonjour": [
+   [
+    "这是你的房间！很小，可是很漂亮！",
+    "Voici ta chambre ! Elle est petite, mais très jolie !",
+    "This is your room! It's small, but very pretty!",
+    "¡Esta es tu habitación! Es pequeña, ¡pero muy bonita!",
+    "Zhè shì nǐ de fángjiān! Hěn xiǎo, kěshì hěn piàoliang!"
+   ],
+   [
+    "这是你的房间！很小，可是很漂亮！",
+    "Voici ta chambre ! Elle est petite, mais très jolie !",
+    "This is your room! It's small, but very pretty!",
+    "¡Esta es tu habitación! Es pequeña, ¡pero muy bonita!",
+    "Zhè shì nǐ de fángjiān! Hěn xiǎo, kěshì hěn piàoliang!"
+   ]
+  ],
+  "lesquels": [
+   "我可以要什么？",
+   "Qu'est-ce que je peux avoir ?",
+   "What can I get?",
+   "¿Qué puedo conseguir?",
+   "Wǒ kěyǐ yào shénme?"
+  ],
+  "merci": [
+   "谢谢你，奶奶！",
+   "Merci, nainai !",
+   "Thank you, nainai!",
+   "¡Gracias, nainai!",
+   "Xièxie nǐ, nǎinai!"
+  ],
+  "rien": [
+   [
+    "真漂亮！这里是你的家。",
+    "Que c'est beau ! Ici, c'est chez toi.",
+    "How beautiful! This is your home.",
+    "¡Qué bonito! Esta es tu casa.",
+    "Zhēn piàoliang! Zhèlǐ shì nǐ de jiā."
+   ],
+   [
+    "真漂亮！这里是你的家。",
+    "Que c'est beau ! Ici, c'est chez toi.",
+    "How beautiful! This is your home.",
+    "¡Qué bonito! Esta es tu casa.",
+    "Zhēn piàoliang! Zhèlǐ shì nǐ de jiā."
+   ]
+  ],
+  "recolte": {
+   "qingcai": [
+    [
+     "真好吃！这个锅给你！",
+     "C'est délicieux ! Cette marmite est pour toi !",
+     "Delicious! This pot is for you!",
+     "¡Qué rico! ¡Esta olla es para ti!",
+     "Zhēn hǎochī! Zhège guō gěi nǐ!"
+    ],
+    [
+     "真好吃！这个锅给你！",
+     "C'est délicieux ! Cette marmite est pour toi !",
+     "Delicious! This pot is for you!",
+     "¡Qué rico! ¡Esta olla es para ti!",
+     "Zhēn hǎochī! Zhège guō gěi nǐ!"
+    ]
+   ],
+   "radis": [
+    [
+     "红红的，真漂亮！这个花瓶给你。",
+     "Tout rouges, qu'ils sont beaux ! Ce vase est pour toi.",
+     "So red, how pretty! This vase is for you.",
+     "¡Qué rojos y qué bonitos! Este jarrón es para ti.",
+     "Hónghóng de, zhēn piàoliang! Zhège huāpíng gěi nǐ."
+    ],
+    [
+     "红红的，真漂亮！这个花瓶给你。",
+     "Tout rouges, qu'ils sont beaux ! Ce vase est pour toi.",
+     "So red, how pretty! This vase is for you.",
+     "¡Qué rojos y qué bonitos! Este jarrón es para ti.",
+     "Hónghóng de, zhēn piàoliang! Zhège huāpíng gěi nǐ."
+    ]
+   ],
+   "haricots": [
+    [
+     "这么多！这个篮子给你。",
+     "Il y en a tant ! Ce panier est pour toi.",
+     "So many! This basket is for you.",
+     "¡Cuántas! Esta cesta es para ti.",
+     "Zhème duō! Zhège lánzi gěi nǐ."
+    ],
+    [
+     "这么多！这个篮子给你。",
+     "Il y en a tant ! Ce panier est pour toi.",
+     "So many! This basket is for you.",
+     "¡Cuántas! Esta cesta es para ti.",
+     "Zhème duō! Zhège lánzi gěi nǐ."
+    ]
+   ]
+  },
+  "quoi": [
+   [
+    "这是什么？",
+    "Qu'est-ce que c'est ?",
+    "What's this?",
+    "¿Qué es esto?",
+    "Zhè shì shénme?"
+   ],
+   [
+    "这是什么？",
+    "Qu'est-ce que c'est ?",
+    "What's this?",
+    "¿Qué es esto?",
+    "Zhè shì shénme?"
+   ]
+  ]
+ },
+ "maya": {
+  "bonjour": [
+   [
+    "你的房间真漂亮！有什么？",
+    "Ta chambre est très belle ! Qu'est-ce qu'il y a ?",
+    "Your room is lovely! What have you got?",
+    "¡Tu habitación es muy bonita! ¿Qué hay?",
+    "Nǐ de fángjiān zhēn piàoliang! Yǒu shénme?"
+   ],
+   [
+    "你的房间真漂亮！有什么？",
+    "Ta chambre est très belle ! Qu'est-ce qu'il y a ?",
+    "Your room is lovely! What have you got?",
+    "¡Tu habitación es muy bonita! ¿Qué hay?",
+    "Nǐ de fángjiān zhēn piàoliang! Yǒu shénme?"
+   ]
+  ],
+  "oui": [
+   "好，你看！",
+   "D'accord, regarde !",
+   "OK, look!",
+   "¡Vale, mira!",
+   "Hǎo, nǐ kàn!"
+  ],
+  "plus_tard": [
+   "现在不行。",
+   "Pas maintenant.",
+   "Not now.",
+   "Ahora no.",
+   "Xiànzài bùxíng."
+  ],
+  "montre": [
+   "{x}在哪里？",
+   "Où est : {x} ?",
+   "Where is: {x}?",
+   "¿Dónde está: {x}?",
+   "{x} zài nǎlǐ?"
+  ],
+  "fin": [
+   [
+    "很好！这个镜子给你！",
+    "Très bien ! Ce miroir est pour toi.",
+    "Very good! This mirror is for you.",
+    "¡Muy bien! Este espejo es para ti.",
+    "Hěn hǎo! Zhège jìngzi gěi nǐ!"
+   ],
+   [
+    "很好！这个镜子给你！",
+    "Très bien ! Ce miroir est pour toi.",
+    "Very good! This mirror is for you.",
+    "¡Muy bien! Este espejo es para ti.",
+    "Hěn hǎo! Zhège jìngzi gěi nǐ!"
+   ]
+  ],
+  "fin2": [
+   [
+    "很好！你会说汉语！",
+    "Très bien ! Tu parles chinois !",
+    "Very good! You speak Chinese!",
+    "¡Muy bien! ¡Hablas chino!",
+    "Hěn hǎo! Nǐ huì shuō Hànyǔ!"
+   ],
+   [
+    "很好！你会说汉语！",
+    "Très bien ! Tu parles chinois !",
+    "Very good! You speak Chinese!",
+    "¡Muy bien! ¡Hablas chino!",
+    "Hěn hǎo! Nǐ huì shuō Hànyǔ!"
+   ]
+  ],
+  "merci": [
+   "谢谢你，玛雅！",
+   "Merci, Maya !",
+   "Thank you, Maya!",
+   "¡Gracias, Maya!",
+   "Xièxie nǐ, Mǎyǎ!"
+  ]
+ },
+ "plantes": {
+  "qingcai": {
+   "mot": [
+    "青菜",
+    "les choux verts",
+    "the greens",
+    "las verduras",
+    "qīngcài"
+   ],
+   "seme": [
+    "我种青菜。",
+    "Je plante des choux verts.",
+    "I'll plant greens.",
+    "Planto verduras.",
+    "Wǒ zhòng qīngcài."
+   ],
+   "prix": "marmite",
+   "mots": [
+    "histoire",
+    0,
+    7
+   ]
+  },
+  "radis": {
+   "mot": [
+    "萝卜",
+    "les radis",
+    "the radishes",
+    "los rábanos",
+    "luóbo"
+   ],
+   "seme": [
+    "我种萝卜。",
+    "Je plante des radis.",
+    "I'll plant radishes.",
+    "Planto rábanos.",
+    "Wǒ zhòng luóbo."
+   ],
+   "prix": "vase",
+   "mots": [
+    "histoire",
+    7,
+    14
+   ]
+  },
+  "haricots": {
+   "mot": [
+    "豆角",
+    "les haricots",
+    "the beans",
+    "las judías",
+    "dòujiǎo"
+   ],
+   "seme": [
+    "我种豆角。",
+    "Je plante des haricots.",
+    "I'll plant beans.",
+    "Planto judías.",
+    "Wǒ zhòng dòujiǎo."
+   ],
+   "prix": "panier",
+   "mots": [
+    "objets",
+    0,
+    8
+   ]
+  }
+ },
+ "lieu": [
+  "平安茶馆楼上的房间",
+  "La chambre au-dessus de la maison de thé",
+  "The room above the teahouse",
+  "La habitación encima de la casa de té",
+  "Píng'ān Cháguǎn lóushàng de fángjiān"
+ ]
+}

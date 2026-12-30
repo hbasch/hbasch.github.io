@@ -15,7 +15,8 @@ export const MAISONS = {
   istanbul: { porte: ['Çınaraltı', 1.2, -1], ouvre: 3, debut: [{ o: 'lit', x: -4.9, y: 2.6, r: 3, c: 'red' }] },
   stockholm: { porte: ['Toms Kafé', -1.1, -1], ouvre: 10, debut: [{ o: 'lit', x: -4.9, y: 2.5, r: 3, c: 'blue' }, { o: 'lampe', x: -1.35, y: 4.65, r: 0 }] },
   perouse: { porte: ['Cioccolateria Rosa', -1.4, -1], ouvre: 12, debut: [{ o: 'lit', x: 4.9, y: 2.45, r: 1, c: 'blue' }, { o: 'credenza', x: 5.68, y: 0.95, r: 3, c: 'green' }, { o: 'lampe', x: 3.65, y: 4.6, r: 0, c: 'green' }] },
-  paraty: { porte: ['Pousada Rosa', 1.9, -1], ouvre: 3, debut: [{ o: 'lit', x: -4.6, y: 1.5, r: 1, c: 'blue' }, { o: 'coffre', x: -3.3, y: 4.6, r: 0, c: 'green' }, { o: 'lampe', x: -1.0, y: 4.6, r: 0, c: 'red' }] }
+  paraty: { porte: ['Pousada Rosa', 1.9, -1], ouvre: 3, debut: [{ o: 'lit', x: -4.6, y: 1.5, r: 1, c: 'blue' }, { o: 'coffre', x: -3.3, y: 4.6, r: 0, c: 'green' }, { o: 'lampe', x: -1.0, y: 4.6, r: 0, c: 'red' }] },
+  suzhou: { porte: ['平安茶馆', 1.9, -1], ouvre: 2, debut: [{ o: 'lit', x: 4.85, y: 2.3, r: 1, c: 'red' }, { o: 'table', x: 2.45, y: 3.2, r: 0, c: 'yellow' }] }
 };
 const etape = v => CH.etapeDe(v, CH.numero(v));
 /* une étape [chapitre, étape] est-elle derrière nous ? « apres » (langues/maison) change alors des textes, « chat » (plan.json) fait venir le chat de l'histoire */
