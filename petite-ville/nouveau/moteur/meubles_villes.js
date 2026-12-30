@@ -9,5 +9,9 @@ export const PROPRES = {
   stockholm: {
     lit: { l: 1.18, p: 2.02, h: 1.05, teint: 1, c: 'blue' }, table: { l: 1.34, p: .8, h: .76, plateau: .74 }, tapis: { l: 2.12, p: 1.24, h: .03, pose: 'tapis', teint: 1, c: 'blue' }, soffa: { dos: 1, l: 1.94, p: .74, h: 1, teint: 1, c: 'green' }, gungstol: { l: .62, p: .98, h: 1.2, teint: 1, c: 'yellow' }, lampe: { dos: 1, l: .5, p: .4, h: 1.65, eclaire: 1.3 },
     cheval: dessus(.5, .2, .44), chandelier: dessus(.64, .18, .46, { eclaire: .3 }), kaffe: dessus(.5, .48, .26), tableau: mur(.9, .64), cle: mur(.38, .56), miroir: mur(.54, .86, { teint: 1, c: 'green' }), vase: dessus(.3, .3, .66, { teint: 1, c: 'blue' }), marmite: dessus(.46, .38, .36, { teint: 1, c: 'blue' })
+  },
+  perouse: {
+    lit: { l: 1.16, p: 2, h: 1.1, teint: 1, c: 'blue' }, table: { l: 1.3, p: .8, h: .76, plateau: .727 }, chaise: { l: .48, p: .52, h: 1.02, teint: 1, c: 'green' }, credenza: { dos: 1, l: 1.4, p: .52, h: 2.06, teint: 1, c: 'green' }, lampe: { dos: 1, l: .44, p: .44, h: 1.56, teint: 1, c: 'green', eclaire: 1.3 }, tapis: { l: 2.16, p: 1.32, h: .03, pose: 'tapis', teint: 1, c: 'blue' }, valigia: { l: .76, p: .32, h: .62, teint: 1, c: 'yellow' },
+    moka: dessus(.46, .46, .32), bilancia: dessus(.52, .24, .34), tableau: mur(.88, .66), cle: mur(.24, .5), miroir: mur(.7, .72, { teint: 1, c: 'blue' }), vase: dessus(.34, .34, .62, { teint: 1, c: 'blue' }), mortaio: dessus(.42, .42, .4), marmite: dessus(.48, .38, .38, { teint: 1, c: 'green' })
   }
 };

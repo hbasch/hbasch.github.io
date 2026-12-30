@@ -1,0 +1,546 @@
+{
+ "langue": "it",
+ "aides": [
+  "fr",
+  "en",
+  "es"
+ ],
+ "objets": {
+  "lit": {
+   "mot": [
+    "il letto",
+    "le lit",
+    "the bed",
+    "la cama"
+   ],
+   "phrases": [
+    [
+     "C'è un letto per me.",
+     "Il y a un lit pour moi.",
+     "There is a bed for me.",
+     "Hay una cama para mí."
+    ],
+    [
+     "C'è un letto per me.",
+     "Il y a un lit pour moi.",
+     "There is a bed for me.",
+     "Hay una cama para mí."
+    ]
+   ]
+  },
+  "credenza": {
+   "mot": [
+    "la credenza",
+    "le vaisselier",
+    "the dresser",
+    "el aparador"
+   ],
+   "phrases": [
+    [
+     "Che bella credenza!",
+     "Quel beau vaisselier !",
+     "What a lovely dresser!",
+     "¡Qué bonito aparador!"
+    ],
+    [
+     "Che bella credenza!",
+     "Quel beau vaisselier !",
+     "What a lovely dresser!",
+     "¡Qué bonito aparador!"
+    ]
+   ]
+  },
+  "lampe": {
+   "mot": [
+    "la lampada",
+    "la lampe",
+    "the lamp",
+    "la lámpara"
+   ],
+   "phrases": [
+    [
+     "La lampada è accesa.",
+     "La lampe est allumée.",
+     "The lamp is on.",
+     "La lámpara está encendida."
+    ],
+    [
+     "La lampada è accesa.",
+     "La lampe est allumée.",
+     "The lamp is on.",
+     "La lámpara está encendida."
+    ]
+   ]
+  },
+  "moka": {
+   "mot": [
+    "la moka",
+    "la cafetière moka",
+    "the moka pot",
+    "la cafetera moka"
+   ]
+  },
+  "tableau": {
+   "mot": [
+    "la stampa",
+    "la gravure",
+    "the print",
+    "el grabado"
+   ]
+  },
+  "vase": {
+   "mot": [
+    "il vaso",
+    "le vase",
+    "the vase",
+    "el jarrón"
+   ]
+  },
+  "chaise": {
+   "mot": [
+    "la sedia",
+    "la chaise",
+    "the chair",
+    "la silla"
+   ]
+  },
+  "table": {
+   "mot": [
+    "il tavolo",
+    "la table",
+    "the table",
+    "la mesa"
+   ]
+  },
+  "tapis": {
+   "mot": [
+    "il tappeto",
+    "le tapis",
+    "the rug",
+    "la alfombra"
+   ]
+  },
+  "bilancia": {
+   "mot": [
+    "la bilancia",
+    "la balance",
+    "the scales",
+    "la balanza"
+   ]
+  },
+  "cle": {
+   "mot": [
+    "la chiave",
+    "la clé",
+    "the key",
+    "la llave"
+   ]
+  },
+  "valigia": {
+   "mot": [
+    "la valigia",
+    "la valise",
+    "the suitcase",
+    "la maleta"
+   ]
+  },
+  "miroir": {
+   "mot": [
+    "lo specchio",
+    "le miroir",
+    "the mirror",
+    "el espejo"
+   ],
+   "phrases": [
+    [
+     "Lo specchio è bellissimo!",
+     "Le miroir est très beau !",
+     "The mirror is beautiful!",
+     "¡El espejo es precioso!"
+    ],
+    [
+     "Lo specchio è bellissimo!",
+     "Le miroir est très beau !",
+     "The mirror is beautiful!",
+     "¡El espejo es precioso!"
+    ]
+   ]
+  },
+  "mortaio": {
+   "mot": [
+    "il mortaio",
+    "le mortier",
+    "the mortar",
+    "el mortero"
+   ],
+   "phrases": [
+    [
+     "Guarda, il mio basilico!",
+     "Regarde, mon basilic !",
+     "Look, my basil!",
+     "¡Mira, mi albahaca!"
+    ],
+    [
+     "Guarda, il mio basilico!",
+     "Regarde, mon basilic !",
+     "Look, my basil!",
+     "¡Mira, mi albahaca!"
+    ]
+   ]
+  },
+  "marmite": {
+   "mot": [
+    "la pentola",
+    "la marmite",
+    "the pot",
+    "la olla"
+   ],
+   "phrases": [
+    [
+     "Ho molti pomodori!",
+     "J'ai beaucoup de tomates !",
+     "I have lots of tomatoes!",
+     "¡Tengo muchos tomates!"
+    ],
+    [
+     "Ho molti pomodori!",
+     "J'ai beaucoup de tomates !",
+     "I have lots of tomatoes!",
+     "¡Tengo muchos tomates!"
+    ]
+   ]
+  },
+  "panier": {
+   "mot": [
+    "il cesto",
+    "le panier",
+    "the basket",
+    "la cesta"
+   ],
+   "phrases": [
+    [
+     "Vuoi un po' d'uva?",
+     "Tu veux un peu de raisin ?",
+     "Would you like some grapes?",
+     "¿Quieres un poco de uva?"
+    ],
+    [
+     "Vuoi un po' d'uva?",
+     "Tu veux un peu de raisin ?",
+     "Would you like some grapes?",
+     "¿Quieres un poco de uva?"
+    ]
+   ]
+  }
+ },
+ "couleurs": {
+  "red": {
+   "teinte": "#b8382f",
+   "mot": [
+    "rosso",
+    "rouge",
+    "red",
+    "rojo"
+   ]
+  },
+  "blue": {
+   "teinte": "#2f5f96",
+   "mot": [
+    "blu",
+    "bleu",
+    "blue",
+    "azul"
+   ]
+  },
+  "green": {
+   "teinte": "#4d8248",
+   "mot": [
+    "verde",
+    "vert",
+    "green",
+    "verde"
+   ]
+  },
+  "yellow": {
+   "teinte": "#d99a26",
+   "mot": [
+    "giallo",
+    "jaune",
+    "yellow",
+    "amarillo"
+   ]
+  },
+  "white": {
+   "teinte": "#ece3d0",
+   "mot": [
+    "bianco",
+    "blanc",
+    "white",
+    "blanco"
+   ]
+  },
+  "purple": {
+   "teinte": "#6e4f86",
+   "mot": [
+    "viola",
+    "violet",
+    "purple",
+    "morado"
+   ]
+  },
+  "pink": {
+   "teinte": "#d5798c",
+   "mot": [
+    "rosa",
+    "rose",
+    "pink",
+    "rosa"
+   ]
+  },
+  "brown": {
+   "teinte": "#80543a",
+   "mot": [
+    "marrone",
+    "marron",
+    "brown",
+    "marrón"
+   ]
+  }
+ },
+ "hote": {
+  "bonjour": [
+   [
+    "Questa è la tua camera. È piccola, ma è tua!",
+    "Voici ta chambre. Elle est petite, mais elle est à toi !",
+    "This is your room. It's small, but it's yours!",
+    "Esta es tu habitación. Es pequeña, ¡pero es tuya!"
+   ],
+   [
+    "Questa è la tua camera. È piccola, ma è tua!",
+    "Voici ta chambre. Elle est petite, mais elle est à toi !",
+    "This is your room. It's small, but it's yours!",
+    "Esta es tu habitación. Es pequeña, ¡pero es tuya!"
+   ]
+  ],
+  "lesquels": [
+   "Che cosa posso avere?",
+   "Qu'est-ce que je peux avoir ?",
+   "What can I get?",
+   "¿Qué puedo conseguir?"
+  ],
+  "merci": [
+   "Grazie, Rosa!",
+   "Merci, Rosa !",
+   "Thank you, Rosa!",
+   "¡Gracias, Rosa!"
+  ],
+  "rien": [
+   [
+    "Che bella! Adesso questa è casa tua.",
+    "Que c'est beau ! Maintenant, c'est chez toi.",
+    "How lovely! This is your home now.",
+    "¡Qué bonita! Ahora esta es tu casa."
+   ],
+   [
+    "Che bella! Adesso questa è casa tua.",
+    "Que c'est beau ! Maintenant, c'est chez toi.",
+    "How lovely! This is your home now.",
+    "¡Qué bonita! Ahora esta es tu casa."
+   ]
+  ],
+  "recolte": {
+   "basilic": [
+    [
+     "Che profumo! Il mortaio è per te.",
+     "Quel parfum ! Le mortier est pour toi.",
+     "What a lovely smell! The mortar is for you.",
+     "¡Qué aroma! El mortero es para ti."
+    ],
+    [
+     "Che profumo! Il mortaio è per te.",
+     "Quel parfum ! Le mortier est pour toi.",
+     "What a lovely smell! The mortar is for you.",
+     "¡Qué aroma! El mortero es para ti."
+    ]
+   ],
+   "tomates": [
+    [
+     "Che belli! Facciamo il sugo. Ecco una pentola!",
+     "Qu'elles sont belles ! On fait de la sauce. Voici une marmite !",
+     "They're lovely! Let's make sauce. Here's a pot!",
+     "¡Qué bonitos! Hacemos salsa. ¡Aquí tienes una olla!"
+    ],
+    [
+     "Che belli! Facciamo il sugo. Ecco una pentola!",
+     "Qu'elles sont belles ! On fait de la sauce. Voici une marmite !",
+     "They're lovely! Let's make sauce. Here's a pot!",
+     "¡Qué bonitos! Hacemos salsa. ¡Aquí tienes una olla!"
+    ]
+   ],
+   "vigne": [
+    [
+     "È dolce! Il cesto è per te.",
+     "Il est sucré ! Le panier est pour toi.",
+     "They're sweet! The basket is for you.",
+     "¡Está dulce! La cesta es para ti."
+    ],
+    [
+     "È dolce! Il cesto è per te.",
+     "Il est sucré ! Le panier est pour toi.",
+     "They're sweet! The basket is for you.",
+     "¡Está dulce! La cesta es para ti."
+    ]
+   ]
+  },
+  "quoi": [
+   [
+    "Che cosa hai lì?",
+    "Qu'est-ce que tu as là ?",
+    "What have you got there?",
+    "¿Qué tienes ahí?"
+   ],
+   [
+    "Che cosa hai lì?",
+    "Qu'est-ce que tu as là ?",
+    "What have you got there?",
+    "¿Qué tienes ahí?"
+   ]
+  ]
+ },
+ "maya": {
+  "bonjour": [
+   [
+    "Che bella camera! Che cosa c'è qui?",
+    "Quelle belle chambre ! Qu'est-ce qu'il y a ici ?",
+    "What a nice room! What have you got here?",
+    "¡Qué bonita habitación! ¿Qué hay aquí?"
+   ],
+   [
+    "Che bella camera! Che cosa c'è qui?",
+    "Quelle belle chambre ! Qu'est-ce qu'il y a ici ?",
+    "What a nice room! What have you got here?",
+    "¡Qué bonita habitación! ¿Qué hay aquí?"
+   ]
+  ],
+  "oui": [
+   "Sì, guarda!",
+   "Oui, regarde !",
+   "Yes, look!",
+   "¡Sí, mira!"
+  ],
+  "plus_tard": [
+   "Più tardi, va bene?",
+   "Plus tard, d'accord ?",
+   "Later, OK?",
+   "Más tarde, ¿vale?"
+  ],
+  "montre": [
+   "Dov'è {x}?",
+   "Où est : {x} ?",
+   "Where is: {x}?",
+   "¿Dónde está: {x}?"
+  ],
+  "fin": [
+   [
+    "Molto bene! Questo specchio è per te.",
+    "Très bien ! Ce miroir est pour toi.",
+    "Very good! This mirror is for you.",
+    "¡Muy bien! Este espejo es para ti."
+   ],
+   [
+    "Molto bene! Questo specchio è per te.",
+    "Très bien ! Ce miroir est pour toi.",
+    "Very good! This mirror is for you.",
+    "¡Muy bien! Este espejo es para ti."
+   ]
+  ],
+  "fin2": [
+   [
+    "Molto bene! Parli italiano!",
+    "Très bien ! Tu parles italien !",
+    "Very good! You speak Italian!",
+    "¡Muy bien! ¡Hablas italiano!"
+   ],
+   [
+    "Molto bene! Parli italiano!",
+    "Très bien ! Tu parles italien !",
+    "Very good! You speak Italian!",
+    "¡Muy bien! ¡Hablas italiano!"
+   ]
+  ],
+  "merci": [
+   "Grazie, Maya!",
+   "Merci, Maya !",
+   "Thank you, Maya!",
+   "¡Gracias, Maya!"
+  ]
+ },
+ "plantes": {
+  "basilic": {
+   "mot": [
+    "il basilico",
+    "le basilic",
+    "the basil",
+    "la albahaca"
+   ],
+   "seme": [
+    "Pianto il basilico.",
+    "Je plante du basilic.",
+    "I'll plant basil.",
+    "Planto albahaca."
+   ],
+   "prix": "mortaio",
+   "mots": [
+    "histoire",
+    0,
+    8
+   ]
+  },
+  "tomates": {
+   "mot": [
+    "i pomodori",
+    "les tomates",
+    "the tomatoes",
+    "los tomates"
+   ],
+   "seme": [
+    "Pianto i pomodori.",
+    "Je plante des tomates.",
+    "I'll plant tomatoes.",
+    "Planto tomates."
+   ],
+   "prix": "marmite",
+   "mots": [
+    "histoire",
+    8,
+    16
+   ]
+  },
+  "vigne": {
+   "mot": [
+    "l'uva",
+    "le raisin",
+    "the grapes",
+    "la uva"
+   ],
+   "seme": [
+    "Pianto una vite.",
+    "Je plante une vigne.",
+    "I'll plant a vine.",
+    "Planto una vid."
+   ],
+   "prix": "panier",
+   "mots": [
+    "objets",
+    0,
+    8
+   ]
+  }
+ },
+ "lieu": [
+  "Il retro della Cioccolateria Rosa",
+  "L'arrière-boutique de la chocolaterie Rosa",
+  "The back room of Rosa's chocolate shop",
+  "La trastienda de la chocolatería Rosa"
+ ]
+}
