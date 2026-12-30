@@ -1,5 +1,6 @@
 /* Ce qui agrandit une ville : les stands devant les magasins, et les quartiers où mènent les chemins qui s'ouvrent au fil de la partie.
-   Une ville inscrite dans AVEC a un fichier villes/<ville>/quartiers.json :
+   Chaque ville a un fichier villes/<ville>/quartiers.json (AVEC : celles qui ont aussi des quartiers et des activités) :
+   « objets »    le dossier des stands dans maisons/ (« stands » si rien n'est dit ; stands_<ville> : atelier/stands_villes.py, posés par atelier/placer_stands.py)
    « stands »    [{o, x, y, cap, c, z, r}] des objets de maisons/stands/ (atelier/stands.py) ; c : la couleur de la toile, z : la hauteur du sol (le trottoir, .1, si rien n'est dit), r : un seul rond d'obstacle
    « passages »  [{id, x, y, barriere, apres | activites}] où l'on sort de la place ; fermé avant l'étape « apres » du premier chapitre, ou avant tant d'activités différentes
    « habitants » ceux qui s'ajoutent à l'histoire (« cache » : ils n'entrent que pour une activité)
@@ -7,14 +8,14 @@
    Les activités sont dans metiers.js. */
 import { json } from './reseau.js'; import * as T from './lib/three.module.min.js'; import { lumiere, GEO_MEUBLE, matMeuble } from './habitants.js'; import * as CH from './chapitre.js'; import * as AC from './achats.js'; import * as ME from './metiers.js';
 export const AVEC = ['edimbourg'];
-let J = null, C = null, V = null, Q = null, OBJ = null, objets = null, M = [], L = [], n = 0, posee = false;
+let J = null, C = null, V = null, Q = null, OBJ = null, M = [], L = [], n = 0, posee = false;
 export const quartier = () => Q, config = () => C, existe = (v, q) => AVEC.includes(v) && !!C?.quartiers[q], dossier = q => C.quartiers[q].dossier;
-export async function charger(v) { if (V !== v) { C = AVEC.includes(v) ? await json(`villes/${v}/quartiers.json`) : null; V = v; } await ME.charger(C ? v : null); return C; }
-/* les modèles : les mêmes pour la place et les quartiers */
-export const preparer = async D => { if (C && !OBJ) OBJ = await (objets = objets || D.charger('maisons/stands/').then(l => D.objets(l))); };
+export async function charger(v) { if (V !== v) { const c = await json(`villes/${v}/quartiers.json`).catch(() => null); C = c && { passages: [], habitants: [], quartiers: {}, ...c }; V = v; } await ME.charger(AVEC.includes(v) ? v : null); return C; }
+/* les modèles : les mêmes pour la place et ses quartiers ; ceux de la ville d'avant sont rendus */
+let dos = null; export const preparer = async D => { const q = C && (C.objets || 'stands'); if (!q || q === dos) return; const o = D.objets(await D.charger(`maisons/${q}/`)); if (OBJ) for (const k in OBJ) OBJ[k].geo.dispose(); OBJ = o; dos = q; };
 export const gens = q => C && !q ? C.habitants : [], depart = q => C.quartiers[q].arrive;
 /* un personnage qui n'a pas encore son modèle porte celui d'un autre, avec d'autres couleurs (langues/metiers, « gens ») */
-export function personnages(persos) { const o = {}; for (const [id, g] of Object.entries(C ? ME.gens() : {})) { if (persos[id]) { o[id] = { ...persos[id], modele: persos[id].modele || id, nom: persos[id].nom || g.nom }; continue; } const m = persos[g.modele]; o[id] = { ...m, modele: m.modele || g.modele, nom: g.nom, h: g.h || m.h, vari: g.vari }; } return o; }
+export function personnages(persos) { const o = {}; for (const [id, g] of Object.entries(ME.gens())) { if (persos[id]) { o[id] = { ...persos[id], modele: persos[id].modele || id, nom: persos[id].nom || g.nom }; continue; } const m = persos[g.modele]; o[id] = { ...m, modele: m.modele || g.modele, nom: g.nom, h: g.h || m.h, vari: g.vari }; } return o; }
 
 /* ---------- poser les objets ---------- */
 export function pose({ o, x, y, cap = 0, c, z = .1, r, ombre }) {
@@ -48,6 +49,6 @@ export function pas(dt) {
   ME.pas(dt); if (J.dlg || ME.occupe() || document.body.classList.contains('debut')) return;
   /* on franchit un chemin ouvert en marchant */
   const m = J.moi, e = L.find(e => e.c.passage && Math.hypot(e.x - m.x, e.y - m.y) < (Q ? .75 : .7)); if (!e) L.sorti = true; else if (L.sorti && m.vit > 1 && (Q || ouvert(e.p))) { L.sorti = false; franchir(e); return; }
-  if ((n += dt) < 1.5 || Q || CH.occupe() || document.querySelector('#recit')) return; n = 0; const vu = ME.memoire().vu, o = L.find(e => e.p && ouvert(e.p) && !vu[e.p.id]);
+  if (!C.passages.length || (n += dt) < 1.5 || Q || CH.occupe() || document.querySelector('#recit')) return; n = 0; const vu = ME.memoire().vu, o = L.find(e => e.p && ouvert(e.p) && !vu[e.p.id]);
   if (avance(3) && !vu.nouveau) { vu.nouveau = 1; AC.sauver(); ME.nommer(); ME.carte(ME.u('nouveau')); } else if (o) { vu[o.p.id] = 1; AC.sauver(); etat(); J.refaireSol(); nommer(); ME.carte(ME.u('ouvert_' + o.p.id)); }
 }

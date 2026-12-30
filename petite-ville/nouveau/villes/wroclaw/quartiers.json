@@ -1,0 +1,10 @@
+{
+"objets": "stands_wroclaw",
+"stands": [
+{"o": "Kwiaciarnia", "x": -10.53, "y": 5.53, "cap": 0.199},
+{"o": "Piekarnia", "x": -8.25, "y": 3.8, "cap": 0.199, "z": 0},
+{"o": "Pierogarnia", "x": 13.62, "y": 4.92, "cap": -0.206},
+{"o": "Koci Kąt", "x": 17.74, "y": 2.62, "cap": -0.703},
+{"o": "Butik", "x": 17.46, "y": 0.04, "cap": -0.703, "z": 0}
+]
+}

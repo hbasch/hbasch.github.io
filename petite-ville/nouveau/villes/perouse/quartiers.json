@@ -1,0 +1,12 @@
+{
+"objets": "stands_perouse",
+"stands": [
+{"o": "Cartoleria", "x": -17.95, "y": 2.44, "cap": 0.703},
+{"o": "Alimentari", "x": -15.66, "y": 1.56, "cap": 0.703, "z": 0},
+{"o": "Farmacia", "x": -10.53, "y": 5.53, "cap": 0.199},
+{"o": "Cioccolateria Rosa", "x": -8.25, "y": 3.8, "cap": 0.199, "z": 0},
+{"o": "Bar Tommaso", "x": 9.36, "y": 5.81, "cap": -0.206},
+{"o": "Antichità", "x": 13.98, "y": 4.85, "cap": -0.206},
+{"o": "Ceramiche", "x": 17.81, "y": 0.46, "cap": -0.703, "z": 0}
+]
+}

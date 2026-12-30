@@ -1,0 +1,12 @@
+{
+"objets": "stands_coyoacan",
+"stands": [
+{"o": "LIBROS", "x": -18.86, "y": 1.67, "cap": 0.703},
+{"o": "Mercado", "x": -16.4, "y": 1.66, "cap": 0.703, "z": 0},
+{"o": "FARMACIA", "x": -13.54, "y": 4.84, "cap": 0.165},
+{"o": "Fonda Lupita", "x": -7.54, "y": 5.84, "cap": 0.165},
+{"o": "Panadería Tom", "x": 10.88, "y": 3.66, "cap": -0.165, "z": 0},
+{"o": "FLORES", "x": 14.71, "y": 4.65, "cap": -0.165},
+{"o": "Artesanías", "x": 16.63, "y": 0.74, "cap": -0.703, "z": 0}
+]
+}
