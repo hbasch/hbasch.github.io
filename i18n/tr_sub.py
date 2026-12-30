@@ -36,12 +36,13 @@ SAB = [
 ('aria-label="Liens externes"','aria-label="External links"'),
 ]
 CHAT = [
+('<link rel="canonical" href="https://hadrienbasch.com/chatterville/">', '<link rel="canonical" href="https://hadrienbasch.com/en/chatterville/">'),
 ('content="Chatterville : apprendre une langue en vivant une histoire dans une petite ville. Dix langues, chapitre 1 gratuit dans le navigateur."', 'content="Chatterville: learn a language by living a story in a little town. Ten languages, chapter 1 free in your browser."'),
 ('content="Chatterville : apprendre une langue en y vivant"', 'content="Chatterville: learn a language by living in it"'),
 ('content="Dix petites villes, dix langues. Chapitre 1 gratuit dans le navigateur."', 'content="Ten little towns, ten languages. Chapter 1 is free in your browser."'),
 ("<script>/* un visiteur qui ne lit pas le français va sur la page anglaise, sauf s'il vient du site (il a choisi) */if(!/^fr/i.test(navigator.language)&&!/bot|crawl|spider/i.test(navigator.userAgent)&&document.referrer.indexOf(location.origin+'/')!==0)(function(){var q=new URLSearchParams(location.search),r=document.referrer,m=/instagram|youtube|tiktok|reddit|itch|google|bing|duckduckgo/.exec(r);if(!q.has('de'))q.set('de',!r?'direct':!m?'autre':{instagram:'insta',google:'recherche',bing:'recherche',duckduckgo:'recherche'}[m[0]]||m[0]);location.replace('/en/chatterville/?'+q+location.hash)})()</script>\n", ""),
 ('<p class="lede">Un jeu pour apprendre une langue en vivant une histoire dans une petite ville. Dix langues au choix. On joue dans le navigateur, sur téléphone ou ordinateur, sans compte ni téléchargement.</p>', '<p class="lede">A game for learning a language by living a story in a little town. Ten languages to choose from. You play in the browser, on phone or computer, with no account and no download.</p>'),
-('<div><dt>Prix</dt><dd>Chapitre 1 gratuit dans chaque ville. La suite, bientôt : 7,99 € la ville, une seule fois.</dd></div>', '<div><dt>Price</dt><dd>Chapter 1 is free in every town. The rest, soon: €7.99 per town, once.</dd></div>'),
+('<div><dt>Prix</dt><dd>Chapitre 1 gratuit dans chaque ville. La suite, bientôt.</dd></div>', '<div><dt>Price</dt><dd>Chapter 1 is free in every town. The rest is coming soon.</dd></div>'),
 ('<dt>Suivre</dt>', '<dt>Follow</dt>'),
 ('>Jouer gratuitement au chapitre 1</a></p>', '>Play chapter 1 for free</a></p>'),
 ('<h2>Choisis ta ville</h2>', '<h2>Pick your town</h2>'),
