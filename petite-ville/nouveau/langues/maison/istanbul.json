@@ -1,0 +1,439 @@
+{
+ "langue": "tr",
+ "aides": [
+  "en",
+  "fr"
+ ],
+ "objets": {
+  "lit": {
+   "mot": [
+    "yatak",
+    "the bed",
+    "le lit"
+   ],
+   "phrases": [
+    [
+     "Yatağım çok rahat.",
+     "My bed is very comfortable.",
+     "Mon lit est très confortable."
+    ],
+    [
+     "Bu yatakta vapur sesiyle uyanıyorum.",
+     "In this bed, I wake up to the sound of the ferry.",
+     "Dans ce lit, je me réveille au son du vapur."
+    ]
+   ]
+  },
+  "cle": {
+   "mot": [
+    "anahtar",
+    "the key",
+    "la clé"
+   ]
+  },
+  "tabouret": {
+   "mot": [
+    "tabure",
+    "the stool",
+    "le tabouret"
+   ]
+  },
+  "table": {
+   "mot": [
+    "bakır sini",
+    "the copper tray table",
+    "le plateau de cuivre"
+   ]
+  },
+  "tapis": {
+   "mot": [
+    "kilim",
+    "the kilim",
+    "le kilim"
+   ]
+  },
+  "bateau": {
+   "mot": [
+    "vapur maketi",
+    "the model ferry",
+    "la maquette de vapur"
+   ]
+  },
+  "tableau": {
+   "mot": [
+    "Boğaz fotoğrafı",
+    "the photo of the Bosphorus",
+    "la photo du Bosphore"
+   ]
+  },
+  "theiere": {
+   "mot": [
+    "çaydanlık",
+    "the double teapot",
+    "la théière double"
+   ]
+  },
+  "lampe": {
+   "mot": [
+    "mozaik lamba",
+    "the mosaic lamp",
+    "la lampe en mosaïque"
+   ]
+  },
+  "sedir": {
+   "mot": [
+    "sedir",
+    "the sofa bench",
+    "la banquette"
+   ]
+  },
+  "miroir": {
+   "mot": [
+    "ayna",
+    "the mirror",
+    "le miroir"
+   ],
+   "phrases": [
+    [
+     "Ne güzel bir ayna!",
+     "What a lovely mirror!",
+     "Quel beau miroir !"
+    ],
+    [
+     "Bu ayna odayı daha aydınlık gösteriyor.",
+     "This mirror makes the room look brighter.",
+     "Ce miroir rend la chambre plus claire."
+    ]
+   ]
+  },
+  "vase": {
+   "mot": [
+    "çini vazo",
+    "the tiled vase",
+    "le vase en faïence"
+   ],
+   "phrases": [
+    [
+     "Bakın, lalelerim açtı!",
+     "Look, my tulips are open!",
+     "Regardez, mes tulipes sont ouvertes !"
+    ],
+    [
+     "Bunlar bahçemin ilk laleleri, sizin için kestim.",
+     "These are the first tulips from my garden, I cut them for you.",
+     "Ce sont les premières tulipes de mon jardin, je les ai coupées pour vous."
+    ]
+   ]
+  },
+  "marmite": {
+   "mot": [
+    "bakır tencere",
+    "the copper pot",
+    "la marmite en cuivre"
+   ],
+   "phrases": [
+    [
+     "Bakın, domateslerim oldu!",
+     "Look, my tomatoes are ripe!",
+     "Regardez, mes tomates sont mûres !"
+    ],
+    [
+     "Selim'in domatesleri kadar güzel oldular, değil mi?",
+     "They're as good as Selim's, aren't they?",
+     "Elles sont aussi belles que celles de Selim, non ?"
+    ]
+   ]
+  },
+  "panier": {
+   "modele": "panier_mx",
+   "mot": [
+    "sepet",
+    "the basket",
+    "le panier"
+   ],
+   "phrases": [
+    [
+     "Bakın, biberlerim var!",
+     "Look, I have peppers!",
+     "Regardez, j'ai des piments !"
+    ],
+    [
+     "Biberleri topladım ama galiba biraz acılar.",
+     "I picked the peppers, but I think they're a bit hot.",
+     "J'ai cueilli les piments, mais je crois qu'ils piquent un peu."
+    ]
+   ]
+  }
+ },
+ "couleurs": {
+  "red": {
+   "teinte": "#b8382f",
+   "mot": [
+    "kırmızı",
+    "red",
+    "rouge"
+   ]
+  },
+  "blue": {
+   "teinte": "#2f5f96",
+   "mot": [
+    "mavi",
+    "blue",
+    "bleu"
+   ]
+  },
+  "green": {
+   "teinte": "#4d8248",
+   "mot": [
+    "yeşil",
+    "green",
+    "vert"
+   ]
+  },
+  "yellow": {
+   "teinte": "#d99a26",
+   "mot": [
+    "sarı",
+    "yellow",
+    "jaune"
+   ]
+  },
+  "white": {
+   "teinte": "#ece3d0",
+   "mot": [
+    "beyaz",
+    "white",
+    "blanc"
+   ]
+  },
+  "purple": {
+   "teinte": "#6e4f86",
+   "mot": [
+    "mor",
+    "purple",
+    "violet"
+   ]
+  },
+  "pink": {
+   "teinte": "#d5798c",
+   "mot": [
+    "pembe",
+    "pink",
+    "rose"
+   ]
+  },
+  "brown": {
+   "teinte": "#80543a",
+   "mot": [
+    "kahverengi",
+    "brown",
+    "marron"
+   ]
+  }
+ },
+ "hote": {
+  "bonjour": [
+   [
+    "İşte odan! Biraz boş, değil mi? Komşulara yardım et.",
+    "Here's your room! A bit empty, isn't it? Help the neighbours.",
+    "Voici ta chambre ! Un peu vide, non ? Aide les voisins."
+   ],
+   [
+    "Oda biraz boş kaldı evladım. Komşulara yardım edersen onlar da seni unutmaz.",
+    "The room is a bit empty, my dear. If you help the neighbours, they won't forget you.",
+    "La chambre est un peu vide, mon enfant. Si tu aides les voisins, ils ne t'oublieront pas."
+   ]
+  ],
+  "lesquels": [
+   "Neler alabilirim?",
+   "What can I get?",
+   "Qu'est-ce que je peux avoir ?"
+  ],
+  "merci": [
+   "Teşekkürler Belkıs Teyze!",
+   "Thank you, Belkıs Teyze!",
+   "Merci, Belkıs Teyze !"
+  ],
+  "rien": [
+   [
+    "Çok güzel olmuş! Artık burası senin evin.",
+    "It looks lovely! This is your home now.",
+    "C'est très réussi ! Ici, c'est chez toi maintenant."
+   ],
+   [
+    "Maşallah, hiçbir eksiği kalmamış. Sanki hep burada oturmuşsun.",
+    "Mashallah, nothing is missing. It's as if you've always lived here.",
+    "Mashallah, il ne manque plus rien. On dirait que tu as toujours habité ici."
+   ]
+  ],
+  "recolte": {
+   "lale": [
+    [
+     "Ne güzel laleler! Bu vazo senin olsun.",
+     "What lovely tulips! This vase is for you.",
+     "Quelles belles tulipes ! Ce vase est pour toi."
+    ],
+    [
+     "Lale bu şehrin çiçeğidir evladım. Al, bu çini vazoya yakışır.",
+     "The tulip is this city's flower, my dear. Here, they'll look good in this vase.",
+     "La tulipe, c'est la fleur de cette ville, mon enfant. Tiens, elles iront bien dans ce vase."
+    ]
+   ],
+   "tomates": [
+    [
+     "Eline sağlık! Bu tencereyi al.",
+     "Well grown! Take this pot.",
+     "Bravo à tes mains ! Prends cette marmite."
+    ],
+    [
+     "Bunlardan ne güzel menemen olur! Bu bakır tencere artık senin.",
+     "What a good menemen they'll make! This copper pot is yours now.",
+     "Quel bon menemen on va faire avec ça ! Cette marmite en cuivre est à toi."
+    ]
+   ],
+   "chiles": [
+    [
+     "Ay, çok acı! Bu sepet senin için.",
+     "Ouch, they're hot! This basket is for you.",
+     "Aïe, ça pique ! Ce panier est pour toi."
+    ],
+    [
+     "Bunları ipe dizip kurutalım. Al, bir dahaki hasat için bir sepet.",
+     "Let's string them up to dry. Here, a basket for the next harvest.",
+     "On va les enfiler et les faire sécher. Tiens, un panier pour la prochaine récolte."
+    ]
+   ]
+  },
+  "quoi": [
+   [
+    "Elindeki ne?",
+    "What have you got there?",
+    "Qu'est-ce que tu as là ?"
+   ],
+   [
+    "Elindeki ne?",
+    "What have you got there?",
+    "Qu'est-ce que tu as là ?"
+   ]
+  ]
+ },
+ "maya": {
+  "bonjour": [
+   [
+    "Odanı sevdim! Bana bir şeyler gösterir misin?",
+    "I like your room! Will you show me some things?",
+    "J'aime bien ta chambre ! Tu me montres des choses ?"
+   ],
+   [
+    "Odan harika olmuş! Hadi, bana gezdir.",
+    "Your room looks great now! Come on, show me round.",
+    "Ta chambre est devenue superbe ! Allez, fais-moi visiter."
+   ]
+  ],
+  "oui": [
+   "Tabii ki!",
+   "Of course!",
+   "Bien sûr !"
+  ],
+  "plus_tard": [
+   "Sonra, olur mu?",
+   "Later, OK?",
+   "Plus tard, d'accord ?"
+  ],
+  "montre": [
+   "Bana şunu göster: {x}.",
+   "Show me: {x}.",
+   "Montre-moi : {x}."
+  ],
+  "fin": [
+   [
+    "Çok iyi! Bu ayna senin için.",
+    "Very good! This mirror is for you.",
+    "Très bien ! Ce miroir est pour toi."
+   ],
+   [
+    "Hepsini biliyorsun! Al, duvarın için bir ayna.",
+    "You know them all! Here, a mirror for your wall.",
+    "Tu les connais tous ! Tiens, un miroir pour ton mur."
+   ]
+  ],
+  "fin2": [
+   [
+    "Çok iyi! Hepsini biliyorsun.",
+    "Very good! You know them all.",
+    "Très bien ! Tu les connais tous."
+   ],
+   [
+    "Çok iyi! Hepsini biliyorsun.",
+    "Very good! You know them all.",
+    "Très bien ! Tu les connais tous."
+   ]
+  ],
+  "merci": [
+   "Teşekkürler Maya!",
+   "Thank you, Maya!",
+   "Merci, Maya !"
+  ]
+ },
+ "plantes": {
+  "lale": {
+   "mot": [
+    "laleler",
+    "the tulips",
+    "les tulipes"
+   ],
+   "seme": [
+    "Lale ekiyorum.",
+    "I'll plant tulips.",
+    "Je plante des tulipes."
+   ],
+   "prix": "vase",
+   "mots": [
+    "histoire",
+    0,
+    6
+   ]
+  },
+  "tomates": {
+   "mot": [
+    "domatesler",
+    "the tomatoes",
+    "les tomates"
+   ],
+   "seme": [
+    "Domates ekiyorum.",
+    "I'll plant tomatoes.",
+    "Je plante des tomates."
+   ],
+   "prix": "marmite",
+   "mots": [
+    "histoire",
+    6,
+    13
+   ]
+  },
+  "chiles": {
+   "mot": [
+    "biberler",
+    "the peppers",
+    "les piments"
+   ],
+   "seme": [
+    "Biber ekiyorum.",
+    "I'll plant peppers.",
+    "Je plante des piments."
+   ],
+   "prix": "panier",
+   "mots": [
+    "objets",
+    0,
+    8
+   ]
+  }
+ },
+ "lieu": [
+  "Çınaraltı'nın üst katı",
+  "The room above the tea garden",
+  "La chambre au-dessus du jardin de thé"
+ ]
+}

@@ -6,7 +6,7 @@
    {dis, pieges}                 la bonne réplique à retrouver parmi d'autres (bilan)
    {touche, parmi, montre, faux} le bon objet ; {panier} les bonnes quantités ; {ordre} dans le bon ordre
    {barre: [5], faux}            le calendrier de la semaine : barrer les jours impossibles (0 = lundi) ; ils restent barrés ; {reste: 4} toucher le seul jour libre
-   {demande: "nom" | "pays"}, {maison, nom, recit} (un objet gagné ; « recit » dit de qui il vient), {met} et {si, alors, sinon} pour ce que l'histoire retient
+   {demande: "nom" | "pays"}, {maison, nom, recit} (un objet gagné ; « recit » dit de qui il vient), {met} et {si, alors, sinon} pour ce que l'histoire retient (« si: "10.promesse" » : un choix du chapitre 10)
    {fuit, de, vers}              un habitant s'en va en courant et disparaît
    {fuit, de, vers, reste: 1}    un habitant arrive en courant et reste là
    {fuit, vers, ouvert: 1}       il s'en va, et la conversation continue avec les autres ; sans « ouvert », la suite n'a plus de réplique
@@ -16,6 +16,9 @@
    tient: {id: "paquet" | "moufles" | null} ce qu'il porte (moteur/habitants.js) ; « joueur » pour le joueur. « place » et « tient » vont dans l'étape, relus quand on reprend la partie, ou parmi les pas, tout de suite. Dans « persos » : « lieu » (un endroit à qui parler, sans personnage), h, vari.
    noir: 0 à 1                  dans l'étape ou parmi les pas : le soir, les lumières de la ville s'éteignent (les lettres sur le toit de l'hôtel, seulement à 1). Dure le temps de l'étape.
    signal: n                    dans l'étape : le soir, la lampe « signal » de decor.json s'allume n fois, puis attend ; vaut aussi pour les étapes suivantes.
+   {carnet: ["9.4", ["4/11.5", "extrait"], …], relie: [0, 1], faux}   les notes du joueur : relier les deux phrases qui ne vont pas ensemble. « 4/11.5 » : une réplique du chapitre 4 ; l'extrait raccourcit une longue réplique.
+   ou: "riviere"                 dans l'étape : elle se joue dans ce quartier (quartiers.js) ; le chemin s'ouvre et le « ! » y mène, puis on revient sur la place à l'étape suivante. Les habitants de l'histoire y sont rangés dans « lieux » : {riviere: [habitants]}.
+   voile: 1                      pour tout le chapitre : la traduction des bulles attend qu'on la touche (niveaux A2 et plus), sauf si le joueur a coupé les exercices.
    dresse: "nom" | null         de même, dans l'étape ou parmi les pas : une table de fête, rangée dans « tables » (moteur/tablee.js). */
 import { compter } from './compter.js';
 import { json } from './reseau.js'; import { dessin, ajouter } from './objets.js'; import { menu } from './interface.js'; import * as AP from './apprendre.js'; import { bruit } from './ambiance.js'; import { tenir } from './habitants.js'; import * as TA from './tablee.js'; import { syllabaire, sait, lecture, romaji } from './comprendre.js'; import * as ACH from './acheter.js';
@@ -42,18 +45,23 @@ export async function charger(ville) { [UI, COMBIEN] = await Promise.all([UI || 
 /* tous les chapitres d'une ville : la maison y lit d'où vient chaque meuble */
 export async function histoires(v) { COMBIEN = COMBIEN || await json('histoires/chapitres.json'); return Promise.all(Array.from({ length: chapitres(v) }, async (_, i) => { const [h, t] = await Promise.all([histoire(v, i + 1), repliques(v, i + 1)]); return { h, t }; })); }
 /* un personnage du chapitre reprend un modèle existant sous un autre nom */
-export function personnages(c, persos) { const o = { ...persos }; for (const [id, q] of Object.entries(c.h.persos || {})) { const m = persos[q.modele] ? q.modele : 'fiona'; o[id] = { ...persos[m], modele: persos[m].modele || m, nom: q.nom }; for (const k of ['h', 'vari', 'lieu']) if (q[k]) o[id][k] = q[k]; } return o; }
-export function demarrer(c, jeu) {
-  arreter(); J = jeu; C = c; let s = lire(cle(c.ville, c.n), {}); if ((s.version || 1) !== (c.h.version || 1)) s = {}; for (const p of J.M.hab) p.cache = false; for (const q of c.h.habitants) { const p = J.M.hab.find(z => z.id === q.id); p.cache = !!q.cache; p.fuit = 0; p.pose = null; } C.etape = Math.min(s.etape || 0, c.h.etapes.length); C.vu = VUS[cle(c.ville, c.n)] || (VUS[cle(c.ville, c.n)] = {}); C.retient = s.retient || {}; for (const e of c.h.etapes.slice(0, C.etape)) gagner(e.suite); /* une partie commencée avant l'ajout d'un meuble le reçoit */ C.maisons = Object.fromEntries(J.M.hab.map(p => [p.id, [p.x, p.y, p.cap]])); C.prom = [...J.M.prom];
-  TA.ranger(); if (c.h.tables) { TA.preparer(J.D); const e = c.h.etapes.slice(0, C.etape + 1).findLast(q => q.dresse !== undefined); if (e?.dresse) dresser(e.dresse); }
-  for (const p of gens()) tenir(p); for (let i = 0; i <= C.etape && i < c.h.etapes.length; i++) { deplacer(c.h.etapes[i].place); porter(c.h.etapes[i].tient); } J.refaireSol(); AP.commencer(C, J, { ARRET, attendre, replique, occupe, sansAide }); reglage(); const t = tour, go = () => { if (t === tour) ouvrir(); };
+export function personnages(c, persos) { const o = { ...persos }; for (const [id, q] of Object.entries(c.h.persos || {})) { const m = persos[q.modele] ? q.modele : 'fiona'; o[id] = { ...persos[m], modele: persos[m].modele || m, nom: q.nom }; for (const k of ['h', 'vari', 'lieu', 'comme']) if (q[k]) o[id][k] = q[k]; } return o; }
+/* « ou » : l'étape en cours se joue dans un quartier */
+const etapeEn = c => c.h.etapes[Math.min(lire(cle(c.ville, c.n), {}).etape || 0, c.h.etapes.length)];
+export const dedans = (c, q) => !!q && etapeEn(c)?.ou === q, lieux = (c, q) => dedans(c, q) ? c.h.lieux[q] : [], ou = () => C && !fini() ? etape().ou : undefined, attend = id => !!C && !fini() && ici() && etape().qui === id, ici = () => (ou() || null) === (J?.E.quartier || null);
+export function demarrer(c, jeu, q) {
+  arreter(); J = jeu; C = c; let s = lire(cle(c.ville, c.n), {}); if ((s.version || 1) !== (c.h.version || 1)) s = {}; for (const p of J.M.hab) p.cache = false; for (const h of q ? c.h.lieux[q] : c.h.habitants) { const p = J.M.hab.find(z => z.id === h.id); p.cache = !!h.cache; p.fuit = 0; p.pose = null; } C.etape = Math.min(s.etape || 0, c.h.etapes.length); C.vu = VUS[cle(c.ville, c.n)] || (VUS[cle(c.ville, c.n)] = {}); C.retient = s.retient || {}; for (const e of c.h.etapes.slice(0, C.etape)) gagner(e.suite); /* une partie commencée avant l'ajout d'un meuble le reçoit */ C.maisons = Object.fromEntries(J.M.hab.map(p => [p.id, [p.x, p.y, p.cap]])); C.prom = [...J.M.prom];
+  TA.ranger(); if (c.h.tables && !q) { TA.preparer(J.D); const e = c.h.etapes.slice(0, C.etape + 1).findLast(q => q.dresse !== undefined); if (e?.dresse) dresser(e.dresse); }
+  for (const p of gens()) tenir(p); for (let i = 0; i <= C.etape && i < c.h.etapes.length; i++) { if ((c.h.etapes[i].ou || null) !== (q || null)) continue; deplacer(c.h.etapes[i].place); porter(c.h.etapes[i].tient); } J.refaireSol(); AP.commencer(C, J, { ARRET, attendre, replique, occupe, sansAide }); reglage(); const t = tour, go = () => { if (t === tour) ouvrir(); };
   if (document.body.classList.contains('debut')) $('#partir').addEventListener('click', go, { once: true }); else go();
 }
 /* coupe la conversation ou la narration en cours (changement de ville, de langue, touche Échap) */
 export function arreter() { tour++; if (rompre) { const r = rompre; rompre = null; r(ARRET); } $('#recit')?.remove(); recit = false; AP.fermer(); }
 export const attendu = AP.attendu, traduire = () => { AP.traduire(); reglage(); }, actif = () => !!C, occupe = () => recit || AP.ouvert(), fini = () => C.etape >= C.h.etapes.length, etape = () => C.h.etapes[C.etape];
-export const but = () => fini() ? UI[J.E.aide].libre.replace('{c}', C.n) : trad(etape().but), cible = () => fini() || recit ? null : J.M.hab.find(p => p.id === etape().qui);
+export const but = () => fini() ? UI[J.E.aide].libre.replace('{c}', C.n) : trad(etape().but), cible = () => fini() || recit ? null : J.M.hab.find(p => p.id === (ici() ? etape().qui : 'passage-' + (J.E.quartier || ou())));
 export const mots = () => C.h.mots.map(m => [m.lit ? m.mot + ' ' + m.lit : m.mot, C.t.langue === J.E.aide ? '' : trad(m)]), titreMots = () => UI[J.E.aide].mots.replace('{c}', C.n);
+/* ce que l'histoire retient ; « 10.promesse » : un choix fait au chapitre 10 */
+const retenu = k => { const m = k.match(/^(\d+)\.(.+)$/); return m ? lire(cle(C.ville, +m[1]), {}).retient?.[m[2]] : C.retient[k]; };
 const trad = o => o[J.E.aide] ?? o.en ?? Object.values(o)[0], sauver = () => garder(cle(C.ville, C.n), { version: C.h.version || 1, etape: C.etape, retient: C.retient });
 /* attendre un geste du joueur, sauf si la conversation est fermée entre-temps */
 const attendre = f => new Promise((oui, non) => { rompre = non; f(v => { if (rompre === non) rompre = null; oui(v); }); });
@@ -71,13 +79,13 @@ function deplacer(place) {
 /* la dernière valeur de « signal » donnée par les étapes : elle dure jusqu'à la suivante */
 export const signal = () => C ? C.h.etapes.slice(0, C.etape + 1).reduce((n, e) => e.signal ?? n, 0) : 0;
 async function ouvrir() {
-  const t = tour, e = etape(); J.noir(e?.noir ?? 0); J.objectif(); if (!e) return; if (e.soir !== undefined && e.soir !== J.E.soir) { recit = true; await J.moment(e.soir); if (t !== tour) return; recit = false; }
+  const t = tour, e = etape(); J.noir(e?.noir ?? 0); J.objectif(); if (!e || !ici()) return; if (e.soir !== undefined && e.soir !== J.E.soir) { recit = true; await J.moment(e.soir); if (t !== tour) return; recit = false; }
   if ((e.avant || !C.etape && C.h.resume) && !C.vu[C.etape]) { C.vu[C.etape] = 1; try { if (!C.etape && C.h.resume) await carte(titreResume(), resume()); if (e.avant) await narrer(e.avant.recit, e.avant.dessin); } catch (x) { if (x !== ARRET) throw x; } }
 }
-async function suivante() { C.etape++; sauver(); if (fini()) compter('fin' + C.n, C.ville, J.E.aide); else if (C.n === 1 && (C.etape === 1 || C.etape === 5)) compter('mission' + C.etape, C.ville, J.E.aide); reglage(); if (fini()) { J.objectif(); J.finir(); return; } const e = etape(); porter(e.tient); if (e.dresse !== undefined) dresser(e.dresse); if (e.place) { deplacer(e.place); J.refaireSol(); } await ouvrir(); }
+async function suivante() { C.etape++; sauver(); if (fini()) compter('fin' + C.n, C.ville, J.E.aide); else if (C.n === 1 && (C.etape === 1 || C.etape === 5)) compter('mission' + C.etape, C.ville, J.E.aide); reglage(); if (fini()) { J.objectif(); J.finir(); return; } const e = etape(); if (!ici()) { if (J.E.quartier) await J.ville(C.ville, true, J.retour(J.E.quartier)); else await ouvrir(); return; } porter(e.tient); if (e.dresse !== undefined) dresser(e.dresse); if (e.place) { deplacer(e.place); J.refaireSol(); } await ouvrir(); }
 /* le joueur aborde un habitant : l'étape si c'est lui qu'on cherche, sinon un bavardage */
 export async function parler(p) {
-  tour++; AP.conversation(); if (fini() || etape().qui !== p.id) return bavarder(p); const e = etape();
+  tour++; AP.conversation(); if (fini() || etape().qui !== p.id || !ici()) return bavarder(p); const e = etape();
   try { await jouer(e.suite, e); } catch (x) { if (x === ARRET) return; throw x; } J.fermer(); await suivante();
 }
 function bavarder(p) {
@@ -101,8 +109,10 @@ function dire(qui, textes, voix, k) { dite = textes; const p = J.M.hab.find(q =>
 const proposer = (l, parlee = true) => attendre(ok => { J.reponses(l.map((t, i) => [t, () => { if (parlee) J.moi.parle = .8; $('#reponses').replaceChildren(); setTimeout(() => ok(i), parlee ? 450 : 0); }]), parlee); if (parlee) AP.reponses(); });
 /* une réplique du joueur : à lire et à toucher, ou à retrouver lui-même ; « Voir la phrase » la redonne comme d'habitude */
 const repondre = async r => { if (!AP.rappel(r.k, r.textes) || await attendre(ok => AP.composer(r.k, r.textes, ok)) === 'voir') await proposer([r.textes]); AP.vue(r.k, r.textes[0]); };
-const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre || s?.barre || s?.reste !== undefined || s?.demande;
+const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre || s?.carnet || s?.barre || s?.reste !== undefined || s?.demande;
 
+/* maison.js donne ici de quoi photographier le vrai meuble, dans les villes qui ont les leurs */
+let portrait = async () => null; export const peindre = f => { portrait = f; };
 /* ce que l'histoire donne pour la maison */
 function gagner(pas, v = C.ville) { if (!pas.some(s => s.maison)) return; const m = lire('chatter_maison', {}); m[v] = [...new Set([...(m[v] || []), ...pas.filter(s => s.maison).map(s => s.maison)])]; garder('chatter_maison', m); }
 async function jouer(pas, e, apres) {
@@ -118,11 +128,12 @@ async function jouer(pas, e, apres) {
     else if (s.choix) { const o = s.choix.map(b => typeof b[0] === 'string' ? replique(b[0]).textes : [trad(b[0].aide), '']), k = await proposer(o, s.choix.some(b => typeof b[0] === 'string')); if (typeof s.choix[k][0] === 'string') AP.vue(s.choix[k][0], o[k][0]); await jouer(s.choix[k].slice(1), e, puis); }
     else if (s.dis) { let l = melange([s.dis, ...s.pieges]); for (;;) { const choix = proposer(l.map(q => replique(q).textes)); if (s.ardoise) $('#reponses').prepend(ardoise(s.ardoise)); const k = await choix; if (l[k] === s.dis) { AP.vue(s.dis, replique(s.dis).textes[0]); break; } const faux = l[k], r = s.repond?.[faux]; l = l.filter(q => q !== faux); if (r) { const v = replique(r); dire(v.qui, v.textes, v.voix, r); } secouer($('#bulle')); } }
     else if (s.touche || s.panier || s.ordre) await toucher(s);
+    else if (s.carnet) await relier(s);
     else if (s.barre || s.reste !== undefined) await calendrier(s);
     else if (s.demande) await demander(s.demande);
-    else if (s.maison) { gagner([s]); bruit('cadeau'); await carte(el('div', { className: 'gain', innerHTML: dessin(s.maison) }), el('small', { textContent: UI[J.E.aide].maison }), el('p', { textContent: s.nom, lang: C.t.langue }), ...(s.recit ? [el('p', { className: 'don', textContent: trad(s.recit) })] : [])); }
+    else if (s.maison) { gagner([s]); bruit('cadeau'); const vrai = await portrait(C.ville, s.maison, J.D).catch(() => null); await carte(vrai ? el('div', { className: 'gain achat' }, el('img', { src: vrai, alt: '' })) : el('div', { className: 'gain', innerHTML: dessin(s.maison) }), el('small', { textContent: UI[J.E.aide].maison }), el('p', { textContent: s.nom, lang: C.t.langue }), ...(s.recit ? [el('p', { className: 'don', textContent: trad(s.recit) })] : [])); }
     else if (s.met) C.retient[s.met] = 1;
-    else if (s.si) await jouer(C.retient[s.si] ? s.alors : s.sinon, e, puis);
+    else if (s.si) await jouer(retenu(s.si) ? s.alors : s.sinon, e, puis);
     else throw new Error('pas inconnu : ' + JSON.stringify(s));
   }
 }
@@ -157,6 +168,22 @@ const secouer = e => { e.classList.remove('secoue'); void e.offsetWidth; e.class
 function corriger(s, boite) {
   const demande = [J.dlg.p, dite]; let retour = 0;
   return b => { secouer(b); if (!s.faux) return; const r = replique(s.faux); dire(r.qui, r.textes, r.voix, s.faux); clearTimeout(retour); retour = setTimeout(() => { if (boite.isConnected) dire(demande[0].id, demande[1]); }, 2600); };
+}
+/* le carnet : deux phrases notées ne peuvent pas être vraies ensemble */
+const note = x => { const [q, extrait] = Array.isArray(x) ? x : [x], [n, k] = q.includes('/') ? q.split('/') : [C.n, q], r = (+n === C.n ? C : C.avant.find(a => a.n === +n)).t.repliques[k]; return [r.qui === 'joueur' ? '' : J.M.noms[r.qui]?.nom || '', jokers(extrait || r.niveaux[0][0], C.t.langue)]; };
+function relier(s) {
+  const boite = el('div', { className: 'plateau notes' }), rate = corriger(s, boite), l = el('div', { className: 'carnet' }), bons = s.relie.map(i => s.carnet[i]); let pris = null;
+  return attendre(ok => {
+    for (const x of melange(s.carnet)) {
+      const [qui, texte] = note(x), b = el('button', { type: 'button', className: 'note', lang: C.t.langue }, el('b', { textContent: qui }), el('span', { textContent: texte })); b.dataset.bon = +bons.includes(x); l.append(b);
+      b.onclick = () => {
+        if (pris === b) { pris = null; return b.removeAttribute('aria-pressed'); } b.setAttribute('aria-pressed', true); if (!pris) { pris = b; return; }
+        const bien = +pris.dataset.bon && +b.dataset.bon; if (bien) { for (const n of l.children) n.disabled = true; bruit('cadeau'); setTimeout(() => { if (boite.isConnected) $('#reponses').replaceChildren(); ok(); }, 700); return; }
+        for (const n of l.children) n.removeAttribute('aria-pressed'); pris = null; rate(l);
+      };
+    }
+    boite.append(el('p', { textContent: UI[J.E.aide].carnet, lang: J.E.aide }), l); $('#reponses').replaceChildren(boite); J.attendre();
+  });
 }
 /* la semaine, dans la langue apprise ; les jours barrés restent dans ce que l'histoire retient */
 function calendrier(s) {
@@ -216,7 +243,17 @@ function annoncer(v, aide, avant) {
   if (!p) { p = el('p', { id, className: 'gratuit' }); avant.before(p); } p.lang = aide; p.textContent = UI[aide].gratuit[(ACH.enVente() ? 1 : 0) + (avant.id === 'partir' ? 2 : 0)].replace('{p}', ACH.prix(aide));
 }
 /* le choix du chapitre, sous « Mon niveau », pour une ville qui en a plusieurs ; « change » recharge la ville */
+/* une ville de plus de trois chapitres se range par niveaux du cadre européen, trois chapitres chacun : A1, A2, B1, B2. Ils remplacent alors « Je débute / Je me débrouille » ; « A1+ » joue les mêmes chapitres que A1 avec les phrases naturelles */
+const PALIERS = ['A1', 'A1+', 'A2', 'B1', 'B2'], palier = v => { const p = Math.ceil(numero(v) / 3) - 1; return p ? p + 1 : niveau; }, debutDe = i => Math.max(0, i - 1) * 3;
+function choixPalier(v, aide, change) {
+  const k = chapitres(v), ici = palier(v); $('#r3').classList.toggle('paliers', k > 3); if (k <= 3) return [0, k];
+  $('#r3').replaceChildren(...PALIERS.filter((_, i) => debutDe(i) < k).map((t, i) => { const b = el('button', { type: 'button', textContent: t, onclick: () => {
+    if (i === ici) return; niveau = i ? 1 : 0; garder('chatter_niveau', niveau); const d = debutDe(i), avant = numero(v); if (debutDe(ici) === d) return choixChapitre(v, aide, change);
+    let n = Math.min(k, d + 3); while (n > d + 1 && !lire(cle(v, n), {}).etape) n--; choisir(v, n); if (n !== avant) change(); } }); b.setAttribute('aria-pressed', i === ici); return b; }));
+  return [debutDe(ici), Math.min(k, debutDe(ici) + 3)];
+}
 export function choixChapitre(v, aide, change) {
   if (!$('#r4')) $('#partir').before(el('p', { id: 'q4' }), el('div', { id: 'r4' })); const k = chapitres(v), u = UI[aide]; $('#q4').hidden = $('#r4').hidden = k < 2; $('#q4').textContent = u.chapitre; annoncer(v, aide, $('#partir'));
-  $('#r4').replaceChildren(...Array.from({ length: k }, (_, i) => { const b = el('button', { type: 'button', textContent: i + 1, onclick: () => { if (numero(v) === i + 1) return; choisir(v, i + 1); change(); } }); b.setAttribute('aria-label', `${u.chapitre} ${i + 1}`); b.setAttribute('aria-pressed', numero(v) === i + 1); return b; }));
+  const [de, a] = choixPalier(v, aide, change);
+  $('#r4').replaceChildren(...Array.from({ length: a - de }, (_, j) => { const i = de + j; const b = el('button', { type: 'button', textContent: i + 1, onclick: () => { if (numero(v) === i + 1) return; choisir(v, i + 1); change(); } }); b.setAttribute('aria-label', `${u.chapitre} ${i + 1}`); b.setAttribute('aria-pressed', numero(v) === i + 1); return b; }));
 }

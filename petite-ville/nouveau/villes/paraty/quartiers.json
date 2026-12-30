@@ -1,0 +1,12 @@
+{
+"objets": "stands_paraty",
+"stands": [
+{"o": "Ateliê da Flora", "x": -18.86, "y": 1.67, "cap": 0.703},
+{"o": "Mercadinho", "x": -17.05, "y": 3.2, "cap": 0.703},
+{"o": "Farmácia", "x": -9.26, "y": 5.74, "cap": 0.192},
+{"o": "Pousada Rosa", "x": -7.89, "y": 3.81, "cap": 0.192, "z": 0},
+{"o": "Padaria Tomás", "x": 9.18, "y": 5.75, "cap": -0.192},
+{"o": "Sorvetes", "x": 17.21, "y": 3.07, "cap": -0.703},
+{"o": "Barcos & Pesca", "x": 17.0, "y": 0.43, "cap": -0.703, "z": 0}
+]
+}

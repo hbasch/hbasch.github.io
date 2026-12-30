@@ -1,6 +1,6 @@
 /* Où l'on peut marcher : une grille de 35 cm tirée des obstacles du décor, et le plus court chemin entre deux points. */
 export class Sol {
-  constructor(d, facades, trottoir = 0) { this.tr = trottoir; const [[x0, x1], [y0, y1]] = d.marche, p = this.p = .35; Object.assign(this, { x0, y0, x1, y1, w: Math.ceil((x1 - x0) / p), h: Math.ceil((y1 - y0) / p) }); this.ob = d.obstacles; this.fa = facades; this.g = new Uint8Array(this.w * this.h); for (let j = 0; j < this.h; j++) for (let i = 0; i < this.w; i++) this.g[j * this.w + i] = this.libre(x0 + (i + .5) * p, y0 + (j + .5) * p) ? 1 : 0; }
+  constructor(d, facades, trottoir = 0) { this.tr = trottoir; const [[x0, x1], [y0, y1]] = d.marche, p = this.p = d.pas || .35; Object.assign(this, { x0, y0, x1, y1, w: Math.ceil((x1 - x0) / p), h: Math.ceil((y1 - y0) / p) }); this.ob = d.obstacles; this.fa = facades; this.g = new Uint8Array(this.w * this.h); for (let j = 0; j < this.h; j++) for (let i = 0; i < this.w; i++) this.g[j * this.w + i] = this.libre(x0 + (i + .5) * p, y0 + (j + .5) * p) ? 1 : 0; }
   /* un pas (dx, dy) depuis (x, y) ; contre un obstacle, on le longe, toujours du même côté tant qu'il gêne */
   longer(x, y, dx, dy) {
     if (this.libre(x + dx, y + dy)) { this.cote = 0; return [x + dx, y + dy]; }

@@ -1,6 +1,6 @@
 /* Le décor : la ville en vraie 3D, sa lumière calculée d'avance dans Blender et rangée dans les sommets.
    Le soleil direct est ajouté ici, avec une carte d'ombre dessinée une seule fois au chargement. Repère de l'atelier : x droite, y fond, z haut. */
-import * as T from './lib/three.module.min.js'; import { commun, COURBE, OMBRE, NUAGE, CARTE } from './habitants.js';
+import * as T from './lib/three.module.min.js'; import { commun, COURBE, OMBRE, NUAGE, CARTE } from './habitants.js'; import { Eau, separer } from './eau.js';
 /* passer par un blob garde l'image lisible même dans un cadre isolé */
 export const lireImage = async url => { const r = await fetch(url); if (!r.ok) throw new Error('image ' + url); const u = URL.createObjectURL(await r.blob()), im = new Image(); im.src = u; await im.decode(); URL.revokeObjectURL(u); return im; };
 /* en ligne, atelier/publier.sh range le fichier binaire en base64 dans un json */
@@ -38,7 +38,7 @@ if ((i == 5 || i == 9) && c.r < .96 && abs(c.r - c.g) < .006 && abs(c.g - c.b) <
   else if (i == 9) w.xy += vec2(sin(temps*2.1 + w.x*2.3), cos(temps*2.6 + w.x*3.1))*.016;
  }
  w.y -= courber(w.z); gl_Position = projectionMatrix * viewMatrix * w; }`;
-const PEINT = `uniform sampler2D bruit; uniform float dehors, temps; varying float vO; uniform vec3 soleil, solC, brume, cielH, oeil, coupe; uniform float expo, style, soir, noir, ref, voile, rayon, mousse, humide, gel; uniform vec3 paveM; uniform vec2 ecran; varying vec3 vP, vN, vA, vG; flat varying vec4 vM; flat varying float vE, vI, vH;
+const PEINT = `uniform sampler2D bruit, paveT; uniform float pave, cliche; uniform float dehors, temps; varying float vO; uniform vec3 soleil, solC, brume, cielH, oeil, coupe; uniform float expo, style, soir, noir, ref, voile, rayon, mousse, humide, gel, neige; uniform vec3 paveM; uniform vec2 ecran; varying vec3 vP, vN, vA, vG; flat varying vec4 vM; flat varying float vE, vI, vH;
 #ifndef MEUBLE
 varying vec2 vU; flat varying vec4 vD; flat varying float vB;
 #endif
@@ -74,6 +74,8 @@ void main(){
       if (pv) { alb = mix(alb, paveM*(.55 + .45*lu(alb)/max(.02, lu(paveM))), .08 + .40*smoothstep(10., 28., length(oeil - vP))); alb *= mix(vec3(.93, .96, 1.03), vec3(1.20, 1.14, 1.05), smoothstep(.25, .75, na)); alb = mix(alb, mix(vec3(.12, .17, .055), paveM, menu), mo*(1. - smoothstep(.35, .95, n.y))*.4); if (dalle) alb = mix(mix(alb, paveM, menu*.6), mix(vec3(.12, .095, .07), vec3(.115, .165, .045), mo*.85) + vec3(.72, .79, .90)*gel*smoothstep(.40, .56, na*.5 + nn.g*.52), joint); }
       else alb = mix(mix(alb, vec3(.105, .155, .045), mo*.85), paveM*1.5, .55*smoothstep(10., 30., length(oeil - vP))); }
   }
+  if (neige > 0. && dehors > .5 && !(vI > 12.5 && vI < 13.5)) { /* la neige d'un chapitre (« neige » dans son fichier) : elle tient sur ce qui regarde le ciel, moins là où l'on passe */
+    float t = texture2D(bruit, vP.xz*.045 + .11).r*.6 + g2.y*.12 + .2, k = smoothstep(.45, .8, n.y)*smoothstep(1.02 - neige, 1.22 - neige*1.02, t + (sol_ ? .12 : .45)); alb = mix(alb, vec3(.70, .75, .84)*(1. + g2.x*.05), k*(sol_ ? .86 : .92)); joint *= 1. - k*.8; }
   float nl = dot(n, soleil) + (g2.y + g.y)*vM.z*.22, sh = soir > .5 ? 0. : ombre()*vO; vec3 so = solC*(1. - soir)*sh, sol = so*max(nl, 0.)*(1. - joint*.62); if (feuille) sol += so*max(-nl, 0.)*vec3(.5, .55, .2) + so*.08;
   vec3 li = vG*(1. - joint*.3)*mix(vec3(.84, .91, 1.14), vec3(1.), style < .5 && dehors > .5 && soir < .5 ? sh : 1.) + sol;
 #ifdef MAISON
@@ -87,18 +89,20 @@ void main(){
     float q = lu(li)/ref; float e1 = soir > .5 ? smoothstep(.5, .7, q) : smoothstep(.30, .345, q), e2 = soir > .5 ? smoothstep(.05, .11, q) : smoothstep(.07, .10, q); if (soir > .5) e1 *= step(-13., vP.z); vec3 w = pow(vA*(1. + g.x*vM.z*.35), vec3(.4545)); float l = lu(w); w = pow(clamp(l + (w - l)*1.42, 0., 1.), vec3(.86));
     vec3 o = mix(vec3(.60,.56,.80), vec3(.44,.40,.74), soir), nu = mix(vec3(.38,.32,.62), vec3(.28,.26,.56), soir), p = mix(vec3(1.06,1.,.9), vec3(1.,.74,.62), soir); c = w*mix(nu, mix(o, p, e1), e2);
     if (em > 0.) { vec3 x = pow(neutre(vL_*em), vec3(.4545)); float y = lu(x); c = mix(c, clamp(y + (x - y)*1.3 + .12*soir, 0., 1.), smoothstep(.10, .14, lu(vA*em))); } if (vI > 12.5 && vI < 13.5) c = mix(c, vec3(.55,.68,.8)*mix(1., .5, soir), step(.55, fract((vP.x + vP.y*.6)*.8))*.35);
-    c = mix(c, vec3(.17,.14,.31), joint*.8); vec3 br = pow(brume, vec3(.4545)); c = mix(c, br, floor(loin*4. + .5)/4.*.32); gl_FragColor = vec4(c, dalle || (vI > 2.5 && vI < 3.5) ? 1. : n.x*.31 + n.y*.13 + .5); return; }
+    c = mix(c, vec3(.17,.14,.31), joint*.8); vec3 br = pow(brume, vec3(.4545)); c = mix(c, br, floor(loin*4. + .5)/4.*.32); gl_FragColor = vec4(c, cliche > .5 || dalle || (vI > 2.5 && vI < 3.5) ? 1. : n.x*.31 + n.y*.13 + .5); return; }
   float nv = max(dot(n, v), 0.); vec3 hv = normalize(v + soleil); float br = 1. - vM.x; c = alb*li*(1. - vM.w*.75);
   vec3 r = reflect(-v, n), env = mix(vG*.35, cielH*mix(1., .5, soir), smoothstep(-.15, .5, r.y))*mix(1., .75, soir); float fr = .04 + .96*pow(1. - nv, 5.);
   c += so*pow(max(dot(n, hv), 0.), mix(8., 90., br))*br*br*step(0., nl)*(1. - joint)*mix(vec3(.5), alb*3., vM.w); c += env*(alb*vM.w*1.1 + fr*br*br*.55*(1. - joint)*min(1., lu(vG)*2.5));
   if (vI > 12.5 && vI < 13.5) { float ba = smoothstep(.35, .6, texture2D(bruit, (vP.xy + r.xy*1.5)*.05).r); c = c*.6 + cielH*mix(.42, .16, soir)*(.25 + .75*ba)*(.35 + fr*3.); }
   if (dehors > .5) {
     if (sol_ && soir > .5 && n.y > .5) { /* pavés humides : les vitrines s'y étirent en reflets */
-      float d = max(.2, vP.z + 7.2), h = d*max(.05, r.y)/max(.12, -r.z), x = vP.x + r.x/max(.12, -r.z)*d; float vi = step(r.z, -.1)*exp(-max(0., h - 1.6)*.42)*smoothstep(.36, .62, texture2D(bruit, vec2(x*.024, .5)).r); c += (vec3(1., .50, .19)*vi*.55*(1. - noir) + cielH*.10)*(.25 + .75*flaque)*humide*(.5 + min(fr, .12)*6.)*smoothstep(.5, .95, n.y); }
+      /* le rayon va jusqu'aux façades, qui s'incurvent autour de la place, et y lit l'image prise de face */
+      vec3 r0 = reflect(-v, vec3(0., 1., 0.)), p1 = cielH*.10; float s = max(0., vP.z + 7.6)/max(.1, -r0.z), x = vP.x + r0.x*s; s = max(0., vP.z + 7.6 - .0105*x*x)/max(.1, -r0.z);
+      if (pave > .5 && r0.z < 0.) { vec2 q = vec2((vP.x + r0.x*s + 28.)/56. + g2.x*.004 + n.x*.02, (vP.y + r0.y*s)*.1 + g2.y*.02); vec4 a1 = textureLod(paveT, q + vec2(0., .012), 3.); vec3 k = a1.rgb/max(a1.a, .1); p1 += k*k*k*2.1*smoothstep(.95, .6, q.y)*(1. - noir)*exp(-s*.06)*smoothstep(0., .6, s); }
+      p1 += vec3(1., .50, .19)*.42*(1. - noir)*smoothstep(.05, .28, -n.z)*smoothstep(-.35, .25, g.x + g2.x*.5); /* l'arête des pavés tournée vers les vitrines s'allume */
+      c += p1*(.25 + .75*flaque)*humide*(.5 + min(fr, .12)*6.)*smoothstep(.5, .95, n.y); }
     if (vI > 12.5 && vI < 13.5 && n.y > .7) { /* l'eau des fontaines : rides et éclats */
       vec2 q = vP.xz*.11; float a_ = texture2D(bruit, q + temps*vec2(.011, .007)).r, b_ = texture2D(bruit, q*1.7 - temps*vec2(.009, .013)).g, e_ = smoothstep(.16, .0, abs(a_ - b_)); e_ *= e_*.55; c = mix(c, alb*mix(.9, .35, soir) + cielH*.25*mix(1., .5, soir), .55) + e_*mix(vec3(.38), vec3(.30, .18, .09), soir); }
-    if (vI < .5 && n.y > .9 && vP.y < .2 && vA.b > vA.r*2.) { /* la mer au loin */
-      vec2 q = vP.xz*vec2(.02, .07); float a_ = texture2D(bruit, q + temps*vec2(.004, .003)).r, b_ = texture2D(bruit, q*1.6 - temps*vec2(.003, .005)).g; c *= .86 + .3*a_; c += smoothstep(.10, .0, abs(a_ - b_))*.24*mix(vec3(1.), vec3(.9, .5, .3), soir); }
   }
   if (em > 0.) c = vL_*em*(dehors > .5 && soir > .5 ? vec3(.80, .53, .27)*(.72 + .5*texture2D(bruit, vP.xy*.045).r) : vec3(1.));
   if (dehors > .5 && soir < .5 && vI > 13.5 && vI < 14.5) { /* de jour, une vitre éclairée reste une vitre : le ciel y glisse en biais, la pièce chaude est derrière */
@@ -107,7 +111,7 @@ float q = fract((vP.x*.62 + vP.y*.42 + r.x*1.6)*.85), ba = smoothstep(.12, .15, 
   if (dehors > .5 && style < .5) { vec2 k = gl_FragCoord.xy/ecran - .5; c *= 1. - dot(k, k)*.34; }
   if (style > 1.5) { /* gouache : pigment, touches, ombres froides et lumières chaudes */
     float l = lu(c); c = l + (c - l)*1.2; vec2 q = u*vec2(1.1, 2.7); float to = texture2D(bruit, q*.16 + g.xy*.02).r - .5, ta = texture2D(bruit, u.yx*vec2(.9, 2.2)*.33).g - .5; c *= 1. + to*.28 + ta*.18; c += (vec3(.05,.015,-.05)*smoothstep(.45, .9, l) + vec3(-.03,-.005,.055)*(1. - smoothstep(.1, .5, l)))*mix(.85, .5, soir); }
-  gl_FragColor = vec4(c, style < .5 || dalle ? 1. : n.x*.31 + n.y*.13 + .5);
+  gl_FragColor = vec4(c, cliche > .5 || style < .5 || dalle ? 1. : n.x*.31 + n.y*.13 + .5);
 #ifdef VIGNETTE
   gl_FragColor.a = 1.;
 #endif
@@ -129,8 +133,8 @@ void main(){ float asp = ecran.x/ecran.y; vec2 p = vec2((q.x - .5)*asp, q.y); bo
 export class Decor {
   constructor(R) {
     this.R = R; this.groupe = new T.Group(); this.cam = new T.PerspectiveCamera(30, 1, .5, 160); this.oeil = new T.Vector3(); this.regard = new T.Vector3(); this.f = 30; this.K = 0; this.dt = new T.DepthTexture(CARTE, CARTE, T.UnsignedIntType); this.dt.compareFunction = T.LessEqualCompare; this.dt.minFilter = this.dt.magFilter = T.LinearFilter; this.ro = new T.WebGLRenderTarget(CARTE, CARTE, { depthTexture: this.dt, format: T.RedFormat, generateMipmaps: false }); this.cs = new T.OrthographicCamera(-32, 32, 20, -20, 1, 160);
-    commun.bruit.value = grain(); this.u = { mp: { value: Object.values(MAT).map(a => new T.Vector4(...a)) }, fv: { value: new Array(19).fill(0) }, kj: { value: 1 }, ks: { value: 1 }, E: { value: 40 }, versSoleil: commun.versSoleil, noir: commun.noir, temps: commun.temps, dehors: commun.dehors, ecran: commun.ecran, mousse: { value: 0 }, gel: { value: 0 }, humide: { value: 0 }, paveM: { value: new T.Vector3(.3, .27, .23) }, bruit: commun.bruit, ombres: commun.ombres, solC: commun.solC, brume: { value: new T.Vector3() }, cielH: { value: new T.Vector3() }, oeil: { value: this.oeil }, coupe: commun.coupe, rayon: commun.rayon, ref: { value: 1 }, voile: { value: 1 }, soleil: commun.soleil, expo: commun.expo, style: commun.style, soir: commun.soir, courbe: commun.courbe };
-    commun.ombres.value = this.dt;
+    commun.bruit.value = grain(); this.u = { mp: { value: Object.values(MAT).map(a => new T.Vector4(...a)) }, fv: { value: new Array(19).fill(0) }, kj: { value: 1 }, ks: { value: 1 }, E: { value: 40 }, versSoleil: commun.versSoleil, noir: commun.noir, neige: commun.neige, temps: commun.temps, dehors: commun.dehors, ecran: commun.ecran, mousse: { value: 0 }, gel: { value: 0 }, humide: { value: 0 }, paveM: { value: new T.Vector3(.3, .27, .23) }, bruit: commun.bruit, /* les reflets des pavés, le soir (eau.js) */ paveT: { value: null }, pave: { value: 0 }, /* 1 pendant la photographie des reflets */ cliche: { value: 0 }, ombres: commun.ombres, solC: commun.solC, brume: { value: new T.Vector3() }, cielH: { value: new T.Vector3() }, oeil: { value: this.oeil }, coupe: commun.coupe, rayon: commun.rayon, ref: { value: 1 }, voile: { value: 1 }, soleil: commun.soleil, expo: commun.expo, style: commun.style, soir: commun.soir, courbe: commun.courbe };
+    commun.ombres.value = this.dt; this.eau = new Eau(this);
     this.mat = new T.ShaderMaterial({ defines: { COUPE: 1 }, vertexShader: SOMMET, fragmentShader: PEINT, uniforms: this.u, side: T.DoubleSide }); this.u.lam = { value: [0, 1, 2, 3].map(() => new T.Vector4()) }; /* la même peinture sans « discard » : une puce de téléphone peut alors sauter tout ce qui est caché */ this.plein = new T.ShaderMaterial({ vertexShader: SOMMET, fragmentShader: PEINT, uniforms: this.u, side: T.DoubleSide }); this.matI = new T.ShaderMaterial({ defines: { MAISON: 1, COUPE: 1 }, vertexShader: SOMMET, fragmentShader: PEINT, uniforms: this.u, side: T.DoubleSide }); this.matO = new T.ShaderMaterial({ vertexShader: 'uniform float E; void main(){ gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position*E, 1.); }', fragmentShader: 'void main(){}', uniforms: { E: this.u.E }, side: T.DoubleSide, colorWrite: false });
     this.ciel = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ depthWrite: false, uniforms: { h: { value: new T.Vector3() }, b: { value: new T.Vector3() }, style: commun.style, bruit: commun.bruit, soir: commun.soir, noir: commun.noir, pleine: { value: 0 }, temps: commun.temps, ecran: commun.ecran }, vertexShader: FOND, fragmentShader: CIEL })); this.ciel.frustumCulled = false; this.ciel.renderOrder = -2; this.groupe.add(this.ciel); this.mailles = [];
     /* passe finale : trait à l'encre (affiche) ou touches de peinture (gouache) ; la maquette est dessinée directement */
@@ -163,10 +167,12 @@ export class Decor {
     return { I, P, N, C, J, S, F };
   }
   /* « interieur » : une maison ; les lampes posées par le joueur éclairent, et l'ombre du soleil est plus fine */
-  poser({ I, P, N, C, J, S: so, F }, interieur) {
+  poser(lieu, interieur, reglages) {
+    if (!interieur) separer(lieu); const { I, P, N, C, J, S: so, F } = lieu;
     for (const m of this.mailles) { this.groupe.remove(m); } if (this.geo) this.geo.forEach(g => g.dispose()); this.mailles = []; this.I = I; this.geo = [];
     const A = a => new T.BufferAttribute(a, 4, true), att = { position: A(P), normal: A(N), c: A(C), j: A(J), s: A(so) }, ix = new T.BufferAttribute(F, 1);
     for (const [d, k, ...q] of I.tranches) { const g = new T.BufferGeometry(); for (const x in att) g.setAttribute(x, att[x]); g.setAttribute('pw', att.position); g.setAttribute('nw', att.normal); g.setIndex(ix); g.setDrawRange(d, k); const bo = new T.Box3(new T.Vector3(q[0], q[1] - 3, q[2]), new T.Vector3(q[3], q[4], q[5])); g.boundingBox = bo; g.boundingSphere = bo.getBoundingSphere(new T.Sphere()); const m = new T.Mesh(g, interieur ? this.matI : this.mat); m.frustumCulled = false; m.boite = bo; m.renderOrder = -5 + (q[1] > 4 ? 1 : 0); this.mailles.push(m); this.groupe.add(m); this.geo.push(g); }
+    if (interieur) this.eau.vider(); else for (const m of this.eau.poser(lieu, reglages)) { this.mailles.push(m); this.groupe.add(m); }
     commun.dehors.value = interieur ? 0 : 1; this.u.kj.value = I.kj; this.u.ks.value = I.ks; this.u.E.value = I.echelle; const s = I.soleil, az = s.az * Math.PI / 180, el = s.el * Math.PI / 180, S = new T.Vector3(Math.cos(el) * Math.cos(az), Math.sin(el), -Math.cos(el) * Math.sin(az)); this.u.solC.value.fromArray(s.couleur).multiplyScalar(s.force / Math.PI);
     const [cx, cy, l, h] = interieur ? [1, 1.5, 11, 9] : [0, 3, 32, 20]; Object.assign(this.cs, { left: -l, right: l, top: h, bottom: -h }); this.cs.position.set(cx, cy, interieur ? -2.5 : -1).addScaledVector(S, 80); this.cs.lookAt(cx, cy, interieur ? -2.5 : -1); this.cs.updateMatrixWorld(); this.cs.updateProjectionMatrix(); this.u.versSoleil.value.multiplyMatrices(this.cs.projectionMatrix, this.cs.matrixWorldInverse); this.ombrer([]);
   }
@@ -208,7 +214,7 @@ export class Decor {
   }
   /* dessine la carte d'ombre du soleil ; « plus » : des objets posés par le joueur (géométrie, matrice, centre) */
   ombrer(plus) {
-    const sc = new T.Scene(), met = (g, m) => { const o = new T.Mesh(g, m); o.frustumCulled = false; sc.add(o); return o; }; this.mailles.forEach(m => met(m.geometry, this.matO));
+    const sc = new T.Scene(), met = (g, m) => { const o = new T.Mesh(g, m); o.frustumCulled = false; sc.add(o); return o; }; this.mailles.forEach(m => m.nappe || met(m.geometry, this.matO));
     for (const { geo, matrice, centre } of plus) { const o = met(geo, this.matO); o.matrixAutoUpdate = false; o.matrix.copy(matrice).multiply(new T.Matrix4().makeTranslation(-centre.x, -centre.y, -centre.z)); }
     this.R.setRenderTarget(this.ro); this.R.clear(); this.R.render(sc, this.cs); this.R.setRenderTarget(null);
   }
@@ -225,7 +231,7 @@ export class Decor {
   gene(b) { const o = this.oeil, c = commun.coupe.value, r = commun.rayon.value + .5; for (let i = 0; i <= 24; i++) { const t = i / 24 * .95, x = o.x + (c.x - o.x) * t, y = o.y + (c.y - o.y) * t, z = o.z + (c.z - o.z) * t, d = o.distanceTo(c) / 48; if (Math.hypot(Math.max(b.min.x - x, 0, x - b.max.x), Math.max(b.min.y - y, 0, y - b.max.y), Math.max(b.min.z - z, 0, z - b.max.z)) < r + d) return true; } return false; }
   /* sous le voile de chargement, tout passe une fois à la carte graphique (images, formes, peintures) : sinon chaque habitant qui entre dans le champ fige l'image */
   chauffer(scene, gens) {
-    const R = this.R, vus = new Map(), voir = o => { vus.set(o, o.visible); o.visible = true; }; gens.forEach(g => { voir(g); g.traverse(o => { if (o !== g) voir(o); const t = o.material?.uniforms?.carte?.value; if (t) R.initTexture(t); }); }); this.mailles.forEach(voir);
+    this.eau.suivre(); const R = this.R, vus = new Map(), voir = o => { vus.set(o, o.visible); o.visible = true; }; gens.forEach(g => { voir(g); g.traverse(o => { if (o !== g) voir(o); const t = o.material?.uniforms?.carte?.value; if (t) R.initTexture(t); }); }); this.mailles.forEach(voir);
     const rt = new T.WebGLRenderTarget(16, 16, { stencilBuffer: true }), av = this.mailles.map(m => m.material); R.setRenderTarget(rt); R.render(scene, this.cam); if (av.includes(this.mat) || av.includes(this.plein)) { this.mailles.forEach((m, i) => { if (av[i] === this.mat) m.material = this.plein; else if (av[i] === this.plein) m.material = this.mat; }); R.render(scene, this.cam); this.mailles.forEach((m, i) => { m.material = av[i]; }); } R.setRenderTarget(null); rt.dispose(); vus.forEach((v, o) => { o.visible = v; });
   }
   baisse(y) { const [z0, K] = commun.courbe.value.toArray(); return K * (-y - z0) ** 2; }
@@ -233,7 +239,7 @@ export class Decor {
   echelle(x, y, H) { return H / (2 * Math.tan(this.f * Math.PI / 360)) / this.oeil.distanceTo(new T.Vector3(x, .8, -y)); }
   versSol(sx, sy) { const o = this.oeil, d = new T.Vector3(sx, sy, .5).unproject(this.cam).sub(o).normalize(); for (let s = .5; s < 140; s += .06) { const y = -(o.z + d.z * s); if (o.y + d.y * s <= -this.baisse(y)) return [o.x + d.x * s, y]; } return null; }
   rendre(scene, W, H, dpr) {
-    const R = this.R; commun.ecran.value.set(Math.round(W * dpr), Math.round(H * dpr)); if (commun.style.value < .5) { R.setRenderTarget(null); R.render(scene, this.cam); return; }
+    this.eau.suivre(); const R = this.R; commun.ecran.value.set(Math.round(W * dpr), Math.round(H * dpr)); if (commun.style.value < .5) { R.setRenderTarget(null); R.render(scene, this.cam); return; }
     const w = Math.round(W * dpr), h = Math.round(H * dpr); if (!this.rt || this.rt.width !== w || this.rt.height !== h) { if (this.rt) { this.rt.depthTexture.dispose(); this.rt.dispose(); } const d = new T.DepthTexture(w, h, T.UnsignedInt248Type); d.format = T.DepthStencilFormat; this.rt = new T.WebGLRenderTarget(w, h, { samples: 4, stencilBuffer: true, depthTexture: d, generateMipmaps: false }); }
     const u = this.post.material.uniforms; u.im.value = this.rt.texture; u.pr.value = this.rt.depthTexture; u.px.value.set(1 / w, 1 / h); u.ep.value = Math.max(1, h / (commun.style.value === 1 ? 900 : 1000)); R.setRenderTarget(this.rt); R.render(scene, this.cam); const n = R.info.render.calls, t = R.info.render.triangles; R.setRenderTarget(null); R.render(this.sp, this.cp); this.compte = [n + 1, t]; }
 }

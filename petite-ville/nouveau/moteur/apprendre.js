@@ -48,7 +48,7 @@ function serre(phrase) {
 /* « se lit » : écrit pour une seule langue d'aide (le suédois, en français), ou pour toutes (« * », le pinyin) */
 const prononce = () => C.t.selit === '*' || C.t.selit === J.E.aide, tout = () => C.t.selit === '*';
 /* le lexique est en minuscules ; ces mots-là prennent toujours une majuscule */
-const PROPRE = /^(i|i'\w+|mrs?|english|scottish|scotland|edinburgh|france|(mon|tues|wednes|thurs|fri|satur|sun)days?|march|paris|bretagne|noël|eiffel|edmond|davis|miles|perugia|brasil|wroc\p{L}+|helena|kuźnicza|adele|oaxaca|veracruz|coyoacán|(atina|istanbul|boğaz|allah|belkıs|eleni|levent|maya|pertev|selim|ptt)('\p{L}+)?|türkçe\p{L}*)$/u, beau = m => PROPRE.test(m) && !(m === 'i' && C.t.langue === 'it') ? m.startsWith('ptt') ? 'PTT' + m.slice(3) : m[0].toLocaleUpperCase(C.t.langue) + m.slice(1) : m;
+const PROPRE = /^(i|i'\w+|mrs?|english|scottish|scotland|edinburgh|france|(mon|tues|wednes|thurs|fri|satur|sun)days?|march|january|february|april|june|july|august|september|october|november|december|christmas|easter|orkney|angus|(arthur|finn|sam|isobel)'s|glasgow|leith|paris|bretagne|noël|eiffel|edmond|davis|miles|perugia|brasil|wroc\p{L}+|helena|kuźnicza|adele|oaxaca|veracruz|coyoacán|(atina|istanbul|boğaz|allah|belkıs|eleni|levent|maya|pertev|selim|ptt)('\p{L}+)?|türkçe\p{L}*)$/u, beau = m => PROPRE.test(m) && !(m === 'i' && C.t.langue === 'it') ? m.startsWith('ptt') ? 'PTT' + m.slice(3) : m[0].toLocaleUpperCase(C.t.langue) + m.slice(1) : m;
 /* le mot à mot n'a pas de sens quand on joue sans traduction, dans la langue apprise */
 const traduit = () => A && C.t.langue !== J.E.aide && !O.sansAide();
 /* une réplique entendue ou dite : ses mots comptent, et elle peut devenir une bougie */
@@ -58,7 +58,7 @@ const sue = texte => { const l = morceaux(texte).filter(q => q.m); return l.leng
 /* ---------- la bulle : mot à mot, voile et premières astuces ---------- */
 /* chapitre.js l'appelle juste après avoir montré la réplique d'un habitant */
 export function entendre(k, textes) {
-  cacher(); if (!A) return; const e = $('#trad'), voile = !!(A.oui && textes[1] && sue(textes[0])); e.classList.toggle('voile', voile); e.dataset.voile = voile ? t().voile : ''; e.onclick = () => e.classList.remove('voile');
+  cacher(); if (!A) return; const e = $('#trad'), su = sue(textes[0]), voile = !!(A.oui && textes[1] && (su || C?.h.voile)); e.classList.toggle('voile', voile); e.dataset.voile = voile ? su ? t().voile : t().voir_trad : ''; e.onclick = () => e.classList.remove('voile');
   $('#astuce')?.remove(); const i = ['lit', 'mot', 'oreille'].find(x => !A.astuces[x] && (x === 'mot' || textes[x === 'lit' ? 2 : 3])); if (i && traduit()) { A.astuces[i] = 1; const a = el('p', { id: 'astuce', lang: J.E.aide, textContent: (i === 'lit' && t().astuces['lit_' + C.t.langue]) || t().astuces[i] }); a.dataset.nom = i; $('#bulle').append(a); } vue(k, textes[0]);
 }
 /* le sens d'un mot dans cette phrase-là : « till » est « la caisse » dans « on the till ». « selon » donne, pour un mot, les bouts de phrase où il change de sens (« ^ » : le début de la phrase) ; sinon, son sens du lexique. p : la place du mot */

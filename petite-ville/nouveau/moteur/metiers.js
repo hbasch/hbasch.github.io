@@ -7,7 +7,7 @@ const { $, el, melange } = AC, LANGUES = ['en', 'fr', 'es'], ARRET = Symbol('fer
 let T = null, V = null, J = null, Q = null, MI = null, rompre = null, affiche = false, marcheurs = [], S = {}, canards = [], bouchon = null, fleurs = [], t = 0; const mots = new Map(), dits = {};
 export async function charger(v) { if (V === v) return; T = v ? await json(`langues/metiers/${v}.json`) : null; V = v; if (T) ajouter2(); }
 const ajouter2 = () => ajouter(T.dessins);
-export const gens = () => T.gens, nomLieu = id => T.noms[id], u = (k, a = {}) => T.interface[T.interface[J.E.aide] ? J.E.aide : 'en'][k].replace(/\{(\w+)\}/g, (_, q) => a[q] ?? '');
+export const gens = () => T?.gens || {}, nomLieu = id => T.noms[id], u = (k, a = {}) => T.interface[T.interface[J.E.aide] ? J.E.aide : 'en'][k].replace(/\{(\w+)\}/g, (_, q) => a[q] ?? '');
 export const memoire = () => { const s = AC.sac(); s.metiers = s.metiers || {}; s.metiers.fois = s.metiers.fois || {}; s.metiers.vu = s.metiers.vu || {}; return s.metiers; }, faites = () => Object.keys(memoire().fois).length;
 const niveau = k => Math.min(3, 1 + (memoire().fois[k] || 0));
 
@@ -37,7 +37,7 @@ export function arreter() { if (rompre) { const r = rompre; rompre = null; r(ARR
 export function quitter() { arreter(); MI = null; if (J?.moi) tenir(J.moi, null); marcheurs = []; S = {}; canards = []; fleurs = []; bouchon = null; affiche = false; for (const e of mots.values()) e.remove(); mots.clear(); Q = null; }
 /* les endroits et les objets des activités ; « L » : les endroits à qui l'on parle */
 export function installer(q, jeu, L) {
-  J = jeu; Q = q || null; MI = null; const c = QU.config();
+  J = jeu; Q = q || null; MI = null; if (!T) return; const c = QU.config();
   if (!q) {
     const st = c.stands.find(s => s.o === 'pain'), r = J.M.decor.reperes, po = r['POST OFFICE']; S.vendre = QU.endroit('vendre', st.x + Math.sin(st.cap) * 1.15, st.y - Math.cos(st.cap) * 1.15, { nom: 'Tom', metier: 'vendre' }); S.livrer = QU.endroit('livrer', po[0] - .15, po[1] - 1, { nom: 'Post Office', metier: 'livrer' });
     S.portes = T.livrer.lieux.map((l, i) => { const e = QU.endroit('livraison-' + i, r[l.r][0] + l.dx, r[l.r][1] + l.dy, { nom: maj(l.nom[0].replace('the ', '')), metier: 'porte', h: 1.3 }); e.l = l; e.i = i; e.cache = true; return e; }); L.push(S.vendre, S.livrer, ...S.portes);
@@ -64,9 +64,11 @@ const aller = (p, x, y, v = 1.7) => { p.trajet = J.sol.aller([p.x, p.y], [x, y])
 export function pas(dt) {
   t += dt; if (!J || !T) return;
   marcheurs = marcheurs.filter(m => { const { p } = m; let r = m.v * dt; while (p.trajet?.length && r > 0) { const [x, y] = p.trajet[0], d = Math.hypot(x - p.x, y - p.y), q = Math.min(r, d); if (d > 1e-3) { p.cap = p.cap0 = Math.atan2(x - p.x, -(y - p.y)); p.x += (x - p.x) / d * q; p.y += (y - p.y) / d * q; } r -= q; if (q >= d - 1e-6) p.trajet.shift(); } const va = !!p.trajet?.length; p.vit += ((va ? m.v : 0) - p.vit) * Math.min(1, dt * 8); if (va) return true; p.cap = p.cap0 = 0; p.vit = 0; m.ok(); return false; });
-  for (const m of canards) { m.position.set(m.x0 + Math.sin(t * .21 + m.ph) * .35, -.72 + Math.sin(t * 1.7 + m.ph) * .012, -(m.y0 + Math.cos(t * .17 + m.ph) * .25)); m.rotation.y += Math.sin(t * .3 + m.ph) * dt * .25; } if (bouchon) bouchon.position.y = -.72 + Math.sin(t * 2.2) * .02 - (bouchon.tire ? .1 + .05 * Math.sin(t * 17) : 0);
+  for (const m of canards) { m.position.set(m.x0 + Math.sin(t * .21 + m.ph) * .35, -.72 + Math.sin(t * 1.7 + m.ph) * .012, -(m.y0 + Math.cos(t * .17 + m.ph) * .25)); m.rotation.y += Math.sin(t * .3 + m.ph) * dt * .25; } ronds(); if (bouchon) bouchon.position.y = -.72 + Math.sin(t * 2.2) * .02 - (bouchon.tire ? .1 + .05 * Math.sin(t * 17) : 0);
   etiquettes();
 }
+/* les ronds dans l'eau autour des canards et du bouchon (eau.js) */
+function ronds() { const R = J.D?.eau.ronds.value; if (!R) return; const l = [...canards, bouchon].filter(m => m && !m.cachee); R.forEach((v, i) => { const m = l[i]; if (m) v.set(m.position.x, m.position.z, m === bouchon ? m.tire ? 1.6 : .55 : 1); else v.z = 0; }); }
 /* une étiquette jaune au-dessus de chaque activité */
 function etiquettes() {
   const l = Q ? Object.entries(QUI).map(([id, k]) => [hab(id), k]) : [[S.vendre, 'vendre'], [S.livrer, 'livrer']], oui = !J.dlg && !MI && !affiche && !$('#recit') && !document.body.classList.contains('debut') && ouvertes();
