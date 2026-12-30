@@ -1,0 +1,12 @@
+{
+"objets": "stands_paris",
+"stands": [
+{"o": "Fleurs", "x": -19.11, "y": 1.59, "cap": 0.719},
+{"o": "LIBRAIRIE", "x": -16.54, "y": 1.71, "cap": 0.719, "z": 0},
+{"o": "FROMAGERIE", "x": -10.98, "y": 5.46, "cap": 0.221},
+{"o": "Boulangerie Tom", "x": -9.18, "y": 3.66, "cap": 0.221, "z": 0},
+{"o": "GALERIE", "x": 10.7, "y": 5.82, "cap": -0.142},
+{"o": "PHARMACIE", "x": 16.43, "y": 1.35, "cap": -0.575, "z": 0},
+{"o": "Pâtisserie", "x": 18.84, "y": 1.7, "cap": -0.575}
+]
+}
