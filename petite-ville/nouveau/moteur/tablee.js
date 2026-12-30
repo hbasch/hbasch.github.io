@@ -4,7 +4,7 @@
 import * as T from './lib/three.module.min.js'; import { commun, lumiere, GEO_MEUBLE, matMeuble } from './habitants.js';
 const COULEURS = { rouge: '#c4372b', blanc: '#f7f0e2', bleu: '#3d68a6' }, NAPPE = .778, FLAMME = 1.08;
 /* autour du milieu de l'objet : les cercles où l'on ne marche pas (écart le long de l'objet, rayon) et la taille de l'ombre au sol */
-const PIED = { table: [[-1.05, .4], [-.53, .43], [0, .43], [.53, .43], [1.05, .4]], chaise: [[0, .26]] }, OMBRE = { table: [3.3, 1.45], chaise: [.72, .72] };
+const PIED = { table: [[-1.05, .4], [-.53, .43], [0, .43], [.53, .43], [1.05, .4]], chaise: [[0, .26]], estrade: [[-1.2, .75], [-.6, .85], [0, .95], [.6, .85], [1.2, .75]], micro: [] }, OMBRE = { table: [3.3, 1.45], chaise: [.72, .72], estrade: [3.7, 2.3] };
 let OBJ = null, D = null, M = [], voulu = null; const lampes = { value: [0, 1, 2, 3].map(() => new T.Vector4()) };
 export const preparer = decor => { D = decor; return OBJ = OBJ || D.charger('maisons/fete/').then(l => D.objets(l)); };
 export function ranger() { voulu = null; for (const m of M.splice(0)) { m.rond?.removeFromParent(); m.removeFromParent(); m.material.dispose(); } commun.posees = []; }

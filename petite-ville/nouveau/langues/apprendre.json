@@ -3,7 +3,7 @@
   "mots": "À toi : touche les mots dans l'ordre",
   "phrase": "À toi : quelle est la bonne phrase ?",
   "voir": "Voir la phrase",
-  "voile": "Tu connais ces mots. Touche ici pour vérifier.",
+  "voile": "Tu connais ces mots. Touche ici pour vérifier.", "voir_trad": "Touche ici pour la traduction.",
   "astuces": {
    "lit": "En rouge, la prononciation. La syllabe forte est en MAJUSCULES.",
    "lit_zh": "En rouge, la prononciation (le pinyin). Les accents donnent les tons.",
@@ -33,7 +33,7 @@
   "mots": "Your turn: tap the words in order",
   "phrase": "Your turn: which is the right sentence?",
   "voir": "Show the sentence",
-  "voile": "You know these words. Tap here to check.",
+  "voile": "You know these words. Tap here to check.", "voir_trad": "Tap here for the translation.",
   "astuces": {
    "lit": "In red, how to say it. The stressed syllable is in CAPITALS.",
    "lit_zh": "In red, how to say it (pinyin). The accents show the tones.",
@@ -63,7 +63,7 @@
   "mots": "Te toca: pulsa las palabras en orden",
   "phrase": "Te toca: ¿cuál es la frase correcta?",
   "voir": "Ver la frase",
-  "voile": "Conoces estas palabras. Toca aquí para comprobar.",
+  "voile": "Conoces estas palabras. Toca aquí para comprobar.", "voir_trad": "Toca aquí para ver la traducción.",
   "astuces": {
    "lit": "En rojo, cómo se pronuncia. La sílaba fuerte va en MAYÚSCULAS.",
    "lit_zh": "En rojo, cómo se pronuncia (pinyin). Los acentos marcan los tonos.",
@@ -93,7 +93,7 @@
   "mots": "Sıra sende: kelimelere sırayla dokun",
   "phrase": "Sıra sende: doğru cümle hangisi?",
   "voir": "Cümleyi göster",
-  "voile": "Bu kelimeleri biliyorsun. Kontrol etmek için dokun.",
+  "voile": "Bu kelimeleri biliyorsun. Kontrol etmek için dokun.", "voir_trad": "Çeviri için buraya dokun.",
   "astuces": {
    "lit": "Kırmızı yazı okunuşu gösterir. Vurgulu hece BÜYÜK harfle yazılır.",
    "lit_zh": "Kırmızı yazı okunuşu gösterir (pinyin). İşaretler tonları gösterir.",
