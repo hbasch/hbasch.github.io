@@ -1,9 +1,10 @@
 // Un fichier du jeu qui n'arrive pas (coupure, serveur occupé, téléchargement qui se fige) est redemandé trois fois, sinon l'écran de chargement resterait bloqué.
-const demander = window.fetch.bind(window), ESSAIS = 4, PATIENCE = 10000;      // PATIENCE : silence toléré, en ms, pas la durée totale
+// les fichiers du jeu ne sont pas à l'adresse de la page : /chatterville/play/ les prend chez Cloudflare (outils/site/cloudflare.mjs)
+const CHEZ_NOUS = new URL(document.baseURI).origin, demander = window.fetch.bind(window), ESSAIS = 4, PATIENCE = 10000;      // PATIENCE : silence toléré, en ms, pas la durée totale
 window.fetch = async (quoi, options) => {
   // three.js demande les modèles avec un objet Request, le reste du jeu avec une adresse
-  const requete = quoi instanceof Request, adresse = new URL(requete ? quoi.url : quoi, location.href);
-  if (options || adresse.origin !== location.origin || (requete && quoi.method !== 'GET')) return demander(quoi, options);
+  const requete = quoi instanceof Request, adresse = new URL(requete ? quoi.url : quoi, document.baseURI);
+  if (options || adresse.origin !== CHEZ_NOUS || (requete && quoi.method !== 'GET')) return demander(quoi, options);
   for (let n = 1; ; n++) {
     const arret = new AbortController(); let veille;
     const attendre = () => { clearTimeout(veille); veille = setTimeout(() => arret.abort(), PATIENCE); };

@@ -15,7 +15,7 @@ const tampon = nom => tampons[nom] = tampons[nom] || fetch(`../assets/sons/${nom
 const vers = (g, v) => { const t = contexte().currentTime; g.gain.setTargetAtTime(v, t, v ? .6 : .3); };
 
 /* un <audio> par musique, branché sur le contexte : sur iPhone, le volume d'un <audio> seul ne se règle pas. Il faut qu'il ait joué une fois pendant un toucher : la musique des discussions joue d'abord un silence, et son vrai fichier ne se charge qu'à la première discussion */
-function lecteur(m, tout) { const c = contexte(); m.a = new Audio(tout ? fichier(m.f) : VIDE); m.vrai = tout; m.a.loop = true; m.g = c.createGain(); m.g.gain.value = 0; c.createMediaElementSource(m.a).connect(m.g).connect(c.destination); m.a.play().catch(() => {}); }
+function lecteur(m, tout) { const c = contexte(); m.a = Object.assign(new Audio(), { crossOrigin: 'anonymous', src: tout ? fichier(m.f) : VIDE }); m.vrai = tout; m.a.loop = true; m.g = c.createGain(); m.g.gain.value = 0; c.createMediaElementSource(m.a).connect(m.g).connect(c.destination); m.a.play().catch(() => {}); }
 function jouer(m, v) {
   if (v && !m.vrai) { m.vrai = true; m.a.src = fichier(m.f); } if (v && m.a.paused) m.a.play().catch(() => {});
   if (m.voulu === v) return; m.voulu = v; vers(m.g, v); clearTimeout(m.h); if (!v) m.h = setTimeout(() => m.a.pause(), 1600);
