@@ -16,7 +16,9 @@ export const MAISONS = {
   stockholm: { porte: ['Toms Kafé', -1.1, -1], ouvre: 10, debut: [{ o: 'lit', x: -4.9, y: 2.5, r: 3, c: 'blue' }, { o: 'lampe', x: -1.35, y: 4.65, r: 0 }] },
   perouse: { porte: ['Cioccolateria Rosa', -1.4, -1], ouvre: 12, debut: [{ o: 'lit', x: 4.9, y: 2.45, r: 1, c: 'blue' }, { o: 'credenza', x: 5.68, y: 0.95, r: 3, c: 'green' }, { o: 'lampe', x: 3.65, y: 4.6, r: 0, c: 'green' }] },
   paraty: { porte: ['Pousada Rosa', 1.9, -1], ouvre: 3, debut: [{ o: 'lit', x: -4.6, y: 1.5, r: 1, c: 'blue' }, { o: 'coffre', x: -3.3, y: 4.6, r: 0, c: 'green' }, { o: 'lampe', x: -1.0, y: 4.6, r: 0, c: 'red' }] },
-  suzhou: { porte: ['平安茶馆', 1.9, -1], ouvre: 2, debut: [{ o: 'lit', x: 4.85, y: 2.3, r: 1, c: 'red' }, { o: 'table', x: 2.45, y: 3.2, r: 0, c: 'yellow' }] }
+  suzhou: { porte: ['平安茶馆', 1.9, -1], ouvre: 2, debut: [{ o: 'lit', x: 4.85, y: 2.3, r: 1, c: 'red' }, { o: 'table', x: 2.45, y: 3.2, r: 0, c: 'yellow' }] },
+  onomichi: { porte: ['みなとや旅館', 1.9, -1], ouvre: 2, debut: [{ o: 'lit', x: -4.6, y: 1.9, r: 1, c: 'blue' }, { o: 'commode', x: -1.0, y: 4.7, r: 0, c: 'red' }, { o: 'lampe', x: -1.95, y: 4.65, r: 0, c: 'blue' }] },
+  wroclaw: { porte: ['Piekarnia', 1.9, -1], ouvre: 4, debut: [{ o: 'lit', x: 4.75, y: 1.9, r: 1, c: 'red' }, { o: 'skrzynia', x: 3.6, y: 4.62, r: 0, c: 'blue' }, { o: 'table', x: 1.9, y: 2.9, r: 0, c: 'red' }, { o: 'lampe', x: 1.05, y: 4.6, r: 0, c: 'red' }] }
 };
 const etape = v => CH.etapeDe(v, CH.numero(v));
 /* une étape [chapitre, étape] est-elle derrière nous ? « apres » (langues/maison) change alors des textes, « chat » (plan.json) fait venir le chat de l'histoire */
@@ -102,7 +104,7 @@ function placeLibre(o) {
   const g = F[o].pose || 'sol', [ix, iy, ir = 0] = PLAN.ideal[o] || [PLAN.piece[0] / 2 + PLAN.piece[1] / 2, 2.1], l = [], tente = (x, y, z, r, n) => l.push([{ o, x, y, z, r }, n]);
   if (g === 'mur') { tente(ix, PLAN.mur.y, iy, 0, 0); for (let z = 1.3; z < 3.2; z += .15) for (let x = PLAN.mur.x[0]; x < PLAN.mur.x[1]; x += .125) tente(x, PLAN.mur.y, z, 0, Math.hypot(x - ix, z - iy)); }
   else {
-    if (g === 'dessus') for (const s of S.poses.filter(q => F[q.o].plateau)) { const b = rect(s), [cx, cy] = dans([ix, ix, iy, iy], b) ? [ix, iy] : [s.x, s.y]; for (let x = b[0]; x <= b[1]; x += PAS) for (let y = b[2]; y <= b[3]; y += PAS) tente(x, y, F[s.o].plateau, 0, Math.hypot(x - cx, y - cy) * .1 + F[s.o].plateau); }
+    if (g === 'dessus') for (const s of S.poses.filter(q => F[q.o].plateau)) { const b = rect(s), [cx, cy] = dans([ix, ix, iy, iy], b) ? [ix, iy] : [s.x, s.y]; for (let x = b[0]; x <= b[1]; x += PAS) for (let y = b[2]; y <= b[3]; y += PAS) tente(x, y, F[s.o].plateau, 0, Math.hypot(x - cx, y - cy) * .1 + F[s.o].plateau + (PLAN.fidele && cx !== ix ? .5 : 0) /* « fidele » : plutôt le meuble où tombe l'idéal que le plus bas */); }
     const [a, b, , d] = PLAN.piece, [e, f] = PLAN.terrasse, fond = d - F[o].p / 2; tente(ix, iy, 0, ir, g === 'dessus' ? 5 : 0); for (let x = Math.min(a, e) + .25; x < Math.max(b, f); x += .25) for (let y = .25; y < d; y += .25) { const v = F[o].dos && y > d - .4 ? fond : y; tente(x, v, 0, ir % 2 && v === fond ? 0 : ir, 5 + Math.hypot(x - ix, v - iy) + (F[o].dos ? (fond - v) * .8 : 0) + (x > a && x < b ? 0 : 12)); }
   }
   l.sort((a, b) => a[1] - b[1]); for (const [p] of l) if (tient(p)) return p; return null;

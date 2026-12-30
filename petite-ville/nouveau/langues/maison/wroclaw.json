@@ -1,0 +1,576 @@
+{
+ "langue": "pl",
+ "aides": [
+  "fr",
+  "en",
+  "es"
+ ],
+ "objets": {
+  "lit": {
+   "mot": [
+    "łóżko",
+    "le lit",
+    "the bed",
+    "la cama"
+   ],
+   "phrases": [
+    [
+     "To jest moje łóżko.",
+     "C'est mon lit.",
+     "This is my bed.",
+     "Esta es mi cama."
+    ],
+    [
+     "To jest moje łóżko.",
+     "C'est mon lit.",
+     "This is my bed.",
+     "Esta es mi cama."
+    ]
+   ]
+  },
+  "skrzynia": {
+   "mot": [
+    "skrzynia",
+    "le coffre",
+    "the chest",
+    "el baúl"
+   ],
+   "phrases": [
+    [
+     "Ta skrzynia jest stara.",
+     "Ce coffre est vieux.",
+     "This chest is old.",
+     "Este baúl es antiguo."
+    ],
+    [
+     "Ta skrzynia jest stara.",
+     "Ce coffre est vieux.",
+     "This chest is old.",
+     "Este baúl es antiguo."
+    ]
+   ]
+  },
+  "lampe": {
+   "mot": [
+    "lampa",
+    "la lampe",
+    "the lamp",
+    "la lámpara"
+   ],
+   "phrases": [
+    [
+     "Lampa jest przy oknie.",
+     "La lampe est près de la fenêtre.",
+     "The lamp is by the window.",
+     "La lámpara está junto a la ventana."
+    ],
+    [
+     "Lampa jest przy oknie.",
+     "La lampe est près de la fenêtre.",
+     "The lamp is by the window.",
+     "La lámpara está junto a la ventana."
+    ]
+   ]
+  },
+  "table": {
+   "mot": [
+    "stół",
+    "la table",
+    "the table",
+    "la mesa"
+   ],
+   "phrases": [
+    [
+     "Stół jest z drewna.",
+     "La table est en bois.",
+     "The table is made of wood.",
+     "La mesa es de madera."
+    ],
+    [
+     "Stół jest z drewna.",
+     "La table est en bois.",
+     "The table is made of wood.",
+     "La mesa es de madera."
+    ]
+   ]
+  },
+  "chaise": {
+   "mot": [
+    "krzesło",
+    "la chaise",
+    "the chair",
+    "la silla"
+   ]
+  },
+  "czajnik": {
+   "mot": [
+    "czajnik",
+    "la théière",
+    "the teapot",
+    "la tetera"
+   ]
+  },
+  "zegar": {
+   "mot": [
+    "zegar",
+    "l'horloge",
+    "the clock",
+    "el reloj"
+   ]
+  },
+  "walizka": {
+   "mot": [
+    "walizka",
+    "la valise",
+    "the suitcase",
+    "la maleta"
+   ]
+  },
+  "krasnal": {
+   "mot": [
+    "krasnal",
+    "le nain",
+    "the gnome",
+    "el gnomo"
+   ]
+  },
+  "wianek": {
+   "mot": [
+    "wianek",
+    "la couronne de fleurs",
+    "the flower wreath",
+    "la corona de flores"
+   ]
+  },
+  "fotel": {
+   "mot": [
+    "fotel",
+    "le fauteuil",
+    "the armchair",
+    "el sillón"
+   ]
+  },
+  "radio": {
+   "mot": [
+    "radio",
+    "la radio",
+    "the radio",
+    "la radio"
+   ]
+  },
+  "tramwaj": {
+   "mot": [
+    "tramwaj",
+    "le tramway",
+    "the tram",
+    "el tranvía"
+   ]
+  },
+  "zdjecie": {
+   "mot": [
+    "zdjęcie",
+    "la photo",
+    "the photo",
+    "la foto"
+   ]
+  },
+  "miroir": {
+   "mot": [
+    "lustro",
+    "le miroir",
+    "the mirror",
+    "el espejo"
+   ],
+   "phrases": [
+    [
+     "Jakie ładne lustro!",
+     "Quel joli miroir !",
+     "What a pretty mirror!",
+     "¡Qué espejo tan bonito!"
+    ],
+    [
+     "Jakie ładne lustro!",
+     "Quel joli miroir !",
+     "What a pretty mirror!",
+     "¡Qué espejo tan bonito!"
+    ]
+   ]
+  },
+  "vase": {
+   "mot": [
+    "bukiet",
+    "le bouquet",
+    "the bouquet",
+    "el ramo"
+   ],
+   "phrases": [
+    [
+     "To są moje słoneczniki!",
+     "Ce sont mes tournesols !",
+     "These are my sunflowers!",
+     "¡Son mis girasoles!"
+    ],
+    [
+     "To są moje słoneczniki!",
+     "Ce sont mes tournesols !",
+     "These are my sunflowers!",
+     "¡Son mis girasoles!"
+    ]
+   ]
+  },
+  "sloiki": {
+   "mot": [
+    "słoiki",
+    "les bocaux",
+    "the jars",
+    "los tarros"
+   ],
+   "phrases": [
+    [
+     "Pomidory na zimę!",
+     "Des tomates pour l'hiver !",
+     "Tomatoes for the winter!",
+     "¡Tomates para el invierno!"
+    ],
+    [
+     "Pomidory na zimę!",
+     "Des tomates pour l'hiver !",
+     "Tomatoes for the winter!",
+     "¡Tomates para el invierno!"
+    ]
+   ]
+  },
+  "panier": {
+   "mot": [
+    "koszyk",
+    "le panier",
+    "the basket",
+    "la cesta"
+   ],
+   "phrases": [
+    [
+     "Mam dużo rzodkiewek.",
+     "J'ai beaucoup de radis.",
+     "I have lots of radishes.",
+     "Tengo muchos rábanos."
+    ],
+    [
+     "Mam dużo rzodkiewek.",
+     "J'ai beaucoup de radis.",
+     "I have lots of radishes.",
+     "Tengo muchos rábanos."
+    ]
+   ]
+  }
+ },
+ "couleurs": {
+  "red": {
+   "teinte": "#b8382f",
+   "mot": [
+    "czerwony",
+    "rouge",
+    "red",
+    "rojo"
+   ]
+  },
+  "blue": {
+   "teinte": "#2f5f96",
+   "mot": [
+    "niebieski",
+    "bleu",
+    "blue",
+    "azul"
+   ]
+  },
+  "green": {
+   "teinte": "#4d8248",
+   "mot": [
+    "zielony",
+    "vert",
+    "green",
+    "verde"
+   ]
+  },
+  "yellow": {
+   "teinte": "#d99a26",
+   "mot": [
+    "żółty",
+    "jaune",
+    "yellow",
+    "amarillo"
+   ]
+  },
+  "white": {
+   "teinte": "#ece3d0",
+   "mot": [
+    "biały",
+    "blanc",
+    "white",
+    "blanco"
+   ]
+  },
+  "purple": {
+   "teinte": "#6e4f86",
+   "mot": [
+    "fioletowy",
+    "violet",
+    "purple",
+    "morado"
+   ]
+  },
+  "pink": {
+   "teinte": "#d5798c",
+   "mot": [
+    "różowy",
+    "rose",
+    "pink",
+    "rosa"
+   ]
+  },
+  "brown": {
+   "teinte": "#80543a",
+   "mot": [
+    "brązowy",
+    "marron",
+    "brown",
+    "marrón"
+   ]
+  }
+ },
+ "hote": {
+  "bonjour": [
+   [
+    "Dzień dobry, {n}! To jest twój pokój.",
+    "Bonjour, {n} ! C'est ta chambre.",
+    "Good morning, {n}! This is your room.",
+    "¡Buenos días, {n}! Esta es tu habitación."
+   ],
+   [
+    "Dzień dobry, {n}! To jest twój pokój.",
+    "Bonjour, {n} ! C'est ta chambre.",
+    "Good morning, {n}! This is your room.",
+    "¡Buenos días, {n}! Esta es tu habitación."
+   ]
+  ],
+  "lesquels": [
+   "Co tu jest?",
+   "Qu'est-ce qu'il y a ici ?",
+   "What is there here?",
+   "¿Qué hay aquí?"
+  ],
+  "merci": [
+   "Dziękuję, Tom!",
+   "Merci, Tom !",
+   "Thank you, Tom!",
+   "¡Gracias, Tom!"
+  ],
+  "rien": [
+   [
+    "Jak tu ładnie! Czuj się jak u siebie.",
+    "Comme c'est joli ici ! Fais comme chez toi.",
+    "How nice it is here! Make yourself at home.",
+    "¡Qué bonito! Estás en tu casa."
+   ],
+   [
+    "Jak tu ładnie! Czuj się jak u siebie.",
+    "Comme c'est joli ici ! Fais comme chez toi.",
+    "How nice it is here! Make yourself at home.",
+    "¡Qué bonito! Estás en tu casa."
+   ]
+  ],
+  "recolte": {
+   "slonecznik": [
+    [
+     "Piękne słoneczniki! Proszę, to bukiet dla ciebie.",
+     "Quels beaux tournesols ! Tiens, un bouquet pour toi.",
+     "Beautiful sunflowers! Here, a bouquet for you.",
+     "¡Qué girasoles tan bonitos! Toma, un ramo para ti."
+    ],
+    [
+     "Piękne słoneczniki! Proszę, to bukiet dla ciebie.",
+     "Quels beaux tournesols ! Tiens, un bouquet pour toi.",
+     "Beautiful sunflowers! Here, a bouquet for you.",
+     "¡Qué girasoles tan bonitos! Toma, un ramo para ti."
+    ]
+   ],
+   "tomates": [
+    [
+     "Pyszne pomidory! Proszę, to słoiki na zimę.",
+     "Quelles bonnes tomates ! Tiens, des bocaux pour l'hiver.",
+     "Delicious tomatoes! Here, some jars for the winter.",
+     "¡Qué tomates tan ricos! Toma, unos tarros para el invierno."
+    ],
+    [
+     "Pyszne pomidory! Proszę, to słoiki na zimę.",
+     "Quelles bonnes tomates ! Tiens, des bocaux pour l'hiver.",
+     "Delicious tomatoes! Here, some jars for the winter.",
+     "¡Qué tomates tan ricos! Toma, unos tarros para el invierno."
+    ]
+   ],
+   "radis": [
+    [
+     "Ile rzodkiewek! Proszę, weź koszyk.",
+     "Que de radis ! Tiens, prends un panier.",
+     "So many radishes! Here, take a basket.",
+     "¡Cuántos rábanos! Toma, coge una cesta."
+    ],
+    [
+     "Ile rzodkiewek! Proszę, weź koszyk.",
+     "Que de radis ! Tiens, prends un panier.",
+     "So many radishes! Here, take a basket.",
+     "¡Cuántos rábanos! Toma, coge una cesta."
+    ]
+   ]
+  },
+  "quoi": [
+   [
+    "Co to jest?",
+    "Qu'est-ce que c'est ?",
+    "What is this?",
+    "¿Qué es esto?"
+   ],
+   [
+    "Co to jest?",
+    "Qu'est-ce que c'est ?",
+    "What is this?",
+    "¿Qué es esto?"
+   ]
+  ]
+ },
+ "maya": {
+  "bonjour": [
+   [
+    "Cześć! Jaki ładny pokój! Co tu masz?",
+    "Salut ! Quelle jolie chambre ! Qu'est-ce que tu as ici ?",
+    "Hi! What a nice room! What have you got here?",
+    "¡Hola! ¡Qué habitación tan bonita! ¿Qué tienes aquí?"
+   ],
+   [
+    "Cześć! Jaki ładny pokój! Co tu masz?",
+    "Salut ! Quelle jolie chambre ! Qu'est-ce que tu as ici ?",
+    "Hi! What a nice room! What have you got here?",
+    "¡Hola! ¡Qué habitación tan bonita! ¿Qué tienes aquí?"
+   ]
+  ],
+  "oui": [
+   "Tak, zobacz!",
+   "Oui, regarde !",
+   "Yes, look!",
+   "¡Sí, mira!"
+  ],
+  "plus_tard": [
+   "Przepraszam, później.",
+   "Désolé, plus tard.",
+   "Sorry, later.",
+   "Perdona, más tarde."
+  ],
+  "montre": [
+   "{x}: gdzie to jest?",
+   "Où est : {x} ?",
+   "Where is: {x}?",
+   "¿Dónde está: {x}?"
+  ],
+  "fin": [
+   [
+    "Świetnie! To lustro jest dla ciebie.",
+    "Super ! Ce miroir est pour toi.",
+    "Great! This mirror is for you.",
+    "¡Genial! Este espejo es para ti."
+   ],
+   [
+    "Świetnie! To lustro jest dla ciebie.",
+    "Super ! Ce miroir est pour toi.",
+    "Great! This mirror is for you.",
+    "¡Genial! Este espejo es para ti."
+   ]
+  ],
+  "fin2": [
+   [
+    "Brawo! Dobrze mówisz po polsku!",
+    "Bravo ! Tu parles bien polonais !",
+    "Well done! You speak good Polish!",
+    "¡Bravo! ¡Hablas bien polaco!"
+   ],
+   [
+    "Brawo! Dobrze mówisz po polsku!",
+    "Bravo ! Tu parles bien polonais !",
+    "Well done! You speak good Polish!",
+    "¡Bravo! ¡Hablas bien polaco!"
+   ]
+  ],
+  "merci": [
+   "Dziękuję, Maya!",
+   "Merci, Maya !",
+   "Thank you, Maya!",
+   "¡Gracias, Maya!"
+  ]
+ },
+ "plantes": {
+  "slonecznik": {
+   "mot": [
+    "słoneczniki",
+    "les tournesols",
+    "the sunflowers",
+    "los girasoles"
+   ],
+   "seme": [
+    "Sadzę słoneczniki.",
+    "Je plante des tournesols.",
+    "I'm planting sunflowers.",
+    "Planto girasoles."
+   ],
+   "prix": "vase",
+   "mots": [
+    "histoire",
+    0,
+    8
+   ]
+  },
+  "tomates": {
+   "mot": [
+    "pomidory",
+    "les tomates",
+    "the tomatoes",
+    "los tomates"
+   ],
+   "seme": [
+    "Sadzę pomidory.",
+    "Je plante des tomates.",
+    "I'm planting tomatoes.",
+    "Planto tomates."
+   ],
+   "prix": "sloiki",
+   "mots": [
+    "histoire",
+    8,
+    15
+   ]
+  },
+  "radis": {
+   "mot": [
+    "rzodkiewki",
+    "les radis",
+    "the radishes",
+    "los rábanos"
+   ],
+   "seme": [
+    "Sadzę rzodkiewki.",
+    "Je plante des radis.",
+    "I'm planting radishes.",
+    "Planto rábanos."
+   ],
+   "prix": "panier",
+   "mots": [
+    "objets",
+    0,
+    8
+   ]
+  }
+ },
+ "lieu": [
+  "Pokój nad piekarnią",
+  "La chambre au-dessus de la boulangerie",
+  "The room above the bakery",
+  "La habitación encima de la panadería"
+ ]
+}

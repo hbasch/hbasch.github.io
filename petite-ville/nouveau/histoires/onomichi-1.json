@@ -478,7 +478,16 @@
     "2.11",
     "2.12",
     "2.13",
-    "2.14"
+    "2.14",
+    {
+     "maison": "theiere",
+     "nom": "きゅうす",
+     "recit": {
+      "fr": "Ume-san pose une petite théière devant ta porte, sans un mot. Pour quelqu'un de passage, c'est beaucoup.",
+      "en": "Ume-san leaves a small teapot outside your door, without a word. For an ordinary guest, that's a lot.",
+      "es": "Ume-san deja una pequeña tetera ante tu puerta, sin decir nada. Para un simple huésped, es mucho."
+     }
+    }
    ]
   },
   {
@@ -522,7 +531,16 @@
      }
     },
     "3.7",
-    "3.8"
+    "3.8",
+    {
+     "maison": "table",
+     "nom": "ちゃぶ台",
+     "recit": {
+      "fr": "Le lendemain, une table basse est apparue dans ta chambre. Ume-san dit qu'elle ne sait pas d'où elle vient.",
+      "en": "The next day, a low table has appeared in your room. Ume-san says she has no idea where it came from.",
+      "es": "Al día siguiente, ha aparecido una mesa baja en tu habitación. Ume-san dice que no sabe de dónde ha salido."
+     }
+    }
    ]
   },
   {
@@ -572,7 +590,16 @@
      "dessin": "parapluie_bouton"
     },
     "4.11",
-    "4.12"
+    "4.12",
+    {
+     "maison": "daruma",
+     "nom": "だるま",
+     "recit": {
+      "fr": "Takeshi-san te donne un daruma. Tu peins un œil et tu fais un vœu. L'autre œil, ce sera pour quand il se réalise.",
+      "en": "Takeshi-san gives you a daruma. You paint one eye and make a wish. The other eye is for when it comes true.",
+      "es": "Takeshi-san te da un daruma. Pintas un ojo y pides un deseo. El otro ojo es para cuando se cumpla."
+     }
+    }
    ]
   },
   {
@@ -612,7 +639,16 @@
     "5.9",
     "5.10",
     "5.11",
-    "5.12"
+    "5.12",
+    {
+     "maison": "maneki",
+     "nom": "まねきねこ",
+     "recit": {
+      "fr": "Sakura-san emballe un chat porte-bonheur. « Il appelle les amis », dit-elle.",
+      "en": "Sakura-san wraps up a lucky cat. “It calls friends,” she says.",
+      "es": "Sakura-san envuelve un gato de la suerte. «Llama a los amigos», dice."
+     }
+    }
    ]
   },
   {
@@ -659,7 +695,16 @@
      },
      "dessin": "etiquette_dechiree"
     },
-    "6.13"
+    "6.13",
+    {
+     "maison": "livres",
+     "nom": "本",
+     "recit": {
+      "fr": "Le professeur Mori te prête quatre livres et une loupe. Il a noté la date du prêt, mais pas celle du retour.",
+      "en": "Professor Mori lends you four books and a magnifying glass. He writes down today's date, but no return date.",
+      "es": "El profesor Mori te presta cuatro libros y una lupa. Ha anotado la fecha del préstamo, pero no la de devolución."
+     }
+    }
    ]
   },
   {
@@ -703,7 +748,16 @@
      "dessin": "fleurs_ja"
     },
     "7.10",
-    "7.11"
+    "7.11",
+    {
+     "maison": "tableau",
+     "nom": "魚の 絵",
+     "recit": {
+      "fr": "Contre ton silence, il t'offre sa plus belle dorade : l'empreinte, à l'encre. Le poisson, il l'a mangé.",
+      "en": "In return for your silence, he gives you his finest sea bream: its print, in ink. He ate the fish.",
+      "es": "A cambio de tu silencio, te regala su mejor besugo: la estampa, a tinta. El pescado se lo comió."
+     }
+    }
    ]
   },
   {
@@ -746,7 +800,16 @@
     "8.9",
     "8.10",
     "8.11",
-    "8.12"
+    "8.12",
+    {
+     "maison": "coussin",
+     "nom": "ざぶとん",
+     "recit": {
+      "fr": "Le docteur Oka ajoute un coussin. Il dit qu'il est pour toi. Haru, lui, s'y voit déjà.",
+      "en": "Doctor Oka adds a cushion. He says it's for you. Haru clearly thinks otherwise.",
+      "es": "El doctor Oka añade un cojín. Dice que es para ti. Haru no está de acuerdo."
+     }
+    }
    ]
   },
   {
@@ -805,7 +868,16 @@
     "9.9",
     "9.10",
     "9.11",
-    "9.12"
+    "9.12",
+    {
+     "maison": "eventail",
+     "nom": "うちわ",
+     "recit": {
+      "fr": "Midori-san t'offre un éventail à fleurs, celui qu'elle donne aux clients qu'elle veut revoir.",
+      "en": "Midori-san gives you a flowered fan, the kind she keeps for customers she wants to see again.",
+      "es": "Midori-san te regala un abanico de flores, el que da a los clientes que quiere volver a ver."
+     }
+    }
    ]
   },
   {
@@ -885,6 +957,15 @@
       "es": "Un niño escuchaba escondido detrás de la cesta. Ha salido como una flecha. En la mano apretaba un trozo de papel."
      },
      "dessin": "etiquette_dechiree"
+    },
+    {
+     "maison": "train",
+     "nom": "電車",
+     "recit": {
+      "fr": "Avant de partir, il te confie un petit train jaune en bois. Il l'a fabriqué un soir où aucun train ne passait.",
+      "en": "Before he goes, he gives you a little yellow wooden train. He made it one evening when no trains were running.",
+      "es": "Antes de irse, te confía un trenecito amarillo de madera. Lo hizo una noche en que no pasaba ningún tren."
+     }
     }
    ]
   },
@@ -948,6 +1029,15 @@
       "fr": "Tu viens de lire ton premier mot en japonais.",
       "en": "You've just read your first word in Japanese.",
       "es": "Acabas de leer tu primera palabra en japonés."
+     }
+    },
+    {
+     "maison": "origami",
+     "nom": "おりづる",
+     "recit": {
+      "fr": "Sora plie trois grues dans du papier de couleur. « Celles-là, elles sont vraiment à moi. Alors je peux te les donner. »",
+      "en": "Sora folds three cranes out of coloured paper. “These ones really are mine. So I can give them to you.”",
+      "es": "Sora pliega tres grullas de papel de colores. «Estas sí que son mías. Así que puedo dártelas»."
      }
     }
    ]
@@ -1129,6 +1219,15 @@
       "fr": "« Itterasshai » : va, et reviens. On ne le dit pas aux clients.",
       "en": "“Itterasshai”: go, and come back. It's not something you say to guests.",
       "es": "«Itterasshai»: ve, y vuelve. A los clientes no se les dice."
+     }
+    },
+    {
+     "maison": "paravent",
+     "nom": "びょうぶ",
+     "recit": {
+      "fr": "Dans ta chambre, un paravent d'or a été déplié : un pin, la mer, la lune. On ne le sort que pour la famille.",
+      "en": "In your room, a golden screen has been unfolded: a pine tree, the sea, the moon. It only comes out for family.",
+      "es": "En tu habitación han desplegado un biombo dorado: un pino, el mar, la luna. Solo se saca para la familia."
      }
     }
    ]

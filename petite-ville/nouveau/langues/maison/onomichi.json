@@ -1,0 +1,634 @@
+{
+ "langue": "ja",
+ "aides": [
+  "fr",
+  "en",
+  "es"
+ ],
+ "selit": "*",
+ "objets": {
+  "lit": {
+   "mot": [
+    "ふとん",
+    "le futon",
+    "the futon",
+    "el futón",
+    "futon"
+   ],
+   "phrases": [
+    [
+     "わたしの ふとんです。",
+     "C'est mon futon.",
+     "This is my futon.",
+     "Es mi futón.",
+     "Watashi no futon desu."
+    ],
+    [
+     "わたしの ふとんです。",
+     "C'est mon futon.",
+     "This is my futon.",
+     "Es mi futón.",
+     "Watashi no futon desu."
+    ]
+   ]
+  },
+  "commode": {
+   "mot": [
+    "たんす",
+    "la commode",
+    "the chest of drawers",
+    "la cómoda",
+    "tansu"
+   ],
+   "phrases": [
+    [
+     "この たんすは 古いです。",
+     "Cette commode est vieille.",
+     "This chest of drawers is old.",
+     "Esta cómoda es antigua.",
+     "Kono tansu wa furui desu."
+    ],
+    [
+     "この たんすは 古いです。",
+     "Cette commode est vieille.",
+     "This chest of drawers is old.",
+     "Esta cómoda es antigua.",
+     "Kono tansu wa furui desu."
+    ]
+   ]
+  },
+  "lampe": {
+   "mot": [
+    "あんどん",
+    "la lampe de papier",
+    "the paper lamp",
+    "la lámpara de papel",
+    "andon"
+   ],
+   "phrases": [
+    [
+     "夜、あんどんは きれいです。",
+     "La nuit, la lampe est jolie.",
+     "At night, the lamp is pretty.",
+     "De noche, la lámpara es bonita.",
+     "Yoru, andon wa kirei desu."
+    ],
+    [
+     "夜、あんどんは きれいです。",
+     "La nuit, la lampe est jolie.",
+     "At night, the lamp is pretty.",
+     "De noche, la lámpara es bonita.",
+     "Yoru, andon wa kirei desu."
+    ]
+   ]
+  },
+  "table": {
+   "mot": [
+    "ちゃぶ台",
+    "la table basse",
+    "the low table",
+    "la mesa baja",
+    "chabudai"
+   ]
+  },
+  "coussin": {
+   "mot": [
+    "ざぶとん",
+    "le coussin",
+    "the floor cushion",
+    "el cojín",
+    "zabuton"
+   ]
+  },
+  "theiere": {
+   "mot": [
+    "きゅうす",
+    "la théière",
+    "the teapot",
+    "la tetera",
+    "kyūsu"
+   ]
+  },
+  "daruma": {
+   "mot": [
+    "だるま",
+    "le daruma",
+    "the daruma doll",
+    "el daruma",
+    "daruma"
+   ]
+  },
+  "maneki": {
+   "mot": [
+    "まねきねこ",
+    "le chat porte-bonheur",
+    "the lucky cat",
+    "el gato de la suerte",
+    "manekineko"
+   ]
+  },
+  "livres": {
+   "mot": [
+    "本",
+    "les livres",
+    "the books",
+    "los libros",
+    "hon"
+   ]
+  },
+  "tableau": {
+   "mot": [
+    "魚の 絵",
+    "l'empreinte de poisson",
+    "the fish print",
+    "la estampa del pez",
+    "sakana no e"
+   ]
+  },
+  "eventail": {
+   "mot": [
+    "うちわ",
+    "l'éventail",
+    "the fan",
+    "el abanico",
+    "uchiwa"
+   ]
+  },
+  "train": {
+   "mot": [
+    "電車",
+    "le train",
+    "the train",
+    "el tren",
+    "densha"
+   ]
+  },
+  "origami": {
+   "mot": [
+    "おりづる",
+    "les grues en papier",
+    "the paper cranes",
+    "las grullas de papel",
+    "orizuru"
+   ]
+  },
+  "paravent": {
+   "mot": [
+    "びょうぶ",
+    "le paravent",
+    "the folding screen",
+    "el biombo",
+    "byōbu"
+   ]
+  },
+  "miroir": {
+   "mot": [
+    "かがみ",
+    "le miroir",
+    "the mirror",
+    "el espejo",
+    "kagami"
+   ],
+   "phrases": [
+    [
+     "きれいな かがみですね！",
+     "Quel joli miroir !",
+     "What a pretty mirror!",
+     "¡Qué espejo tan bonito!",
+     "Kirei na kagami desu ne!"
+    ],
+    [
+     "きれいな かがみですね！",
+     "Quel joli miroir !",
+     "What a pretty mirror!",
+     "¡Qué espejo tan bonito!",
+     "Kirei na kagami desu ne!"
+    ]
+   ]
+  },
+  "vase": {
+   "mot": [
+    "生け花",
+    "le bouquet",
+    "the flower arrangement",
+    "el ramo",
+    "ikebana"
+   ],
+   "phrases": [
+    [
+     "見て！わたしの レモンです。",
+     "Regarde ! Ce sont mes citrons.",
+     "Look! These are my lemons.",
+     "¡Mira! Son mis limones.",
+     "Mite! Watashi no remon desu."
+    ],
+    [
+     "見て！わたしの レモンです。",
+     "Regarde ! Ce sont mes citrons.",
+     "Look! These are my lemons.",
+     "¡Mira! Son mis limones.",
+     "Mite! Watashi no remon desu."
+    ]
+   ]
+  },
+  "marmite": {
+   "mot": [
+    "なべ",
+    "la marmite",
+    "the pot",
+    "la olla",
+    "nabe"
+   ],
+   "phrases": [
+    [
+     "ねぎの なべが 好きです。",
+     "J'aime la marmite aux poireaux.",
+     "I like leek hotpot.",
+     "Me gusta el guiso de puerros.",
+     "Negi no nabe ga suki desu."
+    ],
+    [
+     "ねぎの なべが 好きです。",
+     "J'aime la marmite aux poireaux.",
+     "I like leek hotpot.",
+     "Me gusta el guiso de puerros.",
+     "Negi no nabe ga suki desu."
+    ]
+   ]
+  },
+  "panier": {
+   "mot": [
+    "かご",
+    "le panier",
+    "the basket",
+    "la cesta",
+    "kago"
+   ],
+   "phrases": [
+    [
+     "えだまめを どうぞ！",
+     "Prends des edamame !",
+     "Have some edamame!",
+     "¡Toma edamame!",
+     "Edamame o dōzo!"
+    ],
+    [
+     "えだまめを どうぞ！",
+     "Prends des edamame !",
+     "Have some edamame!",
+     "¡Toma edamame!",
+     "Edamame o dōzo!"
+    ]
+   ]
+  }
+ },
+ "couleurs": {
+  "red": {
+   "teinte": "#b8382f",
+   "mot": [
+    "赤",
+    "rouge",
+    "red",
+    "rojo",
+    "aka"
+   ]
+  },
+  "blue": {
+   "teinte": "#2f5f96",
+   "mot": [
+    "青",
+    "bleu",
+    "blue",
+    "azul",
+    "ao"
+   ]
+  },
+  "green": {
+   "teinte": "#4d8248",
+   "mot": [
+    "緑",
+    "vert",
+    "green",
+    "verde",
+    "midori"
+   ]
+  },
+  "yellow": {
+   "teinte": "#d99a26",
+   "mot": [
+    "黄色",
+    "jaune",
+    "yellow",
+    "amarillo",
+    "kiiro"
+   ]
+  },
+  "white": {
+   "teinte": "#ece3d0",
+   "mot": [
+    "白",
+    "blanc",
+    "white",
+    "blanco",
+    "shiro"
+   ]
+  },
+  "purple": {
+   "teinte": "#6e4f86",
+   "mot": [
+    "むらさき",
+    "violet",
+    "purple",
+    "morado",
+    "murasaki"
+   ]
+  },
+  "pink": {
+   "teinte": "#d5798c",
+   "mot": [
+    "ピンク",
+    "rose",
+    "pink",
+    "rosa",
+    "pinku"
+   ]
+  },
+  "brown": {
+   "teinte": "#80543a",
+   "mot": [
+    "茶色",
+    "marron",
+    "brown",
+    "marrón",
+    "chairo"
+   ]
+  }
+ },
+ "hote": {
+  "bonjour": [
+   [
+    "ここは {n}さんの へやです。どうぞ。",
+    "Voici ta chambre, {n}. Je t'en prie.",
+    "This is your room, {n}. Please, come in.",
+    "Esta es tu habitación, {n}. Adelante.",
+    "Koko wa {n}-san no heya desu. Dōzo."
+   ],
+   [
+    "ここは {n}さんの へやです。どうぞ。",
+    "Voici ta chambre, {n}. Je t'en prie.",
+    "This is your room, {n}. Please, come in.",
+    "Esta es tu habitación, {n}. Adelante.",
+    "Koko wa {n}-san no heya desu. Dōzo."
+   ]
+  ],
+  "lesquels": [
+   "何が ありますか？",
+   "Qu'est-ce que je peux avoir ?",
+   "What can I get?",
+   "¿Qué puedo conseguir?",
+   "Nani ga arimasu ka?"
+  ],
+  "merci": [
+   "ありがとうございます、ウメさん！",
+   "Merci beaucoup, Ume-san !",
+   "Thank you very much, Ume-san!",
+   "¡Muchas gracias, Ume-san!",
+   "Arigatō gozaimasu, Ume-san!"
+  ],
+  "rien": [
+   [
+    "きれいですね。ここは {n}さんの うちです。",
+    "C'est joli. Ici, c'est chez toi, {n}.",
+    "It looks lovely. This is your home, {n}.",
+    "Qué bonito. Esta es tu casa, {n}.",
+    "Kirei desu ne. Koko wa {n}-san no uchi desu."
+   ],
+   [
+    "きれいですね。ここは {n}さんの うちです。",
+    "C'est joli. Ici, c'est chez toi, {n}.",
+    "It looks lovely. This is your home, {n}.",
+    "Qué bonito. Esta es tu casa, {n}.",
+    "Kirei desu ne. Koko wa {n}-san no uchi desu."
+   ]
+  ],
+  "recolte": {
+   "lemon": [
+    [
+     "いい レモンですね。生け花を どうぞ。",
+     "Quels beaux citrons. Voici un bouquet pour toi.",
+     "What fine lemons. Here's a flower arrangement for you.",
+     "Qué buenos limones. Este ramo es para ti.",
+     "Ii remon desu ne. Ikebana o dōzo."
+    ],
+    [
+     "いい レモンですね。生け花を どうぞ。",
+     "Quels beaux citrons. Voici un bouquet pour toi.",
+     "What fine lemons. Here's a flower arrangement for you.",
+     "Qué buenos limones. Este ramo es para ti.",
+     "Ii remon desu ne. Ikebana o dōzo."
+    ]
+   ],
+   "leeks": [
+    [
+     "おいしいですね！この なべを どうぞ。",
+     "C'est délicieux ! Prends cette marmite.",
+     "Delicious! Please take this pot.",
+     "¡Qué rico! Toma esta olla.",
+     "Oishii desu ne! Kono nabe o dōzo."
+    ],
+    [
+     "おいしいですね！この なべを どうぞ。",
+     "C'est délicieux ! Prends cette marmite.",
+     "Delicious! Please take this pot.",
+     "¡Qué rico! Toma esta olla.",
+     "Oishii desu ne! Kono nabe o dōzo."
+    ]
+   ],
+   "haricots": [
+    [
+     "たくさんですね！この かごを どうぞ。",
+     "Il y en a beaucoup ! Prends ce panier.",
+     "That's a lot! Please take this basket.",
+     "¡Cuántos! Toma esta cesta.",
+     "Takusan desu ne! Kono kago o dōzo."
+    ],
+    [
+     "たくさんですね！この かごを どうぞ。",
+     "Il y en a beaucoup ! Prends ce panier.",
+     "That's a lot! Please take this basket.",
+     "¡Cuántos! Toma esta cesta.",
+     "Takusan desu ne! Kono kago o dōzo."
+    ]
+   ]
+  },
+  "quoi": [
+   [
+    "それは 何ですか？",
+    "Qu'est-ce que c'est ?",
+    "What is that?",
+    "¿Qué es eso?",
+    "Sore wa nan desu ka?"
+   ],
+   [
+    "それは 何ですか？",
+    "Qu'est-ce que c'est ?",
+    "What is that?",
+    "¿Qué es eso?",
+    "Sore wa nan desu ka?"
+   ]
+  ]
+ },
+ "maya": {
+  "bonjour": [
+   [
+    "いい へやですね！何が ありますか？",
+    "Quelle belle chambre ! Qu'est-ce qu'il y a ?",
+    "What a nice room! What have you got?",
+    "¡Qué bonita habitación! ¿Qué hay?",
+    "Ii heya desu ne! Nani ga arimasu ka?"
+   ],
+   [
+    "いい へやですね！何が ありますか？",
+    "Quelle belle chambre ! Qu'est-ce qu'il y a ?",
+    "What a nice room! What have you got?",
+    "¡Qué bonita habitación! ¿Qué hay?",
+    "Ii heya desu ne! Nani ga arimasu ka?"
+   ]
+  ],
+  "oui": [
+   "はい、見て ください！",
+   "Oui, regarde !",
+   "Yes, look!",
+   "¡Sí, mira!",
+   "Hai, mite kudasai!"
+  ],
+  "plus_tard": [
+   "すみません、あとで。",
+   "Désolé, plus tard.",
+   "Sorry, later.",
+   "Perdona, más tarde.",
+   "Sumimasen, ato de."
+  ],
+  "montre": [
+   "{x}は どこですか？",
+   "Où est : {x} ?",
+   "Where is: {x}?",
+   "¿Dónde está: {x}?",
+   "{x} wa doko desu ka?"
+  ],
+  "fin": [
+   [
+    "いいですね！この かがみを どうぞ。",
+    "Très bien ! Ce miroir est pour toi.",
+    "Very good! This mirror is for you.",
+    "¡Muy bien! Este espejo es para ti.",
+    "Ii desu ne! Kono kagami o dōzo."
+   ],
+   [
+    "いいですね！この かがみを どうぞ。",
+    "Très bien ! Ce miroir est pour toi.",
+    "Very good! This mirror is for you.",
+    "¡Muy bien! Este espejo es para ti.",
+    "Ii desu ne! Kono kagami o dōzo."
+   ]
+  ],
+  "fin2": [
+   [
+    "すごい！日本語が 上手ですね！",
+    "Bravo ! Tu parles bien japonais !",
+    "Amazing! Your Japanese is good!",
+    "¡Genial! ¡Hablas muy bien japonés!",
+    "Sugoi! Nihongo ga jōzu desu ne!"
+   ],
+   [
+    "すごい！日本語が 上手ですね！",
+    "Bravo ! Tu parles bien japonais !",
+    "Amazing! Your Japanese is good!",
+    "¡Genial! ¡Hablas muy bien japonés!",
+    "Sugoi! Nihongo ga jōzu desu ne!"
+   ]
+  ],
+  "merci": [
+   "ありがとう、マヤさん！",
+   "Merci, Maya !",
+   "Thank you, Maya!",
+   "¡Gracias, Maya!",
+   "Arigatō, Maya-san!"
+  ]
+ },
+ "plantes": {
+  "lemon": {
+   "mot": [
+    "レモン",
+    "les citrons",
+    "the lemons",
+    "los limones",
+    "remon"
+   ],
+   "seme": [
+    "レモンを 植えます。",
+    "Je plante des citronniers.",
+    "I'll plant lemon trees.",
+    "Planto limoneros.",
+    "Remon o uemasu."
+   ],
+   "prix": "vase",
+   "mots": [
+    "histoire",
+    0,
+    7
+   ]
+  },
+  "leeks": {
+   "mot": [
+    "ねぎ",
+    "les poireaux",
+    "the leeks",
+    "los puerros",
+    "negi"
+   ],
+   "seme": [
+    "ねぎを 植えます。",
+    "Je plante des poireaux.",
+    "I'll plant leeks.",
+    "Planto puerros.",
+    "Negi o uemasu."
+   ],
+   "prix": "marmite",
+   "mots": [
+    "histoire",
+    7,
+    14
+   ]
+  },
+  "haricots": {
+   "mot": [
+    "えだまめ",
+    "les edamame",
+    "the edamame",
+    "el edamame",
+    "edamame"
+   ],
+   "seme": [
+    "えだまめを 植えます。",
+    "Je plante des edamame.",
+    "I'll plant edamame.",
+    "Planto edamame.",
+    "Edamame o uemasu."
+   ],
+   "prix": "panier",
+   "mots": [
+    "objets",
+    0,
+    8
+   ]
+  }
+ },
+ "lieu": [
+  "みなとや旅館の 二階の へや",
+  "La chambre du premier étage de l'auberge Minatoya",
+  "The upstairs room at the Minatoya inn",
+  "La habitación de arriba del hostal Minatoya",
+  "Minatoya ryokan no nikai no heya"
+ ]
+}
