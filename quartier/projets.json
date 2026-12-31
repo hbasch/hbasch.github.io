@@ -61,6 +61,49 @@
   }
  },
  {
+  "lieu": "sabotage",
+  "annee": "2026",
+  "image": "/img/sabotage-web.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "/sabotage/jouer/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Sabotage, à jouer dans le navigateur",
+    "infos": "Prototype web · sur ordinateur",
+    "description": "Dix journées de 1939 à 1944 autour du Bougnat, le café de la place du Tertre : servir, écouter, balayer, cacher un colis. Clavier et souris, 175 Mo à charger."
+   },
+   "en": {
+    "titre": "Sabotage, playable in the browser",
+    "infos": "Web prototype · on a computer, in French",
+    "description": "Ten days from 1939 to 1944 around Le Bougnat, the café on Place du Tertre: serve, listen, sweep, hide a parcel. Keyboard and mouse, 175 MB to load."
+   },
+   "de": {
+    "titre": "Sabotage, im Browser spielbar",
+    "infos": "Web-Prototyp · am Computer, auf Französisch",
+    "description": "Zehn Tage von 1939 bis 1944 rund um Le Bougnat, das Café an der Place du Tertre: bedienen, zuhören, fegen, ein Paket verstecken. Tastatur und Maus, 175 MB Ladegröße."
+   },
+   "tr": {
+    "titre": "Sabotage, tarayıcıda oynanır",
+    "infos": "Web prototipi · bilgisayarda, Fransızca",
+    "description": "Place du Tertre'deki Le Bougnat kafesinin çevresinde, 1939'dan 1944'e on gün: servis yapmak, dinlemek, süpürmek, bir paketi saklamak. Klavye ve fare, 175 MB yüklenir."
+   },
+   "pl": {
+    "titre": "Sabotage, gra w przeglądarce",
+    "infos": "Prototyp webowy · na komputerze, po francusku",
+    "description": "Dziesięć dni od 1939 do 1944 roku wokół Le Bougnat, kawiarni przy Place du Tertre: obsługiwać, słuchać, zamiatać, ukryć paczkę. Klawiatura i mysz, 175 MB do pobrania."
+   },
+   "yi": {
+    "titre": "Sabotage, צו שפּילן אינעם בלעטערער",
+    "infos": "וועב־פּראָטאָטיפּ · אויפֿן קאָמפּיוטער, אויף פֿראַנצייזיש",
+    "description": "צען טעג פֿון 1939 ביז 1944 אַרום Le Bougnat, דער קאַפֿע אויף Place du Tertre: באַדינען, צוהערן, קערן, באַהאַלטן אַ פּעקל. קלאַוויאַטור און מויז, 175 MB."
+   }
+  }
+ },
+ {
   "lieu": "rien",
   "annee": "",
   "image": "/riendegrave/img/rue.jpg",

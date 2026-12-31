@@ -4,7 +4,7 @@ import json,os,html,re
 ICI=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(ICI)+'/'
 import sys; sys.path.insert(0,ICI); sys.dont_write_bytecode=True
 from langues import U,N,NOMS,META
-V='25'  # à augmenter à chaque changement de scene.js
+V='26'  # à augmenter à chaque changement de scene.js
 TEX=[o['nom'] for o in json.load(open(ICI+'/maquette.json'))['objets'] if 'uv' in o]
 def images(u):
     """(grande, vignette) : images du site refaites par vignettes.py ; petites versions officielles pour YouTube, ArtStation et Vimeo"""

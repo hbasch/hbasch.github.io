@@ -48,6 +48,7 @@ existe=lambda q:'si' not in q or os.path.exists(R+q['si'])
 def projets(l):
     o={}
     for p in S:
+        if p['textes']['fr']['titre'] not in D.P: continue  # carte propre au quartier 3D (version web de Sabotage)
         x=p['textes'][l];k=D.P[p['textes']['fr']['titre']];t=k.get('court'+('' if l=='fr' else 'en')) or (k.get('court') if l=='fr' or x['titre'].startswith(k.get('court','§')) else None) or x['titre']
         o[k['s']]=dict(k,t=insec(t,l),complet=insec(x['titre'],l),m=('' if p['lieu']!='films' or x.get('infos','').startswith('Documenta') else 'Film, ')+details(x.get('infos',''),k,l),desc=insec(x.get('description','').rsplit('. ',1)[0]+'.' if k.get('coupe') else x.get('description',''),l),sig=(k.get('sig') or {}).get(l),prix=insec(x.get('mention',''),l),an=p.get('annee',''),lieu=p['lieu'],cat=CAT.get(p['lieu'],p['lieu']),img=p['image'],z=k.get('zoom') or p.get('zoom'),liens=[(q['texte'],q['url'] if l=='fr' else q.get('url_autres_langues',q['url'])) for q in p['liens'] if existe(q)],attente='' if all(existe(q) for q in p['liens']) else x.get('attente',''))
     return {s:o[s] for s in D.ORDRE}

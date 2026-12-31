@@ -97,8 +97,11 @@ lieu('jeux',14.2,-8.8,()=>{
  {const T_=.255,PX={o:'#f5b91f',v:'#3f8f5f',w:'#2c6b4a',b:'#2b4fd8',c:'#8fb4ee',r:'#d8402c',p:'#e8b892',j:'#f2e7cf',n:'#22304f',m:'#b9763f',s:'#ffffff'};
  ['.................oooo..','................oooooo.','...sss..........oooooo.','..sssss....o....oooooo.','...........o.....oooo..','......rr.....ss........','.....rrrr...ssss.......','.....pppp.o........ccc.','.....pppp.........ccccc','....jjjjjj..mmm..ccbbcc','....jjjjjj.......cbbbbc','.....nnnn...vv..cbbbbbb','.....n..n..vvvv.bbbbbbb','vvvvvvvvvvvvvvvvvvwwwww','wwwwwvvvvwwwwwvvvwwwwww','wwwwwwwwwwwwwwwwwwwwwww'].forEach((l,j)=>[...l].forEach((k,i)=>{if(k!=='.'){const g=T_-.022+hasard2()*.008;plein(.05,g,g,-4.415,4.92-j*T_,-2.8+i*T_,mc(PX[k]))}}))}});
 /* immeuble de Sabotage : café au rez-de-chaussée */
+/* devanture relevée sur celle du jeu web (sabotage/jouer) : Le Bougnat, lie-de-vin, vitres croisées de papier en 1939 */
 lieu('sabotage',-14.6,5.4,()=>{
- const pierre=std(0xf1e3c8);pierre.nature='pierre';boite(7.6,5.1,6,0,.14,0,pierre);plein(7.76,.3,6.16,0,.29,0,M.gris);
+ const vin=std(0x7a2620),vin2=std(0x5c1a17),ciment=std(0xb09c7c),ecaille=std(0xd9c39a),charbon=std(0x1d1c1e),jute=std(0x9a7d52),papier=std(0xf0e4c4),laiton=std(0xc99a3e),marbre=std(0xf1ece0),tuile=std(0xb8593a);
+ vin.nature=vin2.nature='vif';marbre.nature=charbon.nature=papier.nature=laiton.nature='lisse';M.orange=tuile;
+ const pierre=std(0xf1e3c8);pierre.nature='pierre';boite(7.6,5.1,6,0,.14,0,pierre);plein(7.68,.95,6.08,0,.6,0,ciment);plein(7.76,.2,6.16,0,.24,0,M.gris);
  plein(7.8,.12,6.2,0,2.36,0);plein(7.74,.08,6.14,0,3.78,0);boite(8,.16,6.4,0,5.24,0);boite(8.2,.1,6.6,0,5.4,0);
  for(let i=0;i<16;i++)plein(.14,.14,.14,-3.75+i*.5,5.16,3.08);
  prisme([[-3.9,0],[3.9,0],[3.05,1.75],[-3.05,1.75]],6,0,5.5,-3,M.ardoise);plein(6.3,.1,6.1,0,7.28,0);
@@ -115,14 +118,38 @@ lieu('sabotage',-14.6,5.4,()=>{
  barre([1,7.3,-2.3],[1,9.1,-2.3],.05,M.fer);barre([.45,8.95,-2.3],[1.55,8.95,-2.3],.035,M.fer);for(let i=0;i<5;i++)barre([.5+i*.25,8.95,-2.6+i*.03],[.5+i*.25,8.95,-2-i*.03],.028,M.fer);
  boite(.7,.16,.7,2.3,7.33,1.5,M.fer);
  // devanture
- plein(7.3,.5,.16,0,2.08,3.06,M.orange);enseigne('SABOTAGE',4.6,.46,0,2.08,3.16);
- for(let i=0;i<5;i++)plein(.16,1.7,.18,-3.55+i*1.775,.99,3.07,M.orange);
- for(const i of[0,2,3])fen(-2.66+i*1.775,1.12,3.03,1.4,1.2,0,true,{c:[3,1]});for(const i of[0,2,3])plein(1.5,.36,.1,-2.66+i*1.775,.34,3.05,M.bois);
- porte(-.885,3.02,.95,1.55,M.bois);
- const st=prisme([[0,0],[1.15,-.42],[1.15,-.34],[0,.08]],7.3,3.65,1.86,3.1,M.orange);st.rotation.y=-Math.PI/2;
- for(let i=0;i<18;i++)plein(.2,.14,.03,-3.45+i*.406,1.4,4.24,i%2?M.blanc:M.orange);
- const p=P('sabotage')[0];plein(.08,1.9,2.9,3.82,1.22,-.5,M.fer);image(p,2.74,1.74,3.87,1.22,-.5,Math.PI/2);
- for(let i=0;i<3;i++){const x=-2.4+i*2.2;ajoute(new T.CylinderGeometry(.33,.33,.05,18),M.orange,x,.8,4.9,false);plein(.05,.6,.05,x,.46,4.9,M.fer);for(const k of[-1,1]){plein(.3,.05,.3,x+k*.52,.52,4.9,M.bois);plein(.05,.42,.3,x+k*.66,.74,4.9,M.bois);plein(.04,.36,.26,x+k*.52,.33,4.9,M.fer)}for(const[k,n,p]of[[[-1,8,'assis'],[1,1,'croise']],[],[[1,10,'croise']]][i])perso(n,x+k*.55,4.9,-k*Math.PI/2,p,.185);plein(.05,.07,.05,x+.1,.86,4.95,M.blanc)}});
+ const BX=[-2.66,-.885,.89,2.665];
+ plein(7.5,.56,.2,0,2.06,3.08,vin);plein(7.7,.09,.42,0,2.38,3.16,vin2);plein(7.56,.06,.28,0,1.76,3.12,vin2);
+ enseigne('LE BOUGNAT',2.9,.44,0,2.07,3.19,0,'#7a2620','#f6e6c2');enseigne('VINS · CAFÉ',1.75,.26,-2.62,2.07,3.19,0,'#7a2620','#f6e6c2');enseigne('BOIS CHARBONS',1.9,.26,2.6,2.07,3.19,0,'#7a2620','#f6e6c2');
+ for(let i=0;i<5;i++){plein(.2,1.62,.24,-3.55+i*1.775,.95,3.1,vin);plein(.26,.12,.3,-3.55+i*1.775,1.68,3.11,vin2);plein(.26,.22,.3,-3.55+i*1.775,.25,3.11,vin2)}
+ for(const i of[0,2,3]){const x=BX[i];plein(1.58,.46,.14,x,.37,3.07,vin);for(const u of[-.38,.38])plein(.6,.3,.05,x+u,.38,3.15,vin2);plein(1.6,.05,.24,x,.62,3.12,vin2);
+  const v=new T.Mesh(pv,M.vitre);v.scale.set(1.56,1.12,1);v.position.set(x,1.19,3.07);cur.add(v);plein(1.58,.045,.08,x,1.46,3.1,vin);for(const u of[-.26,.26])plein(.04,1.12,.07,x+u,1.19,3.1,vin);
+  if(i!==0)for(const u of[-.52,.52])for(const k of[-1,1])barre([x+u-.21,1.04-k*.36,3.088],[x+u+.21,1.04+k*.36,3.088],.03,papier)}
+ // porte vitrée, imposte, plaque de rue
+ porte(BX[1],3.0,.95,1.3,vin);{const v=new T.Mesh(pv,M.vitre);v.scale.set(1.3,.24,1);v.position.set(BX[1],1.6,3.07);cur.add(v);for(const u of[-.2,.2])plein(.03,.24,.05,BX[1]+u,1.6,3.09,vin)}for(const u of[-1,1])plein(.12,1.4,.1,BX[1]+u*.6,.86,3.06,vin2);
+ plein(.84,.36,.04,-3.24,3.72,3.04,M.creme);enseigne('PLACE DU TERTRE',.78,.3,-3.24,3.72,3.075,0,'#23408c','#ffffff');
+ // SABOTAGE en lettres sur le balcon
+ plein(4.3,.5,.05,0,2.76,3.52,vin2);enseigne('SABOTAGE',4.18,.42,0,2.76,3.56,0,'#5c1a17','#f6e6c2');
+ // enduit tombé, gouttière
+ for(const[x,y,w,h]of[[-1.5,4.05,.5,.24],[.78,3.62,.4,.3],[2.25,2.62,.44,.22],[-3.72,4.3,.12,.5],[3.62,3.4,.2,.5]])plein(w,h,.02,x,y,3.01,ecaille);
+ for(const[z,y,w,h]of[[1.1,3.7,.6,.3],[-2.5,2.7,.5,.34],[2.6,2.5,.4,.4]])plein(.02,h,w,3.81,y,z,ecaille);
+ for(const x of[-3.86,3.86])ajoute(new T.CylinderGeometry(.055,.055,4.9,10),M.fer,x,2.7,2.92,false);
+ // affiches du jeu sur le pignon
+ const p=P('sabotage');plein(.08,1.96,2.96,3.84,1.3,-.9,M.fer);image(p[1],2.8,1.8,3.89,1.3,-.9,Math.PI/2);
+ // terrasse : guéridons de marbre, chaises de bistrot
+ for(let i=0;i<2;i++){const x=[-2.75,.35][i],z=i?5.1:4.75;ajoute(new T.CylinderGeometry(.33,.33,.05,20),marbre,x,.8,z,false);ajoute(new T.TorusGeometry(.33,.018,6,20),laiton,x,.8,z,false).rotation.x=Math.PI/2;plein(.05,.6,.05,x,.46,z,M.fer);ajoute(new T.CylinderGeometry(.17,.2,.04,14),M.fer,x,.17,z,false);
+  for(const k of[-1,1]){ajoute(new T.CylinderGeometry(.17,.17,.04,14),M.bois,x+k*.52,.52,z,false);for(const u of[-.11,.11])for(const w of[-.11,.11])plein(.028,.36,.028,x+k*.52+u,.33,z+w,M.bois);const d=ajoute(new T.TorusGeometry(.15,.02,6,14,Math.PI),M.bois,x+k*.68,.8,z,false);d.rotation.y=Math.PI/2;for(const u of[-.15,.15])plein(.03,.28,.03,x+k*.68,.67,z+u,M.bois)}
+  for(const[k,n,q]of[[[-1,8,'assis'],[1,1,'croise']],[[1,10,'croise']]][i])perso(n,x+k*.55,z,-k*Math.PI/2,q,.185);ajoute(new T.CylinderGeometry(.03,.025,.09,8),M.blanc,x+.1,.87,z+.05,false);ajoute(new T.CylinderGeometry(.035,.04,.2,8),M.h4,x-.08,.92,z-.08,false)}
+ // Suzanne balaie devant la porte
+ {const g=new T.Group();g.position.set(-1.75,.14,3.95);g.rotation.y=.35;cur.add(g);figee(T,0,poseur(g),'parle',{tenue:['#33527a','#33527a','r','#5a3422','g','']})}
+ barre([-1.38,.22,4.35],[-1.5,1.3,4.12],.035,M.bois);{const q=ajoute(new T.ConeGeometry(.13,.3,8),jute,-1.36,.3,4.38,false);q.rotation.x=-.2}
+ // charrette à bras du charbonnier, sacs de boulets, fagots
+ sousGroupe(2.35,.14,4.3,-.3,()=>{plein(1.25,.06,.72,0,.5,0,M.bois);for(const z of[-.35,.35]){plein(1.25,.16,.04,0,.6,z,M.bois);plein(2.1,.05,.05,-.3,.47,z*.8,M.bois)}plein(.04,.2,.72,.61,.6,0,M.bois);barre([-.95,.45,-.2],[-.95,0,-.2],.05,M.bois);barre([-.95,.45,.2],[-.95,0,.2],.05,M.bois);
+  for(const z of[-.44,.44]){const r=ajoute(new T.TorusGeometry(.36,.035,8,26),vin2,.12,.38,z,false);for(let i=0;i<5;i++){const a=i*Math.PI/5,c=Math.cos(a)*.35,d=Math.sin(a)*.35;barre([.12-c,.38-d,z],[.12+c,.38+d,z],.028,vin2)}const m=ajoute(new T.CylinderGeometry(.06,.06,.09,10),M.fer,.12,.38,z,false);m.rotation.x=Math.PI/2}
+  for(const[x,z,h]of[[-.3,-.14,.42],[.05,.13,.46],[.38,-.1,.42]]){const q=ajoute(new T.SphereGeometry(.21,12,9),jute,x,.53+h/2,z,false);q.scale.set(1,1.15,.85);for(let i=0;i<6;i++)ajoute(new T.DodecahedronGeometry(.062,0),charbon,x+Math.cos(i*2.4)*.09,.55+h+(i%2)*.04,z+Math.sin(i*2.4)*.08,false)}});
+ for(const[x,z]of[[3.55,3.42],[3.2,3.36]]){const q=ajoute(new T.SphereGeometry(.2,12,9),jute,x,.36,z,false);q.scale.set(1,1.2,.85);for(let i=0;i<5;i++)ajoute(new T.DodecahedronGeometry(.06,0),charbon,x+Math.cos(i*2.4)*.08,.6+(i%2)*.03,z+Math.sin(i*2.4)*.07,false)}
+ // réverbère à lanterne
+ {const x=-3.95,z=4.05;ajoute(new T.CylinderGeometry(.15,.19,.3,10),M.fer,x,.29,z,false);ajoute(new T.CylinderGeometry(.045,.075,1.75,10),M.fer,x,1.3,z,false);ajoute(new T.CylinderGeometry(.1,.1,.05,10),M.fer,x,.95,z,false);plein(.4,.035,.035,x,2.02,z,M.fer);const v=ajoute(new T.CylinderGeometry(.17,.1,.32,4),M.vitre,x,2.37,z,false);v.rotation.y=Math.PI/4;for(const a of[-1,1])for(const c of[-1,1])barre([x+a*.07,2.2,z+c*.07],[x+a*.125,2.54,z+c*.125],.022,M.fer);const t=ajoute(new T.ConeGeometry(.21,.17,4),M.fer,x,2.62,z,false);t.rotation.y=Math.PI/4;ajoute(new T.SphereGeometry(.035,8,6),M.fer,x,2.73,z,false)}});
 /* place : kiosque des outils, arbres */
 lieu('outils',-2.6,8.2,()=>{
  ajoute(new T.CylinderGeometry(1.42,1.5,.22,6),M.gris,0,.25,0,true);ajoute(new T.CylinderGeometry(1.2,1.2,2.2,6),M.creme,0,1.36,0,true);

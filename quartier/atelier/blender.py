@@ -194,6 +194,7 @@ if A and A[0]=='cuire':
         if cle[0]=='cache' or (seul and '_'.join(cle) not in seul): continue
         nom='_'.join(cle);fic=f'{CUIT}/{nom}.npz'
         if os.path.exists(fic) and not seul: continue
+        for k_,o_ in objs.items(): o_.hide_render=cle[0]=='sol' and k_[0]=='archives'  # l'ombre du meuble à fiches est dessinée par scene.js
         t0=time.time();me=o.data;actif(o);res=int((2048 if INT else TA.get(cle[0],1536))*ech);im={}
         if cle[1]=='gros':
             me.uv_layers.new(name='uv')
