@@ -636,6 +636,368 @@ bulgarie : Marko et Todorka, à la gadoulka
   Gerganoff, CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Ot_D_-_Marko_Todorka_zalubi_-_melodia_gadulka.ogg
 
+marseillaise : La Marseillaise
+  https://commons.wikimedia.org/wiki/File:La_Marseillaise_%281907%29.oga
+  Interprète non précisé, disque de 1907, Domaine public
+
+danube : Le Beau Danube bleu
+  https://commons.wikimedia.org/wiki/File:%22An_der_sch%C3%B6nen%2C_blauen_Donau%22_performed_by_the_U.S._Marine_Band.flac
+  U.S. Marine Band, Domaine public
+
+kalinka : Kalinka
+  https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%BA%D0%B0._%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82_%D0%AF%D0%BD%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%28IA_78_kalinka_albert-janpolski_gbia0420126a%29.flac
+  Albert Janpolski, disque Victor, Domaine public
+
+koto : Koto à treize cordes
+  https://commons.wikimedia.org/wiki/File:Koto_performance.ogg
+  Musicienne non précisée, enr. Torsodog, CC BY 3.0
+
+funiculi : Funiculì, funiculà
+  https://commons.wikimedia.org/wiki/File:Funicul%C3%AC_Funicul%C3%A0_Daddi_3569e.ogg
+  Francesco Daddi, Domaine public
+
+saints : When the Saints Go Marching In
+  https://commons.wikimedia.org/wiki/File:When_the_Saints_Go_Marching_In_-_Gateway_Brass_-_United_States_Air_Force_Band_of_the_West.mp3
+  Gateway Brass, U.S. Air Force, Domaine public
+
+auld : Auld Lang Syne
+  https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne.ogg
+  Frank C. Stanley, Domaine public
+
+aloha : Aloha ʻOe
+  https://commons.wikimedia.org/wiki/File:William_Smith%2C_Walter_K._Kolomoku_-_Aloha_Oe.ogg
+  William Smith et Walter K. Kolomoku, Domaine public
+
+grieg : Dans l’antre du roi de la montagne
+  https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg
+  Musopen Symphony Orchestra, Domaine public
+
+vltava : La Moldau
+  https://commons.wikimedia.org/wiki/File:Smetana%2C_M%C3%A1_vlast_-_Vltava_-_The_Moldau.ogg
+  Musopen Symphony Orchestra, CC0
+
+chopin : Polonaise « héroïque »
+  https://commons.wikimedia.org/wiki/File:Chopin_-_Polonaise_Op._53.oga
+  Giorgi Latsabidze, Domaine public
+
+joplin : Maple Leaf Rag
+  https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_played_by_Scott_Joplin_1916_sample.ogg
+  Scott Joplin, rouleau de 1916, Domaine public
+
+rhapsody : Rhapsody in Blue
+  https://commons.wikimedia.org/wiki/File:Paul_Whiteman_Concert_Orchestra_-_Rhapsody_in_Blue_Part_01.mp3
+  Orchestre de Paul Whiteman, Domaine public
+
+vivaldi : Le Printemps
+  https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga
+  John Harrison, violon, CC BY-SA 4.0
+
+liszt : Rhapsodie hongroise n° 2
+  https://commons.wikimedia.org/wiki/File:Hungarian_Rhapsody_No_2.ogg
+  U.S. Navy Band, Domaine public
+
+cancan : Le galop infernal
+  https://commons.wikimedia.org/wiki/File:Offenbach_-_Orpheus_in_the_Underworld_-_Overture%2C_Can_Can_section.ogg
+  Musopen Symphony Orchestra, Domaine public
+
+godsave : God Save the King
+  https://commons.wikimedia.org/wiki/File:God_Save_the_King_-_Alan_Turner.mp3
+  Alan Turner, disque Victor, Domaine public
+
+nkosi : Nkosi Sikelel’ iAfrika
+  https://commons.wikimedia.org/wiki/File:%22Nkosi_Sikelel%27_iAfrika%22_sung_by_Sol_T._Plaatje_in_October_1923.mp3
+  Sol T. Plaatje, Domaine public
+
+dannyboy : Danny Boy
+  https://commons.wikimedia.org/wiki/File:Schumann-Heink_-_Danny_Boy_%28Londonderry_air%29_%281917%29.ogg
+  Ernestine Schumann-Heink, Domaine public
+
+ticotico : Tico-Tico no Fubá
+  https://commons.wikimedia.org/wiki/File:Tico_Tico_no_Fub%C3%A1-Orquestra_Colbaz-Zequinha_de_Abreu-1931.ogg
+  Orquestra Colbaz, Domaine public
+
+cygnes : Le Lac des cygnes
+  https://commons.wikimedia.org/wiki/File:Peter_Ilyich_Tchaikovsky-_Swan_Lake-_Extract_from_Act_2.ogg
+  Ballet Française Symphony Orchestra, Domaine public
+
+Photos des musiques (instruments, musiciens)
+
+chine : L’erhu et son archet
+  https://commons.wikimedia.org/wiki/File:Erhu_playing.jpg
+  WANGYIFAN2024, CC0
+
+japon : Le shakuhachi, flûte de bambou
+  https://commons.wikimedia.org/wiki/File:Shawnee_Schroeder_Playing_a_Japanese_Shakuhachi_Flute.jpg
+  Shawnee Schroeder, CC BY-SA 4.0
+
+coree : Une chanteuse de pansori, à Busan
+  https://commons.wikimedia.org/wiki/File:Korea-Busan_3404-06_Pansori.JPG
+  Steve46814, CC BY-SA 3.0
+
+irlande : Une session irlandaise dans un pub de Hambourg
+  https://commons.wikimedia.org/wiki/File:Irish_Folk_Session-The_Old_Dubliner_Hamburg_208-0350-f-hinnerk-ruemenapf-prev.jpg
+  Hinnerk Rümenapf, CC BY-SA 3.0
+
+ecosse : Des cornemuses à Édimbourg
+  https://commons.wikimedia.org/wiki/File:Bagpiper_march_in_Edinburgh_-_geograph.org.uk_-_8282340.jpg
+  Lucas Kendall, CC BY-SA 2.0
+
+ukraine : Un joueur de kobza dessiné par Opanas Slastion, 1906
+  https://commons.wikimedia.org/wiki/File:Zhovniansky_1906.jpg
+  Opanas Slastion, Domaine public
+
+mexique : Un fandango de son jarocho
+  https://commons.wikimedia.org/wiki/File:Fandango_de_Son_Jarocho.jpg
+  Janijaom, CC BY-SA 4.0
+
+orleans : L’Original Dixieland Jazz Band
+  https://commons.wikimedia.org/wiki/File:Original_Dixieland_Jazz_Band_from_Talking_Machine_World%2C_January_15%2C_1921.jpg
+  Strand studio, New York, Domaine public
+
+mississippi : Charley Patton, 1929
+  https://commons.wikimedia.org/wiki/File:Charley_Patton_%281929_photo_portrait%29.jpg
+  Paramount Records, Domaine public
+
+java : Le gamelan du palais de Yogyakarta
+  https://commons.wikimedia.org/wiki/File:DSC00450_Java_Jogyakarta_Kraton_Palace_Gamelan_people_%286266213508%29.jpg
+  Daniel Julie, CC BY 2.0
+
+bali : Les lames de bronze d’un gamelan balinais
+  https://commons.wikimedia.org/wiki/File:Bali%2C_gamelan_player_2.jpg
+  Schnobby, CC BY-SA 3.0
+
+inde : Le sitar
+  https://commons.wikimedia.org/wiki/File:Sitar3.jpg
+  Sathyadeep, Domaine public
+
+carnatique : Le mridangam, tambour des concerts carnatiques
+  https://commons.wikimedia.org/wiki/File:Dr._V_R_Narayana_Prakash_playing_mridangam_at_a_Carnatic_Music_concert_of_SK_Mahathi_at_Kakkengad%2C_Kannur_%282%29.jpg
+  Vinayaraj, CC BY-SA 4.0
+
+iran : Le santour, ici joué par le musicien turc Sedat Anar
+  https://commons.wikimedia.org/wiki/File:20250418_Sedat_Anar_playing_santur.jpg
+  Tpinar, CC0
+
+armenie : Le doudouk
+  https://commons.wikimedia.org/wiki/File:Chris_B%C3%A9got_festival_international_du_Duduk.jpg
+  Culture Duduk, CC0
+
+georgie : L’ensemble géorgien Rustavi, sur scène
+  https://commons.wikimedia.org/wiki/File:Ensemble_Rustavi_performing_Adjaruli_dance.jpg
+  Levan Totosashvili, CC BY-SA 2.0
+
+algerie : L’ensemble Gasba de Beni Salah
+  https://commons.wikimedia.org/wiki/File:Gasba_de_Beni_Salah.jpg
+  Jean-Pierre Dalbéra, CC BY 2.0
+
+mali : Le balafon, joué par l’Ivoirien Aly Keïta
+  https://commons.wikimedia.org/wiki/File:Balafon_%28Aly_Keita%29_Unterfahrt_2010-03-11-001.jpg
+  OhWeh, CC BY-SA 2.5
+
+cotedivoire : Des musiciens du nord de la Côte d’Ivoire
+  https://commons.wikimedia.org/wiki/File:Artistes_traditionnelles_du_nord_de_la_c%C3%B4te_d%27ivoire.jpg
+  Emmanuel Dabo, CC BY-SA 4.0
+
+ghana : Highlife au festival de Richmond, 2014
+  https://commons.wikimedia.org/wiki/File:-WWPW2014_Richmond_Folk_Festival_2014_%2815322076128%29.jpg
+  Mobilus In Mobili, CC BY 2.0
+
+mozambique : Un orchestre de timbilas à Quissico
+  https://commons.wikimedia.org/wiki/File:Festival_de_Timbila_-_Quissico.jpg
+  David Poussif De Angelis, CC BY-SA 4.0
+
+espagne : La guitare flamenca
+  https://commons.wikimedia.org/wiki/File:Flamenco_guitar_player.jpg
+  Rich Anderson, CC BY-SA 2.0
+
+asturies : La gaita asturienne, à Oviedo
+  https://commons.wikimedia.org/wiki/File:Gaita_asturiana%2C_Oviedo%2C_Asturias%2C_Espa%C3%B1a.jpg
+  Carlos Teixidor Cadenas, CC BY-SA 4.0
+
+argentine : Carlos Gardel à Paris, 1923
+  https://commons.wikimedia.org/wiki/File:Carlos_Gardel_en_Par%C3%ADs%2C_a%C3%B1o_1923.jpg
+  Photographe non identifié, Domaine public
+
+bresil : La statue de Pixinguinha et de son saxophone, à Rio
+  https://commons.wikimedia.org/wiki/File:Pixinguinha_-_Rio_de_Janeiro_-_20230915155427.jpg
+  Donatas Dabravolskas, CC BY-SA 4.0
+
+trinite : Calypso Rose, grande voix du calypso, 2016
+  https://commons.wikimedia.org/wiki/File:Calypso_Rose_-_Festival_du_Bout_du_Monde_2016_-_072.jpg
+  Thesupermat, CC BY-SA 4.0
+
+guadeloupe : Les tambours ka, au Gosier
+  https://commons.wikimedia.org/wiki/File:Gwo_Ka%2C_f%C3%AAte_des_voisins_%C3%A0_Grande_Ravine%2C_Gosier%2C_Guadeloupe.jpg
+  FreeProuilhe, CC BY-SA 4.0
+
+venezuela : Le joropo et sa harpe, 2014
+  https://commons.wikimedia.org/wiki/File:La_Fiesta_del_Joropo_2014_-_El_joropo_llanero_%2815698686031%29.jpg
+  Luigino Bracci, CC BY 2.0
+
+panama : Les tambours du tamborito panaméen
+  https://commons.wikimedia.org/wiki/File:Tamborito_La_Mochila.jpg
+  Carol Espinosa et Joseom, CC BY-SA 3.0
+
+perou : La harpe andine
+  https://commons.wikimedia.org/wiki/File:Peru_-_Flickr_-_Jarvis-50.jpg
+  Dennis G. Jarvis, CC BY-SA 2.0
+
+australie : Le didgeridoo
+  https://commons.wikimedia.org/wiki/File:Didgeridoo_street_player-2.jpg
+  Noel Feans, CC BY 2.0
+
+vietnam : Le đàn bầu, une seule corde
+  https://commons.wikimedia.org/wiki/File:%C3%90%C3%A0n_B%E1%BA%A7u.jpg
+  Eustaquio Santimano, CC BY 2.0
+
+afghanistan : Un rabab du nord de l’Inde, vers 1885
+  https://commons.wikimedia.org/wiki/File:Rabab_ca._1885_Indian_%28north%29%2C_Metropolitan_Museum_of_Art.jpg
+  Photographe non précisé, CC0
+
+philippines : Le kulintang, à Sitangkai
+  https://commons.wikimedia.org/wiki/File:Kulintang_sitangkai.jpg
+  Municipal Tourism Office of Sitangkai, CC BY-SA 4.0
+
+hawai : Une guitare hawaïenne des années 1930
+  https://commons.wikimedia.org/wiki/File:Rickenbacker_Electric_Hawaiian_Guitar_%281930s%29%2C_Museum_of_Making_Music.jpg
+  doryfour, CC BY-SA 2.0
+
+suede : Le nyckelharpa et ses touches de bois
+  https://commons.wikimedia.org/wiki/File:2022-07-28_Nyckelharpa-Spielerin_in_der_Schillerstra%C3%9Fe_Ecke_Rosenstra%C3%9Fe_in_Hannover.jpg
+  Bernd Schwabe, CC BY-SA 4.0
+
+laponie : Berit Alette Mienna au festival sami Riddu Riđđu, 2025
+  https://commons.wikimedia.org/wiki/File:Berit_Alette_Mienna_at_2025_Riddu_Ri%C4%91%C4%91u.jpg
+  John Sears, CC BY-SA 4.0
+
+estonie : Le kannel, cithare estonienne
+  https://commons.wikimedia.org/wiki/File:V%C3%A4ikekannel.jpg
+  Adeliine, CC BY-SA 3.0
+
+grece : Tsabounas, les cornemuses grecques, au musée
+  https://commons.wikimedia.org/wiki/File:TSABOUNA-GAIDA_%28bagpipes%29.jpg
+  Tilemahos Efthimiadis, CC BY-SA 2.0
+
+serbie : Une gusle sculptée dans la pierre
+  https://commons.wikimedia.org/wiki/File:Stone_Gusle%2C_Museum_of_Yugoslavia.jpg
+  Gmihail, CC BY-SA 3.0 rs
+
+vienne : La contre-guitare viennoise et ses deux manches
+  https://commons.wikimedia.org/wiki/File:Musician_martin_ortner_hollenstein_2012-04-13.jpg
+  Herbert Ortner, CC BY 4.0
+
+naples : La tammorra, le grand tambourin du Sud
+  https://commons.wikimedia.org/wiki/File:Tammorra_%28tambour_italien%29.jpg
+  Matdoo, CC BY-SA 4.0
+
+iakoutie : Une guimbarde
+  https://commons.wikimedia.org/wiki/File:2023_Drumla.jpg
+  Jacek Halicki, CC BY-SA 4.0
+
+maori : Un groupe de kapa haka et ses poi
+  https://commons.wikimedia.org/wiki/File:PoiIMG_2536.jpg
+  Sassyangelkiwi, CC BY-SA 4.0
+
+wendake : Le grand tambour d’un pow-wow, 2005
+  https://commons.wikimedia.org/wiki/File:2005_Powwow_%282549228224%29.jpg
+  Smithsonian Institution, Domaine public
+
+quebec : La Bolduc et son mari, vers 1932
+  https://commons.wikimedia.org/wiki/File:Madame_et_monsieur_Bolduc_a_Montreal_vers_1932.jpg
+  Musée de la Gaspésie, Domaine public
+
+turquie : Le kanoun
+  https://commons.wikimedia.org/wiki/File:Qanun_%28instrument%29_Musical_Instrument_02.jpg
+  Mariam Bejanyan, CC BY-SA 4.0
+
+bulgarie : La gadoulka et son archet
+  https://commons.wikimedia.org/wiki/File:Gdulka-bow_copy.jpg
+  Arent, CC BY-SA 3.0
+
+marseillaise : La musique de la Garde républicaine, 14 juillet 1922
+  https://commons.wikimedia.org/wiki/File:Revue_du_14_juillet_%281922%29%2C_musique_de_la_Garde_r%C3%A9publicaine_%28%C3%A0_l%27hippodrome_de_Longchamp%29_-_btv1b530868625.jpg
+  Agence Rol, Domaine public
+
+danube : Johann Strauss et son violon, au Stadtpark
+  https://commons.wikimedia.org/wiki/File:Wien_Johann-Strau%C3%9F-Denkmal_im_Stadtpark.JPG
+  Zairon, CC BY-SA 3.0
+
+kalinka : Une balalaïka contrebasse, à Sotchi
+  https://commons.wikimedia.org/wiki/File:Contrabass_Balalaika_Player_at_Sochi_Festival_in_February_2018.jpg
+  Frolzart, CC BY-SA 4.0
+
+koto : Une leçon de koto
+  https://commons.wikimedia.org/wiki/File:Koto_lesson.jpg
+  Elstner Hilton, CC BY 2.0
+
+funiculi : Une mandoline napolitaine
+  https://commons.wikimedia.org/wiki/File:Neapolitan_mandolin.jpg
+  unforth, CC BY-SA 2.0
+
+saints : Le TBC Brass Band en parade, 2008
+  https://commons.wikimedia.org/wiki/File:TBC_Brass_Band_horn_line_Uptown_Swingers_Social_Aid_%26_Pleasure_Club_parade%2C_New_Orleans_2008.jpg
+  Derek Bridges, CC BY 2.0
+
+auld : Un joueur de cornemuse à Édimbourg
+  https://commons.wikimedia.org/wiki/File:Edinburgh_%2C_Bagpiper_-_geograph.org.uk_-_4959156.jpg
+  Lewis Clarke, CC BY-SA 2.0
+
+aloha : Le quintette de Joseph Kekuku, à qui on attribue la steel guitar
+  https://commons.wikimedia.org/wiki/File:Kekuku%27s_Hawaiian_Quintet.jpg
+  The Colville Examiner, Domaine public
+
+grieg : Edvard Grieg au piano
+  https://commons.wikimedia.org/wiki/File:%28Edvard_Grieg_at_the_piano%29_%283469861465%29.jpg
+  Bibliothèque publique de Bergen, Domaine public
+
+vltava : Smetana, assis au bord de la Moldau
+  https://commons.wikimedia.org/wiki/File:Bed%C5%99ich_Smetana_monument.jpg
+  High Contrast, CC BY 3.0 de
+
+chopin : Un piano du temps de Chopin
+  https://commons.wikimedia.org/wiki/File:Piano-Chopin.jpg
+  Charlotte-Jaxa, CC BY-SA 4.0
+
+joplin : Scott Joplin
+  https://commons.wikimedia.org/wiki/File:Scott_Joplin_portrait_photo_highres.jpg
+  Photographe inconnu, Domaine public
+
+rhapsody : George Gershwin
+  https://commons.wikimedia.org/wiki/File:George_Gershwin.jpg
+  Bain News Service, Domaine public
+
+vivaldi : Un violon baroque, à cordes de boyau
+  https://commons.wikimedia.org/wiki/File:Baroque_violin_Walter_Mahr%2C_2010_-_Gut_strings.jpg
+  David Schou, CC BY-SA 4.0
+
+liszt : Le cymbalum hongrois, par Kálmán Balogh
+  https://commons.wikimedia.org/wiki/File:Balogh_K%C3%A1lm%C3%A1n_%282%29.jpg
+  Andor Elekes, CC BY-SA 4.0
+
+cancan : La Goulue, à droite, danseuse de cancan
+  https://commons.wikimedia.org/wiki/File:Portrait_d%E2%80%99une_danseuse_et_de_Louise_Weber_%281866-1929%29_dite_la_Goulue_%28%C3%A0_droite%29._Danseuses_de_cancan._PH41843.jpg
+  Photographe anonyme, CC0
+
+godsave : La fanfare des Grenadier Guards
+  https://commons.wikimedia.org/wiki/File:Band_of_the_Grenadier_Guards_-_Sunday_Parade.jpg
+  APK, CC BY 4.0
+
+nkosi : La maison de Sol Plaatje, devenue musée, à Kimberley
+  https://commons.wikimedia.org/wiki/File:Sol_Plaatje_Museum.jpg
+  TwinMosia, CC BY-SA 4.0
+
+dannyboy : La harpe de Trinity College, à Dublin
+  https://commons.wikimedia.org/wiki/File:Trinity_College_harp%2C_Dublin%2C_Ireland%2C_2017.jpg
+  JackGavin, CC BY-SA 4.0
+
+ticotico : Le cavaquinho, petite guitare du choro
+  https://commons.wikimedia.org/wiki/File:Cavaquinho_close_up.jpg
+  GuusPr, CC BY-SA 3.0
+
+cygnes : Le Lac des cygnes, à Montevideo
+  https://commons.wikimedia.org/wiki/File:Swan_lake_ballet_at_SODRE.jpg
+  Jimmy Baikovicius, CC BY-SA 2.0
+
 
 VOIX DES LANGUES (Wikimedia Commons)
 ====================================
