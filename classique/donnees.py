@@ -1,7 +1,7 @@
 """Version classique : ce qui s'ajoute à quartier/projets.json (durées réelles des vidéos, choix de la page d'accueil, textes des boutons)."""
 # titre français → adresse, durée en secondes, geste (r regarder, j jouer, v voir, o ouvrir), vidéos, images en plus
 P={
-'Sabotage':dict(s='sabotage',g='v',sig=dict(fr='Jeu narratif, lauréat du CNC',en='Narrative game, CNC laureate'),page='/sabotage/',plus=['sabotage-cafe.jpg','sabotage-appel.jpg','sabotage-gaz.jpg']),
+'Sabotage':dict(s='sabotage',g='v',sig=dict(fr='Jeu narratif, lauréat du CNC',en='Narrative game, CNC laureate'),page='/sabotage/',liens=[(2,'/sabotage/jouer/')],plus=['sabotage-cafe.jpg','sabotage-appel.jpg','sabotage-gaz.jpg']),
 'Rien de grave':dict(s='rien-de-grave',g='j',plus=['da/rien-de-grave.webp']),
 'Strates':dict(s='strates',g='j'),
 'Pendant ce temps':dict(s='pendant-ce-temps',g='j',d=40),
@@ -10,6 +10,7 @@ P={
 'Maquis':dict(s='maquis',g='j',d=2100),
 'Crue':dict(s='crue',g='j'),
 'Le Carrefour':dict(s='le-carrefour',g='j'),
+'Lâche-moi':dict(s='lache-moi',g='j',plus=['lache-moi-chat.jpg','lache-moi-eclate.jpg','lache-moi-opera.jpg','lache-moi-dentier.jpg']),
 'Fuite en avant':dict(s='fuite-en-avant',g='j'),
 'Le Fichier':dict(s='le-fichier',g='j',d=600),
 "Rien n'a bougé":dict(s='rien-n-a-bouge',g='j',d=420),
@@ -49,12 +50,12 @@ P={
 TEMPS=[
  ('oeil',['sabotage','le-carrefour','chatterville','rien-de-grave','maquis','tes-ou','crue','primal-legacy','tout-reste-a-construire']),
  ('1',['svalbard','pendant-ce-temps','primal-legacy','the-last-plant','allende','skyrocket','nyc-deer','the-rock','midwest']),
- ('5',['rien-n-a-bouge','strates','lighthouse','la-halle-turbine','le-rocher','les-tables-de-la-plaine']),
+ ('5',['rien-n-a-bouge','lache-moi','strates','lighthouse','la-halle-turbine','le-rocher']),
  ('15',['le-carrefour','le-fichier','tes-ou','plus-rien-a-lire','lekeplass','place-au-chantier']),
  ('60',['maquis','chatterville','rien-de-grave','tout-reste-a-construire','place-garibaldi','lieux-infinis']),
 ]
 ARCHIVES=['le-fichier','rien-n-a-bouge','le-carrefour']
-ORDRE=['sabotage','rien-de-grave','chatterville','le-carrefour','le-fichier','rien-n-a-bouge','fuite-en-avant','maquis','crue','tes-ou','strates','pendant-ce-temps','qui-arrivera-a-depenser','svalbard','primal-legacy','allende','nyc-deer','the-last-plant','the-coup','lighthouse','skyrocket','ellis-island','immunotherapy-vr','the-wild-brain-project','midwest','ranhvalur','the-rock','mpl-presquiles','cern','tout-reste-a-construire','lieux-infinis','de-grands-travaux-nous-attendent','plus-rien-a-lire','lekeplass','place-garibaldi','place-au-chantier','la-halle-turbine','le-rocher','les-tables-de-la-plaine','coup-de-pouce','ma-commune-en-clair','objets-a-toucher','rangement-express']
+ORDRE=['sabotage','rien-de-grave','chatterville','le-carrefour','le-fichier','rien-n-a-bouge','lache-moi','fuite-en-avant','maquis','crue','tes-ou','strates','pendant-ce-temps','qui-arrivera-a-depenser','svalbard','primal-legacy','allende','nyc-deer','the-last-plant','the-coup','lighthouse','skyrocket','ellis-island','immunotherapy-vr','the-wild-brain-project','midwest','ranhvalur','the-rock','mpl-presquiles','cern','tout-reste-a-construire','lieux-infinis','de-grands-travaux-nous-attendent','plus-rien-a-lire','lekeplass','place-garibaldi','place-au-chantier','la-halle-turbine','le-rocher','les-tables-de-la-plaine','coup-de-pouce','ma-commune-en-clair','objets-a-toucher','rangement-express']
 T={
 'fr':dict(titre='Hadrien Basch fabrique des jeux',
  desc="Hadrien Basch fabrique des jeux. {n} projets à jouer ou à regarder : jeux dans le navigateur, cinématiques Unreal Engine, films documentaires.",

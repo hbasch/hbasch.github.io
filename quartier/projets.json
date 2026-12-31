@@ -521,6 +521,50 @@
  {
   "lieu": "jeux",
   "annee": "",
+  "image": "/img/lache-moi.jpg",
+  "liens": [
+   {
+    "texte": 2,
+    "url": "https://hadrienbasch.com/lache-moi/"
+   }
+  ],
+  "textes": {
+   "fr": {
+    "titre": "Lâche-moi",
+    "infos": "Jeu · three.js",
+    "description": "Ton téléphone te prend des semaines chaque année. Casse-le de onze façons, au marteau, au chat, dans la lave : il revient toujours intact. Pour gagner, il faut réussir à le lâcher."
+   },
+   "en": {
+    "titre": "Lâche-moi (Let Go of Me)",
+    "infos": "Game · three.js",
+    "description": "Your phone takes weeks from you every year. Smash it in eleven ways, with a hammer, a cat, a pool of lava: it always comes back intact. To win, you have to manage to let go of it. In French."
+   },
+   "de": {
+    "titre": "Lâche-moi (Lass mich los)",
+    "infos": "Spiel · three.js",
+    "description": "Dein Handy nimmt dir jedes Jahr ganze Wochen. Zerstöre es auf elf Arten, mit dem Hammer, mit der Katze, in der Lava: Es kommt immer unversehrt zurück. Um zu gewinnen, musst du es loslassen. Auf Französisch."
+   },
+   "tr": {
+    "titre": "Lâche-moi (Bırak Beni)",
+    "infos": "Oyun · three.js",
+    "description": "Telefonunuz her yıl haftalarınızı alıyor. Onu on bir farklı yolla kırın: çekiçle, kediyle, lavda. Her seferinde sapasağlam geri geliyor. Kazanmak için onu bırakmayı başarmanız gerek. Fransızca."
+   },
+   "pl": {
+    "titre": "Lâche-moi (Puść mnie)",
+    "infos": "Gra · three.js",
+    "description": "Telefon zabiera ci co roku całe tygodnie. Zniszcz go na jedenaście sposobów, młotkiem, kotem, w lawie: zawsze wraca nietknięty. Żeby wygrać, trzeba umieć go puścić. Po francusku."
+   },
+   "yi": {
+    "titre": "Lâche-moi (לאָז מיך אָפּ)",
+    "infos": "שפּיל · three.js",
+    "description": "דער טעלעפֿאָן נעמט בײַ דיר צו גאַנצע וואָכן יעדעס יאָר. צעברעך אים אויף עלף אופֿנים, מיט אַ האַמער, מיט אַ קאַץ, אין לאַווע: ער קומט תּמיד צוריק אַ גאַנצער. כּדי צו געווינען דאַרף מען אים אָפּלאָזן. אויף פֿראַנצייזיש."
+   }
+  },
+  "phare": 4
+ },
+ {
+  "lieu": "jeux",
+  "annee": "",
   "image": "/img/fuite-en-avant.jpg",
   "liens": [
    {

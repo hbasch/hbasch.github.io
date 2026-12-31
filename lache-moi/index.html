@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lâche-moi</title>
+<meta name="description" content="Combien de jours par an te prend ton téléphone ? Casse-le de onze façons : au marteau, au chat, dans la lave… Il revient toujours. Puis essaie de le lâcher.">
+<meta property="og:title" content="Lâche-moi">
+<meta property="og:description" content="Casse ton téléphone. Il revient toujours. Puis essaie de le lâcher.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://hadrienbasch.com/lache-moi/">
+<meta property="og:image" content="https://hadrienbasch.com/lache-moi/apercu.jpg">
+<link rel="canonical" href="https://hadrienbasch.com/lache-moi/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e2301c">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="preload" href="polices/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"B612";font-weight:400;font-display:swap;src:url(polices/b612-400.woff2) format("woff2")}
+@font-face{font-family:"B612";font-weight:700;font-display:swap;src:url(polices/b612-700.woff2) format("woff2")}
+@font-face{font-family:"B612 Mono";font-weight:400;font-display:swap;src:url(polices/b612-mono-400.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(polices/inter-500.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(polices/inter-600.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(polices/inter-700.woff2) format("woff2")}
+</style>
+<style>
+:root{--mur:#e2301c;--encre:#fff;--haut:env(safe-area-inset-top,0px);--bas:env(safe-area-inset-bottom,0px);--tb:150px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--mur);color:var(--encre);color-scheme:only light;font:400 16px/1.35 B612,"Trebuchet MS",sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;transition:color .4s}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#scene{touch-action:none;cursor:crosshair}
+#calque,#tableau{pointer-events:none}
+#calque{z-index:2}
+#tableau{z-index:5}
+button,input,label{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+#sonde{position:fixed;visibility:hidden;padding:var(--haut) 0 var(--bas)}
+#annonce,.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+p{margin:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Téléphone suspendu à des fils : tape, glisse ou reste appuyé dessus"></canvas>
+<canvas id="calque" aria-hidden="true"></canvas>
+<canvas id="tableau" aria-hidden="true"></canvas>
+<div id="sonde"></div>
+<p id="annonce" role="status"></p>
+
+<style>
+#accueil{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:0 10px calc(var(--bas) + 8px);pointer-events:none}
+#reglage{pointer-events:auto;display:grid;gap:10px;padding:14px;border-radius:12px;background:#0c0c0e;color:#f7f5f0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);transition:transform .45s cubic-bezier(.6,0,.8,.3)}
+#dessous{pointer-events:auto;padding:0 4px;transition:opacity .2s}
+#accueil.parti #reglage{transform:translateY(115%)}
+#accueil.parti #dessous{opacity:0}
+#phrase{display:flex;align-items:baseline;gap:.4em;font-size:17px;line-height:1.1}
+#phrase b{font-size:28px;letter-spacing:-.01em}
+#heures{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;padding:0 11px;border-radius:4px;cursor:pointer;background:linear-gradient(#e2301c,#e2301c) left center/calc(11px + (100% - 22px)*var(--p,.27)) 8px no-repeat,linear-gradient(rgba(247,245,240,.55),rgba(247,245,240,.55)) center/100% 2px no-repeat,repeating-linear-gradient(90deg,rgba(247,245,240,.55) 0 1.5px,transparent 1.5px calc((100% - 1.5px)/11)) center/100% 16px no-repeat content-box}
+#heures::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:42px;border:0;border-radius:4px;background:linear-gradient(#0c0c0e,#0c0c0e) center/100% 2.5px no-repeat,#f7f5f0;box-shadow:0 0 0 3px #0c0c0e}
+#heures::-moz-range-thumb{width:22px;height:42px;border:0;border-radius:4px;background:linear-gradient(#0c0c0e,#0c0c0e) center/100% 2.5px no-repeat,#f7f5f0;box-shadow:0 0 0 3px #0c0c0e}
+#reglage :focus-visible{outline-color:#f7f5f0}
+#couleurs{display:flex;gap:5px;border:0;margin:0;padding:0}
+#couleurs label{position:relative;flex:1;height:44px;display:grid;align-items:center;cursor:pointer}
+#couleurs input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+#couleurs span{height:30px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+#couleurs input:checked+span{box-shadow:0 0 0 3px #0c0c0e,0 0 0 5.5px #f7f5f0}
+#couleurs input:focus-visible+span{outline:3px solid #f7f5f0;outline-offset:7px}
+#jouer{height:56px;border:0;border-radius:6px;background:#f7f5f0;color:#0c0c0e;font-size:20px;font-weight:700;cursor:pointer}
+#jouer:active{transform:translateY(2px)}
+.liens{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+.lien{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;font-size:16px;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:pointer}
+#garde{font-size:12.5px;line-height:1.35}
+@media(max-height:640px) and (max-aspect-ratio:1/1){#reglage{gap:4px;padding:10px 12px}#phrase b{font-size:23px}#jouer{height:48px}#garde{font-size:11.5px}}
+@media(min-aspect-ratio:1/1){
+  #accueil{right:auto;width:min(44vw,560px);left:4.5vw;padding:0 0 max(3vh,8px);justify-content:flex-end}
+  #accueil.parti #reglage{transform:translateX(-120%)}
+}
+@media(min-aspect-ratio:1/1) and (max-height:480px){#reglage{gap:2px;padding:8px 12px}#phrase{font-size:15px}#phrase b{font-size:20px}#heures,#couleurs label{height:36px}#heures::-webkit-slider-thumb{height:32px}#heures::-moz-range-thumb{height:32px}#couleurs span{height:26px}#jouer{height:42px;font-size:17px}.lien{min-height:32px;font-size:14px}#garde{font-size:11px}}
+
+#bas{position:fixed;left:14px;right:14px;bottom:calc(var(--bas) + 8px);z-index:4;display:grid;gap:8px;transition:opacity .4s}
+#ligne{display:flex;align-items:center;gap:6px;min-height:44px}
+#dit{flex:1}
+#dit,#clin{text-shadow:0 0 2px var(--mur),0 0 5px var(--mur),0 0 11px var(--mur),0 0 11px var(--mur)}
+#consigne{text-wrap:balance;font-size:min(5.6vw,24px);line-height:1.15;font-weight:700;opacity:0;transform:translateY(5px);transition:opacity .3s,transform .3s}
+#consigne.vu{opacity:1;transform:none}
+#rappel{font-size:min(4.2vw,18px);line-height:1.25;margin-top:2px}
+#outils{display:flex;margin-right:-10px}
+#outils button{width:44px;height:44px;border:0;background:none;padding:10px;cursor:pointer}
+#outils svg{width:24px;height:24px;display:block;stroke:currentColor}
+#postes{display:flex;gap:3px;height:44px}
+#postes button{flex:1 1 0;display:grid;place-items:center;padding:0;border:0;border-radius:3px;background:var(--m);color:var(--e);cursor:pointer;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--encre) 26%,transparent);transition:flex-grow .5s cubic-bezier(.5,0,.2,1)}
+#postes svg{width:min(80%,21px);display:block;fill:currentColor}
+#postes button[aria-current=true]{flex-grow:2.3;box-shadow:0 0 0 2.5px var(--encre);cursor:default}
+#postes button[aria-current=true] svg{width:26px}
+#clin{font-size:12.5px;line-height:1.3;min-height:2.6em;text-wrap:balance}
+body:not([data-etat]) #bas,body[data-etat=accueil] #bas,body[data-etat=regle] #bas,body[data-etat=fin] #bas{visibility:hidden;opacity:0}
+body[data-etat=rien]:is([data-ph=valse],[data-ph=mot],[data-ph=chute],[data-ph=matin]) #bas{opacity:0;pointer-events:none}
+body[data-etat=voyage] #postes,body[data-etat=eclate] #postes{pointer-events:none}
+@media(min-aspect-ratio:1/1){
+  #bas{left:3.5vw;right:3.5vw;bottom:max(2.4vh,8px);grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  #postes{max-width:760px}
+  #ligne{grid-column:2;grid-row:1;justify-content:flex-end;min-height:0}
+  #dit{position:fixed;left:3.5vw;top:calc(var(--tb) + 2.6vh);width:min(30vw,420px)}
+  #consigne{font-size:min(2.7vw,34px)}
+  #rappel{font-size:min(1.9vw,22px);margin-top:.5em}
+  #clin{grid-column:1/-1;min-height:0;font-size:min(13.5px,3.4vh)}
+}
+@media(min-aspect-ratio:1/1) and (max-height:480px){#bas{gap:4px}#postes{height:36px}}
+#fin{position:fixed;left:20px;right:20px;bottom:calc(var(--bas) + 14px);z-index:6;text-align:center;color:#fff;opacity:0;visibility:hidden;pointer-events:none;text-shadow:0 1px 3px rgba(6,44,30,.75),0 0 16px rgba(6,44,30,.6)}
+#fin.vu{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 2.4s}
+#fin p{font-size:min(6.4vw,28px);font-weight:700}
+#panne{position:fixed;inset:auto 20px 40%;z-index:9;text-align:center;font-weight:700}
+</style>
+<main id="accueil">
+  <h1 class="cache">Lâche-moi</h1>
+  <form id="reglage">
+    <label for="heures" id="phrase"><b id="hTxt">4 h</b> d’écran par jour</label>
+    <input type="range" id="heures" min="1" max="12" step="0.5" value="4" aria-label="Heures d’écran par jour">
+    <span id="jTxt" hidden>61 jours</span>
+    <fieldset id="couleurs" aria-label="Couleur de ton téléphone"></fieldset>
+    <button id="jouer" type="submit">Casser le téléphone</button>
+  </form>
+  <div id="dessous">
+    <div class="liens">
+      <label class="lien" id="imageTxt" for="image" tabindex="0" role="button" aria-label="Importer une capture de mon écran d’accueil">Importer mon écran</label>
+      <button type="button" class="lien" id="partage">Partager</button>
+    </div>
+    <input type="file" accept="image/*" id="image" hidden>
+    <p id="garde"><span id="modele"></span>Rien n’est envoyé, ton image non plus. À ne pas faire en vrai&nbsp;: une batterie percée ou chauffée peut prendre feu.</p>
+  </div>
+</main>
+<div id="bas">
+  <div id="ligne">
+    <div id="dit"><p id="consigne"></p><p id="rappel" hidden>Pour gagner, ne le touche plus.</p></div>
+    <div id="outils"><button id="son" type="button" aria-label="Couper le son" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path id="ondes" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.300a8 8 0 0 1 0 11.400"/><path id="croix" d="M16 9.500l5 5M21 9.500l-5 5" visibility="hidden"/></svg></button><button id="quitter" type="button" aria-label="Revenir à l’accueil"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  </div>
+  <nav id="postes" aria-label="Façons de détruire le téléphone"></nav>
+  <p id="clin"></p>
+</div>
+<section id="fin"><p id="pose">Pose aussi celui-ci.</p><button type="button" class="lien" id="encore">Recommencer</button></section>
+<p id="panne" hidden></p>
+
+<script src="three.min.js"></script>
+<script src="jeu.js"></script>
+</body>
+</html>
