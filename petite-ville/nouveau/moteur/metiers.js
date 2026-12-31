@@ -1,13 +1,15 @@
 /* Les activités qu'on refait quand on veut, en dehors de l'histoire : tenir le stand de pain, livrer des colis, pêcher, compter les canards, cueillir des fleurs.
    Tous les textes sont dans langues/metiers/<ville>.json : [langue apprise, français, espagnol]. {n} un nombre en lettres, {x} une liste d'objets.
+   Une ville peut n'avoir que des quartiers, sans activité (Montmartre) : son fichier donne alors « langues », « noms », « interface », « gens », « bavardages » et « au_revoir ».
    Chaque activité a trois niveaux, qui montent quand on la refait. L'avancée est dans le sac de la ville (achats.js), sous « metiers » : fois {activité: combien}, vu {chemins et annonces}.
    Pendant une activité et dans un quartier, ce module mène la partie à la place de chapitre.js (cible, but, parler…) ; quartiers.js pose les décors. */
 import { json } from './reseau.js'; import * as AC from './achats.js'; import * as IU from './interface.js'; import * as CH from './chapitre.js'; import * as QU from './quartiers.js'; import { voiler } from './boutique.js'; import { dessin, ajouter } from './objets.js'; import { tenir } from './habitants.js'; import { bruit } from './ambiance.js';
-const { $, el, melange } = AC, LANGUES = ['en', 'fr', 'es'], ARRET = Symbol('fermé'), auHasard = l => l[Math.floor(Math.random() * l.length)], entre = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-let T = null, V = null, J = null, Q = null, MI = null, rompre = null, affiche = false, marcheurs = [], S = {}, canards = [], bouchon = null, fleurs = [], t = 0; const mots = new Map(), dits = {};
-export async function charger(v) { if (V === v) return; T = v ? await json(`langues/metiers/${v}.json`) : null; V = v; if (T) ajouter2(); }
+const { $, el, melange } = AC, ARRET = Symbol('fermé'), auHasard = l => l[Math.floor(Math.random() * l.length)], entre = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+let LANGUES = ['en', 'fr', 'es'], T = null, V = null, J = null, Q = null, MI = null, rompre = null, affiche = false, marcheurs = [], S = {}, canards = [], bouchon = null, fleurs = [], t = 0; const mots = new Map(), dits = {};
+export async function charger(v) { if (V === v) return; T = v ? await json(`langues/metiers/${v}.json`) : null; V = v; LANGUES = T?.langues || ['en', 'fr', 'es']; if (T?.dessins) ajouter2(); }
 const ajouter2 = () => ajouter(T.dessins);
 export const gens = () => T?.gens || {}, nomLieu = id => T.noms[id], u = (k, a = {}) => T.interface[T.interface[J.E.aide] ? J.E.aide : 'en'][k].replace(/\{(\w+)\}/g, (_, q) => a[q] ?? '');
+export const activites = () => !!T?.vendre; /* des activités, ou seulement des quartiers */
 export const memoire = () => { const s = AC.sac(); s.metiers = s.metiers || {}; s.metiers.fois = s.metiers.fois || {}; s.metiers.vu = s.metiers.vu || {}; return s.metiers; }, faites = () => Object.keys(memoire().fois).length;
 const niveau = k => Math.min(3, 1 + (memoire().fois[k] || 0));
 
@@ -31,13 +33,13 @@ export async function carte(texte) { $('#recit')?.remove(); affiche = true; J.mo
 /* ---------- ce que jeu.js demande ---------- */
 export const mene = () => !!T && (!!MI || !!Q || affiche), actif = () => true, occupe = () => affiche, enCours = () => MI?.type;
 const hab = id => J.M.hab.find(p => p.id === id), QUI = { angus: 'pecher', isla: 'compter', hamish: 'cueillir' };
-export const cible = () => affiche ? null : MI ? MI.rendre ? hab('hamish') : null : Q ? Object.entries(QUI).filter(([, k]) => !memoire().fois[k]).map(([id]) => hab(id)).find(Boolean) || null : null;
+export const cible = () => affiche ? null : MI ? MI.rendre ? hab('hamish') : null : Q && activites() ? Object.entries(QUI).filter(([, k]) => !memoire().fois[k]).map(([id]) => hab(id)).find(Boolean) || null : null;
 export const but = () => !MI ? u('but_' + Q) : MI.type === 'livrer' ? u('but_livrer', { x: MI.indice[0] }) : MI.type === 'cueillir' ? MI.rendre ? u('but_rendre') : u('but_cueillir', { x: MI.demande[0], n: MI.fait, m: MI.total }) : MI.type === 'vendre' ? u('but_vendre') : u('but_' + Q);
 export function arreter() { if (rompre) { const r = rompre; rompre = null; r(ARRET); } if (MI?.type === 'vendre') { MI = null; for (const c of clients()) { c.cache = true; } marcheurs = []; } if (J?.dlg) J.dlg.recul = 1; }
 export function quitter() { arreter(); MI = null; if (J?.moi) tenir(J.moi, null); marcheurs = []; S = {}; canards = []; fleurs = []; bouchon = null; affiche = false; for (const e of mots.values()) e.remove(); mots.clear(); Q = null; }
 /* les endroits et les objets des activités ; « L » : les endroits à qui l'on parle */
 export function installer(q, jeu, L) {
-  J = jeu; Q = q || null; MI = null; if (!T) return; const c = QU.config();
+  J = jeu; Q = q || null; MI = null; if (!activites()) return; const c = QU.config();
   if (!q) {
     const st = c.stands.find(s => s.o === 'pain'), r = J.M.decor.reperes, po = r['POST OFFICE']; S.vendre = QU.endroit('vendre', st.x + Math.sin(st.cap) * 1.15, st.y - Math.cos(st.cap) * 1.15, { nom: 'Tom', metier: 'vendre' }); S.livrer = QU.endroit('livrer', po[0] - .15, po[1] - 1, { nom: 'Post Office', metier: 'livrer' });
     S.portes = T.livrer.lieux.map((l, i) => { const e = QU.endroit('livraison-' + i, r[l.r][0] + l.dx, r[l.r][1] + l.dy, { nom: maj(l.nom[0].replace('the ', '')), metier: 'porte', h: 1.3 }); e.l = l; e.i = i; e.cache = true; return e; }); L.push(S.vendre, S.livrer, ...S.portes);
@@ -48,16 +50,16 @@ export function installer(q, jeu, L) {
 }
 /* les activités s'ouvrent après la matinée de travail du premier chapitre */
 const ouvertes = () => !!Q || QU.avance(3);
-export function nommer() { if (!J || !T) return; for (const k of ['vendre', 'livrer']) if (S[k]) { S[k].cache = !ouvertes(); S[k].c.invite = u(k); } for (const p of S.portes || []) p.c.invite = u('ici'); for (const f of fleurs) f.c.invite = u('cueille'); for (const [id, k] of Object.entries(QUI)) { const p = hab(id); if (p) p.c.invite = u(k); } }
+export function nommer() { if (!J || !activites()) return; for (const k of ['vendre', 'livrer']) if (S[k]) { S[k].cache = !ouvertes(); S[k].c.invite = u(k); } for (const p of S.portes || []) p.c.invite = u('ici'); for (const f of fleurs) f.c.invite = u('cueille'); for (const [id, k] of Object.entries(QUI)) { const p = hab(id); if (p) p.c.invite = u(k); } }
 /* cueillir une bonne fleur ne demande pas de conversation */
 export function prendre(e) {
   if (MI?.type !== 'cueillir' || !MI.reste[e.c.fleur]) return false; MI.reste[e.c.fleur]--; MI.fait++; e.cache = true; e.m.cachee = true; IU.sons.pose(MI.fait); J.saluer(J.moi); if (MI.fait === MI.total) { MI.rendre = true; for (const f of fleurs) f.cache = true; IU.sons.trouve(); } J.objectif(); return true;
 }
 export async function parler(p) {
-  let ouvert = false; try { const k = p.c.metier || (Q ? QUI[p.id] : null); if (k === 'vendre') await vendre(p); else if (k === 'livrer') await livrer(p); else if (k === 'porte') await porte(p); else if (k === 'fleur') await gronder(); else if (k === 'pecher') await pecher(p); else if (k === 'compter') await regarder(p); else if (k === 'cueillir') await cueillir(p); else if (MI?.type === 'livrer' && !Q) ouvert = await demander(p); else await bavarder(p); } catch (e) { if (e === ARRET) return; throw e; }
+  let ouvert = false; try { const k = p.c.metier || (Q && activites() ? QUI[p.id] : null); if (k === 'vendre') await vendre(p); else if (k === 'livrer') await livrer(p); else if (k === 'porte') await porte(p); else if (k === 'fleur') await gronder(); else if (k === 'pecher') await pecher(p); else if (k === 'compter') await regarder(p); else if (k === 'cueillir') await cueillir(p); else if (MI?.type === 'livrer' && !Q) ouvert = await demander(p); else ouvert = await bavarder(p); } catch (e) { if (e === ARRET) return; throw e; }
   if (ouvert) return; if (J.dlg) J.fermer(); J.objectif(); nommer();
 }
-async function bavarder(p) { const l = T.bavardages[p.id] || T.bavardages['*'], i = dits[p.id] = ((dits[p.id] ?? -1) + 1) % l.length; dit(l[i]); await proposer([T.au_revoir[i % 2]]); }
+async function bavarder(p) { if (!T.bavardages[p.id] && CH.connait(p.id)) return CH.parler(p), true; const l = T.bavardages[p.id] || T.bavardages['*'], i = dits[p.id] = ((dits[p.id] ?? -1) + 1) % l.length; dit(l[i]); await proposer([T.au_revoir[i % 2]]); }
 
 /* ---------- marcher jusqu'à un endroit ---------- */
 const aller = (p, x, y, v = 1.7) => { p.trajet = J.sol.aller([p.x, p.y], [x, y]); return new Promise(ok => marcheurs.push({ p, v, ok })); }, venir = (p, x, y) => attendre(ok => { aller(p, x, y, 2.1).then(ok); });
@@ -71,6 +73,7 @@ export function pas(dt) {
 function ronds() { const R = J.D?.eau.ronds.value; if (!R) return; const l = [...canards, bouchon].filter(m => m && !m.cachee); R.forEach((v, i) => { const m = l[i]; if (m) v.set(m.position.x, m.position.z, m === bouchon ? m.tire ? 1.6 : .55 : 1); else v.z = 0; }); }
 /* une étiquette jaune au-dessus de chaque activité */
 function etiquettes() {
+  if (!activites()) return;
   const l = Q ? Object.entries(QUI).map(([id, k]) => [hab(id), k]) : [[S.vendre, 'vendre'], [S.livrer, 'livrer']], oui = !J.dlg && !MI && !affiche && !$('#recit') && !document.body.classList.contains('debut') && ouvertes();
   for (const [p, k] of l) { if (!p) continue; let e = mots.get(k); if (!e) { e = el('div', { className: 'etiquette metier' }); e.setAttribute('aria-hidden', 'true'); document.body.append(e); mots.set(k, e); } const w = u('e_' + k), la = oui && !p.cache && Math.hypot(p.x - J.moi.x, p.y - J.moi.y) > 2; if (e.textContent !== w) e.textContent = w; e.classList.toggle('la', la); if (la) { const [x, y] = J.ecran(p.x, p.y, p.endroit ? 2.55 : p.c.h + .25); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; } }
 }

@@ -17,8 +17,10 @@ export const possede = v => !!B && vaut(achats()[v]);
 /* les réglages de la vente, un seul fichier pour le jeu, la boutique et le paiement : boutique/vente.json { ouverte, villes en vente, prix, missions_gratuites }. Gardés d'une visite à l'autre ; sans eux, rien n'est en vente et aucun prix ne s'affiche.
    La version d'itch.io les porte dans config.js (« prix », « visible »), et son chapitre 1 est gratuit en entier. */
 let R = B?.prix ? { ouverte: B.visible, prix: B.prix } : lire('chatter_vente', null);
-const regles = B && !B.prix ? fetch(B.adresse + 'vente.json', { signal: AbortSignal.timeout(4000) }).then(r => r.ok ? r.json() : null).then(v => { if (v?.prix > 0 && Array.isArray(v.villes)) garder('chatter_vente', R = v); }).catch(() => { /* on garde les derniers connus */ }) : null;
-export const vend = () => !!R, enVente = v => !!R && (!R.villes || R.villes.includes(v)) && (R.ouverte || !!lire('chatter_boutique', 0));
+const regles = B && !B.prix ? fetch(B.adresse + 'vente.json', { signal: AbortSignal.timeout(4000) }).then(r => r.ok ? r.json() : null).then(v => { if (v?.prix > 0 && Array.isArray(v.villes)) garder('chatter_vente', R = { ...v, ferme: R?.ferme }); })
+  /* là où on ne vend pas (« pays », functions/pays.js), rien ne change : le chapitre 1 reste gratuit en entier. Demandé seulement quand il y a quelque chose à vendre. */
+  .then(async () => { if (!R?.pays || !(R.ouverte || lire('chatter_boutique', 0))) return; const d = await (await fetch(B.adresse + 'pays', { signal: AbortSignal.timeout(4000) })).json(); if (d.pays) garder('chatter_vente', R = { ...R, ferme: !R.pays.includes(d.pays) || !!R.sauf?.includes(d.pays + '-' + d.region) }); }).catch(() => { /* on garde les derniers connus */ }) : null;
+export const vend = () => !!R, enVente = v => !!R && !R.ferme && (!R.villes || R.villes.includes(v)) && (R.ouverte || !!lire('chatter_boutique', 0));
 /* dans une ville en vente et pas achetée, l'histoire s'arrête après ce nombre de missions. Avant l'ouverture, le chapitre 1 reste entier : on n'arrête personne qui ne peut pas acheter. */
 export const arret = v => R?.villes && enVente(v) && !possede(v) ? R.missions_gratuites : Infinity;
 export const ailleurs = !!B?.ailleurs, lien = (v, aide) => ailleurs ? B.ailleurs[v] : `${B.adresse}?l=${aide}&ville=${v}${R?.ouverte ? '' : '&essai'}`;
