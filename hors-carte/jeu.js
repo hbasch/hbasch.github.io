@@ -7,25 +7,29 @@ const ico = {play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="tr
 
 // ───────── Les jeux et leurs fiches, ramenées au même format
 const MODES = [
-  {id: 'lieux', n: 'Lieux', q: 'Où est-on ?', u: 'photo', d: 'Des photos prises là où les voitures de Street View ne passent pas, ou presque : en Chine, et dans des pays absents de GeoGuessr.', b: 'larung'},
+  {id: 'lieux', n: 'Lieux', q: 'Où est-on ?', u: 'photo', d: 'Des rues, des paysages et des marchés du monde entier, y compris là où les voitures de Street View ne passent pas.', b: 'larung'},
   {id: 'plats', n: 'Plats', q: 'D’où vient ce plat ?', u: 'plat', d: 'Trouve d’où il vient, puis ce qu’il y a dedans. La recette arrive à la fin de chaque manche et reste dans ton carnet.', b: 'kochari'},
-  {id: 'musiques', n: 'Musiques', q: 'D’où vient cette musique ?', u: 'extrait', d: 'Vingt à trente secondes d’écoute. Les extraits sont joués pour le jeu par des instruments échantillonnés ; de vrais enregistrements t’attendent sur Spotify après la réponse.'},
-  {id: 'langues', n: 'Langues', q: 'Où parle-t-on cette langue ?', u: 'langue', d: 'C’est toujours la même phrase : le premier article de la Déclaration universelle des droits de l’homme.'},
+  {id: 'musiques', n: 'Musiques', q: 'D’où vient cette musique ?', u: 'extrait', d: 'Trente secondes d’un vrai enregistrement : musiciens de rue, disques des années 1910, chants de fête. Après la réponse, un lien t’emmène plus loin sur Spotify.'},
+  {id: 'langues', n: 'Langues', q: 'Où parle-t-on cette langue ?', u: 'langue', d: 'Quelqu’un lit toujours la même phrase, le premier article de la Déclaration universelle des droits de l’homme. Écoute d’abord, le texte aide ensuite.'},
   {id: 'mots', n: 'Mots voyageurs', q: 'D’où est parti ce mot ?', u: 'mot', d: 'Des mots français venus d’ailleurs. Remonte jusqu’au port, au village ou à la langue de départ.'},
   {id: 'ciel', n: 'Vu du ciel', q: 'Que survole-t-on ?', u: 'image', d: 'Des images de satellites et d’astronautes. Le nord n’est pas toujours en haut.', b: 'lena'},
   {id: 'motifs', n: 'Motifs', q: 'D’où vient ce motif ?', u: 'motif', d: 'Tissus, carreaux, feutres, papiers découpés : à qui appartient ce dessin ?', b: 'mola'},
 ];
 const MODE = Object.fromEntries(MODES.map(m => [m.id, m]));
-const photo = (m, dr) => ([id, t, p, lat, lng, ...r]) => { const rayon = dr || r.shift(), [h, x, a, l, f] = r; return {m, id, t, v: '', p, g: [lng, lat], r: rayon, h, x, a, l, f}; };
+const photo = (m, dr) => ([id, t, p, lat, lng, ...r]) => { const rayon = dr || r.shift(), [h, x, a, l, f, w] = r; return {m, id, t, v: '', p, g: [lng, lat], r: rayon, h, x, a, l, f, w}; };
 const FICHES = {
   lieux: LIEUX.map(photo('lieux', 40)), ciel: CIEL.map(photo('ciel')), motifs: MOTIFS.map(photo('motifs')),
   plats: PLATS.map(p => ({...p, m: 'plats', g: [p.g[1], p.g[0]]})),
   musiques: MUSIQUES.map(p => ({...p, m: 'musiques', g: [p.g[1], p.g[0]]})),
-  langues: LANGUES.map(([id, t, v, p, lat, lng, r, k, h, x, s, dir]) => ({m: 'langues', id, t, v, p, g: [lng, lat], r, k, h, x, s, dir})),
+  langues: LANGUES.map(([id, t, v, p, lat, lng, r, k, h, x, s, dir, f, a, l, w]) => ({m: 'langues', id, t, v, p, g: [lng, lat], r, k, h, x, s, dir, f, a, l, w})),
   mots: MOTS.map(([t, sens, v, p, lat, lng, r, x, h]) => ({m: 'mots', id: t, t, sens, v, p, g: [lng, lat], r, x, h})),
 };
 const fiche = (m, id) => FICHES[m]?.find(f => f.id === id);
-const image = f => `img/${f.id}.jpg`, aImage = m => ['lieux', 'plats', 'ciel', 'motifs'].includes(m);
+// f.w : dossier du fichier chez Wikimedia Commons. Les photos y sont servies en 330, 500, 960, 1280 ou 1920 px de large, les sons en mp3
+const COMMONS = 'https://upload.wikimedia.org/wikipedia/commons/', nomC = f => encodeURIComponent(f.f.replace(/ /g, '_')).replace(/'/g, '%27');
+const image = (f, l = 1280) => !f.w ? `img/${f.id}.jpg` : `${COMMONS}thumb/${f.w}/${nomC(f)}/${l}px-${new TextEncoder().encode(f.f).length > 160 ? 'thumbnail.jpg' : nomC(f)}`;
+const son = f => /\.mp3$/i.test(f.f) ? COMMONS + f.w + '/' + nomC(f) : `${COMMONS}transcoded/${f.w}/${nomC(f)}/${nomC(f)}.mp3`;
+const aSon = m => m === 'musiques' || m === 'langues', aImage = m => ['lieux', 'plats', 'ciel', 'motifs'].includes(m);
 // espaces insécables à la française
 const typo = s => s.replace(/« /g, '«\u00a0').replace(/ (»|:|;|\?|!|%)/g, '\u00a0$1').replace(/(\d) (?=\d{3}\b|km|cm|mm|cl|min|kg|g\b|h\b|m\b|°)/g, '$1\u00a0');
 for (const L of Object.values(FICHES)) for (const f of L) { for (const k of ['h', 'x', 't']) f[k] = typo(f[k]); if (f.rec) { f.rec = {...f.rec, i: f.rec.i.map(typo), e: f.rec.e.map(typo)}; } }
@@ -48,8 +52,8 @@ function tirer(m, n, filtre = () => true) {
   if (libres.length < n) { const reste = melanger(pool.filter(f => deja.includes(f.id))); mem.tire[m] = deja.filter(id => !pool.some(f => f.id === id)); libres = [...libres, ...reste]; }
   libres = libres.slice(0, n); mem.tire[m] = [...(mem.tire[m] || []), ...libres.map(f => f.id)]; garder(); return libres;
 }
-const chinois = f => f.p.startsWith('Chine');
-const FILTRES = {tout: ['Partout', () => true], chine: ['Chine', chinois], ailleurs: ['Ailleurs', f => !chinois(f)]};
+const continent = ({g: [x, y]}) => x < -100 && y < 0 || x > 110 && y < -10 ? 'oceanie' : x < -30 ? 'ameriques' : y > 36 && x < 40 ? 'europe' : y < 36 && x < 34.5 || y < 20 && x < 43.5 || y < 0 && x < 52 ? 'afrique' : 'asie';
+const dans = c => f => continent(f) === c, FILTRES = {tout: ['Partout', () => true], europe: ['Europe', dans('europe')], asie: ['Asie', dans('asie')], afrique: ['Afrique', dans('afrique')], ameriques: ['Amériques', dans('ameriques')], oceanie: ['Océanie', dans('oceanie')]};
 
 // ───────── Partie
 const PLEIN = 5000, COUT = 500; let P = null, vue = 'accueil';
@@ -76,9 +80,9 @@ function manche(neuf) {
   const bi = $('#bIndice'); bi.disabled = P.ind; bi.textContent = P.ind ? 'Indice pris' : `Indice, −${COUT}`; valable();
   scene(f); Globe.monter($('#globe')); Globe.chercher(g => { P.pt = g; valable(); ici(); }); if (P.pt) Globe.remettre(P.pt); ici();
   if (neuf) Globe.voler([12, 18], 1, P.i ? 700 : 0);
-  const s = P.f[P.i + 1]; if (s && aImage(s[0])) new Image().src = `img/${s[1]}.jpg`;
+  const s = P.f[P.i + 1]; if (s && aImage(s[0])) new Image().src = image(fiche(...s));
 }
-const regle = f => ({musiques: 'Écoute, puis touche le globe.', langues: 'Toujours la même phrase. Touche le globe là où on la dirait ainsi.', mots: 'Touche le globe à son point de départ.'}[f.m] || 'Pince la photo pour chercher des détails, puis touche le globe.');
+const regle = f => ({musiques: 'Écoute, puis touche le globe.', langues: 'Écoute, puis touche le globe là où on parle comme ça.', mots: 'Touche le globe à son point de départ.'}[f.m] || 'Pince la photo pour chercher des détails, puis touche le globe.');
 function ici() { const n = P.pt && Globe.pret ? Globe.pays(P.pt) || 'En mer' : ''; $('#ici').hidden = !n; $('#ici').innerHTML = ico.punaise + esc(n); }
 function valable() { const b = $('#bValider'); b.disabled = !P.pt || !Globe.pret; b.textContent = P.pt ? 'Je valide' : 'Touche le globe'; }
 
@@ -86,9 +90,9 @@ function scene(f) {
   const s = $('#scene'); s.textContent = '';
   if (aImage(f.m)) {
     const im = new Image(); im.alt = 'Image à situer'; im.draggable = false; im.src = image(f); s.append(im); im.onerror = () => { s.innerHTML = '<div class="page langues"><p>La photo n’est pas arrivée. Vérifie la connexion, puis reviens à l’île.</p></div>'; };
-    loupe(s, im); const b = document.createElement('button'); b.className = 'rond coin'; b.innerHTML = ico.grand; b.setAttribute('aria-label', 'Voir la photo en grand'); b.onclick = () => agrandir(f); s.append(b);
+    loupe(s, im, f.m === 'plats' || f.m === 'motifs'); const b = document.createElement('button'); b.className = 'rond coin'; b.innerHTML = ico.grand; b.setAttribute('aria-label', 'Voir la photo en grand'); b.onclick = () => agrandir(f); s.append(b);
   } else if (f.m === 'musiques') s.append(platine(f));
-  else if (f.m === 'langues') { const d = document.createElement('div'); d.className = 'page langues'; d.innerHTML = phrase(f, 'phrase'); s.append(d); tenir(d); }
+  else if (f.m === 'langues') { const d = document.createElement('div'); d.className = 'page langues'; d.innerHTML = phrase(f, 'phrase'); s.append(d, lecture(f)); tenir(d); }
   else s.innerHTML = `<div class="page mots"><div><p class="mot">${esc(f.t)}</p><p class="sens">${esc(f.sens)}</p></div></div>`;
 }
 const phrase = (f, c) => `<p class="${c}${f.k === 'mon' ? ' vert' : ''}" lang="${esc(f.id.split('_')[0].slice(0, 3))}"${f.dir ? ' dir="rtl"' : ''} style="font-size:${c === 'phrase' ? f.s.length > 215 ? 21 : f.s.length > 150 ? 24 : 28 : 20}px">${esc(f.s)}</p>`;
@@ -101,31 +105,40 @@ function tenir(d) {
 
 // ───────── Musique : une platine, un seul lecteur
 const Son = (() => {
-  const a = new Audio(); a.preload = 'none'; let id = null, vues = new Set();
-  const maj = () => vues.forEach(v => { if (!v.el.isConnected && v.vu) { vues.delete(v); return; } if (v.el.isConnected) v.vu = true; v.f(id === v.id && !a.paused, id === v.id && a.duration ? a.currentTime / a.duration : 0); });
-  ['play', 'pause', 'ended', 'timeupdate'].forEach(e => a.addEventListener(e, maj));
+  const a = new Audio(), DUREE = 30; a.preload = 'none'; let id = null, deb = 0, rate = false, vues = new Set();
+  const fin = () => deb || a.duration > DUREE + 5 ? Math.min(deb + DUREE, a.duration || 1e9) : a.duration || 0;      // une musique : 30 s à partir de son début utile ; une voix : tout
+  const etat = v => { const la = id === v.id, l = fin() - deb; return [la && !a.paused && !rate, la && a.duration && l > 0 ? Math.max(0, Math.min(1, (a.currentTime - deb) / l)) : 0, la && rate]; };
+  const maj = () => vues.forEach(v => { if (!v.el.isConnected && v.vu) { vues.delete(v); return; } if (v.el.isConnected) v.vu = true; v.f(...etat(v)); });
+  ['play', 'pause', 'ended'].forEach(e => a.addEventListener(e, maj));
+  a.addEventListener('loadedmetadata', () => { if (deb && a.currentTime < deb) a.currentTime = deb; });
+  a.addEventListener('timeupdate', () => { if (id && a.currentTime >= fin() - .05 && !a.paused && a.duration > DUREE) { a.pause(); a.currentTime = deb; } maj(); });
+  a.addEventListener('error', () => { if (id) { rate = true; maj(); } });
+  const lire = () => a.play().catch(() => {});
   return {
-    suivre(el, i, f) { vues.add({el, id: i, f}); f(id === i && !a.paused, id === i && a.duration ? a.currentTime / a.duration : 0); },
-    bascule(i) { if (id !== i) { a.src = `audio/${i}.mp3`; id = i; a.play().catch(() => {}); } else if (a.paused) a.play().catch(() => {}); else a.pause(); },
-    stop() { a.pause(); if (id) { a.removeAttribute('src'); a.load(); id = null; } maj(); }
+    suivre(el, i, f) { const v = {el, id: i, f}; vues.add(v); f(...etat(v)); },
+    bascule(f) { if (id !== f.id || rate) { rate = false; id = f.id; deb = f.s > 0 ? f.s : 0; a.src = son(f); lire(); } else if (a.paused) lire(); else a.pause(); },
+    stop() { a.pause(); if (id) { id = null; a.removeAttribute('src'); a.load(); } rate = false; maj(); }
   };
 })();
+const commande = (b, i) => (j, u, e) => { const t = e ? 'Réessayer' : (j ? ico.pause : ico.play) + (j ? 'Pause' : u > .01 && u < .99 ? 'Reprendre' : 'Écouter'); if (b.dataset.t !== t) { b.dataset.t = t; b.innerHTML = t; } if (i) i.style.width = u * 100 + '%'; };
+function lecture(f) {
+  const d = document.createElement('div'); d.className = 'lecture'; d.innerHTML = '<button class="b"></button><span><i></i></span>'; const b = d.firstChild; b.onclick = () => Son.bascule(f); Son.suivre(d, f.id, commande(b, d.querySelector('i'))); return d;
+}
 function platine(f) {
   const d = document.createElement('div'); d.className = 'platine';
   d.innerHTML = `<svg viewBox="0 0 360 262" aria-hidden="true"><path d="M22 22h324a12 12 0 0 1 12 12v204a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12V34a12 12 0 0 1 12-12z" fill="#06202e" opacity=".28" transform="translate(2 8)"/><rect x="8" y="12" width="344" height="232" rx="14" fill="#fff3da"/><path d="M8 210h344v20a14 14 0 0 1-14 14H22a14 14 0 0 1-14-14z" fill="#e8cf9f"/><circle cx="153" cy="135" r="107" fill="#cdb27f"/>
   <g class="disque"><circle cx="150" cy="130" r="105" fill="#1d0a33"/>${[98, 91, 84, 77, 70, 63, 56, 49].map((r, i) => `<circle cx="150" cy="130" r="${r}" fill="none" stroke="${i % 3 ? '#4a2a78' : '#7b52b5'}" stroke-width="1.600"/>`).join('')}<path d="M150 130L108 34a105 105 0 0 1 42-9zM150 130l42 96a105 105 0 0 1-42 9z" fill="#c9a4f2" opacity=".28"/><circle cx="150" cy="130" r="38" fill="#e2301f"/><path d="M150 92a38 38 0 0 1 0 76z" fill="#c22214"/><circle cx="150" cy="106" r="4" fill="#ffdd55"/><circle cx="150" cy="130" r="4.500" fill="#fff3da"/></g>
-  <circle cx="292" cy="52" r="21" fill="#e8cf9f"/><g class="bras"><path d="M292 52L276 150l-34 36" fill="none" stroke="#7f949f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M247 173l13 12-19 21-13-12z" fill="#e2301f"/></g><circle cx="292" cy="52" r="12" fill="#06202e"/><circle cx="289" cy="49" r="4" fill="#7f949f"/><circle cx="322" cy="190" r="13" fill="#e2301f"/><circle cx="319" cy="187" r="4.500" fill="#ff9080"/></svg><div class="lecture"><button class="b" id="bEcoute"></button><span><i></i></span></div>`;
-  const b = d.querySelector('button'), i = d.querySelector('span i'); b.onclick = () => Son.bascule(f.id);
-  Son.suivre(d, f.id, (j, u) => { d.classList.toggle('joue', j); const t = (j ? ico.pause : ico.play) + (j ? 'Pause' : u > .01 && u < .99 ? 'Reprendre' : 'Écouter'); if (b.dataset.t !== t) { b.dataset.t = t; b.innerHTML = t; } i.style.width = u * 100 + '%'; });
+  <circle cx="292" cy="52" r="21" fill="#e8cf9f"/><g class="bras"><path d="M292 52L276 150l-34 36" fill="none" stroke="#7f949f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M247 173l13 12-19 21-13-12z" fill="#e2301f"/></g><circle cx="292" cy="52" r="12" fill="#06202e"/><circle cx="289" cy="49" r="4" fill="#7f949f"/><circle cx="322" cy="190" r="13" fill="#e2301f"/><circle cx="319" cy="187" r="4.500" fill="#ff9080"/></svg>`; d.append(lecture(f));
+  Son.suivre(d, f.id, j => d.classList.toggle('joue', j));
   return d;
 }
-function lecteur(boite, f) { const b = document.createElement('button'); b.className = 'b'; b.onclick = () => Son.bascule(f.id); boite.append(b); Son.suivre(b, f.id, j => { b.innerHTML = (j ? ico.pause + 'Pause' : ico.play + 'Réécouter'); }); }
+function lecteur(boite, f) { const b = document.createElement('button'); b.className = 'b'; b.onclick = () => Son.bascule(f); boite.append(b); Son.suivre(b, f.id, (j, u, e) => { const t = e ? 'Le son ne vient pas, réessayer' : j ? ico.pause + 'Pause' : ico.play + 'Réécouter'; if (b.dataset.t !== t) { b.dataset.t = t; b.innerHTML = t; } }); }
 
 // ───────── Loupe : pincer, glisser, double toucher, molette
 function loupe(box, im, tout) {
   let s = 1, x = 0, y = 0, mi = 1, w = 0, h = 0, W = 0, H = 0; const D = new Map(); let pin = null, der = 0, bouge = false, dep = [0, 0];
   const pose = () => { const bw = w * s, bh = h * s; x = bw <= W ? (W - bw) / 2 : Math.max(W - bw, Math.min(0, x)); y = bh <= H ? (H - bh) / 2 : Math.max(H - bh, Math.min(0, y)); im.style.transform = `translate(${x}px,${y}px) scale(${s})`; };
-  const cadre = () => { W = box.clientWidth; H = box.clientHeight; w = im.naturalWidth; h = im.naturalHeight; if (!w || !W) return; const a = Math.min(W / w, H / h), b = Math.max(W / w, H / h); mi = a; s = tout || b / a > 1.75 ? a : b; x = (W - w * s) / 2; y = (H - h * s) / 2; pose(); };
+  const cadre = () => { W = box.clientWidth; H = box.clientHeight; w = im.naturalWidth; h = im.naturalHeight; if (!w || !W) return; const a = Math.min(W / w, H / h), b = Math.max(W / w, H / h); mi = a; s = tout || b / a > 1.3 ? a : b; x = (W - w * s) / 2; y = (H - h * s) / 2; pose(); };
   const vers = (n, px, py) => { n = Math.max(mi, Math.min(6 * mi + 2, n)); x = px - (px - x) * n / s; y = py - (py - y) * n / s; s = n; pose(); };
   const ici = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   im.complete ? cadre() : im.addEventListener('load', cadre); const ro = new ResizeObserver(cadre); ro.observe(box);
@@ -136,7 +149,7 @@ function loupe(box, im, tout) {
   box.onwheel = e => { e.preventDefault(); vers(s * Math.exp(-e.deltaY * .0018), ...ici(e)); };
 }
 function agrandir(f) {
-  const d = $('#loupe'); d.innerHTML = `<button class="rond" aria-label="Fermer la photo">${ico.croix}</button>`; const im = new Image(); im.alt = f.t && P?.e !== 'cherche' ? f.t : 'Image à situer'; im.draggable = false; im.src = image(f); d.append(im);
+  const d = $('#loupe'); d.innerHTML = `<button class="rond" aria-label="Fermer la photo">${ico.croix}</button>`; const im = new Image(); im.alt = f.t && P?.e !== 'cherche' ? f.t : 'Image à situer'; im.draggable = false; im.src = image(f, 1920); d.append(im);
   d.querySelector('button').onclick = () => d.close(); d.showModal(); loupe(d, im, true);
 }
 
@@ -156,16 +169,16 @@ const apres = () => P.i + 1 < P.f.length ? 'Manche suivante' : 'Voir le score fi
 function suite() { if (P.i + 1 < P.f.length) { P.i++; P.pt = null; P.ind = false; P.q = null; manche(true); } else finir(); }
 
 const lic = l => { const m = l.match(/^CC (BY(?:-SA)?) (\d\.\d)(?: (\w\w))?/); return l === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr' : m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3] + '/' : 'deed.fr'}` : ''; };
-const credit = f => `Photo : <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.f.replace(/ /g, '_'))}">${esc(f.a)}</a>, ${lic(f.l) ? `<a target="_blank" rel="noopener" href="${lic(f.l)}">${esc(f.l)}</a>` : esc(f.l)}, recadrée`;
+const credit = f => `${aSon(f.m) ? f.m === 'langues' ? 'Voix' : 'Enregistrement' : 'Photo'} : <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.f.replace(/ /g, '_'))}">${esc(f.a)}</a>, ${lic(f.l) ? `<a target="_blank" rel="noopener" href="${lic(f.l)}">${esc(f.l)}</a>` : esc(f.l)}${aSon(f.m) ? ', extrait' : f.w ? '' : ', recadrée'}`;
 const TRAD = 'Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison et de conscience et doivent agir les uns envers les autres dans un esprit de fraternité.';
 function remplir(box, f, jeu) {
   const t = f.m === 'mots' ? `« ${f.t} »` : f.t, attend = jeu && P?.q && !P.q.ok;                 // le texte d'un plat vendrait la mèche du quiz
   box.classList.toggle('plat', f.m === 'plats');
   box.innerHTML = `<h2>${esc(t)}</h2><p class="ou">${esc(ou(f))}</p>`
-    + (attend ? '' : `<p class="x">${esc(f.x)}</p>`) + (f.m === 'langues' ? phrase(f, 'rappel') : '') + (f.m === 'musiques' ? '<div class="mini"></div>' : '')
+    + (attend ? '' : `<p class="x">${esc(f.x)}</p>`) + (aSon(f.m) ? '<div class="mini"></div>' : '') + (f.m === 'langues' ? phrase(f, 'rappel') : '')
     + (aImage(f.m) ? `<button class="vignette" aria-label="Voir la photo en grand"><img src="${image(f)}" alt="${esc(f.t)}"></button>` : '')
     + (f.m === 'langues' ? `<p class="trad">${TRAD}</p>` : '')
-    + (f.m === 'musiques' ? `<p class="cred">${f.k === 'air' ? 'Air traditionnel ou du domaine public, arrangé pour le jeu' : 'Morceau écrit pour le jeu dans ce style'} et joué par des instruments échantillonnés. <a target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(f.q)}">Écouter de vrais enregistrements sur Spotify</a></p>` : '')
+    + (f.m === 'musiques' ? `<p class="cred"><a target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(f.q)}">Chercher ce style sur Spotify</a></p>` : '')
 ;
   box.querySelector('.vignette')?.addEventListener('click', () => agrandir(f)); const mi = box.querySelector('.mini'); if (mi) lecteur(mi, f);
   if (f.m === 'plats') { const z = document.createElement('div'); box.append(z); attend ? quiz(z, f) : recette(z, f, jeu && P?.q); }
@@ -188,7 +201,7 @@ function copier(b, t) { const a = b.textContent; const dire = m => { b.textConte
 
 // ───────── Fin de partie
 const RANGS = [[.9, 'Cartographe'], [.75, 'Capitaine au long cours'], [.55, 'Guide de caravane'], [.35, 'Voyageur au long nez'], [0, 'Mangé par le serpent de mer']];
-const NOM = p => p.type === 'defi' ? 'Défi du jour' : p.type === 'tour' ? 'Tour de l’île' : MODE[p.type].n + (p.type === 'lieux' ? {chine: ' en Chine', ailleurs: ' hors de Chine'}[p.filtre] || '' : '');
+const NOM = p => p.type === 'defi' ? 'Défi du jour' : p.type === 'tour' ? 'Tour de l’île' : MODE[p.type].n + (p.type === 'lieux' ? p.filtre && p.filtre !== 'tout' && FILTRES[p.filtre] ? ', ' + FILTRES[p.filtre][0] : '' : '');
 const cle = p => p.type === 'lieux' && p.filtre !== 'tout' ? 'lieux-' + p.filtre : p.type;
 function finir() {
   const t = total(P), k = cle(P); P.e = 'fini'; P.avant = mem.rec[k] || 0; if (t > P.avant && P.type !== 'defi') mem.rec[k] = t; if (P.type === 'defi') mem.jours[P.d] ??= t; mem.parties++; garder(); aller('fin');
@@ -203,7 +216,7 @@ function dessinerFin() {
   $('#fCopie').onclick = e => copier(e.currentTarget, `Hors carte, ${NOM(P).toLowerCase()}${P.type === 'defi' ? ' du ' + new Date().toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}).replace('défi du jour du', '') : ''} : ${nb(t)} sur ${nb(mx)}\n` + P.f.map(([m], i) => `${MODE[m].n} : ${nb(P.res[i].s + (P.res[i].b || 0))}`).join('\n'));
   Globe.monter($('#finGlobe')); Globe.reveler(P.f.map(([m, id], i) => ({g: P.res[i].pt, a: fiche(m, id).g, r: 0})), 900);
 }
-const tuile = (f, tag = 'span') => `<${tag} class="tuile ${f.m}">${aImage(f.m) ? `<img src="${image(f)}" alt="" loading="lazy">` : f.m === 'musiques' ? '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1d0a33"/><circle cx="50" cy="50" r="38" fill="none" stroke="#7b52b5"/><circle cx="50" cy="50" r="29" fill="none" stroke="#7b52b5"/><circle cx="50" cy="50" r="18" fill="#e2301f"/><circle cx="50" cy="50" r="2.500" fill="#fff"/></svg>' : f.m === 'langues' ? `<span style="font:400 22px Phrases,Ecritures,serif">${esc(f.s.replace(/^["\s]+/, '').slice(0, f.k === 'lat' ? 4 : 2))}</span>` : `<span style="font:400 14px Phrases,serif">${esc(f.t)}</span>`}</${tag}>`;
+const tuile = (f, tag = 'span') => `<${tag} class="tuile ${f.m}">${aImage(f.m) ? `<img src="${image(f, 330)}" alt="" loading="lazy">` : f.m === 'musiques' ? '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1d0a33"/><circle cx="50" cy="50" r="38" fill="none" stroke="#7b52b5"/><circle cx="50" cy="50" r="29" fill="none" stroke="#7b52b5"/><circle cx="50" cy="50" r="18" fill="#e2301f"/><circle cx="50" cy="50" r="2.500" fill="#fff"/></svg>' : f.m === 'langues' ? `<span style="font:400 22px Phrases,Ecritures,serif">${esc(f.s.replace(/^["\s]+/, '').slice(0, f.k === 'lat' ? 4 : 2))}</span>` : `<span style="font:400 14px Phrases,serif">${esc(f.t)}</span>`}</${tag}>`;
 
 // ───────── Fiche d'une découverte
 function ouvrir(f) { const d = $('#fiche'); d.innerHTML = `<button class="rond ferme" aria-label="Fermer">${ico.croix}</button><div class="dedans info"></div>`; remplir(d.querySelector('.info'), f, false); d.querySelector('.ferme').onclick = () => d.close(); d.showModal(); d.scrollTop = 0; }
@@ -213,7 +226,7 @@ for (const d of ['#fiche', '#depart']) $(d).addEventListener('click', e => { if 
 // ───────── Carnet
 function carnet() {
   const C = $('#carnet'), tot = MODES.reduce((s, m) => s + FICHES[m.id].length, 0), n = MODES.reduce((s, m) => s + vus(m.id).length, 0);
-  C.innerHTML = `<div class="tetiere"><div class="large"><button class="b retour" style="background:none;padding-left:8px" data-r>${ico.retour}L’île</button><h1>Carnet</h1><p>${n ? `${pl(n, 'découverte')} sur ${tot}. Touche une case pour revoir la fiche, la recette ou l’extrait.` : `Vide pour l’instant : ${tot} découvertes à faire. Chaque manche jouée ajoute sa fiche ici, avec la recette pour les plats.`}</p><button class="b f" data-t>${mem.tout ? 'Cacher ce que je n’ai pas trouvé' : 'Tout montrer, quitte à gâcher la surprise'}</button></div></div><div class="large">`
+  C.innerHTML = `<div class="tetiere"><div class="large"><button class="b retour" style="background:none;padding-left:8px" data-r>${ico.retour}L’île</button><h1>Carnet</h1><p>${n ? `${pl(n, 'découverte')} sur ${tot}. Touche une case pour revoir la fiche, la recette ou l’enregistrement.` : `Vide pour l’instant : ${tot} découvertes à faire. Chaque manche jouée ajoute sa fiche ici, avec la recette pour les plats.`}</p><button class="b f" data-t>${mem.tout ? 'Cacher ce que je n’ai pas trouvé' : 'Tout montrer, quitte à gâcher la surprise'}</button></div></div><div class="large">`
     + MODES.map(m => { const v = vus(m.id), L = FICHES[m.id]; return `<section class="rayon"><h2>${m.n} <small>${v.length} sur ${L.length}</small></h2>${v.length || mem.tout ? '' : `<p>Rien encore de ce côté de l’île.</p><button class="b" data-j="${m.id}">Jouer</button>`}<div class="grille">${L.filter(f => v.includes(f.id) || mem.tout).map(f => `<button class="case" data-m="${m.id}" data-id="${esc(f.id)}">${tuile(f)}<small>${esc(m.id === 'mots' ? f.p : f.t)}</small></button>`).join('')}${v.length && v.length < L.length && !mem.tout ? `<button class="vide" data-j="${m.id}" aria-label="${pl(L.length - v.length, 'découverte')} à faire, jouer">+${L.length - v.length}</button>` : ''}</div></section>`; }).join('') + `<p style="padding:26px 0 40px"><button class="b" data-z>Effacer mes scores et mon carnet</button></p></div>`;
   C.querySelector('[data-r]').onclick = () => aller('accueil'); C.querySelector('[data-t]').onclick = () => { mem.tout = !mem.tout; garder(); const y = scrollY; carnet(); scrollTo(0, y); };
   C.querySelectorAll('[data-id]').forEach(b => b.onclick = () => ouvrir(fiche(b.dataset.m, b.dataset.id))); C.querySelectorAll('[data-j]').forEach(b => b.onclick = () => choisir(b.dataset.j));
@@ -222,12 +235,12 @@ function carnet() {
 
 // ───────── Crédits
 function credits() {
-  const L = ['lieux', 'plats', 'ciel', 'motifs'].map(m => `<details><summary>${MODE[m].n} : ${pl(FICHES[m].length, 'photo')}</summary><ul>${FICHES[m].map(f => `<li>${esc(f.t)}. ${credit(f)}</li>`).join('')}</ul></details>`).join('');
+  const L = L => L.map(m => `<details><summary>${MODE[m].n} : ${pl(FICHES[m].length, MODE[m].u)}</summary><ul>${FICHES[m].map(f => `<li>${esc(f.t)}. ${credit(f)}</li>`).join('')}</ul></details>`).join('');
   $('#credits').innerHTML = `<div class="tetiere"><div class="large"><button class="b retour" style="background:none;padding-left:8px" data-r>${ico.retour}L’île</button><h1>Crédits</h1></div></div><div class="large"><div class="corps">
-  <p>Hors carte est un jeu indépendant, sans lien avec GeoGuessr ni Google. « Absents de GeoGuessr » veut dire : pays sans couverture routière officielle de Street View fin 2026, ou réduite à quelques sites.</p>
-  <h2>Photos</h2><p>Elles viennent de Wikimedia Commons, sous licence libre, et sont recadrées. Chaque fiche donne l’auteur et la licence.</p>${L}
-  <h2>Musique</h2><p>Les 28 extraits ont été arrangés ou écrits par Claude pour ce jeu, puis joués avec des sons échantillonnés : Musyng Kite (CC BY-SA 3.0) et FluidR3 GM (CC BY 3.0) par <a target="_blank" rel="noopener" href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a>, et la <a target="_blank" rel="noopener" href="https://github.com/sgossner/VCSL">VCSL</a> (CC0). Les extraits sont sous licence CC BY-SA 3.0. « Chtchedryk » est de Mykola Leontovytch (1916).</p>
-  <h2>Textes</h2><p>La phrase des langues est l’article 1 de la Déclaration universelle des droits de l’homme, dans les traductions réunies par le projet <a target="_blank" rel="noopener" href="https://www.unicode.org/udhr/">UDHR in Unicode</a>. Recettes, histoires de mots et indices ont été rédigés par Claude : une erreur est possible, surtout dans les étymologies, où les spécialistes ne sont pas toujours d’accord.</p>
+  <p>Hors carte est un jeu indépendant, sans lien avec GeoGuessr ni Google. </p>
+  <h2>Photos</h2><p>Elles viennent de Wikimedia Commons, sous licence libre. Chaque fiche donne l’auteur et la licence.</p>${L(['lieux', 'plats', 'ciel', 'motifs'])}
+  <h2>Musiques et voix</h2><p>Ce sont de vrais enregistrements, publiés sur Wikimedia Commons sous licence libre ou dans le domaine public. La plupart des voix viennent des bénévoles de <a target="_blank" rel="noopener" href="https://librivox.org/">LibriVox</a>. La plupart des photos et tous les sons sont chargés directement depuis les serveurs de Wikimedia, qui voient donc passer ton adresse IP, comme quand tu lis Wikipédia.</p>${L(['musiques', 'langues'])}
+  <h2>Textes</h2><p>La phrase des langues est l’article 1 de la Déclaration universelle des droits de l’homme, dans les traductions réunies par le projet <a target="_blank" rel="noopener" href="https://www.unicode.org/udhr/">UDHR in Unicode</a>. Recettes, histoires de mots, fiches et indices ont été rédigés par Claude : une erreur est possible, surtout dans les étymologies, où les spécialistes ne sont pas toujours d’accord.</p>
   <h2>Carte et lettres</h2><p>Fond de carte <a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a>, domaine public, retouché : la Crimée, le Golan et le Sahara occidental y suivent la position de l’ONU. Les territoires peu ou pas reconnus, comme le Kosovo, Taïwan ou le Somaliland, gardent leur nom. Globe dessiné avec d3-geo. Caractères Sofia Sans, Noto et une version réduite de Gentium Book Plus, sous licence OFL. Le détail des licences est dans <a target="_blank" href="LICENCES.txt">LICENCES.txt</a>.</p></div></div>`;
   $('#credits [data-r]').onclick = () => aller('accueil');
 }
@@ -255,7 +268,7 @@ function reprendre() { aller('jeu'); P.e === 'vu' ? reponse(false) : manche(fals
 let filtre = 'tout';
 function choisir(id) {
   const m = MODE[id], D = $('#depart'), rec = () => mem.rec[id === 'lieux' && filtre !== 'tout' ? 'lieux-' + filtre : id];
-  D.innerHTML = `<button class="rond ferme" style="position:absolute;right:0" aria-label="Fermer">${ico.croix}</button><div class="bandeau ${id}">${m.b ? `<img src="img/${m.b}.jpg" alt="">` : {langues: 'ა አ ง ក ⵣ ß ہ', mots: 'gong moka sauna', musiques: ''}[id]}</div><div class="dedans"><h2>${m.n}</h2><p>${m.d}</p>${id === 'lieux' ? `<fieldset><legend>Quel terrain ?</legend><div class="puces">${Object.entries(FILTRES).map(([k, [n, f]]) => `<button data-f="${k}" aria-pressed="${filtre === k}">${n}, ${FICHES.lieux.filter(f).length}</button>`).join('')}</div></fieldset>` : ''}<p class="rec"></p><button class="b r">Jouer cinq manches</button></div>`;
+  D.innerHTML = `<button class="rond ferme" style="position:absolute;right:0" aria-label="Fermer">${ico.croix}</button><div class="bandeau ${id}">${m.b ? `<img src="${image(fiche(id, m.b), 960)}" alt="">` : {langues: 'ა አ 한 ក あ ß ہ', mots: 'gong moka sauna', musiques: ''}[id]}</div><div class="dedans"><h2>${m.n}</h2><p>${m.d}</p>${id === 'lieux' ? `<fieldset><legend>Quel terrain ?</legend><div class="puces">${Object.entries(FILTRES).map(([k, [n, f]]) => `<button data-f="${k}" aria-pressed="${filtre === k}">${n}, ${FICHES.lieux.filter(f).length}</button>`).join('')}</div></fieldset>` : ''}<p class="rec"></p><button class="b r">Jouer cinq manches</button></div>`;
   const maj = () => { const r = rec(); D.querySelector('.rec').textContent = `${pl(FICHES[id].length, m.u)} en tout, ${vus(id).length} dans ton carnet.${r ? ' Record : ' + nb(r) + '.' : ''}`; D.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filtre)); };
   maj(); D.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtre = b.dataset.f; maj(); }); D.querySelector('.ferme').onclick = () => D.close(); D.querySelector('.b.r').onclick = () => { D.close(); lancer(id, filtre); }; D.showModal(); D.querySelector('.b.r').focus();
 }
@@ -305,7 +318,7 @@ else {
   const noter = () => { try { sessionStorage.setItem(ONGLET, JSON.stringify({P, filtre})); } catch {} };
   addEventListener('pagehide', noter); document.addEventListener('visibilitychange', () => { if (document.hidden) noter(); });
 }
-function demarrer(d) { if (d?.P?.f?.every?.(([m, id]) => fiche(m, id))) { P = d.P; filtre = d.filtre || 'tout'; } const h = location.hash.slice(1), v = d?.vue || {partie: 'jeu', score: 'fin'}[h];
+function demarrer(d) { if (d?.P?.f?.every?.(([m, id]) => fiche(m, id))) { P = d.P; filtre = FILTRES[d.filtre] ? d.filtre : 'tout'; } const h = location.hash.slice(1), v = d?.vue || {partie: 'jeu', score: 'fin'}[h];
   if (v === 'jeu' && P && P.e !== 'fini') { montrer('jeu'); P.e === 'vu' ? reponse(false) : manche(false); } else if (v === 'fin' && P?.e === 'fini') montrer('fin'); else if (h === 'carnet' || h === 'credits') montrer(h); else { montrer('accueil'); if (MODE[h]) choisir(h); } lireCarte(); }
 accueil(); if (hot?.ready) hot.ready(demarrer); else demarrer(hot?.data || reprise);
 }

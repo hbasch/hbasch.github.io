@@ -7,7 +7,8 @@ les licences des photos, des sons, des polices et des bibliothèques le demanden
 
 PHOTOS
 ======
-Wikimedia Commons, recadrées et réduites. Les photos sous CC BY-SA, recadrages
+Wikimedia Commons. Celles du dossier img/ sont recadrées et réduites, les autres
+sont chargées depuis Wikimedia. Les photos sous CC BY-SA, recadrages
 compris, restent sous la même licence. img/ile.webp est un collage fait à partir
 de photos CC0 ou du domaine public (Longji, Ghormeh sabzi, Kente, Betsiboka).
 Lieux
@@ -27,48 +28,12 @@ img/hongcun.jpg : Lac Sud de Hongcun
 img/kaiping.jpg : Cuisine d’un diaolou, Kaiping
   xiquinhosilva, CC BY 2.0
   https://commons.wikimedia.org/wiki/File:Kaiping_Cottages_18233-Kaiping_(49038350327).jpg
-img/dunhuang.jpg : Dunes de Mingsha, Dunhuang
-  xiquinhosilva, CC BY 2.0
-  https://commons.wikimedia.org/wiki/File:Mingsha_Mountain_and_Crescent_Moon_Spring_(54532735713).jpg
 img/longji.jpg : Rizières de Longji
   Kurinurm, CC0
   https://commons.wikimedia.org/wiki/File:Longji_rice_terraces_-_2023_10_11_Kaur_Virunurm.jpg
-img/zhouzhuang.jpg : Entrée de Zhouzhuang
-  xiquinhosilva, CC BY 4.0
-  https://commons.wikimedia.org/wiki/File:Zhouzhuang_-_55460542504.jpg
-img/yangshuo.jpg : Rivière Li, Yangshuo
-  shankar s., CC BY 2.0
-  https://commons.wikimedia.org/wiki/File:Much_activity_here_against_the_backdrop_of_the_karsts_(35270761663).jpg
-img/lijiang.jpg : Vieille ville de Lijiang
-  CEphoto, Uwe Aranas, CC BY-SA 3.0
-  https://commons.wikimedia.org/wiki/File:Lijiang_Yunnan_Old-town-03.jpg
-img/shenzhen.jpg : Route de Honghu, Shenzhen
-  Dinkun Chen, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:HONGHU_ROAD%2C_SHENZHEN_(3).jpg
-img/tulou.jpg : Tulou de Tianluokeng
-  颐园新居, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Nanjing_Tianluokeng_Tulou_cluster_20140829.JPG
-img/xijiang.jpg : Village miao de Xijiang
-  SONG1907, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Xijiang_Miao_Village.jpg
-img/zhangjiajie.jpg : Monts Tianzi, Zhangjiajie
-  ICOLEF / visualtravelguide.com, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Piliers_de_gr%C3%A8s_des_monts_Tianzi%2C_Zhangjiajie_(2026).jpg
-img/shanghai.jpg : Ruelle de lilong, Shanghai
-  Basheer Tome, CC BY 2.0
-  https://commons.wikimedia.org/wiki/File:Shanghai_Alley_-_Flickr_-_basheertome.jpg
-img/xian.jpg : Quartier musulman, Xi’an
-  chensiyuan, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:1_xian_muslim_quarter_china_2011.JPG
-img/haikou.jpg : Rue à arcades, Haikou
-  Yolanda Yao, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Altstadt_von_Haikou_(Hainan).jpg
 img/larung.jpg : Larung Gar
   Valerian Guillot, CC BY 2.0
   https://commons.wikimedia.org/wiki/File:Larung_Gar_(Setta%2C_Sedda)%2C_Sichuan_(22106949845).jpg
-img/chongqing.jpg : Jiefangbei, Chongqing
-  HoweyYuan, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Jiefangbei_CBD_20240721.jpg
 img/pekin.jpg : Hutong, Pékin
   FLASHPACKER TRAVELGUIDE, CC BY-SA 2.0
   https://commons.wikimedia.org/wiki/File:Hutong%2C_Gasse_in_Peking%2C_alley_in_Beijing_(44042315480).jpg
@@ -83,7 +48,7 @@ img/murghab.jpg : Bazar de Murghab
   https://commons.wikimedia.org/wiki/File:Murghab_container_bazar.jpg
 img/sanaa.jpg : Vieille ville de Sanaa
   Rod Waddington, CC BY-SA 2.0
-  https://commons.wikimedia.org/wiki/File:Sana'a_Old_City%2C_Yemen_(12652620853).jpg
+  https://commons.wikimedia.org/wiki/File:Sana%27a_Old_City%2C_Yemen_(12652620853).jpg
 img/pyongyang.jpg : Tramway de Pyongyang
   Jan Engelhardt, CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Tram_in_Pyongyang_-_01.jpg
@@ -119,7 +84,7 @@ img/damas.jpg : Vieille ville de Damas
   https://commons.wikimedia.org/wiki/File:Damascus%2C_Syria%2C_Street_in_the_Old_City_of_Damascus.jpg
 img/ghadames.jpg : Ghadamès
   giomodica, CC BY 3.0
-  https://commons.wikimedia.org/wiki/File:Ghadames_-_Le_vie_della_citt%C3%A0_antica_all'ombra_-_panoramio.jpg
+  https://commons.wikimedia.org/wiki/File:Ghadames_-_Le_vie_della_citt%C3%A0_antica_all%27ombra_-_panoramio.jpg
 img/djenne.jpg : Marché du lundi, Djenné
   Wegmann, CC BY 3.0
   https://commons.wikimedia.org/wiki/File:Mali_Djenne.jpg
@@ -156,87 +121,243 @@ img/granada.jpg : Granada
 img/levuka.jpg : Levuka
   Anton Leddin, CC BY-SA 3.0
   https://commons.wikimedia.org/wiki/File:BeachStreetLevuka.jpg
+lisbonne : Largo de Santa Luzia, Lisbonne
+  Ingo Mehling, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Lissabon_-_Alfama_-_Largo_Santa_Luzia_-_Streetcar_-_1.jpg
+bergen : Bryggen, Bergen
+  JoachimKohler-HB, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Fassaden_in_Bryggen%2C_Bergen_N.jpg
+laboca : Caminito, La Boca, Buenos Aires
+  Diego Delso, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:El_caminito2_-_Buenos_Aires_-_Argentina.jpg
+monument : Route 163, Monument Valley
+  King of Hearts, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Forrest_Gump_Point_Monument_Valley_November_2018_001.jpg
+nouvelleorleans : Bourbon Street, La Nouvelle-Orléans
+  Diego Delso, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Bourbon_St%2C_French_Quarter%2C_New_Orleans%2C_USA2.jpg
+kyoto : Ruelle de Gion, Kyoto
+  Basile Morin, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Wooden_and_bamboo_facades_of_dwellings_with_sudare_in_a_cobbled_street_of_Gion%2C_perspective_effect_with_vanishing_point%2C_Kyoto%2C_Japan.jpg
+tokyo : Kabukicho, Tokyo
+  Basile Morin, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Colorful_neon_street_signs_in_Kabukich%C5%8D%2C_Shinjuku%2C_Tokyo.jpg
+seoul : Bukchon, Séoul
+  Basile Morin, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_in_Bukchon_Hanok_Village_Seoul.jpg
+hoian : Quais de Hoi An
+  Supanut Arunoprayote, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Hoi_An_(I).jpg
+bangkok : Avenue Ratchadamri, Bangkok
+  kallerna, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Bangkok_traffic_3.jpg
+varanasi : Munshi Ghat, Varanasi
+  Marcin Białek, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Varanasi_Munshi_Ghat3.jpg
+jaisalmer : Fort de Jaisalmer
+  Clément Bardot, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Jaisalmer_Fort%2C_India.jpg
+katmandou : Durbar Square, Katmandou
+  Bijay Chaurasia, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Historic_Pagoda_Style_Architecture_in_Kathmandu_Durbar_Square-IMG_4069.jpg
+bali : Rizières en terrasses, Bali
+  Vyacheslav Argenberg, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Rice_terraces%2C_Bali.jpg
+singapour : Smith Street, Chinatown
+  Dietmar Rabich, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Singapore_(SG)%2C_China_Town%2C_Smith_Street_--_2019_--_4521.jpg
+lecaire : Rue al-Muizz, Le Caire
+  Vyacheslav Argenberg, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Egypt%2C_Cairo%2C_Muizz_Market_Street%2C_Islamic_Cairo.jpg
+bokaap : Bo-Kaap, Le Cap
+  Dietmar Rabich, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA)%2C_Wale_Street_--_2024_--_3536.jpg
+samarcande : Place du Régistan, Samarcande
+  Kraftabbas, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%BA%D0%B0%D0%BD%D0%B4._%D0%9F%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C-%D0%A0%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D0%B0%D0%BD.jpg
+tbilissi : Vieille ville de Tbilissi
+  Marcin Konsek, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2014_Tbilisi%2C_Domy_na_Starym_Mie%C5%9Bcie_(04).jpg
+petra : Ad-Deir, Pétra
+  Berthold Werner, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Petra_Jordan_BW_43.JPG
+lofoten : Reine, îles Lofoten
+  Jörg Hempel, CC BY-SA 2.0 de
+  https://commons.wikimedia.org/wiki/File:Reine_i_Lofoten_LC0148.jpg
+santorin : Oia, Santorin
+  Giles Laurent, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:1000_Three_domes_of_Oia_in_Santorini_Photo_by_Giles_Laurent.jpg
+dubrovnik : Dubrovnik
+  Diego Delso, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Casco_viejo_de_Dubrovnik%2C_Croacia%2C_2014-04-14%2C_DD_07.JPG
+colmar : Petite Venise, Colmar
+  Krzysztof Golik, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Little_Venice_in_Colmar_01.jpg
+amsterdam : Damrak, Amsterdam
+  Basile Morin, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg
+mostar : Stari Most, Mostar
+  Berthold Werner, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Mostar_Stari_Most_BW_2024-10-01_12-58-38.jpg
+kiji : Île de Kiji
+  Alexxx1979, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Kizhi_Pogost_P7114012_2200.jpg
+paine : Torres del Paine
+  Diego Delso, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Caballos_ante_los_Cuernos_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile1.jpg
+salvador : Largo do Pelourinho, Salvador
+  Matti Blume, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Largo_do_Pelourinho%2C_Salvador_20150719-DSC05452.JPG
+paques : Ahu Tongariki, île de Pâques
+  Rivi, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Ahu_Tongariki.jpg
+baobabs : Allée des baobabs, Morondava
+  Frank Vassen, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:All%C3%A9e_des_Baobabs_near_Morondava%2C_Madagascar_2.jpg
+chichi : Marché de Chichicastenango
+  Toby Argüelles, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Chichicastenango_market.jpg
+kolmanskop : Kolmanskop
+  Xenia Ivanoff Erb, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Kolmanskop_Namibia_Ghost_Town_(144277927).jpeg
+nairobi : Matatu, Nairobi
+  Spartan Photography Kenya, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Decorated_Matatu_minibus_in_Nairobi_CBD.jpg
+lagos : Danfos à Lagos
+  Omoeko Media, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Yellow_danfo_buses_at_Ijora_badia%2C_Lagos.jpg
+dakar : Car rapide, Dakar
+  Ferdinand Reus, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Senegal_Car_rapide.jpg
+calcutta : Esplanade, Calcutta
+  Mettle30, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Yellow_taxi_at_Esplanade_in_Kolkata.jpg
+manille : Jeepney, Manille
+  Vyacheslav Argenberg, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Manila%2C_Jeepney%2C_Philippines.jpg
+lapaz : Téléphérique, La Paz
+  PsamatheM, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:14-Telef%C3%A9rico-La-Paz-nX-6.jpg
+oulanbator : Collines d’Oulan-Bator
+  Quintin Soloviev, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Ger_district_of_Ulaanbaatar.jpg
+reykjavik : Laugavegur, Reykjavik
+  Gerd Eichmann, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Reykjavik-27-Laugavegur-2018-gje.jpg
+melbourne : Hosier Lane, Melbourne
+  Coekon, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Hosier_Lane%2C_Melbourne%2C_Victoria%2C_Australia.JPG
+matera : Sassi de Matera
+  Jules Verne Times Two, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:View_of_Sassi_di_Matera%2C_Matera%2C_Italy_(PPL3-Altered)_julesvernex2.jpg
+londres : Covent Garden, Londres
+  M0tty, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Red_Public_Phone_Boxes_-_Covent_Garden%2C_London%2C_England_-_July_10%2C_2012.JPG
+marrakech : Place Jemaa el-Fna, Marrakech
+  Herokk, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Jemaa_el-Fnaa_Marrakech_at_sunset.jpg
+ouropreto : Ouro Preto
+  Fbrandao.1963, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Ouro_Preto_-_Casario_e_ladeiras.jpg
+lahavane : La Havane
+  Laslovarga, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Classic_cars_in_Cuba%2C_Havana_-_Laslovarga004.JPG
+rotorua : Village maori de Mitai, Rotorua
+  Jan Helebrant, CC0
+  https://commons.wikimedia.org/wiki/File:2014-01-22_19-27-07_NZ_Mitai_Maori_Village.jpg
+cusco : Rue Hatunrumiyoc, Cuzco
+  Diego Delso, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Casa_colonial_en_el_cruce_de_las_calles_Hatunrumiyoq_y_Herrajes%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_63.jpg
+uluru : Uluru
+  Ovico, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Road_around_Uluru.jpg
+riga : Vieille ville de Riga
+  Richard Maack, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Latvia%2C_Riga%2C_Old_Town%2C_Street_Scene_150502-19.jpg
+budapest : Tramway de Budapest
+  Felix König, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Ganz_tram_Budapest_September_2013.JPG
 
 Plats
 -----
-img/mapo.jpg : Mapo tofu
-  Guilhem Vellut, CC BY 2.0
-  https://commons.wikimedia.org/wiki/File:Mapo_Tofu%2C_Au_Petit_Grain_de_Sel%2C_Paris_001.jpg
-img/xiaolongbao.jpg : Xiaolongbao
-  Francesc Fort, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Xiaolongbao_-_xiongheijia.jpg
-img/khatchapouri.jpg : Khatchapouri adjarien
-  Eugene Krasnaok, CC BY 4.0
-  https://commons.wikimedia.org/wiki/File:Khachapuri_Adjaruli_with_egg_and_butter_2016.jpg
-img/ceviche.jpg : Ceviche
-  Yogma, CC BY 2.0
-  https://commons.wikimedia.org/wiki/File:Ceviche_de_Lenguado_(Lima%2C_Peru).jpg
+mapo : Mapo tofu
+  Richard923888, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Mapo_tofu_in_big_bowl.jpg
+xiaolongbao : Xiaolongbao
+  LR0725, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Xiaolongbao_in_Korea.jpg
+khatchapouri : Khatchapouri adjarien
+  Maor X, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Adjarian_khachapuri_on_a_wooden_tray.jpg
+ceviche : Ceviche
+  Waterloo1883, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Ceviche_01211.jpg
 img/dorowat.jpg : Doro wat sur injera
   Edsel Little, CC BY-SA 2.0
   https://commons.wikimedia.org/wiki/File:Injera_and_doro_wat.jpg
-img/bibimbap.jpg : Dolsot bibimbap
-  Andy Li, CC0
-  https://commons.wikimedia.org/wiki/File:Vegan_hot_stone_pot_bibimbap_(Dolsot-bibimbap)_-_Kogi_2023-10-16.jpg
-img/okonomiyaki.jpg : Okonomiyaki
-  GiveMeMollusks, CC0
-  https://commons.wikimedia.org/wiki/File:Homemade_okonomiyaki.jpg
-img/dosa.jpg : Masala dosa
-  KARTY JazZ, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Masala_Dosa_as_served_in_Tamil_Nadu%2CIndia.JPG
-img/rendang.jpg : Rendang
-  さえぼー, CC0
-  https://commons.wikimedia.org/wiki/File:Rendang_Rasa.jpg
-img/chakchouka.jpg : Chakchouka
-  David Jackmanson, CC BY 2.0
-  https://commons.wikimedia.org/wiki/File:Shakshuka_2025.jpg
-img/pierogi.jpg : Pierogi ruskie
-  Kulawik.pl, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Pierogi_ruskie_2.jpg
-img/plov.jpg : Plov
-  Sinchalak Musulmon, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:10_kg_plov_at_wedding_ceremony1.jpg
-img/moqueca.jpg : Moqueca
-  Melsj, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Moqueca_vegana.jpg
-img/amok.jpg : Amok trey
+bibimbap : Dolsot bibimbap
+  Guilhem Vellut, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Dolsot_bibimbap%2C_Hangang%2C_Paris_001.jpg
+okonomiyaki : Okonomiyaki
+  ume-y, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg
+dosa : Masala dosa
+  ideowl, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Masala_Dosa_in_Banana_Leaf_with_Chutney.jpg
+rendang : Rendang
+  Miansari66, CC0
+  https://commons.wikimedia.org/wiki/File:Beef_Rendang..JPG
+chakchouka : Chakchouka
+  Calliopejen1, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg
+pierogi : Pierogi ruskie
+  MOs810, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Pierogi_ruskie%2C_Pobiedziska.jpg
+plov : Plov
+  赤猫法師, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Uzbekistan_style_plov_in_Japan.jpg
+moqueca : Moqueca
+  BR, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Moqueca.jpg
+amok : Amok trey
   Marcin Konsek, CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh%2C_Amok_trey_(02).jpg
-img/smorrebrod.jpg : Smørrebrød
+smorrebrod : Smørrebrød
   Kritzolina, CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Sm%C3%B8rrebr%C3%B8d_in_Copenhagen_01.jpg
-img/bobotie.jpg : Bobotie
-  Olivier Lemoine, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Bobotie_South_Africa.jpg
-img/kochari.jpg : Kochari
+bobotie : Bobotie
+  Olga Ernst, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Bobotie%2C_South_African_dish.jpg
+kochari : Kochari
   Dina Said, CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg
-img/khaosoi.jpg : Khao soi
-  Chainwit., CC BY 4.0
-  https://commons.wikimedia.org/wiki/File:Chiang_Mai_-_Khao_Soi_Khun_Yai_-_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%A2%E0%B8%B2%E0%B8%A2_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_(2026)_-_IMG_04.jpg
-img/nata.jpg : Pastel de nata
-  Bex Walton, CC BY 2.0
-  https://commons.wikimedia.org/wiki/File:Porto_pastel_de_nata_(51707342809).jpg
-img/poutine.jpg : Poutine
-  Antonydstevens, CC0
-  https://commons.wikimedia.org/wiki/File:Poutine_from_Windsor%2C_ON.jpg
-img/thieb.jpg : Thiéboudienne
-  Kalamuh 045, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Le_plat_de_Thi%C3%A9bou_dieune_01.jpg
-img/ghormeh.jpg : Ghormeh sabzi
-  Amin Majidi, CC0
-  https://commons.wikimedia.org/wiki/File:Ghormeh_Sabzi.JPG
+khaosoi : Khao soi
+  Chainwit., CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Khao_Soi_Northern_Thai_food_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2_%E0%B8%9C%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B8%AD%E0%B8%87.jpg
+nata : Pastel de nata
+  Addshore, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Pastel_de_nata_-_Nazare_2021.jpg
+poutine : Poutine
+  B, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Poutine_at_Le_Champlain_in_Quebec_City.jpg
+thieb : Thiéboudienne
+  Mariel.cg, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Senegalese_Thieboudienne.JPG
+ghormeh : Ghormeh sabzi
+  Mostafameraji, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Cuisine_of_Iran_%D8%A2%D8%B4%D9%BE%D8%B2%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C_27-_%D9%82%D8%B1%D9%85%D9%87_%D8%B3%D8%A8%D8%B2%DB%8C_%D8%A8%D8%A7_%D9%BE%D9%84%D9%88.jpg
 img/gumbo.jpg : Gumbo
   pelican, CC BY-SA 2.0
   https://commons.wikimedia.org/wiki/File:Gallier's_Restaurant%2C_New_Orleans_-_Gumbo.jpg
-img/buncha.jpg : Bun cha
+buncha : Bun cha
   Valentin Orange, CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Bun-cha-hanoi.jpg
 img/pastilla.jpg : Pastilla
   Weetjesman, CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Moroccan_Pastilla.jpg
-img/nogada.jpg : Chiles en nogada
-  Julián Monge-Nájera, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:2017_Chiles_en_Nogada_Mexican_food.jpg
+nogada : Chiles en nogada
+  Jj saezdeo, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Chile_en_nogada_in_Mexico_City.jpg
 
 Vu du ciel
 ----------
@@ -291,52 +412,380 @@ img/bahamas.jpg : Pointe de Cuba, Grande Inagua et îles Caïques
 
 Motifs
 ------
-img/kente.jpg : Kente
+kente : Kente
   Warmglow, CC0
-  https://commons.wikimedia.org/wiki/File:Kente_patterns%2C_Tafi%2C_Volta_region.jpg
-img/lowicz.jpg : Wycinanka de Łowicz
+  https://commons.wikimedia.org/wiki/File:Different_Kente_cloth%2C_Tafi%2C_Volta_region.jpg
+lowicz : Wycinanka de Łowicz
   Auteur inconnu, 1909, Domaine public
   https://commons.wikimedia.org/wiki/File:Wycinanka_lowicka._1909_(106673594).jpg
-img/suzani.jpg : Suzani de Chakhrisabz
-  Artisan inconnu, Domaine public
-  https://commons.wikimedia.org/wiki/File:Shakhrisyabz_Suzani.jpg
-img/azulejos.jpg : Azulejos de Braga
+suzani : Suzani de Boukhara
+  Daderot, Domaine public
+  https://commons.wikimedia.org/wiki/File:Suzani_(detail)%2C_Central_Asia%2C_probably_Bukhara%2C_1800s%2C_embroidery%2C_silk_and_wool_on_cotton_-_Museum_f%C3%BCr_V%C3%B6lkerkunde_Dresden_-_DSC08188.JPG
+azulejos : Azulejos de Braga
   Lessormore, CC BY 4.0
   https://commons.wikimedia.org/wiki/File:Azulejos%2C_Braga%2C_Portugal_29.jpg
-img/mola.jpg : Mola guna
+mola : Mola guna
   Daderot, CC0
   https://commons.wikimedia.org/wiki/File:Bird_in_Mola_blouse%2C_Kuna_peoples%2C_San_Blas_Islands%2C_Panama%2C_20th_century%2C_cotton%2C_polyester_-_Fernbank_Museum_of_Natural_History_-_DSC09997_(cropped).JPG
-img/shipibo.jpg : Kené shipibo
+shipibo : Kené shipibo
   Luke Hancock, CC0
-  https://commons.wikimedia.org/wiki/File:Shipibo-art-3.jpg
-img/batik.jpg : Batik parang
+  https://commons.wikimedia.org/wiki/File:Shipibo-art-1.jpg
+batik : Batik parang
   Alteaven, CC BY-SA 3.0
   https://commons.wikimedia.org/wiki/File:Batik_pedalaman_-_parang_klithik.JPG
-img/shyrdak.jpg : Chyrdak
-  pbarry (Flickr), CC BY-SA 2.0
-  https://commons.wikimedia.org/wiki/File:Kyrgyz_design_felt_rugs.jpg
-img/iznik.jpg : Carreaux d’Iznik
+shyrdak : Chyrdak
+  Ada Awa, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Kyrgyz_shyrdak.jpg
+iznik : Carreaux d’Iznik
   Dosseman, CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Istanbul_Rustem_Pasha_229.jpg
-img/huipil.jpg : Huipil ixil
-  Daderot, CC0
-  https://commons.wikimedia.org/wiki/File:Ceremonial_huipil%2C_Ixil_Maya%2C_Nebaj%2C_c._1950s%2C_cotton_and_silk_-_Textile_Museum_of_Canada_-_DSC01345.JPG
-img/bogolan.jpg : Bogolan
+huipil : Huipil maya
+  Auteur inconnu, CC0
+  https://commons.wikimedia.org/wiki/File:Huipil_uit_Guatemala%2C_asset_AbAaRLXKH9KCV9XRZVjemBuA.jpg
+bogolan : Bogolan
   BluesyPete, CC BY-SA 3.0
-  https://commons.wikimedia.org/wiki/File:BogolanMali4.JPG
-img/kalocsa.jpg : Broderie de Kalocsa
-  さえぼー, CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Kalocsa_embroidery_1.jpg
+  https://commons.wikimedia.org/wiki/File:BogolanMali1.JPG
+kalocsa : Broderie de Kalocsa
+  Bybbisch94, Christian Gebhardt, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Folk_Art_House%2C_Embroidery%2C_20230430.Kalocsa.-021.jpg
+cachemire : Broderie du Cachemire
+  Kritzolina, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Embroidery_on_a_wollen_shawl_from_Kashmir_02.jpg
+tatreez : Tatreez, broderie palestinienne
+  Padres Hana, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Six_cushions_from_Palestine.jpg
+talavera : Talavera de Puebla
+  Adam Jones, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Facade_with_Tiles_(Talaveras)_-_Puebla_-_Mexico_(38963835872).jpg
+tapa : Tapa de mariage
+  LACMA, Domaine public
+  https://commons.wikimedia.org/wiki/File:Wedding_Tapa_(Gatu_Vakaviti)_LACMA_M.2010.160.jpg
+zellige : Zellige de Tlemcen
+  Riad Salih, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:M%C3%A9dersa_de_Tlemcen_-_Zellige_d%C3%A9coratif_de_la_porte_d%27entr%C3%A9e.jpg
+sashiko : Sashiko
+  Daderot, CC0
+  https://commons.wikimedia.org/wiki/File:Sashiko_by_volunteers%2C_2012_-_Textile_Museum_of_Canada_-_DSC00807.JPG
+kilim : Kilim de Van
+  Francesco Bini, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Regione_di_van%2C_kilim%2C_xx_secolo_01.jpg
+ikat : Ikat d’Asie centrale
+  Art Institute of Chicago, CC0
+  https://commons.wikimedia.org/wiki/File:2005.606_-_Woman%27s_Robe.jpg
+navajo : Tapis navajo à Yeis
+  Tisserande navajo, Domaine public
+  https://commons.wikimedia.org/wiki/File:Yeibichai_Lukachukai_Navajo_Rug_-_ca._1930.jpg
+delft : Carreau de Delft
+  Kritzolina, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Delft_tiles_05.jpg
+pyssanka : Pyssanka
+  Yevtushuk Victor, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Pysanka_Eggs.jpg
+rosemaling : Rosemaling
+  Erik den yngre, CC0
+  https://commons.wikimedia.org/wiki/File:Loen_kirke_rosemaling.jpg
 
 
-SONS (audio/*.mp3)
-==================
-Arrangés ou écrits pour le jeu, joués avec des sons échantillonnés :
-- Musyng Kite, CC BY-SA 3.0, et FluidR3 GM, CC BY 3.0, par
-  https://github.com/gleitz/midi-js-soundfonts
-- VCSL, CC0, https://github.com/sgossner/VCSL
-Les extraits sont sous licence CC BY-SA 3.0.
-« Chtchedryk » : Mykola Leontovytch, 1916, domaine public.
+MUSIQUES (Wikimedia Commons, extraits de 30 s)
+==============================================
+chine : Erquan Yingyue, « La lune dans la deuxième source »
+  Zhang, d’après Abing, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E6%B3%89%E6%98%A0%E6%9C%88.ogg
+japon : Shika no Tone, « Le cri lointain des cerfs »
+  Araki Kodo III, Domaine public
+  https://commons.wikimedia.org/wiki/File:Shikanotoone.ogg
+coree : Jindo Arirang
+  Commission coréenne du droit d’auteur, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Jindo_Arirang.wav
+irlande : The Wind That Shakes the Barley
+  Dancing Willow, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Dancing_Willow_-_Demo-CD_2007_01_-_The_wind_that_shakes_that_Barley.ogg
+ecosse : Skye Boat Song
+  Clan Stewart Pipe Band, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Skye_Boat_Song.ogg
+ukraine : Doudotchka, par un joueur de bandoura
+  Hnat Hontcharenko, collecte F. Kolessa, Domaine public
+  https://commons.wikimedia.org/wiki/File:Hnat_Honcharenko_-_Dudochka_b.flac
+mexique : Las Poblanas, son jarocho
+  Delio Morales et amis, enr. Koffermejia, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Las_Poblanas._Son_jarocho.wav
+orleans : Livery Stable Blues
+  Original Dixieland Jass Band, Domaine public
+  https://commons.wikimedia.org/wiki/File:Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_(1917)_with_hiss_reduction.ogg
+mississippi : A Spoonful Blues
+  Charley Patton, Domaine public
+  https://commons.wikimedia.org/wiki/File:Charlie_Patton_-_A_Spoonful_Blues.ogg
+java : Gamelan du palais de Yogyakarta
+  Musiciens du kraton, enr. RTB45, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Gamelan_angka_2_Kraton_Ngayogyakarta.ogg
+bali : Gong kebyar
+  Auteur inconnu, 1931, Domaine public
+  https://commons.wikimedia.org/wiki/File:Gamelan_Gong_Lagu_Kebiar_(1931).ogg
+inde : Raga Yaman au sitar
+  Tito Dutta, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Sitar_sample_yaman.ogg
+carnatique : Sami Ninne, varnam carnatique
+  Ramakrishnan Murthy, CompMusic, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Sami-ninne-Sri_ragam-Ramakrishnamurthy.wav
+iran : Santour iranien
+  Mohammad R. Azadehfar, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Santur_by_Mohammad_R_Azadehfar.wav
+armenie : Otar Amayi, au doudouk
+  Ikuzusotnek, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Duduk_Music.wav
+georgie : Shen Khar Venakhi
+  Sosomk, Domaine public
+  https://commons.wikimedia.org/wiki/File:Shen_khar_venakhi1.ogg
+algerie : Goul el Si Mohamed, chant bédouin
+  Cheikh Madani, Domaine public
+  https://commons.wikimedia.org/wiki/File:Goul_El_Si_Mohamed_(algerian_bedoui_rai_music).oga
+mali : Balafon sénoufo
+  Néba Solo, enr. KONE IF, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Le_son_du_balafon_de_N%C3%A9ba_Solo_1.ogg
+guinee : Dingli, fête des Toma
+  Musiciens toma, Africavox, Domaine public
+  https://commons.wikimedia.org/wiki/File:PDP-CH_-_Toma_-_Dingli_-_Musique_de_f%C3%AAte_-_Chant_et_tambours_-_Africavox-dg1-ax99.flac
+cotedivoire : Aziba Olakani, chant de moquerie
+  Musiciens baoulés, Africavox, Domaine public
+  https://commons.wikimedia.org/wiki/File:PDP-CH_-_Baoul%C3%A9_people_-_Aziba_olakani_-_Chant_de_moquerie_-_accompagn%C3%A9s_au_diourou_-_harpe_fourchue_-_Africavox-gt10-ax69.flac
+ghana : Mini Siki Daho, highlife ashanti
+  Osei Nyantakyi and his Band, Opika, Domaine public
+  https://commons.wikimedia.org/wiki/File:PDP-CH_-_Osei_Nyantakyi_and_his_Band_-_Mini_Siki_Daho_-_Ashima_High_Life_-_Opika-2007-part-27153-21.flac
+mozambique : Munguenya, chant de travail
+  Soldats « landins », 1931, Domaine public
+  https://commons.wikimedia.org/wiki/File:Munguenya%2C_chant_de_travail_-_choeur_des_soldats_landins%2C_accompagnement_de_marimba.ogg
+espagne : Soleares
+  Ángel Redondo Hernández, Fundación Joaquín Díaz, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Fundaci%C3%B3n_Joaqu%C3%ADn_D%C3%ADaz_-_ATO_00799_08_-_Soleares_flamencas.ogg
+asturies : Jota asturienne à la gaita
+  Xuacu Amieva et Pedro Pangua, Fundación Joaquín Díaz, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Fundaci%C3%B3n_Joaqu%C3%ADn_D%C3%ADaz_-_ATO_00141_05A_-_Jota_asturiana.ogg
+argentine : Mi noche triste
+  Carlos Gardel, Domaine public
+  https://commons.wikimedia.org/wiki/File:CarlosGardel-MiNocheTriste(1917).ogg
+bresil : Um a Zero
+  Pixinguinha et Benedito Lacerda, Domaine public
+  https://commons.wikimedia.org/wiki/File:1_x_0_Pixinguinha_e_Benedito.ogg
+trinite : Iron Duke in the Land
+  Julian Whiterose, Domaine public
+  https://commons.wikimedia.org/wiki/File:Julian_Whiterose_-_Iron_Duke_in_the_Land_(1912_or_1914).mp3
+guadeloupe : Gwoka
+  Filo gèn’, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Audioka_traditional_music.ogg
+venezuela : Alma Llanera à la harpe
+  Auteur inconnu, Domaine public
+  https://commons.wikimedia.org/wiki/File:Alma_Llanera_-_Instrumental_al_arpa.ogg
+panama : Cumbia panaméenne
+  José Augusto Broce, enr. Panama1519, Domaine public
+  https://commons.wikimedia.org/wiki/File:Cumbia_Paname%C3%B1a.ogg
+perou : Peras Peras, harpe de Cuzco
+  Alejandro Huamán Quispe, enr. WBDelgadoL, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:04_Peras_peras.wav
+australie : Didgeridoo
+  Cassa342, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Didgeridoo_sound.ogg
+vietnam : Xu an Bang Qui Phi, cai luong
+  Troupe Phuoc Cuong, Domaine public
+  https://commons.wikimedia.org/wiki/File:X%E1%BB%AD_%C3%A1n_B%C3%A0ng_Qu%C3%AD_Phi_(c._1928).ogg
+afghanistan : Chanson afghane
+  Mirza Nazar Khan, Domaine public
+  https://commons.wikimedia.org/wiki/File:Baz_kar%C3%A9_man_va_mashough_beh_peygham_oftad_.ogg
+philippines : Sinulog a Kamamatuan
+  Philip Dominguez Mercurio, CC BY-SA 2.5
+  https://commons.wikimedia.org/wiki/File:Sinulog_a_Kamamatuan_Ver._1.ogg
+hawai : Hawaiian Hotel
+  Palakiko et Paaluhi, Domaine public
+  https://commons.wikimedia.org/wiki/File:Palakiko_%26_Paaluhi_(Ferera_%26_Paaluhi)_-_Hawaiian_Hotel.mp3
+suede : Nyckelharpa
+  Scenkonstmuseet, Stockholm, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Sound_example_Nyckelharpa_-_SMV_-_M3522.wav
+laponie : Joïk aux petits rennes
+  Sigrid Bergmark, enr. K. Tirén, CC0
+  https://commons.wikimedia.org/wiki/File:1._Till_renkalvar_-_SMV_-_SVA_CYL_0294.wav
+estonie : Chant runique estonien
+  Timo, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:WS311737tulendeleb_483leseK%C3%BCndjaKabe.ogg
+grece : Kalamatianos
+  Sotirios Stasinopoulos, Domaine public
+  https://commons.wikimedia.org/wiki/File:Calamatiano_(1924).ogg
+serbie : Marko Kraljević et Musa le Brigand
+  VVVladimir, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Marko_Kraljevi%C4%87_i_Musa_Kesed%C5%BEija_(dio).ogg
+vienne : Wäschermädel-Lied
+  Agnes Palmisano Trio, enr. DrTrumpet, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Agnes_Palmisano_Trio_%E2%80%93_Ane_von_da_W%C3%A4sch_(W%C3%A4scherm%C3%A4del-Lied)_Live_Brigittenau_2025.ogg
+naples : Tarentelle de Piedigrotta
+  Dino Olivieri, ICBSA, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:ICBSA_Ricci_-_Celebre_tarantella.ogg
+iakoutie : Khomous, la guimbarde iakoute
+  Roland Bades, enr. DrTrumpet, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Klangdemonstration_einer_jakutischen_Maultrommel.wav
+maori : Waiata
+  Waiheke Kapa Haka, enr. Countrymike, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:M%C4%81ori_waiata_from_Waiheke_Island.ogg
+wendake : Pow-wow de Wendake
+  Marc-Lautenbacher, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:AUDIO_First_Nations_Pow-Wow_Drums_and_singers_stereo.ogg
+quebec : Ton amour, ma Catherine
+  La Bolduc, Domaine public
+  https://commons.wikimedia.org/wiki/File:Ton_amour_ma_Catherine_La_Bolduc.oga
+turquie : Kanoun
+  Ariel Qassis, CC BY-SA 2.5
+  https://commons.wikimedia.org/wiki/File:TurkishKanunSample.ogg
+bulgarie : Marko et Todorka, à la gadoulka
+  Gerganoff, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Ot_D_-_Marko_Todorka_zalubi_-_melodia_gadulka.ogg
+
+
+VOIX DES LANGUES (Wikimedia Commons)
+====================================
+kat : Géorgien
+  The Nicodene, CC0
+  https://commons.wikimedia.org/wiki/File:Ka-UDHR-Nicodene.ogg
+amh : Amharique
+  Zaynaba Zuru, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_amh.ogg
+khm : Khmer
+  SolitudeScholar, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_Khmer.ogg
+tam : Tamoul
+  Dupmal, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_tam_-_dm_-_Art1.ogg
+kaz : Kazakh
+  Esetok, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_kaz_-_eb_-_Art_1.ogg
+eus : Basque
+  Unai Fdz. de Betoño, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:GEAU_(euskaraz).ogg
+mlt : Maltais
+  Sami Kleit, CC0
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_mlt_-_Art1.ogg
+hun : Hongrois
+  Diana Majlinger, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_hun_-_dii_-_Art1.ogg
+fin : Finnois
+  Juho Fröjd, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_fin_-_jf_-_Art1.ogg
+vie : Vietnamien
+  Nghiem Mai Phuong, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Universal_declaration_of_human_rights_VN.ogg
+fao : Féroïen
+  Phileas, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_far_-_pm_-_Art1.ogg
+kor : Coréen
+  LeeSeJin, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_kkn_-_lsj_-_Art1.ogg
+cmn : Chinois mandarin
+  Christina Zhu, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_chn_-_cz_-_Art_1.ogg
+jpn : Japonais
+  kaseumin, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_jpn_-_k_-_Art1.ogg
+ind : Indonésien
+  Ria, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_ind_-_rd_-_Art1.ogg
+jav : Javanais
+  Christianese, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_jav_-_vu_-_Art1.ogg
+ban : Balinais
+  Bryan Chew, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_bal_-_brc_-_Art1.ogg
+ace : Aceh
+  Adam, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_ace_-_adam_-_Art1.ogg
+tgl : Tagalog
+  Andrea L, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_fil_-_alnl_-_Art1.ogg
+hin : Hindi
+  Bryan Chew, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_hin_-_brc_-_Art1.ogg
+urd : Ourdou
+  Ahkam, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_urd_-_ahk_-_Art1.ogg
+pes : Persan
+  Baabakh, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:UDHR_-_Article_1_(fa).ogg
+tur : Turc
+  Sehnaz, CC0
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-turkish_-_Art1.flac
+heb : Hébreu
+  Asaf Bartov, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_heb_-_ab_-_Art1.ogg
+ydd : Yiddish
+  Samstar, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_yid_-_ss_-_Art1.ogg
+ell : Grec
+  peaceuntoyou, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_grc_-_pi_-_Art1.ogg
+bul : Bulgare
+  Euthymius, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_bul_-_eu_-_Art1.ogg
+rus : Russe
+  Sirene Darktail, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_rus_-_sd_-_Art1.ogg
+ukr : Ukrainien
+  Olga, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_ukr_-_r90_-_Art1.ogg
+pol : Polonais
+  Kaya Małek, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_pl_-_km_-_Art1.ogg
+ces : Tchèque
+  Miroslav Sedivy, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_cze_-_msed_-_Art1.ogg
+slk : Slovaque
+  Miroslav Sedivy, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_slo_-_msed_-_Art1.ogg
+srp : Serbe
+  MindHoldsTheKey, CC0
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_serbian_-_Art1.flac
+lav : Letton
+  Kristine Bekere, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_lav_-_kb_-_Art1.ogg
+ltz : Luxembourgeois
+  Letz Learn, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_lb_-_ll_-_Art1.ogg
+nld : Néerlandais
+  Menno, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_dut_-_mb_-_Art1.ogg
+dan : Danois
+  Maria Elmvang, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_dns_-_me_-_Art1.ogg
+nno : Norvégien (nynorsk)
+  Bård Esteland, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_nno_-_be_-_Art1.ogg
+swe : Suédois
+  Lars Rolander, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_swe_-_lr_-_Art1.ogg
+deu : Allemand
+  Roman Buettner, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_ger_-_robu_-_Art1.ogg
+ita : Italien
+  LibriVox, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_ita_-_dan_-_Art1.ogg
+cat : Catalan
+  Núria Harket, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_cat_-_nv_-_Art1.ogg
+oci : Occitan
+  Alan Maury, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_oc_-_am_-_Art1.ogg
+wln : Wallon
+  Ezwa, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_wal_-_ezwa_-_Art1.ogg
+por : Portugais du Portugal
+  Sofia Laureano, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_por_-_sl_-_Art1.ogg
+bra : Portugais du Brésil
+  Rennê Luduvico, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_bra_-_rljb_-_Art1.ogg
+afr : Afrikaans
+  vlooi, Domaine public
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_afk_-_cdb_-_Art1.ogg
+sot : Sotho du Sud
+  Mpho, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Universal_Declaration_of_Human_Rights_-_sot.flac
+tat : Tatar
+  Törekuğlı, Bulat Şəymi, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Article_1_in_Tatar.flac
 
 
 CARTE (data/w50.json, w110.json, villes.json, carte.js)
