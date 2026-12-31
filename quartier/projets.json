@@ -8,11 +8,6 @@
     "texte": 0,
     "url": "/sabotage/",
     "url_autres_langues": "/en/sabotage/"
-   },
-   {
-    "texte": 2,
-    "url": "/sabotage/jouer/",
-    "si": "sabotage/jouer/index.html"
    }
   ],
   "textes": {
@@ -20,43 +15,37 @@
     "titre": "Sabotage",
     "infos": "Jeu narratif · Unreal Engine 5",
     "description": "Paris occupé, Montmartre. On incarne Suzanne, serveuse dans le café-épicerie de son oncle, qui glisse peu à peu vers la Résistance. Un jeu à la première personne où l'on déduit à qui se fier à partir de ce que l'on observe.",
-    "mention": "Lauréat de l'aide à l'écriture du FAJV (CNC)",
-    "attente": "Une version à jouer dans le navigateur est en préparation."
+    "mention": "Lauréat de l'aide à l'écriture du FAJV (CNC)"
    },
    "en": {
     "titre": "Sabotage",
     "infos": "Narrative game · Unreal Engine 5",
     "description": "Occupied Paris, Montmartre. You play Suzanne, a waitress in her uncle's café-grocery, who slowly drifts into the Resistance. A first-person game where you work out whom to trust from what you observe.",
-    "mention": "Writing grant laureate, FAJV (CNC)",
-    "attente": "A version to play in the browser is in the works."
+    "mention": "Writing grant laureate, FAJV (CNC)"
    },
    "de": {
     "titre": "Sabotage",
     "infos": "Erzählspiel · Unreal Engine 5",
     "description": "Das besetzte Paris, Montmartre. Man spielt Suzanne, Kellnerin im Café-Laden ihres Onkels, die nach und nach in die Résistance gerät. Ein Spiel in der Ich-Perspektive, in dem man aus dem Beobachteten ableitet, wem man trauen kann.",
-    "mention": "Drehbuchförderung des FAJV (CNC)",
-    "attente": "Eine Version zum Spielen im Browser ist in Arbeit."
+    "mention": "Drehbuchförderung des FAJV (CNC)"
    },
    "tr": {
     "titre": "Sabotage",
     "infos": "Anlatı oyunu · Unreal Engine 5",
     "description": "İşgal altındaki Paris, Montmartre. Amcasının kafe-bakkalında garsonluk yapan ve yavaş yavaş Direniş'e kayan Suzanne'ı oynuyorsunuz. Gözlemlediklerinizden kime güvenebileceğinizi çıkardığınız birinci şahıs bir oyun.",
-    "mention": "FAJV (CNC) senaryo yazım desteği",
-    "attente": "Tarayıcıda oynanacak bir sürüm hazırlanıyor."
+    "mention": "FAJV (CNC) senaryo yazım desteği"
    },
    "pl": {
     "titre": "Sabotage",
     "infos": "Gra narracyjna · Unreal Engine 5",
     "description": "Okupowany Paryż, Montmartre. Grasz jako Suzanne, kelnerka w kawiarni-sklepiku wuja, która powoli wchodzi w ruch oporu. Gra z perspektywy pierwszej osoby, w której na podstawie obserwacji decydujesz, komu zaufać.",
-    "mention": "Laureat stypendium na scenariusz FAJV (CNC)",
-    "attente": "Wersja do gry w przeglądarce jest w przygotowaniu."
+    "mention": "Laureat stypendium na scenariusz FAJV (CNC)"
    },
    "yi": {
     "titre": "Sabotage",
     "infos": "דערציילונג־שפּיל · Unreal Engine 5",
     "description": "דאָס אָקופּירטע פּאַריז, מאָנמאַרטר. מע שפּילט סוזאַן, אַ קעלנערין אין איר פֿעטערס קאַפֿע־קראָם, וואָס ווערט פּאַמעלעך אַרײַנגעצויגן אין דער רעזיסטאַנס. אַ שפּיל אין ערשטן פּערזאָן, וווּ מע דערגייט פֿון דעם וואָס מע זעט, וועמען מע קען געטרויען.",
-    "mention": "לאַורעאַט פֿון דער שרײַב־שטיצע פֿון FAJV (CNC)",
-    "attente": "אַ ווערסיע צו שפּילן אינעם בלעטערער ווערט צוגעגרייט."
+    "mention": "לאַורעאַט פֿון דער שרײַב־שטיצע פֿון FAJV (CNC)"
    }
   }
  },
