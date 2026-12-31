@@ -3,6 +3,27 @@ const Globe = (() => {
   const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), cv2 = document.createElement('canvas'), ct2 = cv2.getContext('2d'); cv2.style.pointerEvents = 'none'; cv2.setAttribute('aria-hidden', 'true');
   cv.tabIndex = 0; cv.setAttribute('role', 'application');
   cv.setAttribute('aria-label', 'Globe. Flèches pour tourner, plus et moins pour zoomer, Entrée pour planter la punaise au centre.');
+  // le fond : les fuseaux d'un vrai globe Rand McNally de 1887, plaqués sur la sphère en WebGL
+  const cv0 = document.createElement('canvas'); cv0.style.pointerEvents = 'none'; cv0.setAttribute('aria-hidden', 'true'); let gl = null, U = null, pret = false, ancien = true, demande = false;
+  function preparer() {
+    if (demande) return; demande = true; gl = cv0.getContext('webgl2', {premultipliedAlpha: true, antialias: false}); if (!gl) return;
+    const S = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, p = gl.createProgram();
+    gl.attachShader(p, S(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}'));
+    gl.attachShader(p, S(gl.FRAGMENT_SHADER, `#version 300 es
+precision highp float;uniform vec2 m;uniform vec2 c;uniform float R;uniform float nuit;uniform sampler2D t;out vec4 o;
+void main(){vec2 p=(gl_FragCoord.xy-m)/R;float q=dot(p,p);if(q>1.){o=vec4(0);return;}float z=sqrt(1.-q);
+float la=asin(clamp(z*sin(c.y)+p.y*cos(c.y),-1.,1.)),lo=c.x+atan(p.x,z*cos(c.y)-p.y*sin(c.y));
+float l=max(0.,log2(4096./(6.2832*R))-.6*z+.35);vec3 a=textureLod(t,vec2(lo/6.283185+.5,.5-la/3.141593),l).rgb;
+a*=.93+.12*dot(normalize(vec3(p,z)),normalize(vec3(-.5,.6,.8)));a=mix(a,a*vec3(.72,.70,.64),nuit);float e=clamp((1.-sqrt(q))*R,0.,1.);o=vec4(a*e,e);}`));
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { gl = null; return; } gl.useProgram(p); U = Object.fromEntries(['m', 'c', 'R', 'nuit'].map(n => [n, gl.getUniformLocation(p, n)]));
+    const im = new Image(); im.onload = () => { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); pret = true; demander(); }; im.src = 'img/globe-1887.webp';
+    cv0.addEventListener('webglcontextlost', e => { e.preventDefault(); pret = false; gl = null; demander(); });
+  }
+  const vieux = () => ancien && pret && gl;
+  function fond(D) {
+    cv0.style.visibility = vieux() ? '' : 'hidden'; if (!vieux()) return; const w = cv.width, h = cv.height; if (cv0.width !== w || cv0.height !== h) { cv0.width = w; cv0.height = h; }
+    gl.viewport(0, 0, w, h); gl.uniform2f(U.m, W * D / 2, h - H * D / 2); gl.uniform2f(U.c, c[0] * RAD, c[1] * RAD); gl.uniform1f(U.R, px() * D); gl.uniform1f(U.nuit, T === nuit ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
   const RAD = Math.PI / 180, calme = matchMedia('(prefers-reduced-motion:reduce)');
   const pr = d3.geoOrthographic().clipAngle(90), tr = d3.geoPath(pr);
   let W = 0, H = 0, R0 = 100, dpr = 1, c = [12, 22], k = 1;       // centre [lng, lat] et zoom
@@ -59,7 +80,7 @@ const Globe = (() => {
     raf = 0; if (!W) return; caler();
     const D = vite ? Math.min(dpr, 1.5) : dpr, w = Math.round(W * D), h = Math.round(H * D);
     for (const x of [cv, cv2]) if (x.width !== w || x.height !== h) { x.width = w; x.height = h; plein = true; }
-    if (plein) carte(D); plein = false;
+    if (plein) { fond(D); carte(D); } plein = false;
     ct2.setTransform(D, 0, 0, D, 0, 0); ct2.clearRect(0, 0, W, H); ct2.lineJoin = 'round'; marques(ct2);
   }
   function carte(D) {
@@ -72,18 +93,20 @@ const Globe = (() => {
       for (let a = 0; a < 360; a += 5) { const l = a % 30 ? 4 : 8, u = Math.cos(a * RAD), v = Math.sin(a * RAD); ctx.moveTo(x0 + u * (R + 12), y0 + v * (R + 12)); ctx.lineTo(x0 + u * (R + 12 - l), y0 + v * (R + 12 - l)); }
       ctx.lineWidth = 1.2; ctx.stroke();
     }
+    const V = vieux(), net = V ? Math.max(0, Math.min(.85, (k - 4.5) / 6)) : 1;      // de près, la gravure devient floue : la carte moderne prend le relais
+    if (V && k < 1.6) { ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(x0, y0, R, 0, 7); ctx.fill(); ctx.globalCompositeOperation = 'source-over'; }
     const eau = ctx.createRadialGradient(x0 - R * .35, y0 - R * .4, R * .1, x0, y0, R); eau.addColorStop(0, T.eau1); eau.addColorStop(1, T.eau2);
-    ctx.save(); ctx.beginPath(); ctx.arc(x0, y0, R, 0, 7); ctx.fillStyle = eau; ctx.fill(); ctx.clip();
+    ctx.save(); ctx.beginPath(); ctx.arc(x0, y0, R, 0, 7); ctx.fillStyle = eau; ctx.globalAlpha = net; ctx.fill(); ctx.globalAlpha = 1; ctx.clip();
     pr.precision(vite ? 0 : .4); tr.context(ctx);
-    ctx.beginPath(); tr(d3.geoGraticule().step(k > 6 ? [5, 5] : [15, 15])()); ctx.strokeStyle = T.grat; ctx.globalAlpha = .45; ctx.lineWidth = .7; ctx.stroke(); ctx.globalAlpha = 1;
+    if (!V || net) { ctx.beginPath(); tr(d3.geoGraticule().step(k > 6 ? [5, 5] : [15, 15])()); ctx.strokeStyle = T.grat; ctx.globalAlpha = .45 * net; ctx.lineWidth = .7; ctx.stroke(); ctx.globalAlpha = 1; }
     if (fin) {
       const L = tri(detail ? fin : gros, detail && !vite ? .35 : .9), P = Array.from({length: 8}, () => new Path2D());
       for (const f of L) { tr.context(P[f.c || 7]); tr(f.g); }
-      for (let i = 1; i < 8; i++) { ctx.fillStyle = T.p[i]; ctx.fill(P[i]); }
-      ctx.strokeStyle = T.bord; ctx.lineWidth = Math.min(1.8, .7 + k * .06); for (let i = 1; i < 8; i++) ctx.stroke(P[i]);
+      if (net) { ctx.globalAlpha = net; for (let i = 1; i < 8; i++) { ctx.fillStyle = T.p[i]; ctx.fill(P[i]); } ctx.globalAlpha = 1; }
+      ctx.strokeStyle = V ? T === nuit ? '#fbeecb' : '#4a2410' : T.bord; ctx.lineWidth = V ? Math.min(1.7, .8 + k * .06) : Math.min(1.8, .7 + k * .06); if (V) ctx.globalAlpha = .8; for (let i = 1; i < 8; i++) ctx.stroke(P[i]); ctx.globalAlpha = 1;
       tr.context(ctx);
       if (!vite) {
-        ctx.fillStyle = T.lac; ctx.beginPath(); for (const f of tri(lacs, 1.2)) tr(f.g); ctx.fill();
+        if (net) { ctx.globalAlpha = net; ctx.fillStyle = T.lac; ctx.beginPath(); for (const f of tri(lacs, 1.2)) tr(f.g); ctx.fill(); ctx.globalAlpha = 1; }
         if (k > 2.6) { ctx.beginPath(); tr(lignes); ctx.setLineDash([4, 4]); ctx.globalAlpha = .75; ctx.lineWidth = .9; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
       }
     }
@@ -102,7 +125,7 @@ const Globe = (() => {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     const ecrire = (t, p, police, dx = 0, dy = 0, halo = 3) => {
       ctx.font = police; const w = ctx.measureText(t).width / 2 + 3, h = parseFloat(police.match(/(\d+)px/)[1]) * .62, b = [p[0] + dx - w, p[1] + dy - h, p[0] + dx + w, p[1] + dy + h];
-      if (!libre(b)) return false; pris.push(b); if (halo) { ctx.strokeStyle = T.halo; ctx.lineWidth = halo; ctx.strokeText(t, p[0] + dx, p[1] + dy); } ctx.fillStyle = T.encre; ctx.fillText(t, p[0] + dx, p[1] + dy); return true;
+      if (!libre(b)) return false; pris.push(b); if (halo) { ctx.strokeStyle = vieux() ? T === nuit ? '#04161fd9' : '#fbf3dce6' : T.halo; ctx.lineWidth = vieux() ? halo + 1.5 : halo; ctx.strokeText(t, p[0] + dx, p[1] + dy); } ctx.fillStyle = T.encre; ctx.fillText(t, p[0] + dx, p[1] + dy); return true;
     };
     for (const n of noms) {
       if (n.z > z + 1.1) continue; const p = vue(n.x, n.y); if (!p) continue;
@@ -116,7 +139,7 @@ const Globe = (() => {
         ctx.beginPath(); ctx.arc(p[0], p[1], v.cap ? 3.4 : 2.4, 0, 7); ctx.fillStyle = v.cap ? T.anneau : T.encre; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = T.encre; ctx.stroke(); pris.push(q);
       }
     }
-    if (k < 5) for (const [t, x, y] of mers) { const p = vue(x, y); if (p) { ctx.globalAlpha = .62; ecrire(t, p, 'italic 500 14px Phrases,serif', 0, 0, 0); ctx.globalAlpha = 1; } }
+    if (k < 5 && !vieux()) for (const [t, x, y] of mers) { const p = vue(x, y); if (p) { ctx.globalAlpha = .62; ecrire(t, p, 'italic 500 14px Phrases,serif', 0, 0, 0); ctx.globalAlpha = 1; } }
   }
   const P2 = s => new Path2D(s), sprite = {aig: P2('M-1 -23h2.4l-1.4 23z'), cor: P2('M-8 -31l-4 -14h24l-4 14c-4 3-12 3-16 0z'), lum: P2('M-8 -31l-4 -14h8l1 16c-2 0-4-1-5-2z'), pav: P2('M1 -40c7 -5 11 4 21 -1c-3 5-3 9 0 14c-10 5-14 -4-21 1z')};
   function marques(ctx) {
@@ -158,12 +181,17 @@ const Globe = (() => {
 
   // ── caméra
   const borne = (v, a, b) => Math.max(a, Math.min(b, v)), ZMAX = 26, doux = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-  function poser(nc, nk) { c = [((nc[0] + 540) % 360) - 180, borne(nc[1], -88, 88)]; k = borne(nk, .92, ZMAX); }
+  function poser(nc, nk) { c = [(((nc[0] + 180) % 360 + 360) % 360) - 180, borne(nc[1], -88, 88)]; k = borne(nk, .92, ZMAX); }
   function arret() { cancelAnimationFrame(anim); anim = 0; }
   function voler(nc, nk, ms = 900) {
     arret(); if (calme.matches || !ms || document.hidden) { poser(nc, nk); demander(); return Promise.resolve(); }
     const a = c.slice(), b = nc, ka = Math.log(k), kb = Math.log(borne(nk, .92, ZMAX)), d = d3.geoDistance(a, b), it = d3.geoInterpolate(a, b), creux = Math.min(1.1, d * .55) * (Math.min(k, nk) > 1.4 ? 1 : 0), t0 = performance.now();
     return new Promise(ok => { const pas = t => { const u = Math.min(1, (t - t0) / ms), e = doux(u); poser(it(e), Math.exp(ka + (kb - ka) * e - creux * Math.sin(Math.PI * u))); bouger(); if (u < 1) anim = requestAnimationFrame(pas); else { anim = 0; ok(); } }; anim = requestAnimationFrame(pas); });
+  }
+  // au début d'une manche, on fait tourner le globe d'un coup de main ; il ralentit et s'arrête
+  function toupie(nc, ms = 1900) {
+    arret(); if (calme.matches || document.hidden) { poser(nc, 1); demander(); return; } const a = nc[0] - 330, l0 = c[1], k0 = k, t0 = performance.now();
+    const pas = t => { const u = Math.min(1, (t - t0) / ms), e = 1 - (1 - u) ** 3; poser([a + 330 * e, l0 + (nc[1] - l0) * e], k0 + (1 - k0) * e); bouger(); anim = u < 1 ? requestAnimationFrame(pas) : 0; }; anim = requestAnimationFrame(pas);
   }
   function zoomer(f, x = W / 2, y = H / 2) {
     caler(); const a = pr.invert([x, y]); k = borne(k * f, .92, ZMAX); caler(); const b = pr.invert([x, y]);
@@ -195,7 +223,7 @@ const Globe = (() => {
   };
   cv.addEventListener('pointerup', leve); cv.addEventListener('pointercancel', leve);
   cv.addEventListener('wheel', e => { e.preventDefault(); arret(); zoomer(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), ...lieu(e)); }, {passive: false});
-  cv.addEventListener('keydown', e => {
+  cv.addEventListener('keydown', e => { if (anim && /^Arrow|^[+=-]$/.test(e.key)) arret();
     const q = 14 / k, f = {ArrowLeft: [-q, 0], ArrowRight: [q, 0], ArrowUp: [0, q], ArrowDown: [0, -q]}[e.key];
     if (f) { croix = true; poser([c[0] + f[0], c[1] + f[1]], k); bouger(); } else if (e.key === '+' || e.key === '=') zoomer(1.5); else if (e.key === '-') zoomer(1 / 1.5); else if (e.key === 'Enter' || e.key === ' ') { croix = true; planter(c.slice()); } else return; e.preventDefault();
   });
@@ -211,9 +239,10 @@ const Globe = (() => {
   Promise.all(['700 14px "Sofia Cond"', '500 13px "Sofia Cond"', 'italic 14px Phrases'].map(f => document.fonts?.load(f))).then(() => demander(), () => {});
 
   return {
-    cv, charger, voler, zoomer, demander, planter,
+    cv, charger, voler, zoomer, demander, planter, toupie,
+    habiller(v) { ancien = v; if (v) preparer(); demander(); },
     get pret() { return !!fin; }, get noms() { return noms; }, get villes() { return villes; }, get vue() { return {c, k}; },
-    monter(boite) { ro.disconnect(); boite.prepend(cv, cv2); ro.observe(boite); },
+    monter(boite) { ro.disconnect(); boite.prepend(cv0, cv, cv2); ro.observe(boite); },
     chercher(f) { surPose = f; actif = true; punaise = null; paires = []; demander(); },
     figer() { actif = false; },
     remettre(g) { punaise = g; demander(); },

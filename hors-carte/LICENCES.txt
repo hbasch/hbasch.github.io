@@ -1331,3 +1331,17 @@ PeerJS (lib/peerjs.min.js)
 ==========================
 Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
 Licence MIT : https://github.com/peers/peerjs/blob/master/LICENSE
+
+GRAMOPHONE ET GLOBE
+===================
+img/gramophone.webp, img/bras.webp : EMG Mark Xb handmade gramophone, c 1934
+  Science Museum London, CC BY-SA 2.0, détouré et découpé en calques (les versions modifiées restent sous CC BY-SA 2.0)
+  https://commons.wikimedia.org/wiki/File:EMG_Mark_Xb_handmade_gramophone,_c_1934._(9660572765).jpg
+img/disque.webp : étiquette tirée de la photo précédente (CC BY-SA 2.0), sillons tirés de Record, gramophone (AM 14129-3)
+  Auckland Museum, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Record,_gramophone_(AM_14129-3).jpg
+img/globe-1887.webp : Rand McNally & Co.'s new twelve inch terrestrial globe (gores), 1887
+  Bibliothèque du Congrès, domaine public, fuseaux dépliés en planisphère
+  https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_new_twelve_inch_terrestrial_globe_(gores)._LOC_2007627521.jpg
+
+MapillaryJS (lib/mapillary.js) : licence MIT, https://github.com/mapillary/mapillary-js

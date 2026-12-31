@@ -13,8 +13,10 @@ const MODES = [
   {id: 'langues', n: 'Langues', q: 'Où parle-t-on cette langue ?', u: 'langue', d: 'Quelqu’un lit toujours la même phrase, le premier article de la Déclaration universelle des droits de l’homme. Écoute d’abord, le texte aide ensuite.'},
   {id: 'mots', n: 'Mots voyageurs', q: 'D’où est parti ce mot ?', u: 'mot', d: 'Des mots français venus d’ailleurs. Remonte jusqu’au port, au village ou à la langue de départ.'},
   {id: 'ciel', n: 'Vu du ciel', q: 'Que survole-t-on ?', u: 'image', d: 'Des images de satellites et d’astronautes. Le nord n’est pas toujours en haut.', b: 'lena'},
+  {id: 'rues', n: 'Rues', q: 'Dans quelle ville est-on ?', u: 'ville', d: 'Tu es posé dans une rue, quelque part. Regarde autour de toi, avance avec les flèches, lis les panneaux, et trouve la ville.'},
   {id: 'motifs', n: 'Motifs', q: 'D’où vient ce motif ?', u: 'motif', d: 'Tissus, carreaux, feutres, papiers découpés : à qui appartient ce dessin ?', b: 'mola'},
 ];
+const CLE = typeof CLE_MAPILLARY === 'string' ? CLE_MAPILLARY.trim() : '', TOUR = MODES.filter(m => m.id !== 'rues'), OUVERTS = MODES.filter(m => m.id !== 'rues' || CLE);      // sans clé Mapillary, « Rues » est dessiné mais fermé ; il reste hors du défi et du tour
 const MODE = Object.fromEntries(MODES.map(m => [m.id, m]));
 const photo = (m, dr) => ([id, t, p, lat, lng, ...r]) => { const rayon = dr || r.shift(), [h, x, a, l, f, w] = r; return {m, id, t, v: '', p, g: [lng, lat], r: rayon, h, x, a, l, f, w}; };
 const FICHES = {
@@ -22,6 +24,7 @@ const FICHES = {
   plats: PLATS.map(p => ({...p, m: 'plats', g: [p.g[1], p.g[0]]})),
   musiques: MUSIQUES.map(p => ({...p, m: 'musiques', g: [p.g[1], p.g[0]]})),
   langues: LANGUES.map(([id, t, v, p, lat, lng, r, k, h, x, s, dir, f, a, l, w]) => ({m: 'langues', id, t, v, p, g: [lng, lat], r, k, h, x, s, dir, f, a, l, w})),
+  rues: RUES.map(([id, t, p, lat, lng, h, x, vue]) => ({m: 'rues', id, t, v: '', p, g: [lng, lat], r: 40, h, x, vue})),
   mots: MOTS.map(([t, sens, v, p, lat, lng, r, x, h]) => ({m: 'mots', id: t, t, sens, v, p, g: [lng, lat], r, x, h})),
 };
 const fiche = (m, id) => FICHES[m]?.find(f => f.id === id);
@@ -38,9 +41,9 @@ for (const m of MODES) { m.d = typo(m.d); m.q = typo(m.q); }
 const ou = f => !f.v ? f.p : f.v.includes(f.p) ? f.v : f.v + ', ' + f.p;
 
 // ───────── Mémoire de ce navigateur : records, découvertes, défis
-const CLE = 'hors-carte'; let mem = {rec: {}, vus: {}, tire: {}, jours: {}, parties: 0, tout: false};
-try { mem = {...mem, ...JSON.parse(localStorage.getItem(CLE) || '{}')}; } catch {}
-const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(mem)); } catch {} };
+const COFFRE = 'hors-carte'; let mem = {rec: {}, vus: {}, tire: {}, jours: {}, parties: 0, tout: false};
+try { mem = {...mem, ...JSON.parse(localStorage.getItem(COFFRE) || '{}')}; } catch {}
+const garder = () => { try { localStorage.setItem(COFFRE, JSON.stringify(mem)); } catch {} };
 const vus = m => (mem.vus[m] || []).filter(id => fiche(m, id));
 const decouvrir = f => { const v = mem.vus[f.m] ||= []; if (!v.includes(f.id)) v.push(f.id); garder(); };
 
@@ -64,8 +67,8 @@ const total = p => p.res.reduce((s, r) => s + r.s + (r.b || 0), 0), maxi = p => 
 const cour = () => fiche(...P.f[P.i]);
 function lancer(type, filtre = 'tout', tirage) {
   const d = auj(); let f;
-  if (type === 'defi') { const r = hasard(d); f = melanger(MODES, r).map(m => { const L = FICHES[m.id].filter(connu); return L[r() * L.length | 0]; }); }
-  else if (type === 'tour') f = melanger(MODES).map(m => tirer(m.id, 1, connu)[0]);
+  if (type === 'defi') { const r = hasard(d); f = melanger(TOUR, r).map(m => { const L = FICHES[m.id].filter(connu); return L[r() * L.length | 0]; }); }
+  else if (type === 'tour') f = melanger(TOUR).map(m => tirer(m.id, 1, connu)[0]);
   else f = tirer(type, 5, REGLAGE[type]?.[1][filtre]?.[1]);
   const fiches = f.map(x => [x.m, x.id]); if (tirage === true) return {type, filtre, d, f: fiches};
   if (S) quitterSalon();
@@ -84,15 +87,16 @@ function manche(neuf) {
   $('#quoi').textContent = M.q; $('#aide').textContent = P.ind ? 'Indice : ' + f.h : regle(f);
   const bi = $('#bIndice'); bi.disabled = P.ind; bi.textContent = P.ind ? 'Indice pris' : `Indice, −${COUT}`; valable();
   scene(f); Globe.monter($('#globe')); Globe.chercher(g => { if (P?.e !== 'cherche') return; P.pt = g; valable(); ici(); }); if (P.pt) Globe.remettre(P.pt); ici();
-  if (neuf) Globe.voler([12, 18], 1, P.i ? 700 : 0); compte(); if (P.e === 'cherche' && P.multi && P.res.length > P.i) P.e = 'attente'; if (P.e === 'attente') attendre();
+  if (neuf) Globe.toupie([12, 18]); compte(); if (P.e === 'cherche' && P.multi && P.res.length > P.i) P.e = 'attente'; if (P.e === 'attente') attendre();
   const s = P.f[P.i + 1]; if (s && aImage(s[0])) new Image().src = image(fiche(...s));
 }
-const regle = f => ({musiques: 'Écoute, puis touche le globe.', langues: 'Écoute, puis touche le globe là où on parle comme ça.', mots: 'Touche le globe à son point de départ.'}[f.m] || 'Pince la photo pour chercher des détails, puis touche le globe.');
+const regle = f => ({musiques: 'Écoute, puis touche le globe.', langues: 'Écoute, puis touche le globe là où on parle comme ça.', mots: 'Touche le globe à son point de départ.', rues: 'Promène-toi dans la rue, puis touche le globe.'}[f.m] || 'Pince la photo pour chercher des détails, puis touche le globe.');
 function ici() { const n = P.pt && Globe.pret ? Globe.pays(P.pt) || 'En mer' : ''; $('#ici').hidden = !n; $('#ici').innerHTML = ico.punaise + esc(n); }
 function valable() { const b = $('#bValider'); b.disabled = !P.pt || !Globe.pret; b.textContent = P.pt ? 'Je valide' : 'Touche le globe'; }
 
 function scene(f) {
-  const s = $('#scene'); s.textContent = '';
+  const s = $('#scene'); quitterRue(); s.textContent = '';
+  if (f.m === 'rues') { rue(s, f); return; }
   if (aImage(f.m)) {
     const im = new Image(); im.alt = 'Image à situer'; im.draggable = false; im.src = image(f); s.append(flou(image(f)), im); im.onerror = () => { s.innerHTML = '<div class="page langues"><p>La photo n’est pas arrivée. Vérifie la connexion, puis reviens à l’île.</p></div>'; };
     loupe(s, im, f.m === 'plats' || f.m === 'motifs'); const b = document.createElement('button'); b.className = 'rond coin'; b.innerHTML = ico.grand; b.setAttribute('aria-label', 'Voir la photo en grand'); b.onclick = () => agrandir(f); s.append(b);
@@ -136,15 +140,38 @@ const commande = (b, i) => (j, u, e) => { const t = e ? 'Réessayer' : (j ? ico.
 function lecture(f) {
   const d = document.createElement('div'); d.className = 'lecture'; d.innerHTML = '<button class="b"></button><span><i></i></span>'; const b = d.firstChild; b.onclick = () => Son.bascule(f); Son.suivre(d, f.id, commande(b, d.querySelector('i'))); return d;
 }
+// un vrai gramophone, photographié au Science Museum : le disque tourne sous le bras, le son sort du pavillon
 function platine(f) {
   const d = document.createElement('div'); d.className = 'platine';
-  d.innerHTML = `<svg viewBox="0 0 360 262" aria-hidden="true"><path d="M22 22h324a12 12 0 0 1 12 12v204a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12V34a12 12 0 0 1 12-12z" fill="#06202e" opacity=".28" transform="translate(2 8)"/><rect x="8" y="12" width="344" height="232" rx="14" fill="#fff3da"/><path d="M8 210h344v20a14 14 0 0 1-14 14H22a14 14 0 0 1-14-14z" fill="#e8cf9f"/><circle cx="153" cy="135" r="107" fill="#cdb27f"/>
-  <g class="disque"><circle cx="150" cy="130" r="105" fill="#1d0a33"/>${[98, 91, 84, 77, 70, 63, 56, 49].map((r, i) => `<circle cx="150" cy="130" r="${r}" fill="none" stroke="${i % 3 ? '#4a2a78' : '#7b52b5'}" stroke-width="1.600"/>`).join('')}<path d="M150 130L108 34a105 105 0 0 1 42-9zM150 130l42 96a105 105 0 0 1-42 9z" fill="#c9a4f2" opacity=".28"/><circle cx="150" cy="130" r="38" fill="#e2301f"/><path d="M150 92a38 38 0 0 1 0 76z" fill="#c22214"/><circle cx="150" cy="106" r="4" fill="#ffdd55"/><circle cx="150" cy="130" r="4.500" fill="#fff3da"/></g>
-  <circle cx="292" cy="52" r="21" fill="#e8cf9f"/><g class="bras"><path d="M292 52L276 150l-34 36" fill="none" stroke="#7f949f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M247 173l13 12-19 21-13-12z" fill="#e2301f"/></g><circle cx="292" cy="52" r="12" fill="#06202e"/><circle cx="289" cy="49" r="4" fill="#7f949f"/><circle cx="322" cy="190" r="13" fill="#e2301f"/><circle cx="319" cy="187" r="4.500" fill="#ff9080"/></svg>`; d.append(lecture(f));
+  d.innerHTML = `<svg viewBox="40 60 880 1110" aria-hidden="true"><g class="ondes">${[0, 1, 2, 3].map(i => `<ellipse cx="735" cy="385" rx="190" ry="300" transform="rotate(14 735 385)" style="--i:${i}"/>`).join('')}</g>
+  <ellipse cx="370" cy="1098" rx="330" ry="46" fill="#3a1f66" opacity=".28"/><g class="machine"><image href="img/gramophone.webp" width="960" height="1199"/><g transform="translate(325.6 861.6) scale(98 34.6)"><g class="disque"><image href="img/disque.webp" x="-1" y="-1" width="2" height="2"/></g><path d="M0 0L-.5-.86A1 1 0 0 1-.17-.98zM0 0L.5.86A1 1 0 0 1 .17.98z" fill="#fff" opacity=".13"/></g><image href="img/bras.webp" x="213" y="818" width="222" height="96"/></g></svg>`; d.append(lecture(f));
   Son.suivre(d, f.id, j => d.classList.toggle('joue', j));
   return d;
 }
 function lecteur(boite, f) { const b = document.createElement('button'); b.className = 'b'; b.onclick = () => Son.bascule(f); boite.append(b); Son.suivre(b, f.id, (j, u, e) => { const t = e ? 'Le son ne vient pas, réessayer' : j ? ico.pause + 'Pause' : ico.play + 'Réécouter'; if (b.dataset.t !== t) { b.dataset.t = t; b.innerHTML = t; } }); }
+
+// ───────── Rues : images de Mapillary, chargées seulement quand on y joue
+let visio = null, tourRue = 0; const charges = {};
+const quitterRue = () => { tourRue++; try { visio?.remove(); } catch {} visio = null; };
+const script = u => charges[u] ||= new Promise((ok, ko) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = () => { delete charges[u]; ko(); }; document.head.append(s); });
+async function chercherVue(f) {
+  if (f.vue) return f.vue; const [x, y] = f.g;
+  for (const [e, pano] of [[.012, 1], [.045, 1], [.02, 0]]) {
+    const q = await fetch(`https://graph.mapillary.com/images?access_token=${encodeURIComponent(CLE)}&fields=id,computed_geometry&limit=100${pano ? '&is_pano=true' : ''}&bbox=${[x - e, y - e, x + e, y + e].map(v => v.toFixed(5)).join()}`), r = await q.json().catch(() => ({}));
+    if (q.status === 400 && r.error?.code === 190 || q.status === 401) throw 'cle'; const L = (r.data || []).filter(i => i.computed_geometry).map(i => [d3.geoDistance(i.computed_geometry.coordinates, f.g), i.id]).sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)); if (L.length) return f.vue = L[0][1];
+  }
+  throw 'vide';
+}
+async function rue(s, f) {
+  const n = ++tourRue, box = document.createElement('div'), mot = document.createElement('div'); box.className = 'rue'; mot.className = 'page rues'; mot.innerHTML = '<p>La rue arrive…</p>'; s.append(box, mot);
+  try {
+    if (!charges.css) { charges.css = 1; document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="lib/mapillary.css">'); }
+    const [id] = await Promise.all([chercherVue(f), script('lib/mapillary.js')]); if (n !== tourRue) return;
+    visio = new mapillary.Viewer({accessToken: CLE, container: box, imageId: id, component: {cover: false}}); const v = visio;
+    v.on('image', () => { if (visio === v) mot.hidden = true; }); setTimeout(() => { if (visio === v && !mot.hidden) mot.innerHTML = '<p>C’est long… La connexion est peut-être lente.</p>'; }, 12000);
+    const b = document.createElement('button'); b.className = 'b f depart-rue'; b.textContent = 'Revenir au départ'; b.onclick = () => v.moveTo(id).catch(() => {}); s.append(b);
+  } catch (e) { if (n !== tourRue) return; mot.hidden = false; mot.innerHTML = `<div><p>${e === 'vide' ? 'Pas d’image de rue trouvée ici.' : e === 'cle' ? 'La clé Mapillary est refusée.' : 'La rue n’est pas arrivée. Vérifie la connexion.'}</p><button class="b">Réessayer</button></div>`; mot.querySelector('button').onclick = () => { box.remove(); mot.remove(); rue(s, f); }; }
+}
 
 // ───────── Loupe : pincer, glisser, double toucher, molette
 function loupe(box, im, tout) {
@@ -197,6 +224,7 @@ function remplir(box, f, jeu) {
     + (f.m === 'langues' ? `<p class="trad">${TRAD}</p>` : '');
   box.querySelector('.vignette')?.addEventListener('click', () => agrandir(photoDe(f) || f)); const mi = box.querySelector('.mini'); if (mi) lecteur(mi, f); if (f.m === 'musiques') { mi.append(marquePage(f)); const s = document.createElement('p'); s.className = 'spot'; s.innerHTML = lienSpotify(f); mi.after(s); }
   if (f.m === 'plats') { const z = document.createElement('div'); box.append(z); attend ? quiz(z, f) : recette(z, f, jeu && P?.q); }
+  if (f.m === 'rues') { const c = document.createElement('p'); c.className = 'cred'; c.innerHTML = 'Images : contributeurs de <a target="_blank" rel="noopener" href="https://www.mapillary.com/">Mapillary</a>, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>'; box.append(c); }
   if (f.a) { const c = document.createElement('p'); c.className = 'cred'; c.innerHTML = credit(f) + (f.i ? '<br>' + credit(photoDe(f)) : ''); box.append(c); }
   if (jeu) { const s = $('#bSuite'); if (P.multi && !S?.hote) return; s.classList.toggle('r', !attend); if (attend) s.textContent = 'Passer le quiz'; }
 }
@@ -233,7 +261,7 @@ function dessinerFin() {
   $('#fCopie').onclick = e => copier(e.currentTarget, `Hors carte, ${NOM(P).toLowerCase()}${P.type === 'defi' ? ' du ' + new Date().toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}).replace('défi du jour du', '') : ''} : ${nb(t)} sur ${nb(mx)}\n` + P.f.map(([m], i) => `${MODE[m].n} : ${nb(P.res[i].s + (P.res[i].b || 0))}`).join('\n'));
   Globe.monter($('#finGlobe')); Globe.reveler(P.f.map(([m, id], i) => ({g: P.res[i].pt, a: fiche(m, id).g, r: 0})), 900);
 }
-const tuile = (f, tag = 'span') => `<${tag} class="tuile ${f.m}">${aImage(f.m) || f.i ? `<img src="${image(photoDe(f) || f, 330)}" alt="" loading="lazy">` : f.m === 'musiques' ? '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1d0a33"/><circle cx="50" cy="50" r="38" fill="none" stroke="#7b52b5"/><circle cx="50" cy="50" r="29" fill="none" stroke="#7b52b5"/><circle cx="50" cy="50" r="18" fill="#e2301f"/><circle cx="50" cy="50" r="2.500" fill="#fff"/></svg>' : f.m === 'langues' ? `<span style="font:400 22px Phrases,Ecritures,serif">${esc(f.s.replace(/^["\s]+/, '').slice(0, f.k === 'lat' ? 4 : 2))}</span>` : `<span style="font:400 14px Phrases,serif">${esc(f.t)}</span>`}</${tag}>`;
+const tuile = (f, tag = 'span') => `<${tag} class="tuile ${f.m}">${aImage(f.m) || f.i ? `<img src="${image(photoDe(f) || f, 330)}" alt="" loading="lazy">` : f.m === 'musiques' ? '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1d0a33"/><circle cx="50" cy="50" r="38" fill="none" stroke="#7b52b5"/><circle cx="50" cy="50" r="29" fill="none" stroke="#7b52b5"/><circle cx="50" cy="50" r="18" fill="#e2301f"/><circle cx="50" cy="50" r="2.500" fill="#fff"/></svg>' : f.m === 'rues' ? '<img src="img/rues.webp" alt="" class="plan">' : f.m === 'langues' ? `<span style="font:400 22px Phrases,Ecritures,serif">${esc(f.s.replace(/^["\s]+/, '').slice(0, f.k === 'lat' ? 4 : 2))}</span>` : `<span style="font:400 14px Phrases,serif">${esc(f.t)}</span>`}</${tag}>`;
 
 // ───────── Mettre de côté : une liste gardée dans ce navigateur, à reporter dans Spotify
 const gardes = () => (mem.cote ||= []).map(id => fiche('musiques', id)).filter(Boolean);
@@ -257,13 +285,13 @@ for (const d of ['#fiche', '#depart']) $(d).addEventListener('click', e => { if 
 
 // ───────── Carnet
 function carnet() {
-  const C = $('#carnet'), tot = MODES.reduce((s, m) => s + FICHES[m.id].length, 0), n = MODES.reduce((s, m) => s + vus(m.id).length, 0);
+  const C = $('#carnet'), tot = OUVERTS.reduce((s, m) => s + FICHES[m.id].length, 0), n = OUVERTS.reduce((s, m) => s + vus(m.id).length, 0);
   C.innerHTML = `<div class="tetiere"><div class="large"><button class="b retour" style="background:none;padding-left:8px" data-r>${ico.retour}L’île</button><h1>Carnet</h1><p>${n ? `${pl(n, 'découverte')} sur ${tot}. Touche une case pour revoir la fiche, la recette ou l’enregistrement.` : `Vide pour l’instant : ${tot} découvertes à faire. Chaque manche jouée ajoute sa fiche ici, avec la recette pour les plats.`}</p><button class="b f" data-t>${mem.tout ? 'Cacher ce que je n’ai pas trouvé' : 'Tout montrer, quitte à gâcher la surprise'}</button></div></div><div class="large">` + playlist()
-    + MODES.map(m => { const v = vus(m.id), L = FICHES[m.id]; return `<section class="rayon" data-m="${m.id}"><h2>${m.n} <small>${v.length} sur ${L.length}</small></h2>${v.length || mem.tout ? '' : `<p>Rien encore de ce côté de l’île.</p><button class="b" data-j="${m.id}">Jouer</button>`}<div class="grille">${L.filter(f => v.includes(f.id) || mem.tout).map(f => `<button class="case" data-m="${m.id}" data-id="${esc(f.id)}">${tuile(f)}<small>${esc(m.id === 'mots' ? f.p : f.t)}</small></button>`).join('')}${v.length && v.length < L.length && !mem.tout ? `<button class="vide" data-j="${m.id}" aria-label="${pl(L.length - v.length, 'découverte')} à faire, jouer">+${L.length - v.length}</button>` : ''}</div></section>`; }).join('') + `<p style="padding:26px 0 40px"><button class="b" data-z>Effacer mes scores et mon carnet</button></p></div>`;
+    + OUVERTS.map(m => { const v = vus(m.id), L = FICHES[m.id]; return `<section class="rayon" data-m="${m.id}"><h2>${m.n} <small>${v.length} sur ${L.length}</small></h2>${v.length || mem.tout ? '' : `<p>Rien encore de ce côté de l’île.</p><button class="b" data-j="${m.id}">Jouer</button>`}<div class="grille">${L.filter(f => v.includes(f.id) || mem.tout).map(f => `<button class="case" data-m="${m.id}" data-id="${esc(f.id)}">${tuile(f)}<small>${esc(m.id === 'mots' ? f.p : f.t)}</small></button>`).join('')}${v.length && v.length < L.length && !mem.tout ? `<button class="vide" data-j="${m.id}" aria-label="${pl(L.length - v.length, 'découverte')} à faire, jouer">+${L.length - v.length}</button>` : ''}</div></section>`; }).join('') + `<p style="padding:26px 0 40px"><button class="b" data-z>Effacer mes scores et mon carnet</button></p></div>`;
   C.querySelector('[data-r]').onclick = () => aller('accueil'); C.querySelector('[data-t]').onclick = () => { mem.tout = !mem.tout; garder(); const y = scrollY; carnet(); scrollTo(0, y); };
   C.querySelectorAll('[data-oter]').forEach(b => b.onclick = () => { mem.cote = mem.cote.filter(id => id !== b.dataset.oter); garder(); const y = scrollY; carnet(); scrollTo(0, y); }); const sp = C.querySelector('[data-spot]'); if (sp) sp.onclick = () => copier(sp, gardes().filter(f => f.k).map(f => 'spotify:track:' + f.k).join('\n'));
   C.querySelectorAll('[data-id]').forEach(b => b.onclick = () => ouvrir(fiche(b.dataset.m, b.dataset.id))); C.querySelectorAll('[data-j]').forEach(b => b.onclick = () => choisir(b.dataset.j));
-  const z = C.querySelector('[data-z]'); z.onclick = () => { if (!z.dataset.s) { z.dataset.s = 1; z.textContent = 'Toucher encore pour tout effacer'; return; } mem = {rec: {}, vus: {}, tire: {}, jours: {}, parties: 0, tout: false, cote: mem.cote || []}; garder(); carnet(); scrollTo(0, 0); };
+  const z = C.querySelector('[data-z]'); z.onclick = () => { if (!z.dataset.s) { z.dataset.s = 1; z.textContent = 'Toucher encore pour tout effacer'; return; } mem = {rec: {}, vus: {}, tire: {}, jours: {}, parties: 0, tout: false, cote: mem.cote || [], globe: mem.globe}; garder(); carnet(); scrollTo(0, 0); };
 }
 
 // ───────── Crédits
@@ -274,6 +302,8 @@ function credits() {
   <h2>Photos</h2><p>Elles viennent de Wikimedia Commons, sous licence libre. Chaque fiche donne l’auteur et la licence. Celles des musiciens et des instruments sont rangées avec les musiques.</p>${L(['lieux', 'plats', 'ciel', 'motifs'])}
   <h2>Musiques et voix</h2><p>Ce sont de vrais enregistrements, publiés sur Wikimedia Commons sous licence libre ou dans le domaine public. La plupart des voix viennent des bénévoles de <a target="_blank" rel="noopener" href="https://librivox.org/">LibriVox</a>. La plupart des photos et tous les sons sont chargés directement depuis les serveurs de Wikimedia, qui voient donc passer ton adresse IP, comme quand tu lis Wikipédia.</p>${L(['musiques', 'langues'])}
   <h2>Textes</h2><p>La phrase des langues est l’article 1 de la Déclaration universelle des droits de l’homme, dans les traductions réunies par le projet <a target="_blank" rel="noopener" href="https://www.unicode.org/udhr/">UDHR in Unicode</a>. Recettes, histoires de mots, fiches et indices ont été rédigés par Claude : une erreur est possible, surtout dans les étymologies, où les spécialistes ne sont pas toujours d’accord.</p>
+  <h2>Gramophone et globe</h2><p>Le gramophone est un EMG Mark Xb fabriqué à la main vers 1934, <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:EMG_Mark_Xb_handmade_gramophone,_c_1934._(9660572765).jpg">photo du Science Museum de Londres</a>, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr">CC BY-SA 2.0</a>, détourée et animée ; les sillons viennent d’un <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Record,_gramophone_(AM_14129-3).jpg">disque du musée d’Auckland</a>, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Le globe porte les <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_new_twelve_inch_terrestrial_globe_(gores)._LOC_2007627521.jpg">fuseaux d’un globe Rand McNally de 1887</a>, Bibliothèque du Congrès, domaine public. Les frontières et les noms modernes sont dessinés par-dessus : ceux de la gravure sont de son époque.</p>
+  <h2>Rues</h2><p>Les images de rue viennent de <a target="_blank" rel="noopener" href="https://www.mapillary.com/">Mapillary</a>, prises par ses contributeurs, sous licence CC BY-SA 4.0. Elles sont chargées depuis ses serveurs, qui appartiennent à Meta et voient passer ton adresse IP.</p>
   <h2>Parties à plusieurs</h2><p>Les navigateurs des joueurs se parlent directement, avec la bibliothèque PeerJS (licence MIT). Le serveur public de PeerJS sert à les mettre en relation. Les autres joueurs peuvent donc techniquement voir ton adresse IP. Rien n’est enregistré : le salon disparaît quand l’hôte ferme sa page.</p>
   <h2>Carte et lettres</h2><p>Fond de carte <a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a>, domaine public, retouché : la Crimée, le Golan et le Sahara occidental y suivent la position de l’ONU. Les territoires peu ou pas reconnus, comme le Kosovo, Taïwan ou le Somaliland, gardent leur nom. Globe dessiné avec d3-geo. Caractères Sofia Sans, Noto et une version réduite de Gentium Book Plus, sous licence OFL. Le détail des licences est dans <a target="_blank" href="LICENCES.txt">LICENCES.txt</a>.</p></div></div>`;
   $('#credits [data-r]').onclick = () => aller('accueil');
@@ -281,9 +311,9 @@ function credits() {
 
 // ───────── Accueil : l'île
 function ile() {
-  const E = ILE.e, dec = {ciel: [-6, 0], lieux: [6, -14], langues: [2, 0], plats: [0, 0], motifs: [6, -6], musiques: [-14, 72], mots: [4, 6]}, cote = ILE.cote + ILE.p.ilots;
+  const E = ILE.e, dec = {ciel: [-6, 0], lieux: [6, -14], langues: [2, 0], plats: [0, 0], motifs: [6, -6], musiques: [-14, 72], mots: [4, 6], rues: [0, 0]}, cote = ILE.cote + ILE.p.ilots + ILE.p.rues;
   $('#ile').innerHTML = [58, 40, 24].map((w, i) => `<path d="${cote}" fill="none" stroke="var(--vague)" stroke-width="${w * 2}" stroke-linejoin="round" opacity="${[.35, .4, .55][i]}"/>`).join('')
-    + `<path d="${cote}" transform="translate(7 12)" fill="#06202e" opacity=".34"/><image href="img/ile.webp" width="800" height="880" preserveAspectRatio="none"/>`
+    + `<path d="${cote}" transform="translate(7 12)" fill="#06202e" opacity=".34"/><image href="img/ile.webp" width="800" height="880" preserveAspectRatio="none"/><image href="img/rues.webp" x="708" y="40" width="200" height="300"/>`
     + `<g transform="translate(556 790) scale(.86)"><use href="#serpent" width="250" height="130"/></g><text class="dragons" x="30" y="880">Hic sunt dracones</text>`
     + MODES.map(m => { const [x, y] = [E[m.id][0] + dec[m.id][0], E[m.id][1] + dec[m.id][1]], r = record(m.id), w = m.n.length * 17.5 + 40, h = r ? 88 : 60, s = `${nb(r || 0)}`; return `<g class="prov" role="button" tabindex="0" data-m="${m.id}" aria-label="${m.n}${r ? ', record ' + s : ''}"><path d="${ILE.p[m.id]}"/><rect class="ombre" x="${x - w / 2 + 4}" y="${y - 24}" width="${w}" height="${h}" rx="7"/><rect class="pap" x="${x - w / 2}" y="${y - 30}" width="${w}" height="${h}" rx="7"/><text x="${x}" y="${y + 16}">${m.n}</text>${r ? `<text class="s" x="${x}" y="${y + 45}">${s}</text>` : ''}</g>`; }).join('');
   $('#ile').querySelectorAll('.prov').forEach(g => { g.onclick = () => choisir(g.dataset.m); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisir(g.dataset.m); } }; });
@@ -292,10 +322,10 @@ function accueil() {
   ile(); const d = auj(), fait = mem.jours[d], n = MODES.reduce((s, m) => s + vus(m.id).length, 0), J = $('#jour'), enCours = P && P.e !== 'fini';
   J.innerHTML = (enCours ? `<button class="b f" id="bReprendre">Reprendre : ${esc(NOM(P))}, manche ${P.i + 1}</button>` : '')
     + (fait != null ? `<button class="b r" id="bTour"><span class="pastille">${ico.punaise}</span><span>Tour de l’île<small>Défi du jour joué : ${nb(fait)} points. Le prochain arrive demain.</small></span></button>` : `<button class="b r" id="bDefi"><span class="pastille">${ico.punaise}</span><span>Défi du jour<small>Sept manches, une par province</small></span></button>`);
-  const V = {lieux: '-178px -45px', plats: '-150px -140px', musiques: '-70px -216px', langues: '-60px -124px', mots: '-208px -262px', ciel: '-66px -72px', motifs: '-238px -158px'};
-  $('#jeux').innerHTML = MODES.map(m => `<li><button data-m="${m.id}"><i style="--x:${V[m.id].split(' ')[0]};--y:${V[m.id].split(' ')[1]}"></i><span><b>${m.n}</b><small>${m.q} ${pl(FICHES[m.id].length, m.u)}</small></span><em>${record(m.id) ? nb(record(m.id)) : ''}</em></button></li>`).join('');
+  const V = {lieux: '-178px -45px', plats: '-150px -140px', musiques: '-70px -216px', langues: '-60px -124px', mots: '-208px -262px', ciel: '-66px -72px', motifs: '-238px -158px', rues: '0px 0px'};
+  $('#jeux').innerHTML = MODES.map(m => `<li><button data-m="${m.id}"><i class="v-${m.id}" style="--x:${V[m.id].split(' ')[0]};--y:${V[m.id].split(' ')[1]}"></i><span><b>${m.n}</b><small>${m.id === 'rues' && !CLE ? 'Bientôt ouvert' : m.q + ' ' + pl(FICHES[m.id].length, m.u)}</small></span><em>${record(m.id) ? nb(record(m.id)) : ''}</em></button></li>`).join('');
   $('#jeux').querySelectorAll('button').forEach(b => b.onclick = () => choisir(b.dataset.m));
-  $('#bilan').textContent = n ? `${pl(n, 'découverte')} dans ton carnet` : `${MODES.reduce((s, m) => s + FICHES[m.id].length, 0)} découvertes à faire`;
+  $('#bilan').textContent = n ? `${pl(n, 'découverte')} dans ton carnet` : `${OUVERTS.reduce((s, m) => s + FICHES[m.id].length, 0)} découvertes à faire`;
   $('#bMulti').firstElementChild.nextElementSibling.innerHTML = S ? `Salon ${S.code}<small>Revenir avec les autres</small>` : 'Jouer à plusieurs<small>De 2 à 10, chacun sur son écran</small>'; const nc = gardes().length; $('#bPlaylist').hidden = !nc; $('#bPlaylist').textContent = `Ma playlist, ${pl(nc, 'morceau', 'morceaux')}`; if ($('#bTour')) $('#bTour').onclick = () => lancer('tour'); if ($('#bDefi')) $('#bDefi').onclick = () => lancer('defi'); if ($('#bReprendre')) $('#bReprendre').onclick = reprendre;
 }
 function reafficher() { P.e === 'vu' ? reponse(false) : manche(false); }
@@ -304,7 +334,7 @@ const reglage = {lieux: 'tout', musiques: 'facile'};
 function choisir(id) {
   const m = MODE[id], D = $('#depart'), [titre, choix] = REGLAGE[id] || [], cl = () => cle({type: id, filtre: reglage[id] || 'tout'});
   D.dataset.m = id;
-  D.innerHTML = `<button class="rond ferme" aria-label="Fermer">${ico.croix}</button><div class="bandeau ${id}">${m.b ? `<img src="${image(fiche(id, m.b), 960)}" alt="">` : {langues: 'ა አ 한 ក あ ß ہ', mots: 'gong moka sauna', musiques: ''}[id]}</div><div class="dedans"><h2>${m.n}</h2><p>${m.d}</p>${choix ? `<fieldset><legend>${titre}</legend><div class="puces">${Object.entries(choix).map(([k, [n, f]]) => `<button data-f="${k}">${n}<small>${FICHES[id].filter(f).length}</small></button>`).join('')}</div><p class="mot-niveau" aria-live="polite" hidden></p></fieldset>` : ''}<p class="rec"></p><button class="b r">Jouer cinq manches</button></div>`;
+  D.innerHTML = `<button class="rond ferme" aria-label="Fermer">${ico.croix}</button><div class="bandeau ${id}">${m.b ? `<img src="${image(fiche(id, m.b), 960)}" alt="">` : {langues: 'ა አ 한 ក あ ß ہ', mots: 'gong moka sauna', musiques: '', rues: ''}[id]}</div><div class="dedans"><h2>${m.n}</h2><p>${m.d}</p>${choix ? `<fieldset><legend>${titre}</legend><div class="puces">${Object.entries(choix).map(([k, [n, f]]) => `<button data-f="${k}">${n}<small>${FICHES[id].filter(f).length}</small></button>`).join('')}</div><p class="mot-niveau" aria-live="polite" hidden></p></fieldset>` : ''}<p class="rec"></p><button class="b r" ${id === 'rues' && !CLE ? 'disabled' : ''}>${id === 'rues' && !CLE ? 'Bientôt ouvert' : 'Jouer cinq manches'}</button></div>`;
   const maj = () => { const r = mem.rec[cl()], x = choix?.[reglage[id]]?.[2], N = D.querySelector('.mot-niveau'); D.querySelector('.rec').textContent = `${pl(FICHES[id].length, m.u)} en tout, ${vus(id).length} dans ton carnet.${r ? ' Record : ' + nb(r) + '.' : ''}`; if (N) { N.hidden = !x; N.textContent = x || ''; } D.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === reglage[id])); };
   maj(); D.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { reglage[id] = b.dataset.f; maj(); }); D.querySelector('.ferme').onclick = () => D.close(); D.querySelector('.b.r').onclick = () => { D.close(); lancer(id, reglage[id]); }; D.showModal(); D.scrollTop = 0; D.querySelector('.b.r').focus({preventScroll: true});
 }
@@ -406,7 +436,7 @@ function salon() {
     const J = e?.js || [], reg = e?.reg || {}, R = REGLAGE[reg.type], jeu = reg.type === 'tour' ? 'Tour de l’île' : MODE[reg.type]?.n, joue = e?.p && e.p.e !== 'fini', puces = (n, L, v) => `<fieldset><legend>${n}</legend><div class="puces">${L.map(([k, t]) => `<button data-${v}="${k}" aria-pressed="${String(reg[v]) === String(k)}">${t}</button>`).join('')}</div></fieldset>`;
     Z.innerHTML = tete('Salon', 'Envoie le lien ou dicte le code.') + `<div class="large corps"><div class="invite"><strong class="code" aria-label="Code ${S.code.split('').join(' ')}">${S.code}</strong><div><button class="b f2" data-lien>Copier le lien</button>${navigator.share ? '<button class="b f2" data-part>Partager</button>' : ''}</div></div>
       <h2>${pl(J.filter(j => j.la).length, 'joueur')}</h2><ul class="joueurs">${J.map((j, n) => `<li class="${j.la ? '' : 'parti'}"><i style="background:${TEINTES[n]}"></i>${esc(j.nom)}${n === S.moi ? ' <small>(toi)</small>' : ''}${n ? '' : ' <small>hôte</small>'}</li>`).join('')}</ul>`
-      + (joue ? `<button class="b r" data-jeu>Revenir à la partie</button>` : S.hote ? `<h2>La partie</h2>${puces('Quel jeu ?', [['tour', 'Tour de l’île<small>un de chaque</small>'], ...MODES.map(m => [m.id, m.n])], 'type')}${R ? puces(R[0], Object.entries(R[1]).map(([k, [n]]) => [k, n]), 'filtre') : ''}${puces('Temps par manche', Object.entries(TEMPS), 'temps')}<button class="b r" data-go>${J.filter(j => j.la).length > 1 ? 'Lancer la partie' : 'Lancer, même seul'}</button>`
+      + (joue ? `<button class="b r" data-jeu>Revenir à la partie</button>` : S.hote ? `<h2>La partie</h2>${puces('Quel jeu ?', [['tour', 'Tour de l’île<small>un de chaque</small>'], ...OUVERTS.map(m => [m.id, m.n])], 'type')}${R ? puces(R[0], Object.entries(R[1]).map(([k, [n]]) => [k, n]), 'filtre') : ''}${puces('Temps par manche', Object.entries(TEMPS), 'temps')}<button class="b r" data-go>${J.filter(j => j.la).length > 1 ? 'Lancer la partie' : 'Lancer, même seul'}</button>`
       : `<h2>La partie</h2><p>${jeu ? `${esc(jeu)}${R && reg.filtre !== 'tout' ? ', ' + esc(R[1][reg.filtre]?.[0].toLowerCase()) : ''}. ${reg.temps ? TEMPS[reg.temps] + ' par manche' : 'Sans limite de temps'}.` : ''} ${esc(nomDe(0))} choisit et lance.</p>`) + '</div>';
     const cp = Z.querySelector('[data-lien]'); cp.onclick = () => copier(cp, lien(S.code)); const sh = Z.querySelector('[data-part]'); if (sh) sh.onclick = () => navigator.share({title: 'Hors carte', text: `Rejoins ma partie de Hors carte, code ${S.code}`, url: lien(S.code)}).catch(() => {});
     const regler = (k, v) => { S.reg[k] = v; if (k === 'type') S.reg.filtre = v === 'musiques' ? 'facile' : 'tout'; const y = scrollY; diffuser(); scrollTo(0, y); Z.querySelector(`[data-${k}="${v}"]`)?.focus({preventScroll: true}); };
@@ -419,7 +449,7 @@ addEventListener('beforeunload', e => { if (S?.hote && S.js.some((j, n) => n && 
 
 // ───────── Navigation
 const VUES = ['accueil', 'jeu', 'fin', 'carnet', 'credits', 'salon'];
-function montrer(v) { vue = v; for (const x of VUES) $('#' + x).hidden = x !== v; if (v !== 'jeu') Son.stop(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); if (v === 'accueil') accueil(); if (v === 'carnet') carnet(); if (v === 'credits') credits(); if (v === 'fin') dessinerFin(); if (v === 'salon') salon(); scrollTo(0, 0); }
+function montrer(v) { vue = v; for (const x of VUES) $('#' + x).hidden = x !== v; if (v !== 'jeu') { Son.stop(); quitterRue(); } document.querySelectorAll('dialog[open]').forEach(d => d.close()); if (v === 'accueil') accueil(); if (v === 'carnet') carnet(); if (v === 'credits') credits(); if (v === 'fin') dessinerFin(); if (v === 'salon') salon(); scrollTo(0, 0); }
 const ancre = {accueil: 'accueil', jeu: 'partie', fin: 'score', carnet: 'carnet', credits: 'credits', get salon() { return S ? 'salon-' + S.code : 'salon'; }};
 function aller(v) { montrer(v); const h = ancre[v]; if ((location.hash.slice(1) || 'accueil') !== h) location.hash = h; }
 function versSalon(h) { const m = h.match(/^salon(?:-([A-Za-z]{4}))?$/); if (!m) return false; const c = codePropre(m[1]); if (c && (!S || S.code !== c)) { quitterSalon(); codeVoulu = c; } else if (!S) codeVoulu ||= dernierCode(); montrer('salon'); return true; }
@@ -432,6 +462,7 @@ addEventListener('hashchange', route);
 // ───────── Commandes de la partie
 $('#bCarnet').onclick = () => aller('carnet'); $('#bPlaylist').onclick = () => { aller('carnet'); $('#playlist').scrollIntoView(); }; $('#bCredits').onclick = () => aller('credits'); $('#bQuit').onclick = () => aller(P?.multi && S ? 'salon' : 'accueil'); $('#bMulti').onclick = () => { avis = ''; aller('salon'); };
 $('#bValider').onclick = () => valider(); $('#bIndice').onclick = () => { if (P.e === 'attente') { devoilerTous(); return; } P.ind = true; $('#aide').textContent = 'Indice : ' + cour().h; $('#bIndice').disabled = true; $('#bIndice').textContent = 'Indice pris'; };
+const habit = () => { const v = mem.globe !== 'moderne'; Globe.habiller(v); $('#bHabit').setAttribute('aria-pressed', v); $('#bHabit').title = v ? 'Globe de 1887, passer à la carte simple' : 'Carte simple, passer au globe de 1887'; }; $('#bHabit').onclick = () => { mem.globe = mem.globe === 'moderne' ? 'ancien' : 'moderne'; garder(); habit(); }; habit();
 $('#zPlus').onclick = () => Globe.zoomer(1.8); $('#zMoins').onclick = () => Globe.zoomer(1 / 1.8);
 {
   const sans = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’'\-]/g, ' '), I = $('#iCherche'), U = $('#cherche ul'); let L = [], sel = 0;

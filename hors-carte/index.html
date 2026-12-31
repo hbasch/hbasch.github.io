@@ -97,7 +97,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
     <button class="b f" id="bCarnet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6zM6 7H3M6 12H3M6 17H3M10 8h5M10 12h5"/></svg>Carnet</button></div>
     <p class="chapo">Une photo, un plat, une musique, une phrase. Plante la punaise là d’où ça vient. Chaque province de l’île est un jeu.</p>
   </div>
-  <div class="carte"><svg id="ile" viewBox="0 8 800 902" role="group" aria-label="Île des jeux : touche une province pour choisir un jeu"></svg></div>
+  <div class="carte"><svg id="ile" viewBox="0 8 915 902" role="group" aria-label="Île des jeux : touche une province pour choisir un jeu"></svg></div>
   <div class="gauche"><div class="jour" id="jour"></div><div class="jour"><button class="b f" id="bMulti"><span class="pastille duo"><svg viewBox="0 0 60 58" aria-hidden="true"><use href="#punaise" x="0" y="6" width="34" height="50"/><use href="#punaise" x="24" y="0" width="34" height="50" style="filter:hue-rotate(215deg)"/></svg></span><span></span></button></div></div>
 </div>
 <nav class="legende-carte large" aria-label="Les sept jeux"><ul class="jeux" id="jeux"></ul></nav>
@@ -177,7 +177,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
     <div class="attente" id="attente">Le globe arrive<i><b></b></i></div>
     <div class="cherche" id="cherche"><form role="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg><input id="iCherche" type="search" autocomplete="off" aria-label="Chercher un pays ou une ville" placeholder="Pays ou ville"></form><ul hidden></ul></div>
     <div class="ici" id="ici" hidden></div>
-    <div class="zoom"><button class="rond" id="zPlus" aria-label="Zoomer"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="rond" id="zMoins" aria-label="Dézoomer"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+    <div class="zoom"><button class="rond" id="bHabit" aria-label="Globe ancien"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M5 10h14M12 3c-4 4-4 10 0 14 4-4 4-10 0-14M12 17v4M8 21h8"/></svg></button><button class="rond" id="zPlus" aria-label="Zoomer"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="rond" id="zMoins" aria-label="Dézoomer"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
   </div>
   <div class="actions"><button class="b" id="bIndice">Indice</button><button class="b r" id="bValider" disabled>Touche le globe</button></div>
   <div id="feuille"></div>
@@ -229,7 +229,7 @@ body{background:var(--mer) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .jeux button{grid-template-columns:52px minmax(0,1fr) auto;gap:12px;padding:0 14px 0 0;min-height:64px;border:0;border-radius:6px;overflow:hidden;background:var(--fiche);box-shadow:3px 4px 0 #06202e40;transition:transform .1s}
 .jeux button:hover{transform:translateY(-2px)}.jeux i{width:52px;height:100%;min-height:64px;border-radius:0;background-color:var(--jeu);background-position:calc(var(--x) + 6px) calc(var(--y) + 12px)}.jeux b{font-size:19px;line-height:1.15}.jeux small{display:block;line-height:1.2}.jeux button:hover b{text-decoration:none}
 .bas{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;font-size:16px;font-weight:500;width:100%;margin-top:10px}
-@media(min-width:900px){#accueil>.haut{min-height:0;grid-template:1fr auto/minmax(0,5fr) minmax(0,7fr)}.carte{width:min(100%,calc(100vh - 265px),720px);min-width:440px}.legende-carte{margin-top:16px}.jeux{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.jeux button{grid-template:64px auto/1fr auto;gap:0;height:100%;align-content:start;padding:0}.jeux i{grid-column:1/3;width:100%;height:64px;min-height:0;background-size:600px 660px;background-position:calc(var(--x)*2 + 30px) calc(var(--y)*2 - 8px)}.jeux span{padding:9px 12px 11px}.jeux em{padding:9px 12px 0 0;align-self:start}}
+@media(min-width:900px){#accueil>.haut{min-height:0;grid-template:1fr auto/minmax(0,5fr) minmax(0,7fr)}.carte{width:min(100%,calc(100vh - 265px),720px);min-width:440px}.legende-carte{margin-top:16px}.jeux{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}.jeux button{grid-template:64px auto/1fr auto;gap:0;height:100%;align-content:start;padding:0}.jeux i{grid-column:1/3;width:100%;height:64px;min-height:0;background-size:600px 660px;background-position:calc(var(--x)*2 + 30px) calc(var(--y)*2 - 8px)}.jeux span{padding:9px 12px 11px}.jeux em{padding:9px 12px 0 0;align-self:start}}
 @media(min-width:900px) and (max-width:1180px){.jeux{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* partie */
 #jeu{background:var(--mer)}.question{background:var(--jeu);color:#06202e}.question p{color:#06202ecc}.points i.la{background:var(--jeu);border-color:var(--ink)}
@@ -253,6 +253,14 @@ body{background:var(--mer) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .boutons{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .cote ol{list-style:none;margin:12px 0 18px;padding:0}.cote li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--trait);padding:8px 0}.cote li .case{flex:1;grid-template-columns:56px minmax(0,1fr);align-items:center;align-content:center;gap:12px}.cote li b{display:block;line-height:1.2}.cote .act{display:flex;gap:4px;align-items:center}.cote .act .b{margin:0;padding-inline:14px;font-size:16px;min-height:44px}.cote p{max-width:62ch}
 @media(min-width:900px){.grille{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:18px 14px}.case small{font-size:15px}}
+/* rues, gramophone, globe */
+[data-m=rues]{--jeu:#b9c9d4}.bandeau.rues{background:url(img/rues.webp) 50% 40%/150%}.jeux i.v-rues{background-image:url(img/rues.webp);background-size:170%!important;background-position:45% 30%!important}.tuile.rues{background:#b9c9d4}
+.rue{position:absolute;inset:0;background:#0b1c26}.page.rues{background:#b9c9d4;color:#06202e;font-weight:600;font-size:20px}.page.rues .b{margin-top:12px;background:#06202e;color:#fff}.depart-rue{position:absolute;left:10px;top:10px;min-height:40px;padding:6px 14px;font-size:16px;z-index:3}
+.platine>svg{overflow:visible}.disque{transform-origin:0 0}.ondes ellipse{fill:none;stroke:#7b52b5;stroke-width:16;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.joue .ondes ellipse{animation:onde 3.2s linear infinite;animation-delay:calc(var(--i)*-.8s)}@keyframes onde{0%{scale:.75;opacity:0}15%{opacity:.6}100%{scale:2.3;opacity:0}}
+.joue .machine{animation:pulse .64s ease-in-out infinite alternate;transform-origin:370px 1140px}@keyframes pulse{to{transform:scale(1.006,.992)}}
+@media(max-width:899px){.platine>svg{inset:auto 0 44px;height:calc(100% + 40px)}.platine{overflow:hidden}}
+.zoom #bHabit{margin-bottom:4px}@media(min-width:900px){#accueil .tete{display:grid;justify-items:start}#bCarnet{position:static;order:-1;margin-bottom:16px}}#bHabit[aria-pressed=true]{background:#f3e3b8;color:#4a2410}
 /* à plusieurs */
 .gauche .jour{padding-block:4px 6px}.gauche{padding-bottom:12px}.duo svg{width:34px!important;height:32px!important}#bMulti{box-shadow:0 4px 0 #06202e40;transition:transform .08s,box-shadow .08s}#bMulti:active{transform:translateY(4px);box-shadow:none}
 @media(min-width:900px){.gauche{align-self:start}.gauche .jour{justify-items:stretch;width:max-content;min-width:330px;padding-block:14px 0}.gauche .jour+.jour{padding-top:12px}}
@@ -266,9 +274,9 @@ body{background:var(--mer) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .invite{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;background:#ffdd55;color:#06202e;padding:14px 20px;border-radius:6px;box-shadow:3px 5px 0 #06202e33}.invite .code{font:900 84px/.9 "Sofia X",sans-serif;letter-spacing:.08em}.invite div{display:flex;flex-wrap:wrap;gap:10px}.b.f2{background:#06202e;color:#fff}
 .joueurs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.joueurs li{display:flex;align-items:center;gap:9px;background:var(--creux);border-radius:22px;padding:9px 16px 9px 12px;font-weight:600}.joueurs small{font-weight:500;color:var(--encre2)}#salon [data-go],#salon [data-jeu]{min-height:58px;font-size:21px;padding-inline:34px;margin-top:8px}
 </style>
-<script src="data/ile.js?v=4"></script><script src="data/lieux.js?v=4"></script><script src="data/plats.js?v=4"></script><script src="data/musiques.js?v=4"></script><script src="data/langues.js?v=4"></script><script src="data/mots.js?v=4"></script><script src="data/ciel.js?v=4"></script>
+<script src="data/cle.js"></script><script src="data/rues.js?v=5"></script><script src="data/ile.js?v=5"></script><script src="data/lieux.js?v=5"></script><script src="data/plats.js?v=5"></script><script src="data/musiques.js?v=5"></script><script src="data/langues.js?v=5"></script><script src="data/mots.js?v=5"></script><script src="data/ciel.js?v=5"></script>
 <script src="lib/d3-array.min.js"></script><script src="lib/d3-geo.min.js"></script><script src="lib/topojson-client.min.js"></script>
-<script src="globe.js?v=4"></script>
-<script src="jeu.js?v=4"></script>
+<script src="globe.js?v=5"></script>
+<script src="jeu.js?v=5"></script>
 </body>
 </html>
