@@ -62,12 +62,14 @@ const REGLAGE = {lieux: ['Quel terrain ?', FILTRES], musiques: ['Quel niveau ?',
 const PLEIN = 5000, COUT = 500; let P = null, vue = 'accueil';
 const total = p => p.res.reduce((s, r) => s + r.s + (r.b || 0), 0), maxi = p => p.f.reduce((s, [m]) => s + PLEIN + (m === 'plats' ? 1000 : 0), 0);
 const cour = () => fiche(...P.f[P.i]);
-function lancer(type, filtre = 'tout') {
+function lancer(type, filtre = 'tout', tirage) {
   const d = auj(); let f;
   if (type === 'defi') { const r = hasard(d); f = melanger(MODES, r).map(m => { const L = FICHES[m.id].filter(connu); return L[r() * L.length | 0]; }); }
   else if (type === 'tour') f = melanger(MODES).map(m => tirer(m.id, 1, connu)[0]);
   else f = tirer(type, 5, REGLAGE[type]?.[1][filtre]?.[1]);
-  P = {type, filtre, d, f: f.map(x => [x.m, x.id]), i: 0, e: 'cherche', ind: false, pt: null, res: [], q: null};
+  const fiches = f.map(x => [x.m, x.id]); if (tirage === true) return {type, filtre, d, f: fiches};
+  if (S) quitterSalon();
+  P = {type, filtre, d, f: fiches, i: 0, e: 'cherche', ind: false, pt: null, res: [], q: null};
   aller('jeu'); manche(true);
 }
 const score = (d, r) => Math.round(PLEIN * Math.exp(-Math.max(0, d - r) / 1491.7));
@@ -81,8 +83,8 @@ function manche(neuf) {
   const f = cour(), M = MODE[f.m]; Son.stop(); P.e = 'cherche'; $('#jeu').className = aImage(f.m) ? 'photo' : f.m; $('#jeu').dataset.m = f.m; barre();
   $('#quoi').textContent = M.q; $('#aide').textContent = P.ind ? 'Indice : ' + f.h : regle(f);
   const bi = $('#bIndice'); bi.disabled = P.ind; bi.textContent = P.ind ? 'Indice pris' : `Indice, −${COUT}`; valable();
-  scene(f); Globe.monter($('#globe')); Globe.chercher(g => { P.pt = g; valable(); ici(); }); if (P.pt) Globe.remettre(P.pt); ici();
-  if (neuf) Globe.voler([12, 18], 1, P.i ? 700 : 0);
+  scene(f); Globe.monter($('#globe')); Globe.chercher(g => { if (P?.e !== 'cherche') return; P.pt = g; valable(); ici(); }); if (P.pt) Globe.remettre(P.pt); ici();
+  if (neuf) Globe.voler([12, 18], 1, P.i ? 700 : 0); compte(); if (P.e === 'cherche' && P.multi && P.res.length > P.i) P.e = 'attente'; if (P.e === 'attente') attendre();
   const s = P.f[P.i + 1]; if (s && aImage(s[0])) new Image().src = image(fiche(...s));
 }
 const regle = f => ({musiques: 'Écoute, puis touche le globe.', langues: 'Écoute, puis touche le globe là où on parle comme ça.', mots: 'Touche le globe à son point de départ.'}[f.m] || 'Pince la photo pour chercher des détails, puis touche le globe.');
@@ -164,19 +166,23 @@ function agrandir(f) {
 }
 
 // ───────── Réponse
-function valider() {
-  if (!P?.pt || P.e !== 'cherche' || !Globe.pret) return; const f = cour(), d = d3.geoDistance(P.pt, f.g) * 6371;
-  P.res.push({d, s: Math.max(0, score(d, f.r) - (P.ind ? COUT : 0)), ind: P.ind, pt: P.pt, b: 0}); P.e = 'vu'; P.q = f.m === 'plats' ? {o: melanger([...f.oui, ...f.non]), c: [], ok: false} : null; decouvrir(f); reponse(true);
+const VIDE = () => ({d: null, s: 0, ind: false, pt: null, b: 0, vide: true});
+const preparerQuiz = f => f.m === 'plats' ? {o: melanger([...f.oui, ...f.non]), c: [], ok: false} : null;
+function valider(force) {
+  if (!P || P.e !== 'cherche' || force !== true && (!P.pt || !Globe.pret)) return; const f = cour(), d = P.pt ? d3.geoDistance(P.pt, f.g) * 6371 : null;
+  P.res.push(P.pt ? {d, s: Math.max(0, score(d, f.r) - (P.ind ? COUT : 0)), ind: P.ind, pt: P.pt, b: 0} : VIDE());
+  if (P.multi) { P.e = 'attente'; attendre(); envoyer({t: 'rep', i: P.i, r: P.res[P.i]}); return; }
+  P.e = 'vu'; P.q = preparerQuiz(f); decouvrir(f); reponse(true);
 }
 function reponse(anime) {
-  const f = cour(), r = P.res[P.i], F = $('#feuille'), pile = r.d <= f.r; barre(); $('#jeu').className = (aImage(f.m) ? 'photo' : f.m) + ' vu'; $('#jeu').dataset.m = f.m;
+  const f = cour(), r = P.res[P.i], F = $('#feuille'), pile = !r.vide && r.d <= f.r; barre(); compte(); $('#jeu').className = (aImage(f.m) ? 'photo' : f.m) + ' vu'; $('#jeu').dataset.m = f.m;
   if (f.i) devoiler(f); else if (!$('#scene').firstChild) scene(f);
-  F.innerHTML = `<div class="verdict"><b>${pile ? 'En plein dedans' : 'À ' + nb(r.d < 100 ? r.d : Math.round(r.d / 10) * 10) + '\u00a0km'}</b><span>+${nb(r.s)}</span></div><div class="jauge"><i style="width:${anime ? 0 : r.s / 50}%"></i></div><div class="info"></div><div class="suite"><button class="b r" id="bSuite">${apres()}</button></div>`;
+  F.innerHTML = `<div class="verdict"><b>${r.vide ? 'Pas de réponse' : pile ? 'En plein dedans' : 'À ' + nb(r.d < 100 ? r.d : Math.round(r.d / 10) * 10) + '\u00a0km'}</b><span>+${nb(r.s)}</span></div><div class="jauge"><i style="width:${anime ? 0 : r.s / 50}%"></i></div>${P.multi ? '<div class="places" id="manchePlaces"></div>' : ''}<div class="info"></div><div class="suite"><button class="b r" id="bSuite" ${P.multi && !S?.hote ? 'disabled' : ''}>${apres()}</button></div>`; if (P.multi) $('#manchePlaces').innerHTML = places(true);
   F.scrollTop = 0; remplir(F.querySelector('.info'), f, true); $('#bSuite').onclick = suite; requestAnimationFrame(() => requestAnimationFrame(() => { const j = F.querySelector('.jauge i'); if (j) j.style.width = Math.max(1, r.s / 50) + '%'; }));
-  Globe.monter($('#globe')); Globe.reveler([{g: r.pt, a: f.g, r: f.r}], anime ? 1000 : 0);
+  Globe.monter($('#globe')); Globe.reveler(P.multi ? paires(f) : [{g: r.pt, a: f.g, r: f.r}], anime ? 1000 : 0, P.multi);
 }
-const apres = () => P.i + 1 < P.f.length ? 'Manche suivante' : 'Voir le score final';
-function suite() { if (P.i + 1 < P.f.length) { P.i++; P.pt = null; P.ind = false; P.q = null; manche(true); } else finir(); }
+const apres = () => P.multi && !S?.hote ? `${nomDe(0)} lance la suite` : P.i + 1 < P.f.length ? 'Manche suivante' : 'Voir le score final';
+function suite() { if (P.multi) { if (S?.hote) avancer(); return; } if (P.i + 1 < P.f.length) { P.i++; P.pt = null; P.ind = false; P.q = null; manche(true); } else finir(); }
 
 const lic = l => { const m = l.match(/^CC (BY(?:-SA)?) (\d\.\d)(?: (\w\w))?/); return l === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr' : m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3] + '/' : 'deed.fr'}` : ''; };
 const credit = f => `${aSon(f.m) ? f.m === 'langues' ? 'Voix' : 'Enregistrement' : 'Photo'} : <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.f.replace(/ /g, '_'))}">${esc(f.a)}</a>, ${lic(f.l) ? `<a target="_blank" rel="noopener" href="${lic(f.l)}">${esc(f.l)}</a>` : esc(f.l)}${aSon(f.m) ? ', extrait' : f.w ? '' : ', recadrée'}`;
@@ -192,12 +198,12 @@ function remplir(box, f, jeu) {
   box.querySelector('.vignette')?.addEventListener('click', () => agrandir(photoDe(f) || f)); const mi = box.querySelector('.mini'); if (mi) lecteur(mi, f); if (f.m === 'musiques') { mi.append(marquePage(f)); const s = document.createElement('p'); s.className = 'spot'; s.innerHTML = lienSpotify(f); mi.after(s); }
   if (f.m === 'plats') { const z = document.createElement('div'); box.append(z); attend ? quiz(z, f) : recette(z, f, jeu && P?.q); }
   if (f.a) { const c = document.createElement('p'); c.className = 'cred'; c.innerHTML = credit(f) + (f.i ? '<br>' + credit(photoDe(f)) : ''); box.append(c); }
-  if (jeu) { const s = $('#bSuite'); s.classList.toggle('r', !attend); if (attend) s.textContent = 'Passer le quiz'; }
+  if (jeu) { const s = $('#bSuite'); if (P.multi && !S?.hote) return; s.classList.toggle('r', !attend); if (attend) s.textContent = 'Passer le quiz'; }
 }
 function quiz(z, f) {
   const q = P.q, puce = () => { z.className = 'quiz'; z.innerHTML = `<h3>Et dedans, il y a quoi ?</h3><p>Choisis quatre ingrédients. Chaque bon choix vaut 250 points.</p><div class="puces">${q.o.map((o, i) => `<button data-i="${i}" aria-pressed="${q.c.includes(o)}">${esc(o)}</button>`).join('')}</div><button class="b r" ${q.c.length === 4 ? '' : 'disabled'}>${q.c.length === 4 ? 'Goûter' : `Encore ${4 - q.c.length}`}</button>`;
     z.querySelectorAll('.puces button').forEach(b => b.onclick = () => { const o = q.o[b.dataset.i], n = q.c.indexOf(o); if (n >= 0) q.c.splice(n, 1); else if (q.c.length < 4) q.c.push(o); puce(); z.querySelector(`[data-i="${b.dataset.i}"]`).focus({preventScroll: true}); });
-    z.querySelector('.b').onclick = () => { q.ok = true; P.res[P.i].b = 250 * q.c.filter(o => f.oui.includes(o)).length; barre(); const s = $('#bSuite'); s.classList.add('r'); s.textContent = apres(); const x = document.createElement('p'); x.className = 'x'; x.textContent = f.x; $('#feuille .ou').after(x); recette(z, f, q); z.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }; };
+    z.querySelector('.b').onclick = () => { q.ok = true; P.res[P.i].b = 250 * q.c.filter(o => f.oui.includes(o)).length; if (P.multi) envoyer({t: 'bonus', i: P.i, b: P.res[P.i].b}); barre(); const s = $('#bSuite'); s.classList.add('r'); s.textContent = apres(); const x = document.createElement('p'); x.className = 'x'; x.textContent = f.x; $('#feuille .ou').after(x); recette(z, f, q); z.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }; };
   puce();
 }
 function recette(z, f, q) {
@@ -217,11 +223,12 @@ function finir() {
   const t = total(P), k = cle(P); P.e = 'fini'; P.avant = mem.rec[k] || 0; if (t > P.avant && P.type !== 'defi') mem.rec[k] = t; if (P.type === 'defi') mem.jours[P.d] ??= t; mem.parties++; garder(); aller('fin');
 }
 function dessinerFin() {
-  const t = total(P), mx = maxi(P), rang = RANGS.find(r => t / mx >= r[0])[1], bat = P.type !== 'defi' && t > P.avant && P.avant > 0, S = $('#fin');
-  S.innerHTML = `<div class="haut"><div class="large"><button class="b retour" id="fRetour" style="background:none;justify-self:start;padding-left:8px">${ico.retour}L’île</button>${rang === RANGS.at(-1)[1] ? '<svg class="monstre" viewBox="0 0 250 130" aria-hidden="true"><use href="#serpent"/></svg>' : ''}<h1>${esc(rang)}</h1><p class="grand">${nb(t)} <small>sur ${nb(mx)}</small></p><p>${esc(NOM(P))}${bat ? `. Nouveau record, l’ancien était à ${nb(P.avant)}` : P.avant ? `. Ton record est à ${nb(P.avant)}` : ''}.</p></div><div id="finGlobe"></div></div>
-  <div class="large"><ul class="manches">${P.f.map(([m, id], i) => { const f = fiche(m, id), r = P.res[i]; return `<li><button data-i="${i}">${tuile(f)}<span><b>${i + 1}. ${esc(f.t)}</b><small>${esc(ou(f))}, ${r.d <= f.r ? 'en plein dedans' : 'à ' + nb(r.d) + '\u00a0km'}${r.ind ? ', indice pris' : ''}</small></span><em>${nb(r.s + (r.b || 0))}</em></button></li>`; }).join('')}</ul>
+  if (P.multi) { finMulti(); return; }
+  const t = total(P), mx = maxi(P), rang = RANGS.find(r => t / mx >= r[0])[1], bat = P.type !== 'defi' && t > P.avant && P.avant > 0, F = $('#fin');
+  F.innerHTML = `<div class="haut"><div class="large"><button class="b retour" id="fRetour" style="background:none;justify-self:start;padding-left:8px">${ico.retour}L’île</button>${rang === RANGS.at(-1)[1] ? '<svg class="monstre" viewBox="0 0 250 130" aria-hidden="true"><use href="#serpent"/></svg>' : ''}<h1>${esc(rang)}</h1><p class="grand">${nb(t)} <small>sur ${nb(mx)}</small></p><p>${esc(NOM(P))}${bat ? `. Nouveau record, l’ancien était à ${nb(P.avant)}` : P.avant ? `. Ton record est à ${nb(P.avant)}` : ''}.</p></div><div id="finGlobe"></div></div>
+  <div class="large"><ul class="manches">${P.f.map(([m, id], i) => { const f = fiche(m, id), r = P.res[i]; return `<li><button data-i="${i}">${tuile(f)}<span><b>${i + 1}. ${esc(f.t)}</b><small>${esc(ou(f))}, ${r.vide ? 'pas de réponse' : r.d <= f.r ? 'en plein dedans' : 'à ' + nb(r.d) + '\u00a0km'}${r.ind ? ', indice pris' : ''}</small></span><em>${nb(r.s + (r.b || 0))}</em></button></li>`; }).join('')}</ul>
   <div class="boutons"><button class="b r" id="fEncore">${P.type === 'defi' ? 'Faire un autre tour de l’île' : 'Rejouer'}</button><button class="b" id="fCopie">Copier le résultat</button></div></div>`;
-  S.querySelectorAll('.manches button').forEach(b => b.onclick = () => ouvrir(fiche(...P.f[b.dataset.i]))); $('#fRetour').onclick = () => aller('accueil');
+  F.querySelectorAll('.manches button').forEach(b => b.onclick = () => ouvrir(fiche(...P.f[b.dataset.i]))); $('#fRetour').onclick = () => aller('accueil');
   $('#fEncore').onclick = () => lancer(P.type === 'defi' ? 'tour' : P.type, P.filtre);
   $('#fCopie').onclick = e => copier(e.currentTarget, `Hors carte, ${NOM(P).toLowerCase()}${P.type === 'defi' ? ' du ' + new Date().toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}).replace('défi du jour du', '') : ''} : ${nb(t)} sur ${nb(mx)}\n` + P.f.map(([m], i) => `${MODE[m].n} : ${nb(P.res[i].s + (P.res[i].b || 0))}`).join('\n'));
   Globe.monter($('#finGlobe')); Globe.reveler(P.f.map(([m, id], i) => ({g: P.res[i].pt, a: fiche(m, id).g, r: 0})), 900);
@@ -267,6 +274,7 @@ function credits() {
   <h2>Photos</h2><p>Elles viennent de Wikimedia Commons, sous licence libre. Chaque fiche donne l’auteur et la licence. Celles des musiciens et des instruments sont rangées avec les musiques.</p>${L(['lieux', 'plats', 'ciel', 'motifs'])}
   <h2>Musiques et voix</h2><p>Ce sont de vrais enregistrements, publiés sur Wikimedia Commons sous licence libre ou dans le domaine public. La plupart des voix viennent des bénévoles de <a target="_blank" rel="noopener" href="https://librivox.org/">LibriVox</a>. La plupart des photos et tous les sons sont chargés directement depuis les serveurs de Wikimedia, qui voient donc passer ton adresse IP, comme quand tu lis Wikipédia.</p>${L(['musiques', 'langues'])}
   <h2>Textes</h2><p>La phrase des langues est l’article 1 de la Déclaration universelle des droits de l’homme, dans les traductions réunies par le projet <a target="_blank" rel="noopener" href="https://www.unicode.org/udhr/">UDHR in Unicode</a>. Recettes, histoires de mots, fiches et indices ont été rédigés par Claude : une erreur est possible, surtout dans les étymologies, où les spécialistes ne sont pas toujours d’accord.</p>
+  <h2>Parties à plusieurs</h2><p>Les navigateurs des joueurs se parlent directement, avec la bibliothèque PeerJS (licence MIT). Le serveur public de PeerJS sert à les mettre en relation. Les autres joueurs peuvent donc techniquement voir ton adresse IP. Rien n’est enregistré : le salon disparaît quand l’hôte ferme sa page.</p>
   <h2>Carte et lettres</h2><p>Fond de carte <a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a>, domaine public, retouché : la Crimée, le Golan et le Sahara occidental y suivent la position de l’ONU. Les territoires peu ou pas reconnus, comme le Kosovo, Taïwan ou le Somaliland, gardent leur nom. Globe dessiné avec d3-geo. Caractères Sofia Sans, Noto et une version réduite de Gentium Book Plus, sous licence OFL. Le détail des licences est dans <a target="_blank" href="LICENCES.txt">LICENCES.txt</a>.</p></div></div>`;
   $('#credits [data-r]').onclick = () => aller('accueil');
 }
@@ -288,9 +296,10 @@ function accueil() {
   $('#jeux').innerHTML = MODES.map(m => `<li><button data-m="${m.id}"><i style="--x:${V[m.id].split(' ')[0]};--y:${V[m.id].split(' ')[1]}"></i><span><b>${m.n}</b><small>${m.q} ${pl(FICHES[m.id].length, m.u)}</small></span><em>${record(m.id) ? nb(record(m.id)) : ''}</em></button></li>`).join('');
   $('#jeux').querySelectorAll('button').forEach(b => b.onclick = () => choisir(b.dataset.m));
   $('#bilan').textContent = n ? `${pl(n, 'découverte')} dans ton carnet` : `${MODES.reduce((s, m) => s + FICHES[m.id].length, 0)} découvertes à faire`;
-  const nc = gardes().length; $('#bPlaylist').hidden = !nc; $('#bPlaylist').textContent = `Ma playlist, ${pl(nc, 'morceau', 'morceaux')}`; if ($('#bTour')) $('#bTour').onclick = () => lancer('tour'); if ($('#bDefi')) $('#bDefi').onclick = () => lancer('defi'); if ($('#bReprendre')) $('#bReprendre').onclick = reprendre;
+  $('#bMulti').firstElementChild.nextElementSibling.innerHTML = S ? `Salon ${S.code}<small>Revenir avec les autres</small>` : 'Jouer à plusieurs<small>De 2 à 10, chacun sur son écran</small>'; const nc = gardes().length; $('#bPlaylist').hidden = !nc; $('#bPlaylist').textContent = `Ma playlist, ${pl(nc, 'morceau', 'morceaux')}`; if ($('#bTour')) $('#bTour').onclick = () => lancer('tour'); if ($('#bDefi')) $('#bDefi').onclick = () => lancer('defi'); if ($('#bReprendre')) $('#bReprendre').onclick = reprendre;
 }
-function reprendre() { aller('jeu'); P.e === 'vu' ? reponse(false) : manche(false); }
+function reafficher() { P.e === 'vu' ? reponse(false) : manche(false); }
+function reprendre() { aller('jeu'); reafficher(); }
 const reglage = {lieux: 'tout', musiques: 'facile'};
 function choisir(id) {
   const m = MODE[id], D = $('#depart'), [titre, choix] = REGLAGE[id] || [], cl = () => cle({type: id, filtre: reglage[id] || 'tout'});
@@ -300,20 +309,129 @@ function choisir(id) {
   maj(); D.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { reglage[id] = b.dataset.f; maj(); }); D.querySelector('.ferme').onclick = () => D.close(); D.querySelector('.b.r').onclick = () => { D.close(); lancer(id, reglage[id]); }; D.showModal(); D.scrollTop = 0; D.querySelector('.b.r').focus({preventScroll: true});
 }
 
+// ───────── À plusieurs : un salon, un code. L'hôte tient l'état de la partie et l'envoie en entier à chaque changement ; chaque page s'y accorde
+let S = null, Reseau = null, tic = 0;                 // S = {hote, moi, code, net, etat} ; chez l'hôte, en plus : js (joueurs), reg (réglages), p (partie), minuteur
+const TEINTES = ['#e2301f', '#2f6fd6', '#0f8a4c', '#8a3fc7', '#e08600', '#00939b', '#d6337c', '#7a5230', '#52656f', '#8f9900'], TEMPS = {0: 'Sans limite', 60: '1 minute', 90: '1 min 30', 120: '2 minutes'};
+const nettoyer = n => String(n ?? '').normalize('NFC').replace(/[^\p{L}\p{N} '’-]/gu, '').trim().slice(0, 14), codePropre = c => String(c ?? '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+const nomDe = n => S?.etat?.js[n]?.nom || 'L’hôte', lien = c => location.origin + location.pathname.replace(/index\.html$/, '') + (/^(localhost|127\.)/.test(location.hostname) ? location.search : '') + '#salon-' + c;
+const liste = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' et ' + a.at(-1);
+const cumul = j => j.res.reduce((t, r) => t + (r ? r.s + (r.b || 0) : 0), 0);
+let identite; try { identite = sessionStorage.getItem('hors-carte-joueur'); } catch {} identite ||= Array.from(crypto.getRandomValues(new Uint32Array(3)), n => n.toString(36)).join('');
+try { sessionStorage.setItem('hors-carte-joueur', identite); } catch {}
+const dernierCode = c => { try { if (c != null) sessionStorage.setItem('hors-carte-salon', c); return sessionStorage.getItem('hors-carte-salon') || ''; } catch { return ''; } };
+
+// ── côté hôte
+const envoyer = m => { if (!S) return; if (S.hote) recevoir(S.js[0], m); else S.net.envoyer(m); };
+function cliche(n) {
+  const p = S.p, cache = p && p.e === 'cherche';
+  return {t: 'etat', moi: n, code: S.code, reg: S.reg, js: S.js.map((j, i) => ({nom: j.nom, la: j.la, pret: !!(p && j.res[p.i]), res: i === n || !cache ? j.res : j.res.slice(0, p.i)})), p: p && {k: p.k, type: p.type, filtre: p.filtre, d: p.d, f: p.f, i: p.i, e: p.e, reste: p.fin ? Math.max(0, p.fin - Date.now()) : 0}};
+}
+function diffuser() { if (!S?.hote) return; S.js.forEach((j, n) => { if (n && j.la) j.lien.envoyer(cliche(n)); }); accorder(cliche(0)); }
+const nombre = (v, a, b) => Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : 0;
+const verifier = r => { const pt = Array.isArray(r?.pt) && r.pt.length === 2 && r.pt.every(Number.isFinite) ? [nombre(r.pt[0], -180, 180), nombre(r.pt[1], -90, 90)] : null; return !pt || r.vide ? VIDE() : {d: nombre(r.d, 0, 20100), s: Math.round(nombre(r.s, 0, PLEIN)), ind: !!r.ind, pt, b: 0}; };
+function recevoir(j, m) {
+  const p = S?.p; if (!S?.hote) return;
+  if (m.t === 'rep' && p && p.e === 'cherche' && m.i === p.i && !j.res[p.i]) { j.res[p.i] = verifier(m.r); diffuser(); tousPrets(); }
+  else if (m.t === 'bonus' && p && p.e !== 'cherche' && m.i === p.i && j.res[p.i] && p.f[p.i][0] === 'plats') { j.res[p.i].b = Math.round(nombre(m.b, 0, 1000)); diffuser(); }
+  else if (m.t === 'la') diffuser();
+}
+function tousPrets() { const p = S?.p; if (p?.e === 'cherche' && S.js.every(j => !j.la || j.res[p.i])) devoilerTous(); }
+function devoilerTous() { const p = S?.p; if (p?.e !== 'cherche') return; clearTimeout(S.minuteur); S.js.forEach(j => j.res[p.i] ||= VIDE()); p.e = 'vu'; diffuser(); }
+function ouvrirManche() { const p = S.p; p.e = 'cherche'; clearTimeout(S.minuteur); p.fin = S.reg.temps ? Date.now() + S.reg.temps * 1000 : 0; if (p.fin) S.minuteur = setTimeout(devoilerTous, S.reg.temps * 1000 + 2500); diffuser(); }
+function demarrerPartie() { const {type, filtre} = S.reg, t = lancer(type, filtre, true); S.js = S.js.filter((j, n) => !n || j.la); S.js.forEach(j => j.res = []); S.p = {...t, k: Date.now(), i: 0}; ouvrirManche(); }
+function avancer() { const p = S?.p; if (p?.e !== 'vu') return; if (p.i + 1 < p.f.length) { p.i++; ouvrirManche(); } else { p.e = 'fini'; diffuser(); } }
+const accueillir = {
+  arrive(L, m) {
+    if (!S) return 'La partie est fermée.'; const cle = String(m.cle || '').slice(0, 40); let j = S.js.find((x, n) => n && x.cle === cle);
+    if (j) { if (j.la && j.lien !== L) j.lien.couper(); } else { if (S.js.length >= TEINTES.length) return 'La partie est complète : dix joueurs au maximum.'; j = {cle, res: []}; S.js.push(j); for (let i = 0; S.p && i < S.p.i + (S.p.e === 'cherche' ? 0 : 1); i++) j.res[i] = VIDE(); }
+    let nom = nettoyer(m.nom) || 'Invité', n = 2; const base = nom.slice(0, 12); while (S.js.some(x => x !== j && x.nom === nom)) nom = base + ' ' + n++; Object.assign(j, {nom, lien: L, la: true}); L.j = j;
+  },
+  part(L) { if (S && L.j?.lien === L) { L.j.la = false; if (!S.p) S.js = S.js.filter(j => j !== L.j); diffuser(); tousPrets(); } },
+  recoit(L, m) { if (L.j?.lien === L) recevoir(L.j, m); }
+};
+
+// ── toutes les pages : se mettre d'accord avec l'état reçu
+function accorder(e) {
+  if (!S || !Array.isArray(e?.js)) return; S.etat = e; S.moi = e.moi; const p = e.p, moi = e.js[e.moi];
+  if (p && p.e !== 'fini' && p.f.every(([m, id]) => fiche(m, id))) {
+    if (P?.k !== p.k) P = {multi: true, k: p.k, type: p.type, filtre: p.filtre, d: p.d, f: p.f, i: -1, e: '', ind: false, pt: null, res: [], q: null, avant: 0};
+    if (P.i !== p.i) { P.i = p.i; P.pt = null; P.ind = false; P.q = null; P.res = Array.from({length: p.i}, (_, i) => moi.res[i] || VIDE()); if (moi.res[p.i]) P.res.push(moi.res[p.i]); P.fin = p.reste ? performance.now() + p.reste : 0; aller('jeu'); manche(true); }
+    if (p.e === 'vu' && P.e !== 'vu') { P.res[p.i] = moi.res[p.i] || VIDE(); P.e = 'vu'; P.q = preparerQuiz(cour()); decouvrir(cour()); if (vue !== 'jeu') aller('jeu'); reponse(true); }
+    else if (P.e === 'attente') attendre(); else if (P.e === 'vu') { const z = $('#manchePlaces'); if (z) z.innerHTML = places(true); }
+  } else if (p?.e === 'fini' && P?.k === p.k) { if (P.e !== 'fini') { P.e = 'fini'; mem.parties++; garder(); aller('fin'); } else if (vue === 'fin') $('#finPlaces').innerHTML = places(); }
+  if (vue === 'salon') salon();
+}
+const classer = () => (S?.etat?.js || []).map((j, n) => ({...j, n, tot: cumul(j)})).sort((a, b) => b.tot - a.tot || a.n - b.n);
+function places(manche) {
+  const L = classer(); return `<ol class="classement">${L.map(j => { const r = manche && j.res[P.i], rg = 1 + L.filter(x => x.tot > j.tot).length; return `<li class="${j.n === S.moi ? 'moi' : ''}${j.la ? '' : ' parti'}"><em>${rg}</em><i style="background:${TEINTES[j.n]}"></i><b>${esc(j.nom)}${j.la ? '' : ' <small>(parti)</small>'}</b>${manche ? `<span>${!r || r.vide ? 'pas de réponse' : nb(r.d) + '\u00a0km'}</span><span>+${nb(r ? r.s + (r.b || 0) : 0)}</span>` : ''}<strong>${nb(j.tot)}</strong></li>`; }).join('')}</ol>`;
+}
+const paires = f => [{g: null, a: f.g, r: f.r}, ...S.etat.js.map((j, n) => ({g: j.res[P.i]?.pt, a: f.g, r: 0, c: TEINTES[n], nom: j.nom, moi: n === S.moi})).filter(m => m.g).sort((a, b) => a.moi - b.moi)];
+function attendre() {
+  const J = S?.etat?.js || [], n = J.filter((j, i) => j.la && !j.pret && i !== S?.moi).map(j => j.nom), v = $('#bValider'), i = $('#bIndice');
+  Globe.figer(); $('#aide').textContent = n.length ? `C’est noté. On attend ${liste(n)}.` : 'C’est noté.'; v.disabled = true; v.textContent = 'Réponse envoyée'; i.hidden = !S?.hote; i.disabled = false; i.textContent = 'Montrer la réponse'; compte();
+}
+function compte() {
+  clearInterval(tic); const C = $('#chrono'); C.hidden = true; $('#bIndice').hidden = false; if (P?.e === 'attente' && !S?.hote) $('#bIndice').hidden = true;
+  if (!P?.multi || !P.fin || P.e !== 'cherche' && P.e !== 'attente') return;
+  const pas = () => { if (!P?.fin || P.e !== 'cherche' && P.e !== 'attente') { clearInterval(tic); C.hidden = true; return; } const s = Math.max(0, Math.ceil((P.fin - performance.now()) / 1000)); C.hidden = false; C.textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; C.classList.toggle('presse', s <= 10); if (!s && P.e === 'cherche') valider(true); };
+  pas(); tic = setInterval(pas, 250);
+}
+function finMulti() {
+  const L = classer(), moi = L.find(j => j.n === S?.moi), rg = 1 + L.filter(x => x.tot > (moi?.tot || 0)).length, egal = L.filter(x => x.tot === moi?.tot).length > 1, F = $('#fin');
+  F.innerHTML = `<div class="haut"><div class="large"><button class="b retour" id="fRetour" style="background:none;justify-self:start;padding-left:8px">${ico.retour}Le salon</button><h1>${rg === 1 ? egal ? 'Premier ex æquo' : L.length > 1 ? 'Tu gagnes la partie' : 'Partie finie' : `${rg}ᵉ sur ${L.length}`}</h1><p class="grand">${nb(total(P))} <small>sur ${nb(maxi(P))}</small></p><p>${esc(NOM(P))}, à plusieurs.</p></div></div>
+  <div class="large"><h2 class="inter">Le classement</h2><div class="places" id="finPlaces">${places()}</div><div class="boutons">${S?.hote ? '<button class="b r" id="fEncore">Rejouer, mêmes réglages</button>' : ''}<button class="b${S?.hote ? '' : ' r'}" id="fSalon">Retour au salon</button></div><h2 class="inter">Tes manches</h2><ul class="manches">${P.f.map(([m, id], i) => { const f = fiche(m, id), r = P.res[i] || VIDE(); return `<li><button data-i="${i}">${tuile(f)}<span><b>${i + 1}. ${esc(f.t)}</b><small>${esc(ou(f))}, ${r.vide ? 'pas de réponse' : 'à ' + nb(r.d) + '\u00a0km'}</small></span><em>${nb(r.s + (r.b || 0))}</em></button></li>`; }).join('')}</ul></div>`;
+  F.querySelectorAll('.manches button').forEach(b => b.onclick = () => ouvrir(fiche(...P.f[b.dataset.i]))); $('#fRetour').onclick = $('#fSalon').onclick = () => aller('salon'); if (S?.hote) $('#fEncore').onclick = demarrerPartie;
+}
+
+// ── le salon
+let avis = '', codeVoulu = '', occupe = false;
+function quitterSalon() { if (!S) return; const x = S; S = null; clearTimeout(x.minuteur); x.net?.fermer(); dernierCode(''); if (P?.multi) { P = null; compte(); } }
+async function ouvrirSalon(code) {
+  if (occupe) return; const nom = nettoyer($('#sNom').value); if (!nom) { avis = 'Choisis d’abord un nom.'; salon(); $('#sNom').focus(); return; }
+  if (code !== null && code.length !== 4) { avis = 'Le code fait quatre lettres.'; salon(); $('#sCode').focus(); return; }
+  mem.nom = nom; garder(); if (P?.multi) P = null; occupe = true; avis = code === null ? 'Création du salon…' : 'Connexion…'; codeVoulu = code || ''; salon();
+  try {
+    Reseau ||= await import('./reseau.js');
+    if (code === null) { const net = await Reseau.creer(accueillir); S = {hote: true, moi: 0, code: net.code, net, js: [{nom, la: true, res: [], cle: identite}], reg: {type: 'tour', filtre: 'tout', temps: 90}, p: null}; avis = ''; occupe = false; if (vue === 'salon') location.replace('#salon-' + S.code); diffuser(); }
+    else { const net = await Reseau.rejoindre(code, {nom, cle: identite, recoit: m => { if (m.t === 'etat' && S?.net === net) accorder(m); }, perdu: m => { if (S?.net !== net) return; S = null; if (P?.multi) { P = null; compte(); } codeVoulu = code; avis = m || 'La connexion avec l’hôte est coupée. Tu peux revenir : tes points sont gardés.'; if (m) { codeVoulu = ''; dernierCode(''); } vue === 'salon' ? salon() : aller('salon'); }}); S = {hote: false, moi: -1, code, net, etat: null}; dernierCode(code); avis = ''; occupe = false; if (vue === 'salon') { location.replace('#salon-' + code); salon(); } }
+  } catch (e) { occupe = false; avis = Reseau ? Reseau.pourquoi(e) : 'Le module réseau n’a pas pu se charger.'; if (vue === 'salon') salon(); }
+}
+function salon() {
+  const Z = $('#salon'), e = S?.etat, saisie = Z.querySelector('#sNom')?.value, sc = Z.querySelector('#sCode')?.value, tete = (h, t) => `<div class="tetiere"><div class="large"><button class="b retour" style="background:none;padding-left:8px" data-r>${ico.retour}${S ? 'Quitter le salon' : 'L’île'}</button><h1>${h}</h1><p>${t}</p></div></div>`;
+  if (!S) {
+    Z.innerHTML = tete('À plusieurs', 'De deux à dix, chacun sur son écran. Tout le monde cherche la même chose en même temps, puis les punaises se découvrent ensemble.') + `<div class="large corps"><p class="avis" role="status" ${avis ? '' : 'hidden'}>${esc(avis)}</p><label class="champ">Ton nom<input id="sNom" maxlength="14" autocomplete="nickname" value="${esc(saisie ?? mem.nom ?? '')}"></label>
+      <div class="deux-portes"><form id="fRejoindre"><h2>Rejoindre</h2><label class="champ">Code reçu<input id="sCode" class="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" value="${esc(sc || codeVoulu || '')}"></label><button class="b${codeVoulu ? ' r' : ''}" ${occupe ? 'disabled' : ''}>Entrer dans la partie</button></form><form id="fCreer"><h2>Créer</h2><p>Tu reçois un code à envoyer aux autres. Garde cette page ouverte : c’est elle qui tient la partie.</p><button class="b${codeVoulu ? '' : ' r'}" ${occupe ? 'disabled' : ''}>Créer un salon</button></form></div></div>`;
+    $('#fRejoindre').onsubmit = x => { x.preventDefault(); ouvrirSalon(codePropre($('#sCode').value)); }; $('#fCreer').onsubmit = x => { x.preventDefault(); ouvrirSalon(null); }; $('#sCode').oninput = x => { x.target.value = codePropre(x.target.value); };
+  } else {
+    const J = e?.js || [], reg = e?.reg || {}, R = REGLAGE[reg.type], jeu = reg.type === 'tour' ? 'Tour de l’île' : MODE[reg.type]?.n, joue = e?.p && e.p.e !== 'fini', puces = (n, L, v) => `<fieldset><legend>${n}</legend><div class="puces">${L.map(([k, t]) => `<button data-${v}="${k}" aria-pressed="${String(reg[v]) === String(k)}">${t}</button>`).join('')}</div></fieldset>`;
+    Z.innerHTML = tete('Salon', 'Envoie le lien ou dicte le code.') + `<div class="large corps"><div class="invite"><strong class="code" aria-label="Code ${S.code.split('').join(' ')}">${S.code}</strong><div><button class="b f2" data-lien>Copier le lien</button>${navigator.share ? '<button class="b f2" data-part>Partager</button>' : ''}</div></div>
+      <h2>${pl(J.filter(j => j.la).length, 'joueur')}</h2><ul class="joueurs">${J.map((j, n) => `<li class="${j.la ? '' : 'parti'}"><i style="background:${TEINTES[n]}"></i>${esc(j.nom)}${n === S.moi ? ' <small>(toi)</small>' : ''}${n ? '' : ' <small>hôte</small>'}</li>`).join('')}</ul>`
+      + (joue ? `<button class="b r" data-jeu>Revenir à la partie</button>` : S.hote ? `<h2>La partie</h2>${puces('Quel jeu ?', [['tour', 'Tour de l’île<small>un de chaque</small>'], ...MODES.map(m => [m.id, m.n])], 'type')}${R ? puces(R[0], Object.entries(R[1]).map(([k, [n]]) => [k, n]), 'filtre') : ''}${puces('Temps par manche', Object.entries(TEMPS), 'temps')}<button class="b r" data-go>${J.filter(j => j.la).length > 1 ? 'Lancer la partie' : 'Lancer, même seul'}</button>`
+      : `<h2>La partie</h2><p>${jeu ? `${esc(jeu)}${R && reg.filtre !== 'tout' ? ', ' + esc(R[1][reg.filtre]?.[0].toLowerCase()) : ''}. ${reg.temps ? TEMPS[reg.temps] + ' par manche' : 'Sans limite de temps'}.` : ''} ${esc(nomDe(0))} choisit et lance.</p>`) + '</div>';
+    const cp = Z.querySelector('[data-lien]'); cp.onclick = () => copier(cp, lien(S.code)); const sh = Z.querySelector('[data-part]'); if (sh) sh.onclick = () => navigator.share({title: 'Hors carte', text: `Rejoins ma partie de Hors carte, code ${S.code}`, url: lien(S.code)}).catch(() => {});
+    const regler = (k, v) => { S.reg[k] = v; if (k === 'type') S.reg.filtre = v === 'musiques' ? 'facile' : 'tout'; const y = scrollY; diffuser(); scrollTo(0, y); Z.querySelector(`[data-${k}="${v}"]`)?.focus({preventScroll: true}); };
+    for (const k of ['type', 'filtre', 'temps']) Z.querySelectorAll(`[data-${k}]`).forEach(b => b.onclick = () => regler(k, k === 'temps' ? +b.dataset[k] : b.dataset[k]));
+    const go = Z.querySelector('[data-go]'), jx = Z.querySelector('[data-jeu]'); if (go) go.onclick = demarrerPartie; if (jx) jx.onclick = reprendre;
+  }
+  const q = Z.querySelector('[data-r]'); q.onclick = () => { if (S && S.etat?.js.filter(j => j.la).length > 1 && !q.dataset.s) { q.dataset.s = 1; q.textContent = S.hote ? 'Toucher encore : la partie s’arrête pour tous' : 'Toucher encore pour quitter'; return; } avis = ''; codeVoulu = ''; quitterSalon(); aller('accueil'); };
+}
+addEventListener('beforeunload', e => { if (S?.hote && S.js.some((j, n) => n && j.la)) e.preventDefault(); });
+
 // ───────── Navigation
-const VUES = ['accueil', 'jeu', 'fin', 'carnet', 'credits'];
-function montrer(v) { vue = v; for (const x of VUES) $('#' + x).hidden = x !== v; if (v !== 'jeu') Son.stop(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); if (v === 'accueil') accueil(); if (v === 'carnet') carnet(); if (v === 'credits') credits(); if (v === 'fin') dessinerFin(); scrollTo(0, 0); }
-const ancre = {accueil: 'accueil', jeu: 'partie', fin: 'score', carnet: 'carnet', credits: 'credits'};
+const VUES = ['accueil', 'jeu', 'fin', 'carnet', 'credits', 'salon'];
+function montrer(v) { vue = v; for (const x of VUES) $('#' + x).hidden = x !== v; if (v !== 'jeu') Son.stop(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); if (v === 'accueil') accueil(); if (v === 'carnet') carnet(); if (v === 'credits') credits(); if (v === 'fin') dessinerFin(); if (v === 'salon') salon(); scrollTo(0, 0); }
+const ancre = {accueil: 'accueil', jeu: 'partie', fin: 'score', carnet: 'carnet', credits: 'credits', get salon() { return S ? 'salon-' + S.code : 'salon'; }};
 function aller(v) { montrer(v); const h = ancre[v]; if ((location.hash.slice(1) || 'accueil') !== h) location.hash = h; }
+function versSalon(h) { const m = h.match(/^salon(?:-([A-Za-z]{4}))?$/); if (!m) return false; const c = codePropre(m[1]); if (c && (!S || S.code !== c)) { quitterSalon(); codeVoulu = c; } else if (!S) codeVoulu ||= dernierCode(); montrer('salon'); return true; }
 function route() {
   const h = location.hash.slice(1) || 'accueil'; if (h === ancre[vue]) return;
-  if (h === 'carnet' || h === 'credits') montrer(h); else if (h === 'partie' && P && P.e !== 'fini') { montrer('jeu'); P.e === 'vu' ? reponse(false) : manche(false); } else if (h === 'score' && P?.e === 'fini') montrer('fin'); else { montrer('accueil'); if (MODE[h]) choisir(h); }
+  if (versSalon(h)) return; if (h === 'carnet' || h === 'credits') montrer(h); else if (h === 'partie' && P && P.e !== 'fini') { montrer('jeu'); reafficher(); } else if (h === 'score' && P?.e === 'fini' && (!P.multi || S)) montrer('fin'); else { montrer('accueil'); if (MODE[h]) choisir(h); }
 }
 addEventListener('hashchange', route);
 
 // ───────── Commandes de la partie
-$('#bCarnet').onclick = () => aller('carnet'); $('#bPlaylist').onclick = () => { aller('carnet'); $('#playlist').scrollIntoView(); }; $('#bCredits').onclick = () => aller('credits'); $('#bQuit').onclick = () => aller('accueil');
-$('#bValider').onclick = valider; $('#bIndice').onclick = () => { P.ind = true; $('#aide').textContent = 'Indice : ' + cour().h; $('#bIndice').disabled = true; $('#bIndice').textContent = 'Indice pris'; };
+$('#bCarnet').onclick = () => aller('carnet'); $('#bPlaylist').onclick = () => { aller('carnet'); $('#playlist').scrollIntoView(); }; $('#bCredits').onclick = () => aller('credits'); $('#bQuit').onclick = () => aller(P?.multi && S ? 'salon' : 'accueil'); $('#bMulti').onclick = () => { avis = ''; aller('salon'); };
+$('#bValider').onclick = () => valider(); $('#bIndice').onclick = () => { if (P.e === 'attente') { devoilerTous(); return; } P.ind = true; $('#aide').textContent = 'Indice : ' + cour().h; $('#bIndice').disabled = true; $('#bIndice').textContent = 'Indice pris'; };
 $('#zPlus').onclick = () => Globe.zoomer(1.8); $('#zMoins').onclick = () => Globe.zoomer(1 / 1.8);
 {
   const sans = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’'\-]/g, ' '), I = $('#iCherche'), U = $('#cherche ul'); let L = [], sel = 0;
@@ -339,13 +457,13 @@ async function lireCarte() {
 // ───────── Démarrage, en reprenant la partie si la page est republiée pendant le jeu
 // (claude.hot n'existe que dans un artifact Claude ; ailleurs, sessionStorage garde la partie si l'onglet est rechargé)
 const hot = window.claude?.hot, ONGLET = 'hors-carte-partie'; let reprise = null;
-if (hot) { try { hot.snapshot?.(() => ({P, vue, reglage})); } catch {} }
+if (hot) { try { hot.snapshot?.(() => ({P: P?.multi ? null : P, vue, reglage})); } catch {} }
 else {
   try { reprise = JSON.parse(sessionStorage.getItem(ONGLET)); } catch {}
-  const noter = () => { try { sessionStorage.setItem(ONGLET, JSON.stringify({P, reglage})); } catch {} };
+  const noter = () => { try { sessionStorage.setItem(ONGLET, JSON.stringify({P: P?.multi ? null : P, reglage})); } catch {} };
   addEventListener('pagehide', noter); document.addEventListener('visibilitychange', () => { if (document.hidden) noter(); });
 }
 function demarrer(d) { if (d?.P?.f?.every?.(([m, id]) => fiche(m, id))) { P = d.P; for (const k in reglage) if (REGLAGE[k][1][d.reglage?.[k]]) reglage[k] = d.reglage[k]; } const h = location.hash.slice(1), v = d?.vue || {partie: 'jeu', score: 'fin'}[h];
-  if (v === 'jeu' && P && P.e !== 'fini') { montrer('jeu'); P.e === 'vu' ? reponse(false) : manche(false); } else if (v === 'fin' && P?.e === 'fini') montrer('fin'); else if (h === 'carnet' || h === 'credits') montrer(h); else { montrer('accueil'); if (MODE[h]) choisir(h); } lireCarte(); }
+  if (v === 'jeu' && P && P.e !== 'fini') { montrer('jeu'); reafficher(); } else if (v === 'fin' && P?.e === 'fini') montrer('fin'); else if (h === 'carnet' || h === 'credits') montrer(h); else if (!versSalon(h)) { montrer('accueil'); if (MODE[h]) choisir(h); } lireCarte(); }
 accueil(); if (hot?.ready) hot.ready(demarrer); else demarrer(hot?.data || reprise);
 }

@@ -98,7 +98,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
     <p class="chapo">Une photo, un plat, une musique, une phrase. Plante la punaise là d’où ça vient. Chaque province de l’île est un jeu.</p>
   </div>
   <div class="carte"><svg id="ile" viewBox="0 8 800 902" role="group" aria-label="Île des jeux : touche une province pour choisir un jeu"></svg></div>
-  <div class="jour" id="jour"></div>
+  <div class="gauche"><div class="jour" id="jour"></div><div class="jour"><button class="b f" id="bMulti"><span class="pastille duo"><svg viewBox="0 0 60 58" aria-hidden="true"><use href="#punaise" x="0" y="6" width="34" height="50"/><use href="#punaise" x="24" y="0" width="34" height="50" style="filter:hue-rotate(215deg)"/></svg></span><span></span></button></div></div>
 </div>
 <nav class="legende-carte large" aria-label="Les sept jeux"><ul class="jeux" id="jeux"></ul></nav>
 <footer class="bas large"><span id="bilan"></span><button id="bPlaylist" hidden></button><button id="bCredits">Crédits et sources</button></footer>
@@ -170,7 +170,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 @media(max-height:560px) and (max-width:899px){.question p{font-size:14px}.question h2{font-size:21px}}
 </style>
 <section id="jeu" hidden aria-label="Partie">
-  <div class="barre"><button class="rond" id="bQuit" aria-label="Revenir à l’île"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="points" id="pts"></div><div class="total" id="total"></div></div>
+  <div class="barre"><button class="rond" id="bQuit" aria-label="Revenir à l’île"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="points" id="pts"></div><div class="chrono" id="chrono" role="timer" hidden></div><div class="total" id="total"></div></div>
   <div id="scene"></div>
   <div class="question"><h2 id="quoi"></h2><p id="aide" aria-live="polite"></p></div>
   <div id="globe">
@@ -213,6 +213,7 @@ dialog::backdrop{background:#06202e99}dialog .dedans{padding:20px 18px 18px}dial
 <section id="fin" hidden></section>
 <section id="carnet" hidden></section>
 <section id="credits" hidden></section>
+<section id="salon" hidden></section>
 <dialog id="depart" aria-label="Choisir un jeu"></dialog>
 <dialog id="fiche" aria-label="Fiche"></dialog>
 <dialog id="loupe" class="loupe" aria-label="Photo en grand"></dialog>
@@ -252,10 +253,22 @@ body{background:var(--mer) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .boutons{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .cote ol{list-style:none;margin:12px 0 18px;padding:0}.cote li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--trait);padding:8px 0}.cote li .case{flex:1;grid-template-columns:56px minmax(0,1fr);align-items:center;align-content:center;gap:12px}.cote li b{display:block;line-height:1.2}.cote .act{display:flex;gap:4px;align-items:center}.cote .act .b{margin:0;padding-inline:14px;font-size:16px;min-height:44px}.cote p{max-width:62ch}
 @media(min-width:900px){.grille{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:18px 14px}.case small{font-size:15px}}
+/* à plusieurs */
+.gauche .jour{padding-block:4px 6px}.gauche{padding-bottom:12px}.duo svg{width:34px!important;height:32px!important}#bMulti{box-shadow:0 4px 0 #06202e40;transition:transform .08s,box-shadow .08s}#bMulti:active{transform:translateY(4px);box-shadow:none}
+@media(min-width:900px){.gauche{align-self:start}.gauche .jour{justify-items:stretch;width:max-content;min-width:330px;padding-block:14px 0}.gauche .jour+.jour{padding-top:12px}}
+.chrono{font:800 26px/1 "Sofia X",sans-serif;font-variant-numeric:tabular-nums;padding:5px 11px 6px;border-radius:6px;background:var(--creux)}.chrono.presse{background:var(--rouge);color:var(--surrouge)}
+.classement{list-style:none;margin:0 0 18px;padding:0}.classement li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--trait);font-variant-numeric:tabular-nums}.classement em{font:800 20px/1 "Sofia X",sans-serif;width:1.1em;text-align:center}.classement i,.joueurs i{width:16px;height:16px;border-radius:50%;flex:none}.classement b{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.classement span{color:var(--encre2);font-size:15px;white-space:nowrap}.classement strong{font:800 24px/1 "Sofia X",sans-serif;min-width:2.6em;text-align:right}.classement .moi b{font-weight:800}.classement .moi{background:var(--creux);margin-inline:-8px;padding-inline:8px;border-radius:4px}.parti{opacity:.55}
+#finPlaces .classement li{padding-block:12px}#finPlaces .classement b{font-size:20px}#finPlaces .classement strong{font-size:32px}.inter{font-size:34px;margin:24px 0 8px}#fin .haut:not(:has(#finGlobe)){padding-bottom:18px}
+#salon{min-height:100%;background:var(--fiche)}#salon .corps{padding-block:20px 50px;display:grid;gap:14px;justify-items:start}#salon h2{font-size:34px;margin-top:8px}#salon fieldset{border:0;margin:0;padding:0}#salon legend{font-weight:600;padding:0}#salon .puces{margin:8px 0 4px}#salon .puces small{font-weight:500;margin-left:7px;opacity:.7}
+.champ{display:grid;gap:6px;font-weight:600;width:min(100%,340px)}.champ input{min-height:52px;border:2px solid var(--ink);border-radius:8px;background:var(--fiche);color:var(--ink);padding:0 14px;font-size:20px;font-weight:600;width:100%}.champ input.code{font:800 40px/1 "Sofia X",sans-serif;letter-spacing:.12em;min-height:64px;text-transform:uppercase}.champ input::placeholder{color:var(--encre2);opacity:.5}
+.avis{background:#ffdd55;color:#06202e;padding:12px 16px;border-radius:6px;font-weight:600;max-width:62ch}
+.deux-portes{display:grid;gap:26px 48px;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.deux-portes form{display:grid;gap:12px;justify-items:start;align-content:start}.deux-portes .b{min-height:56px;font-size:20px;padding-inline:26px}
+.invite{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;background:#ffdd55;color:#06202e;padding:14px 20px;border-radius:6px;box-shadow:3px 5px 0 #06202e33}.invite .code{font:900 84px/.9 "Sofia X",sans-serif;letter-spacing:.08em}.invite div{display:flex;flex-wrap:wrap;gap:10px}.b.f2{background:#06202e;color:#fff}
+.joueurs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.joueurs li{display:flex;align-items:center;gap:9px;background:var(--creux);border-radius:22px;padding:9px 16px 9px 12px;font-weight:600}.joueurs small{font-weight:500;color:var(--encre2)}#salon [data-go],#salon [data-jeu]{min-height:58px;font-size:21px;padding-inline:34px;margin-top:8px}
 </style>
-<script src="data/ile.js?v=3"></script><script src="data/lieux.js?v=3"></script><script src="data/plats.js?v=3"></script><script src="data/musiques.js?v=3"></script><script src="data/langues.js?v=3"></script><script src="data/mots.js?v=3"></script><script src="data/ciel.js?v=3"></script>
+<script src="data/ile.js?v=4"></script><script src="data/lieux.js?v=4"></script><script src="data/plats.js?v=4"></script><script src="data/musiques.js?v=4"></script><script src="data/langues.js?v=4"></script><script src="data/mots.js?v=4"></script><script src="data/ciel.js?v=4"></script>
 <script src="lib/d3-array.min.js"></script><script src="lib/d3-geo.min.js"></script><script src="lib/topojson-client.min.js"></script>
-<script src="globe.js?v=3"></script>
-<script src="jeu.js?v=3"></script>
+<script src="globe.js?v=4"></script>
+<script src="jeu.js?v=4"></script>
 </body>
 </html>

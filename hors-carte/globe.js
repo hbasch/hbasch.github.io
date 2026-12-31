@@ -123,20 +123,26 @@ const Globe = (() => {
     for (const m of paires) if (m.g && m.a) {
       if (m.r > 60) { ctx.beginPath(); tr.context(ctx); pr.precision(.4); tr(d3.geoCircle().center(m.a).radius(m.r / 6371 / RAD)()); ctx.fillStyle = '#ffdd5540'; ctx.fill(); ctx.strokeStyle = T.encre; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.stroke(); ctx.setLineDash([]); }
       ctx.beginPath(); tr.context(ctx); pr.precision(.2); tr({type: 'LineString', coordinates: [m.g, m.t < 1 ? d3.geoInterpolate(m.g, m.a)(Math.max(.001, m.t)) : m.a]});
-      ctx.strokeStyle = T.encre; ctx.lineWidth = 2.4; ctx.setLineDash([7, 5]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = m.c || T.encre; ctx.lineWidth = m.moi ? 3.4 : 2.4; ctx.setLineDash([7, 5]); ctx.stroke(); ctx.setLineDash([]);
     }
     for (const m of paires) if (m.a && m.t >= 1 && devant(m.a)) fanion(ctx, pr(m.a), m.n);
-    for (const m of paires) if (m.g && devant(m.g)) clou(ctx, pr(m.g), 0, paires.length > 1 ? .72 : 1);
+    for (const m of paires) if (m.g && devant(m.g)) { clou(ctx, pr(m.g), 0, m.c ? m.moi ? 1 : .8 : paires.length > 1 ? .72 : 1, m.c); if (m.nom) etiquette(ctx, pr(m.g), m); }
     if (punaise && devant(punaise)) clou(ctx, pr(punaise), tombe, 1);
     if (croix) { ctx.strokeStyle = T.encre; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W / 2 - 12, H / 2); ctx.lineTo(W / 2 + 12, H / 2); ctx.moveTo(W / 2, H / 2 - 12); ctx.lineTo(W / 2, H / 2 + 12); ctx.stroke(); }
   }
-  function clou(ctx, [x, y], h, e) {
+  const mele = (c, v, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * (1 - t) + v * t).toString(16).padStart(2, '0')).join('');
+  function etiquette(ctx, [x, y], m) {
+    ctx.save(); ctx.font = (m.moi ? '800' : '700') + ' 14px "Sofia Cond",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const l = ctx.measureText(m.nom).width + 12; ctx.fillStyle = m.c; ctx.fillRect(x - l / 2, y + 4, l, 19); ctx.fillStyle = '#fff'; ctx.fillText(m.nom, x, y + 14); ctx.restore();
+  }
+  function clou(ctx, [x, y], h, e, c = '') {
+    const N = c ? [mele(c, 0, .28), c, mele(c, 0, .12), mele(c, 255, .2), mele(c, 255, .5)] : ['#a5180c', '#e2301f', '#c9271a', '#f0523f', '#ff9080'];
     ctx.save(); ctx.translate(x, y); ctx.scale(e, e);
     ctx.save(); ctx.globalAlpha = .3; ctx.fillStyle = '#06202e'; ctx.translate(h * 26, 0); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(20, -10); ctx.lineTo(33, -22); ctx.lineTo(40, -12); ctx.lineTo(25, -5); ctx.closePath(); ctx.fill(); ctx.restore();
     ctx.translate(0, -h * 46);
     ctx.fillStyle = '#7f949f'; ctx.fill(sprite.aig);
     const o = (cx, cy, a, b, f) => { ctx.fillStyle = f; ctx.beginPath(); ctx.ellipse(cx, cy, a, b, 0, 0, 7); ctx.fill(); };
-    o(0, -25, 12, 5, '#a5180c'); o(0, -27, 12, 4.8, '#e2301f'); ctx.fillStyle = '#c9271a'; ctx.fill(sprite.cor); ctx.fillStyle = '#f0523f'; ctx.fill(sprite.lum); o(0, -45, 12, 5.6, '#e2301f'); o(-2.5, -46, 6.5, 2.4, '#ff9080');
+    o(0, -25, 12, 5, N[0]); o(0, -27, 12, 4.8, N[1]); ctx.fillStyle = N[2]; ctx.fill(sprite.cor); ctx.fillStyle = N[3]; ctx.fill(sprite.lum); o(0, -45, 12, 5.6, N[1]); o(-2.5, -46, 6.5, 2.4, N[4]);
     ctx.restore();
   }
   function fanion(ctx, [x, y], n) {
@@ -209,14 +215,16 @@ const Globe = (() => {
     get pret() { return !!fin; }, get noms() { return noms; }, get villes() { return villes; }, get vue() { return {c, k}; },
     monter(boite) { ro.disconnect(); boite.prepend(cv, cv2); ro.observe(boite); },
     chercher(f) { surPose = f; actif = true; punaise = null; paires = []; demander(); },
+    figer() { actif = false; },
     remettre(g) { punaise = g; demander(); },
     // le pays sous un point, ou rien en mer
     pays(g) { if (!fin) return ''; const s = vec(g); for (const f of fin) if (Math.acos(Math.max(-1, Math.min(1, f.s[0] * s[0] + f.s[1] * s[1] + f.s[2] * s[2]))) <= f.a + .001 && d3.geoContains(f.g, g)) return f.p.n || ''; return ''; },
     // montre la réponse : la caméra cadre les deux points, puis le trait part de la punaise
-    async reveler(L, ms = 900) {
-      actif = false; punaise = null; paires = L.map((m, i) => ({...m, t: ms ? 0 : 1, n: L.length > 1 ? i + 1 : ''})); demander();
+    async reveler(L, ms = 900, commun = false) {      // commun : plusieurs punaises pour une seule réponse
+      actif = false; punaise = null; paires = L.map((m, i) => ({...m, t: ms ? 0 : 1, n: L.length > 1 && !commun ? i + 1 : ''})); demander();
       let nc, nk;
-      if (L.length === 1) {
+      if (commun) { const a = L[0].a, demi = Math.max(.05, L[0].r / 6371 * 1.25, ...L.filter(m => m.g).map(m => d3.geoDistance(m.g, a))); nc = a; nk = demi > 1.1 ? .95 : borne(Math.min(W, H) * .38 / Math.sin(demi) / R0, .95, 11); }
+      else if (L.length === 1) {
         const m = L[0], d = m.g ? d3.geoDistance(m.g, m.a) : 0; nc = m.g ? d3.geoInterpolate(m.g, m.a)(.5) : m.a;
         const demi = Math.max(d / 2, m.r / 6371 * 1.25, .035); nk = demi > 1.15 ? .95 : borne(Math.min(W, H) * .34 / Math.sin(demi) / R0, .95, 11); if (m.g && d > 2.3) nc = m.a;
       } else { let s = [0, 0, 0]; for (const m of L) vec(m.a).forEach((x, i) => s[i] += x); const n = Math.hypot(...s); nc = n > .4 ? [Math.atan2(s[1], s[0]) / RAD, borne(Math.asin(s[2] / n) / RAD, -35, 45)] : L[0].a; nk = .97; }
