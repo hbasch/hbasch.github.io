@@ -1,0 +1,311 @@
+{
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const nb = n => Math.round(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0');
+const pl = (n, u, v) => nb(n) + '\u00a0' + (n > 1 ? v || u + 's' : u);
+const ico = {play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>', pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z"/></svg>',
+  grand: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>', croix: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>', punaise: '<svg viewBox="0 0 40 58" aria-hidden="true"><use href="#punaise"/></svg>', retour: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg>'};
+
+// ───────── Les jeux et leurs fiches, ramenées au même format
+const MODES = [
+  {id: 'lieux', n: 'Lieux', q: 'Où est-on ?', u: 'photo', d: 'Des photos prises là où les voitures de Street View ne passent pas, ou presque : en Chine, et dans des pays absents de GeoGuessr.', b: 'larung'},
+  {id: 'plats', n: 'Plats', q: 'D’où vient ce plat ?', u: 'plat', d: 'Trouve d’où il vient, puis ce qu’il y a dedans. La recette arrive à la fin de chaque manche et reste dans ton carnet.', b: 'kochari'},
+  {id: 'musiques', n: 'Musiques', q: 'D’où vient cette musique ?', u: 'extrait', d: 'Vingt à trente secondes d’écoute. Les extraits sont joués pour le jeu par des instruments échantillonnés ; de vrais enregistrements t’attendent sur Spotify après la réponse.'},
+  {id: 'langues', n: 'Langues', q: 'Où parle-t-on cette langue ?', u: 'langue', d: 'C’est toujours la même phrase : le premier article de la Déclaration universelle des droits de l’homme.'},
+  {id: 'mots', n: 'Mots voyageurs', q: 'D’où est parti ce mot ?', u: 'mot', d: 'Des mots français venus d’ailleurs. Remonte jusqu’au port, au village ou à la langue de départ.'},
+  {id: 'ciel', n: 'Vu du ciel', q: 'Que survole-t-on ?', u: 'image', d: 'Des images de satellites et d’astronautes. Le nord n’est pas toujours en haut.', b: 'lena'},
+  {id: 'motifs', n: 'Motifs', q: 'D’où vient ce motif ?', u: 'motif', d: 'Tissus, carreaux, feutres, papiers découpés : à qui appartient ce dessin ?', b: 'mola'},
+];
+const MODE = Object.fromEntries(MODES.map(m => [m.id, m]));
+const photo = (m, dr) => ([id, t, p, lat, lng, ...r]) => { const rayon = dr || r.shift(), [h, x, a, l, f] = r; return {m, id, t, v: '', p, g: [lng, lat], r: rayon, h, x, a, l, f}; };
+const FICHES = {
+  lieux: LIEUX.map(photo('lieux', 40)), ciel: CIEL.map(photo('ciel')), motifs: MOTIFS.map(photo('motifs')),
+  plats: PLATS.map(p => ({...p, m: 'plats', g: [p.g[1], p.g[0]]})),
+  musiques: MUSIQUES.map(p => ({...p, m: 'musiques', g: [p.g[1], p.g[0]]})),
+  langues: LANGUES.map(([id, t, v, p, lat, lng, r, k, h, x, s, dir]) => ({m: 'langues', id, t, v, p, g: [lng, lat], r, k, h, x, s, dir})),
+  mots: MOTS.map(([t, sens, v, p, lat, lng, r, x, h]) => ({m: 'mots', id: t, t, sens, v, p, g: [lng, lat], r, x, h})),
+};
+const fiche = (m, id) => FICHES[m]?.find(f => f.id === id);
+const image = f => `img/${f.id}.jpg`, aImage = m => ['lieux', 'plats', 'ciel', 'motifs'].includes(m);
+// espaces insécables à la française
+const typo = s => s.replace(/« /g, '«\u00a0').replace(/ (»|:|;|\?|!|%)/g, '\u00a0$1').replace(/(\d) (?=\d{3}\b|km|cm|mm|cl|min|kg|g\b|h\b|m\b|°)/g, '$1\u00a0');
+for (const L of Object.values(FICHES)) for (const f of L) { for (const k of ['h', 'x', 't']) f[k] = typo(f[k]); if (f.rec) { f.rec = {...f.rec, i: f.rec.i.map(typo), e: f.rec.e.map(typo)}; } }
+for (const m of MODES) { m.d = typo(m.d); m.q = typo(m.q); }
+const ou = f => !f.v ? f.p : f.v.includes(f.p) ? f.v : f.v + ', ' + f.p;
+
+// ───────── Mémoire de ce navigateur : records, découvertes, défis
+const CLE = 'hors-carte'; let mem = {rec: {}, vus: {}, tire: {}, jours: {}, parties: 0, tout: false};
+try { mem = {...mem, ...JSON.parse(localStorage.getItem(CLE) || '{}')}; } catch {}
+const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(mem)); } catch {} };
+const vus = m => (mem.vus[m] || []).filter(id => fiche(m, id));
+const decouvrir = f => { const v = mem.vus[f.m] ||= []; if (!v.includes(f.id)) v.push(f.id); garder(); };
+
+// ───────── Tirage
+const auj = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+const hasard = g => () => { g |= 0; g = g + 0x6D2B79F5 | 0; let t = Math.imul(g ^ g >>> 15, 1 | g); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const melanger = (a, r = Math.random) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function tirer(m, n, filtre = () => true) {
+  const pool = FICHES[m].filter(filtre), deja = mem.tire[m] || []; let libres = melanger(pool.filter(f => !deja.includes(f.id)));
+  if (libres.length < n) { const reste = melanger(pool.filter(f => deja.includes(f.id))); mem.tire[m] = deja.filter(id => !pool.some(f => f.id === id)); libres = [...libres, ...reste]; }
+  libres = libres.slice(0, n); mem.tire[m] = [...(mem.tire[m] || []), ...libres.map(f => f.id)]; garder(); return libres;
+}
+const chinois = f => f.p.startsWith('Chine');
+const FILTRES = {tout: ['Partout', () => true], chine: ['Chine', chinois], ailleurs: ['Ailleurs', f => !chinois(f)]};
+
+// ───────── Partie
+const PLEIN = 5000, COUT = 500; let P = null, vue = 'accueil';
+const total = p => p.res.reduce((s, r) => s + r.s + (r.b || 0), 0), maxi = p => p.f.reduce((s, [m]) => s + PLEIN + (m === 'plats' ? 1000 : 0), 0);
+const cour = () => fiche(...P.f[P.i]);
+function lancer(type, filtre = 'tout') {
+  const d = auj(); let f;
+  if (type === 'defi') { const r = hasard(d); f = melanger(MODES, r).map(m => FICHES[m.id][r() * FICHES[m.id].length | 0]); }
+  else if (type === 'tour') f = melanger(MODES).map(m => tirer(m.id, 1)[0]);
+  else f = tirer(type, 5, type === 'lieux' ? FILTRES[filtre][1] : undefined);
+  P = {type, filtre, d, f: f.map(x => [x.m, x.id]), i: 0, e: 'cherche', ind: false, pt: null, res: [], q: null};
+  aller('jeu'); manche(true);
+}
+const score = (d, r) => Math.round(PLEIN * Math.exp(-Math.max(0, d - r) / 1491.7));
+const mot = s => s >= 4950 ? 'En plein dedans' : s >= 4000 ? 'Tout près' : s >= 2600 ? 'Dans le coin' : s >= 1000 ? 'Assez loin' : 'À l’autre bout du monde';
+
+function barre() {
+  $('#pts').innerHTML = P.f.map((_, i) => `<i class="${i < P.res.length ? 'ok' : i === P.i ? 'la' : ''}"></i>`).join('') + `<span class="hors">Manche ${P.i + 1} sur ${P.f.length}</span>`;
+  $('#total').textContent = nb(total(P));
+}
+function manche(neuf) {
+  const f = cour(), M = MODE[f.m]; Son.stop(); P.e = 'cherche'; $('#jeu').className = aImage(f.m) ? 'photo' : f.m; barre();
+  $('#quoi').textContent = M.q; $('#aide').textContent = P.ind ? 'Indice : ' + f.h : regle(f);
+  const bi = $('#bIndice'); bi.disabled = P.ind; bi.textContent = P.ind ? 'Indice pris' : `Indice, −${COUT}`; valable();
+  scene(f); Globe.monter($('#globe')); Globe.chercher(g => { P.pt = g; valable(); ici(); }); if (P.pt) Globe.remettre(P.pt); ici();
+  if (neuf) Globe.voler([12, 18], 1, P.i ? 700 : 0);
+  const s = P.f[P.i + 1]; if (s && aImage(s[0])) new Image().src = `img/${s[1]}.jpg`;
+}
+const regle = f => ({musiques: 'Écoute, puis touche le globe.', langues: 'Toujours la même phrase. Touche le globe là où on la dirait ainsi.', mots: 'Touche le globe à son point de départ.'}[f.m] || 'Pince la photo pour chercher des détails, puis touche le globe.');
+function ici() { const n = P.pt && Globe.pret ? Globe.pays(P.pt) || 'En mer' : ''; $('#ici').hidden = !n; $('#ici').innerHTML = ico.punaise + esc(n); }
+function valable() { const b = $('#bValider'); b.disabled = !P.pt || !Globe.pret; b.textContent = P.pt ? 'Je valide' : 'Touche le globe'; }
+
+function scene(f) {
+  const s = $('#scene'); s.textContent = '';
+  if (aImage(f.m)) {
+    const im = new Image(); im.alt = 'Image à situer'; im.draggable = false; im.src = image(f); s.append(im); im.onerror = () => { s.innerHTML = '<div class="page langues"><p>La photo n’est pas arrivée. Vérifie la connexion, puis reviens à l’île.</p></div>'; };
+    loupe(s, im); const b = document.createElement('button'); b.className = 'rond coin'; b.innerHTML = ico.grand; b.setAttribute('aria-label', 'Voir la photo en grand'); b.onclick = () => agrandir(f); s.append(b);
+  } else if (f.m === 'musiques') s.append(platine(f));
+  else if (f.m === 'langues') { const d = document.createElement('div'); d.className = 'page langues'; d.innerHTML = phrase(f, 'phrase'); s.append(d); tenir(d); }
+  else s.innerHTML = `<div class="page mots"><div><p class="mot">${esc(f.t)}</p><p class="sens">${esc(f.sens)}</p></div></div>`;
+}
+const phrase = (f, c) => `<p class="${c}${f.k === 'mon' ? ' vert' : ''}" lang="${esc(f.id.split('_')[0].slice(0, 3))}"${f.dir ? ' dir="rtl"' : ''} style="font-size:${c === 'phrase' ? f.s.length > 215 ? 21 : f.s.length > 150 ? 24 : 28 : 20}px">${esc(f.s)}</p>`;
+
+// le corps du texte descend jusqu'à ce que la phrase tienne dans la scène
+function tenir(d) {
+  const p = d.firstChild, debout = p.classList.contains('vert'), ajuste = () => { if (!d.clientHeight) return; if (debout) p.style.height = d.clientHeight - 36 + 'px'; for (let t = 34; t >= 15; t--) { p.style.fontSize = t + 'px'; if (d.scrollHeight <= d.clientHeight + 1 && d.scrollWidth <= d.clientWidth + 1) break; } };
+  new ResizeObserver(ajuste).observe(d); document.fonts?.load('20px Ecritures', p.textContent).then(ajuste, () => {}); document.fonts?.load('20px Phrases').then(ajuste, () => {});
+}
+
+// ───────── Musique : une platine, un seul lecteur
+const Son = (() => {
+  const a = new Audio(); a.preload = 'none'; let id = null, vues = new Set();
+  const maj = () => vues.forEach(v => { if (!v.el.isConnected && v.vu) { vues.delete(v); return; } if (v.el.isConnected) v.vu = true; v.f(id === v.id && !a.paused, id === v.id && a.duration ? a.currentTime / a.duration : 0); });
+  ['play', 'pause', 'ended', 'timeupdate'].forEach(e => a.addEventListener(e, maj));
+  return {
+    suivre(el, i, f) { vues.add({el, id: i, f}); f(id === i && !a.paused, id === i && a.duration ? a.currentTime / a.duration : 0); },
+    bascule(i) { if (id !== i) { a.src = `audio/${i}.mp3`; id = i; a.play().catch(() => {}); } else if (a.paused) a.play().catch(() => {}); else a.pause(); },
+    stop() { a.pause(); if (id) { a.removeAttribute('src'); a.load(); id = null; } maj(); }
+  };
+})();
+function platine(f) {
+  const d = document.createElement('div'); d.className = 'platine';
+  d.innerHTML = `<svg viewBox="0 0 360 262" aria-hidden="true"><path d="M22 22h324a12 12 0 0 1 12 12v204a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12V34a12 12 0 0 1 12-12z" fill="#06202e" opacity=".28" transform="translate(2 8)"/><rect x="8" y="12" width="344" height="232" rx="14" fill="#fff3da"/><path d="M8 210h344v20a14 14 0 0 1-14 14H22a14 14 0 0 1-14-14z" fill="#e8cf9f"/><circle cx="153" cy="135" r="107" fill="#cdb27f"/>
+  <g class="disque"><circle cx="150" cy="130" r="105" fill="#1d0a33"/>${[98, 91, 84, 77, 70, 63, 56, 49].map((r, i) => `<circle cx="150" cy="130" r="${r}" fill="none" stroke="${i % 3 ? '#4a2a78' : '#7b52b5'}" stroke-width="1.600"/>`).join('')}<path d="M150 130L108 34a105 105 0 0 1 42-9zM150 130l42 96a105 105 0 0 1-42 9z" fill="#c9a4f2" opacity=".28"/><circle cx="150" cy="130" r="38" fill="#e2301f"/><path d="M150 92a38 38 0 0 1 0 76z" fill="#c22214"/><circle cx="150" cy="106" r="4" fill="#ffdd55"/><circle cx="150" cy="130" r="4.500" fill="#fff3da"/></g>
+  <circle cx="292" cy="52" r="21" fill="#e8cf9f"/><g class="bras"><path d="M292 52L276 150l-34 36" fill="none" stroke="#7f949f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M247 173l13 12-19 21-13-12z" fill="#e2301f"/></g><circle cx="292" cy="52" r="12" fill="#06202e"/><circle cx="289" cy="49" r="4" fill="#7f949f"/><circle cx="322" cy="190" r="13" fill="#e2301f"/><circle cx="319" cy="187" r="4.500" fill="#ff9080"/></svg><div class="lecture"><button class="b" id="bEcoute"></button><span><i></i></span></div>`;
+  const b = d.querySelector('button'), i = d.querySelector('span i'); b.onclick = () => Son.bascule(f.id);
+  Son.suivre(d, f.id, (j, u) => { d.classList.toggle('joue', j); const t = (j ? ico.pause : ico.play) + (j ? 'Pause' : u > .01 && u < .99 ? 'Reprendre' : 'Écouter'); if (b.dataset.t !== t) { b.dataset.t = t; b.innerHTML = t; } i.style.width = u * 100 + '%'; });
+  return d;
+}
+function lecteur(boite, f) { const b = document.createElement('button'); b.className = 'b'; b.onclick = () => Son.bascule(f.id); boite.append(b); Son.suivre(b, f.id, j => { b.innerHTML = (j ? ico.pause + 'Pause' : ico.play + 'Réécouter'); }); }
+
+// ───────── Loupe : pincer, glisser, double toucher, molette
+function loupe(box, im, tout) {
+  let s = 1, x = 0, y = 0, mi = 1, w = 0, h = 0, W = 0, H = 0; const D = new Map(); let pin = null, der = 0, bouge = false, dep = [0, 0];
+  const pose = () => { const bw = w * s, bh = h * s; x = bw <= W ? (W - bw) / 2 : Math.max(W - bw, Math.min(0, x)); y = bh <= H ? (H - bh) / 2 : Math.max(H - bh, Math.min(0, y)); im.style.transform = `translate(${x}px,${y}px) scale(${s})`; };
+  const cadre = () => { W = box.clientWidth; H = box.clientHeight; w = im.naturalWidth; h = im.naturalHeight; if (!w || !W) return; const a = Math.min(W / w, H / h), b = Math.max(W / w, H / h); mi = a; s = tout || b / a > 1.75 ? a : b; x = (W - w * s) / 2; y = (H - h * s) / 2; pose(); };
+  const vers = (n, px, py) => { n = Math.max(mi, Math.min(6 * mi + 2, n)); x = px - (px - x) * n / s; y = py - (py - y) * n / s; s = n; pose(); };
+  const ici = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  im.complete ? cadre() : im.addEventListener('load', cadre); const ro = new ResizeObserver(cadre); ro.observe(box);
+  im.addEventListener('pointerdown', e => { try { im.setPointerCapture(e.pointerId); } catch {} D.set(e.pointerId, ici(e)); if (D.size === 1) { bouge = false; dep = ici(e); } else bouge = true; if (D.size === 2) { const [a, b] = [...D.values()]; pin = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), s}; } });
+  im.addEventListener('pointermove', e => { if (!D.has(e.pointerId)) return; const o = D.get(e.pointerId), n = ici(e); D.set(e.pointerId, n); if (D.size === 2 && pin) { const [a, b] = [...D.values()]; x += (n[0] - o[0]) / 2; y += (n[1] - o[1]) / 2; vers(pin.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(20, pin.d), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } else if (D.size === 1) { x += n[0] - o[0]; y += n[1] - o[1]; if (Math.hypot(n[0] - dep[0], n[1] - dep[1]) > 8) bouge = true; pose(); } });
+  const fin = e => { if (!D.delete(e.pointerId)) return; pin = null; if (bouge) der = 0; else if (e.type === 'pointerup') { const t = performance.now(), p = ici(e); if (t - der < 320) { vers(s > mi * 2.2 ? mi : s * 2.6, ...p); der = 0; } else der = t; } };
+  im.addEventListener('pointerup', fin); im.addEventListener('pointercancel', fin);
+  box.onwheel = e => { e.preventDefault(); vers(s * Math.exp(-e.deltaY * .0018), ...ici(e)); };
+}
+function agrandir(f) {
+  const d = $('#loupe'); d.innerHTML = `<button class="rond" aria-label="Fermer la photo">${ico.croix}</button>`; const im = new Image(); im.alt = f.t && P?.e !== 'cherche' ? f.t : 'Image à situer'; im.draggable = false; im.src = image(f); d.append(im);
+  d.querySelector('button').onclick = () => d.close(); d.showModal(); loupe(d, im, true);
+}
+
+// ───────── Réponse
+function valider() {
+  if (!P?.pt || P.e !== 'cherche' || !Globe.pret) return; const f = cour(), d = d3.geoDistance(P.pt, f.g) * 6371;
+  P.res.push({d, s: Math.max(0, score(d, f.r) - (P.ind ? COUT : 0)), ind: P.ind, pt: P.pt, b: 0}); P.e = 'vu'; P.q = f.m === 'plats' ? {o: melanger([...f.oui, ...f.non]), c: [], ok: false} : null; decouvrir(f); reponse(true);
+}
+function reponse(anime) {
+  const f = cour(), r = P.res[P.i], F = $('#feuille'), pile = r.d <= f.r; barre(); $('#jeu').className = (aImage(f.m) ? 'photo' : f.m) + ' vu';
+  if (!$('#scene').firstChild) scene(f);
+  F.innerHTML = `<div class="verdict"><b>${pile ? 'En plein dedans' : 'À ' + nb(r.d < 100 ? r.d : Math.round(r.d / 10) * 10) + '\u00a0km'}</b><span>+${nb(r.s)}</span></div><div class="jauge"><i style="width:${anime ? 0 : r.s / 50}%"></i></div><div class="info"></div><div class="suite"><button class="b r" id="bSuite">${apres()}</button></div>`;
+  F.scrollTop = 0; remplir(F.querySelector('.info'), f, true); $('#bSuite').onclick = suite; requestAnimationFrame(() => requestAnimationFrame(() => { const j = F.querySelector('.jauge i'); if (j) j.style.width = Math.max(1, r.s / 50) + '%'; }));
+  Globe.monter($('#globe')); Globe.reveler([{g: r.pt, a: f.g, r: f.r}], anime ? 1000 : 0);
+}
+const apres = () => P.i + 1 < P.f.length ? 'Manche suivante' : 'Voir le score final';
+function suite() { if (P.i + 1 < P.f.length) { P.i++; P.pt = null; P.ind = false; P.q = null; manche(true); } else finir(); }
+
+const lic = l => { const m = l.match(/^CC (BY(?:-SA)?) (\d\.\d)(?: (\w\w))?/); return l === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr' : m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3] + '/' : 'deed.fr'}` : ''; };
+const credit = f => `Photo : <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.f.replace(/ /g, '_'))}">${esc(f.a)}</a>, ${lic(f.l) ? `<a target="_blank" rel="noopener" href="${lic(f.l)}">${esc(f.l)}</a>` : esc(f.l)}, recadrée`;
+const TRAD = 'Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison et de conscience et doivent agir les uns envers les autres dans un esprit de fraternité.';
+function remplir(box, f, jeu) {
+  const t = f.m === 'mots' ? `« ${f.t} »` : f.t, attend = jeu && P?.q && !P.q.ok;                 // le texte d'un plat vendrait la mèche du quiz
+  box.classList.toggle('plat', f.m === 'plats');
+  box.innerHTML = `<h2>${esc(t)}</h2><p class="ou">${esc(ou(f))}</p>`
+    + (attend ? '' : `<p class="x">${esc(f.x)}</p>`) + (f.m === 'langues' ? phrase(f, 'rappel') : '') + (f.m === 'musiques' ? '<div class="mini"></div>' : '')
+    + (aImage(f.m) ? `<button class="vignette" aria-label="Voir la photo en grand"><img src="${image(f)}" alt="${esc(f.t)}"></button>` : '')
+    + (f.m === 'langues' ? `<p class="trad">${TRAD}</p>` : '')
+    + (f.m === 'musiques' ? `<p class="cred">${f.k === 'air' ? 'Air traditionnel ou du domaine public, arrangé pour le jeu' : 'Morceau écrit pour le jeu dans ce style'} et joué par des instruments échantillonnés. <a target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(f.q)}">Écouter de vrais enregistrements sur Spotify</a></p>` : '')
+;
+  box.querySelector('.vignette')?.addEventListener('click', () => agrandir(f)); const mi = box.querySelector('.mini'); if (mi) lecteur(mi, f);
+  if (f.m === 'plats') { const z = document.createElement('div'); box.append(z); attend ? quiz(z, f) : recette(z, f, jeu && P?.q); }
+  if (f.a) { const c = document.createElement('p'); c.className = 'cred'; c.innerHTML = credit(f); box.append(c); }
+  if (jeu) { const s = $('#bSuite'); s.classList.toggle('r', !attend); if (attend) s.textContent = 'Passer le quiz'; }
+}
+function quiz(z, f) {
+  const q = P.q, puce = () => { z.className = 'quiz'; z.innerHTML = `<h3>Et dedans, il y a quoi ?</h3><p>Choisis quatre ingrédients. Chaque bon choix vaut 250 points.</p><div class="puces">${q.o.map((o, i) => `<button data-i="${i}" aria-pressed="${q.c.includes(o)}">${esc(o)}</button>`).join('')}</div><button class="b r" ${q.c.length === 4 ? '' : 'disabled'}>${q.c.length === 4 ? 'Goûter' : `Encore ${4 - q.c.length}`}</button>`;
+    z.querySelectorAll('.puces button').forEach(b => b.onclick = () => { const o = q.o[b.dataset.i], n = q.c.indexOf(o); if (n >= 0) q.c.splice(n, 1); else if (q.c.length < 4) q.c.push(o); puce(); z.querySelector(`[data-i="${b.dataset.i}"]`).focus({preventScroll: true}); });
+    z.querySelector('.b').onclick = () => { q.ok = true; P.res[P.i].b = 250 * q.c.filter(o => f.oui.includes(o)).length; barre(); const s = $('#bSuite'); s.classList.add('r'); s.textContent = apres(); const x = document.createElement('p'); x.className = 'x'; x.textContent = f.x; $('#feuille .ou').after(x); recette(z, f, q); z.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }; };
+  puce();
+}
+function recette(z, f, q) {
+  const R = f.rec, n = q ? q.c.filter(o => f.oui.includes(o)).length : 0; z.className = '';
+  z.innerHTML = (q?.ok ? `<div class="quiz"><h3>${n === 4 ? 'Les quatre y sont' : n ? pl(n, 'bon ingrédient', 'bons ingrédients') + ' sur 4' : 'Aucun des quatre'}, +${nb(250 * n)}</h3><div class="puces">${q.o.map(o => `<button tabindex="-1" aria-pressed="${q.c.includes(o)}" class="${f.oui.includes(o) ? 'bon' : 'faux'}">${esc(o)}</button>`).join('')}</div></div>` : '')
+    + `<div class="recette"><h3>La recette</h3><p class="meta">${R.n >= 8 ? 'Pour ' + R.n : 'Pour ' + R.n + ' personnes'}, ${esc(R.d)}</p><div class="deux"><ul>${R.i.map(x => `<li>${esc(x)}</li>`).join('')}</ul><ol>${R.e.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div><button class="b">Copier la recette</button></div>`;
+  z.querySelector('.recette .b').onclick = e => copier(e.currentTarget, `${f.t} (${ou(f)})\nPour ${R.n}, ${R.d}\n\n${R.i.map(x => '- ' + x).join('\n')}\n\n${R.e.map((x, i) => i + 1 + '. ' + x).join('\n')}`);
+}
+function copier(b, t) { const a = b.textContent; const dire = m => { b.textContent = m; setTimeout(() => b.textContent = a, 1800); }; try { navigator.clipboard.writeText(t).then(() => dire('Copié'), () => dire('La copie est bloquée ici')); } catch { dire('La copie est bloquée ici'); } }
+
+// ───────── Fin de partie
+const RANGS = [[.9, 'Cartographe'], [.75, 'Capitaine au long cours'], [.55, 'Guide de caravane'], [.35, 'Voyageur au long nez'], [0, 'Mangé par le serpent de mer']];
+const NOM = p => p.type === 'defi' ? 'Défi du jour' : p.type === 'tour' ? 'Tour de l’île' : MODE[p.type].n + (p.type === 'lieux' ? {chine: ' en Chine', ailleurs: ' hors de Chine'}[p.filtre] || '' : '');
+const cle = p => p.type === 'lieux' && p.filtre !== 'tout' ? 'lieux-' + p.filtre : p.type;
+function finir() {
+  const t = total(P), k = cle(P); P.e = 'fini'; P.avant = mem.rec[k] || 0; if (t > P.avant && P.type !== 'defi') mem.rec[k] = t; if (P.type === 'defi') mem.jours[P.d] ??= t; mem.parties++; garder(); aller('fin');
+}
+function dessinerFin() {
+  const t = total(P), mx = maxi(P), rang = RANGS.find(r => t / mx >= r[0])[1], bat = P.type !== 'defi' && t > P.avant && P.avant > 0, S = $('#fin');
+  S.innerHTML = `<div class="haut"><div class="large"><button class="b retour" id="fRetour" style="background:none;justify-self:start;padding-left:8px">${ico.retour}L’île</button>${rang === RANGS.at(-1)[1] ? '<svg class="monstre" viewBox="0 0 250 130" aria-hidden="true"><use href="#serpent"/></svg>' : ''}<h1>${esc(rang)}</h1><p class="grand">${nb(t)} <small>sur ${nb(mx)}</small></p><p>${esc(NOM(P))}${bat ? `. Nouveau record, l’ancien était à ${nb(P.avant)}` : P.avant ? `. Ton record est à ${nb(P.avant)}` : ''}.</p></div><div id="finGlobe"></div></div>
+  <div class="large"><ul class="manches">${P.f.map(([m, id], i) => { const f = fiche(m, id), r = P.res[i]; return `<li><button data-i="${i}">${tuile(f)}<span><b>${i + 1}. ${esc(f.t)}</b><small>${esc(ou(f))}, ${r.d <= f.r ? 'en plein dedans' : 'à ' + nb(r.d) + '\u00a0km'}${r.ind ? ', indice pris' : ''}</small></span><em>${nb(r.s + (r.b || 0))}</em></button></li>`; }).join('')}</ul>
+  <div class="boutons"><button class="b r" id="fEncore">${P.type === 'defi' ? 'Faire un autre tour de l’île' : 'Rejouer'}</button><button class="b" id="fCopie">Copier le résultat</button></div></div>`;
+  S.querySelectorAll('.manches button').forEach(b => b.onclick = () => ouvrir(fiche(...P.f[b.dataset.i]))); $('#fRetour').onclick = () => aller('accueil');
+  $('#fEncore').onclick = () => lancer(P.type === 'defi' ? 'tour' : P.type, P.filtre);
+  $('#fCopie').onclick = e => copier(e.currentTarget, `Hors carte, ${NOM(P).toLowerCase()}${P.type === 'defi' ? ' du ' + new Date().toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}).replace('défi du jour du', '') : ''} : ${nb(t)} sur ${nb(mx)}\n` + P.f.map(([m], i) => `${MODE[m].n} : ${nb(P.res[i].s + (P.res[i].b || 0))}`).join('\n'));
+  Globe.monter($('#finGlobe')); Globe.reveler(P.f.map(([m, id], i) => ({g: P.res[i].pt, a: fiche(m, id).g, r: 0})), 900);
+}
+const tuile = (f, tag = 'span') => `<${tag} class="tuile ${f.m}">${aImage(f.m) ? `<img src="${image(f)}" alt="" loading="lazy">` : f.m === 'musiques' ? '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1d0a33"/><circle cx="50" cy="50" r="38" fill="none" stroke="#7b52b5"/><circle cx="50" cy="50" r="29" fill="none" stroke="#7b52b5"/><circle cx="50" cy="50" r="18" fill="#e2301f"/><circle cx="50" cy="50" r="2.500" fill="#fff"/></svg>' : f.m === 'langues' ? `<span style="font:400 22px Phrases,Ecritures,serif">${esc(f.s.replace(/^["\s]+/, '').slice(0, f.k === 'lat' ? 4 : 2))}</span>` : `<span style="font:400 14px Phrases,serif">${esc(f.t)}</span>`}</${tag}>`;
+
+// ───────── Fiche d'une découverte
+function ouvrir(f) { const d = $('#fiche'); d.innerHTML = `<button class="rond ferme" aria-label="Fermer">${ico.croix}</button><div class="dedans info"></div>`; remplir(d.querySelector('.info'), f, false); d.querySelector('.ferme').onclick = () => d.close(); d.showModal(); d.scrollTop = 0; }
+$('#fiche').addEventListener('close', () => Son.stop());
+for (const d of ['#fiche', '#depart']) $(d).addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+// ───────── Carnet
+function carnet() {
+  const C = $('#carnet'), tot = MODES.reduce((s, m) => s + FICHES[m.id].length, 0), n = MODES.reduce((s, m) => s + vus(m.id).length, 0);
+  C.innerHTML = `<div class="tetiere"><div class="large"><button class="b retour" style="background:none;padding-left:8px" data-r>${ico.retour}L’île</button><h1>Carnet</h1><p>${n ? `${pl(n, 'découverte')} sur ${tot}. Touche une case pour revoir la fiche, la recette ou l’extrait.` : `Vide pour l’instant : ${tot} découvertes à faire. Chaque manche jouée ajoute sa fiche ici, avec la recette pour les plats.`}</p><button class="b f" data-t>${mem.tout ? 'Cacher ce que je n’ai pas trouvé' : 'Tout montrer, quitte à gâcher la surprise'}</button></div></div><div class="large">`
+    + MODES.map(m => { const v = vus(m.id), L = FICHES[m.id]; return `<section class="rayon"><h2>${m.n} <small>${v.length} sur ${L.length}</small></h2>${v.length || mem.tout ? '' : `<p>Rien encore de ce côté de l’île.</p><button class="b" data-j="${m.id}">Jouer</button>`}<div class="grille">${L.filter(f => v.includes(f.id) || mem.tout).map(f => `<button class="case" data-m="${m.id}" data-id="${esc(f.id)}">${tuile(f)}<small>${esc(m.id === 'mots' ? f.p : f.t)}</small></button>`).join('')}${v.length && v.length < L.length && !mem.tout ? `<button class="vide" data-j="${m.id}" aria-label="${pl(L.length - v.length, 'découverte')} à faire, jouer">+${L.length - v.length}</button>` : ''}</div></section>`; }).join('') + `<p style="padding:26px 0 40px"><button class="b" data-z>Effacer mes scores et mon carnet</button></p></div>`;
+  C.querySelector('[data-r]').onclick = () => aller('accueil'); C.querySelector('[data-t]').onclick = () => { mem.tout = !mem.tout; garder(); const y = scrollY; carnet(); scrollTo(0, y); };
+  C.querySelectorAll('[data-id]').forEach(b => b.onclick = () => ouvrir(fiche(b.dataset.m, b.dataset.id))); C.querySelectorAll('[data-j]').forEach(b => b.onclick = () => choisir(b.dataset.j));
+  const z = C.querySelector('[data-z]'); z.onclick = () => { if (!z.dataset.s) { z.dataset.s = 1; z.textContent = 'Toucher encore pour tout effacer'; return; } mem = {rec: {}, vus: {}, tire: {}, jours: {}, parties: 0, tout: false}; garder(); carnet(); scrollTo(0, 0); };
+}
+
+// ───────── Crédits
+function credits() {
+  const L = ['lieux', 'plats', 'ciel', 'motifs'].map(m => `<details><summary>${MODE[m].n} : ${pl(FICHES[m].length, 'photo')}</summary><ul>${FICHES[m].map(f => `<li>${esc(f.t)}. ${credit(f)}</li>`).join('')}</ul></details>`).join('');
+  $('#credits').innerHTML = `<div class="tetiere"><div class="large"><button class="b retour" style="background:none;padding-left:8px" data-r>${ico.retour}L’île</button><h1>Crédits</h1></div></div><div class="large"><div class="corps">
+  <p>Hors carte est un jeu indépendant, sans lien avec GeoGuessr ni Google. « Absents de GeoGuessr » veut dire : pays sans couverture routière officielle de Street View fin 2026, ou réduite à quelques sites.</p>
+  <h2>Photos</h2><p>Elles viennent de Wikimedia Commons, sous licence libre, et sont recadrées. Chaque fiche donne l’auteur et la licence.</p>${L}
+  <h2>Musique</h2><p>Les 28 extraits ont été arrangés ou écrits par Claude pour ce jeu, puis joués avec des sons échantillonnés : Musyng Kite (CC BY-SA 3.0) et FluidR3 GM (CC BY 3.0) par <a target="_blank" rel="noopener" href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a>, et la <a target="_blank" rel="noopener" href="https://github.com/sgossner/VCSL">VCSL</a> (CC0). Les extraits sont sous licence CC BY-SA 3.0. « Chtchedryk » est de Mykola Leontovytch (1916).</p>
+  <h2>Textes</h2><p>La phrase des langues est l’article 1 de la Déclaration universelle des droits de l’homme, dans les traductions réunies par le projet <a target="_blank" rel="noopener" href="https://www.unicode.org/udhr/">UDHR in Unicode</a>. Recettes, histoires de mots et indices ont été rédigés par Claude : une erreur est possible, surtout dans les étymologies, où les spécialistes ne sont pas toujours d’accord.</p>
+  <h2>Carte et lettres</h2><p>Fond de carte <a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a>, domaine public, retouché : la Crimée, le Golan et le Sahara occidental y suivent la position de l’ONU. Les territoires peu ou pas reconnus, comme le Kosovo, Taïwan ou le Somaliland, gardent leur nom. Globe dessiné avec d3-geo. Caractères Sofia Sans, Noto et une version réduite de Gentium Book Plus, sous licence OFL. Le détail des licences est dans <a target="_blank" href="LICENCES.txt">LICENCES.txt</a>.</p></div></div>`;
+  $('#credits [data-r]').onclick = () => aller('accueil');
+}
+
+// ───────── Accueil : l'île
+function ile() {
+  const E = ILE.e, dec = {ciel: [-6, 0], lieux: [6, -14], langues: [2, 0], plats: [0, 0], motifs: [6, -6], musiques: [-14, 72], mots: [4, 6]}, cote = ILE.cote + ILE.p.ilots;
+  $('#ile').innerHTML = [58, 40, 24].map((w, i) => `<path d="${cote}" fill="none" stroke="var(--vague)" stroke-width="${w * 2}" stroke-linejoin="round" opacity="${[.35, .4, .55][i]}"/>`).join('')
+    + `<path d="${cote}" transform="translate(7 12)" fill="#06202e" opacity=".34"/><image href="img/ile.webp" width="800" height="880" preserveAspectRatio="none"/>`
+    + `<g transform="translate(556 790) scale(.86)"><use href="#serpent" width="250" height="130"/></g><text class="dragons" x="30" y="880">Hic sunt dracones</text>`
+    + MODES.map(m => { const [x, y] = [E[m.id][0] + dec[m.id][0], E[m.id][1] + dec[m.id][1]], r = mem.rec[m.id], w = m.n.length * 17.5 + 40, h = r ? 88 : 60, s = `${nb(r || 0)}`; return `<g class="prov" role="button" tabindex="0" data-m="${m.id}" aria-label="${m.n}${r ? ', record ' + s : ''}"><path d="${ILE.p[m.id]}"/><rect class="ombre" x="${x - w / 2 + 4}" y="${y - 24}" width="${w}" height="${h}" rx="7"/><rect class="pap" x="${x - w / 2}" y="${y - 30}" width="${w}" height="${h}" rx="7"/><text x="${x}" y="${y + 16}">${m.n}</text>${r ? `<text class="s" x="${x}" y="${y + 45}">${s}</text>` : ''}</g>`; }).join('');
+  $('#ile').querySelectorAll('.prov').forEach(g => { g.onclick = () => choisir(g.dataset.m); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisir(g.dataset.m); } }; });
+}
+function accueil() {
+  ile(); const d = auj(), fait = mem.jours[d], n = MODES.reduce((s, m) => s + vus(m.id).length, 0), J = $('#jour'), enCours = P && P.e !== 'fini';
+  J.innerHTML = (enCours ? `<button class="b f" id="bReprendre">Reprendre : ${esc(NOM(P))}, manche ${P.i + 1}</button>` : '')
+    + (fait != null ? `<button class="b r" id="bTour"><span class="pastille">${ico.punaise}</span><span>Tour de l’île<small>Défi du jour joué : ${nb(fait)} points. Le prochain arrive demain.</small></span></button>` : `<button class="b r" id="bDefi"><span class="pastille">${ico.punaise}</span><span>Défi du jour<small>Sept manches, une par province</small></span></button>`);
+  const V = {lieux: '-178px -45px', plats: '-150px -140px', musiques: '-70px -216px', langues: '-60px -124px', mots: '-208px -262px', ciel: '-66px -72px', motifs: '-238px -158px'};
+  $('#jeux').innerHTML = MODES.map(m => `<li><button data-m="${m.id}"><i style="background-position:${V[m.id]}"></i><span><b>${m.n}</b><small>${m.q} ${pl(FICHES[m.id].length, m.u)}</small></span><em>${mem.rec[m.id] ? nb(mem.rec[m.id]) : ''}</em></button></li>`).join('');
+  $('#jeux').querySelectorAll('button').forEach(b => b.onclick = () => choisir(b.dataset.m));
+  $('#bilan').textContent = n ? `${pl(n, 'découverte')} dans ton carnet` : `${MODES.reduce((s, m) => s + FICHES[m.id].length, 0)} découvertes à faire`;
+  if ($('#bTour')) $('#bTour').onclick = () => lancer('tour'); if ($('#bDefi')) $('#bDefi').onclick = () => lancer('defi'); if ($('#bReprendre')) $('#bReprendre').onclick = reprendre;
+}
+function reprendre() { aller('jeu'); P.e === 'vu' ? reponse(false) : manche(false); }
+let filtre = 'tout';
+function choisir(id) {
+  const m = MODE[id], D = $('#depart'), rec = () => mem.rec[id === 'lieux' && filtre !== 'tout' ? 'lieux-' + filtre : id];
+  D.innerHTML = `<button class="rond ferme" style="position:absolute;right:0" aria-label="Fermer">${ico.croix}</button><div class="bandeau ${id}">${m.b ? `<img src="img/${m.b}.jpg" alt="">` : {langues: 'ა አ ง ក ⵣ ß ہ', mots: 'gong moka sauna', musiques: ''}[id]}</div><div class="dedans"><h2>${m.n}</h2><p>${m.d}</p>${id === 'lieux' ? `<fieldset><legend>Quel terrain ?</legend><div class="puces">${Object.entries(FILTRES).map(([k, [n, f]]) => `<button data-f="${k}" aria-pressed="${filtre === k}">${n}, ${FICHES.lieux.filter(f).length}</button>`).join('')}</div></fieldset>` : ''}<p class="rec"></p><button class="b r">Jouer cinq manches</button></div>`;
+  const maj = () => { const r = rec(); D.querySelector('.rec').textContent = `${pl(FICHES[id].length, m.u)} en tout, ${vus(id).length} dans ton carnet.${r ? ' Record : ' + nb(r) + '.' : ''}`; D.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filtre)); };
+  maj(); D.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtre = b.dataset.f; maj(); }); D.querySelector('.ferme').onclick = () => D.close(); D.querySelector('.b.r').onclick = () => { D.close(); lancer(id, filtre); }; D.showModal(); D.querySelector('.b.r').focus();
+}
+
+// ───────── Navigation
+const VUES = ['accueil', 'jeu', 'fin', 'carnet', 'credits'];
+function montrer(v) { vue = v; for (const x of VUES) $('#' + x).hidden = x !== v; if (v !== 'jeu') Son.stop(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); if (v === 'accueil') accueil(); if (v === 'carnet') carnet(); if (v === 'credits') credits(); if (v === 'fin') dessinerFin(); scrollTo(0, 0); }
+const ancre = {accueil: 'accueil', jeu: 'partie', fin: 'score', carnet: 'carnet', credits: 'credits'};
+function aller(v) { montrer(v); const h = ancre[v]; if ((location.hash.slice(1) || 'accueil') !== h) location.hash = h; }
+function route() {
+  const h = location.hash.slice(1) || 'accueil'; if (h === ancre[vue]) return;
+  if (h === 'carnet' || h === 'credits') montrer(h); else if (h === 'partie' && P && P.e !== 'fini') { montrer('jeu'); P.e === 'vu' ? reponse(false) : manche(false); } else if (h === 'score' && P?.e === 'fini') montrer('fin'); else { montrer('accueil'); if (MODE[h]) choisir(h); }
+}
+addEventListener('hashchange', route);
+
+// ───────── Commandes de la partie
+$('#bCarnet').onclick = () => aller('carnet'); $('#bCredits').onclick = () => aller('credits'); $('#bQuit').onclick = () => aller('accueil');
+$('#bValider').onclick = valider; $('#bIndice').onclick = () => { P.ind = true; $('#aide').textContent = 'Indice : ' + cour().h; $('#bIndice').disabled = true; $('#bIndice').textContent = 'Indice pris'; };
+$('#zPlus').onclick = () => Globe.zoomer(1.8); $('#zMoins').onclick = () => Globe.zoomer(1 / 1.8);
+{
+  const sans = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’'\-]/g, ' '), I = $('#iCherche'), U = $('#cherche ul'); let L = [], sel = 0;
+  const ALIAS = {Birmanie: 'Myanmar', 'Tchéquie': 'République tchèque', Eswatini: 'Swaziland', 'Royaume-Uni': 'Angleterre Écosse Galles Grande-Bretagne', 'États-Unis': 'USA Amérique', 'RD Congo': 'République démocratique du Congo Zaïre', 'Cap-Vert': 'Cabo Verde', 'Pays-Bas': 'Hollande', 'Biélorussie': 'Bélarus', 'Timor oriental': 'Timor-Leste', 'Centrafrique': 'République centrafricaine'};
+  const choix = o => { I.value = ''; U.hidden = true; I.blur(); $('#cherche').classList.remove('on'); const k = o.ville ? 8 : Math.max(1.3, Math.min(12, .62 / Math.sin(Math.min(1.1, Math.max(.03, o.a))))); Globe.voler([o.x, o.y], k, 900); Globe.planter([o.x, o.y]); };
+  const maj = () => { const q = sans(I.value.trim()); if (!q || !Globe.pret) { U.hidden = true; return; } const T = [...Globe.noms, ...Globe.villes.map(v => ({...v, ville: true}))], n = o => { const s = sans(o.n + (o.ville ? '' : ' ' + (ALIAS[o.n] || ''))); return s.startsWith(q) ? 0 : s.includes(' ' + q) ? 1 : 9; }; L = T.map(o => [n(o), o]).filter(o => o[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 7).map(o => o[1]); sel = 0; U.hidden = false; U.innerHTML = L.length ? L.map((o, i) => `<li><button type="button" data-i="${i}" class="${i ? '' : 'sel'}">${esc(o.n)}<small>${o.ville ? 'ville' : 'pays'}</small></button></li>`).join('') : '<li style="padding:10px 16px">Rien à ce nom</li>'; U.querySelectorAll('button').forEach(b => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => choix(L[b.dataset.i]); }); };
+  I.oninput = maj; I.onfocus = maj; I.onblur = () => setTimeout(() => { if (document.activeElement !== I) U.hidden = true; }, 150); $('#cherche form').onsubmit = e => { e.preventDefault(); if (L[sel] && !U.hidden) choix(L[sel]); }; $('#cherche form').onclick = () => I.focus();
+  I.onkeydown = e => { const d = {ArrowDown: 1, ArrowUp: -1}[e.key]; if (d && L.length) { e.preventDefault(); sel = (sel + d + L.length) % L.length; U.querySelectorAll('button').forEach((b, i) => b.classList.toggle('sel', i === sel)); } };
+}
+
+// ───────── Carte : téléchargement avec progression
+async function lireCarte() {
+  const F = [['data/w50.json', 470000], ['data/w110.json', 108839], ['data/villes.json', 44000]], tot = F.reduce((s, f) => s + f[1], 0), eu = F.map(() => 0), bar = $('#attente b');
+  const lire = async ([u, t], i) => { const r = await fetch(u); if (!r.ok) throw r.status; if (!r.body?.getReader) return r.json(); const R = r.body.getReader(), M = []; for (;;) { const {done, value} = await R.read(); if (done) break; M.push(value); eu[i] = Math.min(t, eu[i] + value.length); bar.style.width = eu.reduce((a, b) => a + b) / tot * 100 + '%'; } return JSON.parse(await new Blob(M).text()); };
+  const fini = (a, b, v) => { Globe.charger(a, b, v); $('#attente').hidden = true; if (P && vue === 'jeu' && P.e === 'cherche') { valable(); ici(); } };
+  try { fini(...await Promise.all(F.map(lire))); }
+  catch {                                                             // page ouverte depuis le disque, ou .json refusés par le serveur : même carte, en script
+    const s = document.createElement('script'); s.src = 'data/carte.js'; s.onload = () => fini(CARTE.w50, CARTE.w110, CARTE.villes);
+    s.onerror = () => { $('#attente').innerHTML = '<span>La carte n’a pas pu se charger.</span><button class="b f">Réessayer</button>'; $('#attente button').onclick = () => location.reload(); }; document.body.append(s);
+  }
+}
+
+// ───────── Démarrage, en reprenant la partie si la page est republiée pendant le jeu
+// (claude.hot n'existe que dans un artifact Claude ; ailleurs, sessionStorage garde la partie si l'onglet est rechargé)
+const hot = window.claude?.hot, ONGLET = 'hors-carte-partie'; let reprise = null;
+if (hot) { try { hot.snapshot?.(() => ({P, vue, filtre})); } catch {} }
+else {
+  try { reprise = JSON.parse(sessionStorage.getItem(ONGLET)); } catch {}
+  const noter = () => { try { sessionStorage.setItem(ONGLET, JSON.stringify({P, filtre})); } catch {} };
+  addEventListener('pagehide', noter); document.addEventListener('visibilitychange', () => { if (document.hidden) noter(); });
+}
+function demarrer(d) { if (d?.P?.f?.every?.(([m, id]) => fiche(m, id))) { P = d.P; filtre = d.filtre || 'tout'; } const h = location.hash.slice(1), v = d?.vue || {partie: 'jeu', score: 'fin'}[h];
+  if (v === 'jeu' && P && P.e !== 'fini') { montrer('jeu'); P.e === 'vu' ? reponse(false) : manche(false); } else if (v === 'fin' && P?.e === 'fini') montrer('fin'); else if (h === 'carnet' || h === 'credits') montrer(h); else { montrer('accueil'); if (MODE[h]) choisir(h); } lireCarte(); }
+accueil(); if (hot?.ready) hot.ready(demarrer); else demarrer(hot?.data || reprise);
+}

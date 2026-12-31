@@ -1,0 +1,516 @@
+﻿HORS CARTE : LICENCES
+=====================
+
+Ce fichier et la page Crédits du jeu doivent rester en ligne avec le jeu :
+les licences des photos, des sons, des polices et des bibliothèques le demandent.
+
+
+PHOTOS
+======
+Wikimedia Commons, recadrées et réduites. Les photos sous CC BY-SA, recadrages
+compris, restent sous la même licence. img/ile.webp est un collage fait à partir
+de photos CC0 ou du domaine public (Longji, Ghormeh sabzi, Kente, Betsiboka).
+Lieux
+-----
+img/kachgar.jpg : Vieille ville de Kachgar
+  Radosław Botev, CC BY 3.0 pl
+  https://commons.wikimedia.org/wiki/File:Kashgar_old_town_(8).jpg
+img/harbin.jpg : Rue Zhongyang, Harbin
+  闫恩铭 / Enming Yan, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Central_Street_(Zhongyang_Dajie)%2C_Harbin_16.jpg
+img/lhassa.jpg : Rue du Barkhor, Lhassa
+  cattan2011, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Barkhor_Street%2C_Lhasa%2C_Tibet_in_2017.jpg
+img/hongcun.jpg : Lac Sud de Hongcun
+  颐园新居, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:South_Lake_of_Hongcun_20141110.JPG
+img/kaiping.jpg : Cuisine d’un diaolou, Kaiping
+  xiquinhosilva, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Kaiping_Cottages_18233-Kaiping_(49038350327).jpg
+img/dunhuang.jpg : Dunes de Mingsha, Dunhuang
+  xiquinhosilva, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Mingsha_Mountain_and_Crescent_Moon_Spring_(54532735713).jpg
+img/longji.jpg : Rizières de Longji
+  Kurinurm, CC0
+  https://commons.wikimedia.org/wiki/File:Longji_rice_terraces_-_2023_10_11_Kaur_Virunurm.jpg
+img/zhouzhuang.jpg : Entrée de Zhouzhuang
+  xiquinhosilva, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Zhouzhuang_-_55460542504.jpg
+img/yangshuo.jpg : Rivière Li, Yangshuo
+  shankar s., CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Much_activity_here_against_the_backdrop_of_the_karsts_(35270761663).jpg
+img/lijiang.jpg : Vieille ville de Lijiang
+  CEphoto, Uwe Aranas, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Lijiang_Yunnan_Old-town-03.jpg
+img/shenzhen.jpg : Route de Honghu, Shenzhen
+  Dinkun Chen, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:HONGHU_ROAD%2C_SHENZHEN_(3).jpg
+img/tulou.jpg : Tulou de Tianluokeng
+  颐园新居, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Nanjing_Tianluokeng_Tulou_cluster_20140829.JPG
+img/xijiang.jpg : Village miao de Xijiang
+  SONG1907, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Xijiang_Miao_Village.jpg
+img/zhangjiajie.jpg : Monts Tianzi, Zhangjiajie
+  ICOLEF / visualtravelguide.com, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Piliers_de_gr%C3%A8s_des_monts_Tianzi%2C_Zhangjiajie_(2026).jpg
+img/shanghai.jpg : Ruelle de lilong, Shanghai
+  Basheer Tome, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Shanghai_Alley_-_Flickr_-_basheertome.jpg
+img/xian.jpg : Quartier musulman, Xi’an
+  chensiyuan, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:1_xian_muslim_quarter_china_2011.JPG
+img/haikou.jpg : Rue à arcades, Haikou
+  Yolanda Yao, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Altstadt_von_Haikou_(Hainan).jpg
+img/larung.jpg : Larung Gar
+  Valerian Guillot, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Larung_Gar_(Setta%2C_Sedda)%2C_Sichuan_(22106949845).jpg
+img/chongqing.jpg : Jiefangbei, Chongqing
+  HoweyYuan, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Jiefangbei_CBD_20240721.jpg
+img/pekin.jpg : Hutong, Pékin
+  FLASHPACKER TRAVELGUIDE, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Hutong%2C_Gasse_in_Peking%2C_alley_in_Beijing_(44042315480).jpg
+img/masouleh.jpg : Masouleh
+  Backpack travel, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Masuleh_stepped_mudbrick_village_morning_view%2C_Gilan%2C_Iran_(2025).jpg
+img/khiva.jpg : Khiva
+  LBM1948, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Jiva%2C_Itchan_Kala_17.jpg
+img/murghab.jpg : Bazar de Murghab
+  Hans Birger Nilsen, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Murghab_container_bazar.jpg
+img/sanaa.jpg : Vieille ville de Sanaa
+  Rod Waddington, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Sana'a_Old_City%2C_Yemen_(12652620853).jpg
+img/pyongyang.jpg : Tramway de Pyongyang
+  Jan Engelhardt, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Tram_in_Pyongyang_-_01.jpg
+img/trinidad.jpg : Trinidad
+  Johannes Merkle, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Street_in_Trinidad%2C_Cuba_-_001.jpg
+img/harar.jpg : Harar
+  Ralf Steinberger, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Colourful_street_scene_in_Harar%2C_Eastern_Ethiopia._(33475842005).jpg
+img/lalibela.jpg : Église Saint-Georges, Lalibela
+  Bernard Gagnon, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Bete_Giyorgis_01.jpg
+img/asmara.jpg : Station Fiat Tagliero, Asmara
+  Clay Gilliland, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Asmara_Eritrea_Fiat_Tagliero_Building_(30476150040).jpg
+img/ghardaia.jpg : Ghardaïa
+  Camille Gillet, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Ksar_Ghardaia.jpg
+img/ganvie.jpg : Hôtel à Ganvié
+  Asabiyya, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Ganvie%2C_Lake_Village%2C_Lake_Nokou%C3%A9%2C_Benin_05.jpg
+img/paramaribo.jpg : Paramaribo
+  Mark Ahsmann, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Paramaribo_Streetview.JPG
+img/bagan.jpg : Bagan
+  Jakub Hałun, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:20160731_Bagan_temples_6212.jpg
+img/achgabat.jpg : Achgabat
+  Hans Birger Nilsen, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Ashgabat_avenue_(45250494005).jpg
+img/damas.jpg : Vieille ville de Damas
+  Vyacheslav Argenberg, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Damascus%2C_Syria%2C_Street_in_the_Old_City_of_Damascus.jpg
+img/ghadames.jpg : Ghadamès
+  giomodica, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Ghadames_-_Le_vie_della_citt%C3%A0_antica_all'ombra_-_panoramio.jpg
+img/djenne.jpg : Marché du lundi, Djenné
+  Wegmann, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Mali_Djenne.jpg
+img/koutammakou.jpg : Koutammakou
+  Erik Kristensen, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Togo_Taberma_house_02.jpg
+img/fontainhas.jpg : Fontainhas, île de Santo Antão
+  Herbert wie, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Zentrum_Fontainhas%2C_Santo_Antao.JPG
+img/maputo.jpg : Gare de Maputo
+  René C. Nielsen, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:2010_Maputo_Mozambique_5032428552.jpg
+img/georgetown.jpg : Marché de Stabroek, Georgetown
+  John Cray, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Stabroek_Market_Georgetown_Guyana.jpg
+img/tiraspol.jpg : Tiraspol
+  Stefan Wisselink, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Tiraspol%2C_Transnistria_(31437310490).jpg
+img/brunei.jpg : Kampong Ayer
+  Jorge Láscar, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Kampong_Ayer_(17969861133).jpg
+img/chefchaouen.jpg : Chefchaouen
+  Mark Fischer, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:A_view_of_one_of_the_many_blue-painted_streets_in_Chefchaouen%2C_Morocco.jpg
+img/antananarivo.jpg : Escaliers d’Analakely, Antananarivo
+  Tom Turner, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Antananarivo_Street.JPG
+img/caphaitien.jpg : Cap-Haïtien
+  Alex Proimos, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:The_Main_Street_in_Cap_Haitien%2C_Haiti_(8169680065).jpg
+img/granada.jpg : Granada
+  Sebastian Scheper, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Cathedral_of_Granada_Nicaragua.jpg
+img/levuka.jpg : Levuka
+  Anton Leddin, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:BeachStreetLevuka.jpg
+
+Plats
+-----
+img/mapo.jpg : Mapo tofu
+  Guilhem Vellut, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Mapo_Tofu%2C_Au_Petit_Grain_de_Sel%2C_Paris_001.jpg
+img/xiaolongbao.jpg : Xiaolongbao
+  Francesc Fort, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Xiaolongbao_-_xiongheijia.jpg
+img/khatchapouri.jpg : Khatchapouri adjarien
+  Eugene Krasnaok, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Khachapuri_Adjaruli_with_egg_and_butter_2016.jpg
+img/ceviche.jpg : Ceviche
+  Yogma, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Ceviche_de_Lenguado_(Lima%2C_Peru).jpg
+img/dorowat.jpg : Doro wat sur injera
+  Edsel Little, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Injera_and_doro_wat.jpg
+img/bibimbap.jpg : Dolsot bibimbap
+  Andy Li, CC0
+  https://commons.wikimedia.org/wiki/File:Vegan_hot_stone_pot_bibimbap_(Dolsot-bibimbap)_-_Kogi_2023-10-16.jpg
+img/okonomiyaki.jpg : Okonomiyaki
+  GiveMeMollusks, CC0
+  https://commons.wikimedia.org/wiki/File:Homemade_okonomiyaki.jpg
+img/dosa.jpg : Masala dosa
+  KARTY JazZ, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Masala_Dosa_as_served_in_Tamil_Nadu%2CIndia.JPG
+img/rendang.jpg : Rendang
+  さえぼー, CC0
+  https://commons.wikimedia.org/wiki/File:Rendang_Rasa.jpg
+img/chakchouka.jpg : Chakchouka
+  David Jackmanson, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Shakshuka_2025.jpg
+img/pierogi.jpg : Pierogi ruskie
+  Kulawik.pl, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Pierogi_ruskie_2.jpg
+img/plov.jpg : Plov
+  Sinchalak Musulmon, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:10_kg_plov_at_wedding_ceremony1.jpg
+img/moqueca.jpg : Moqueca
+  Melsj, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Moqueca_vegana.jpg
+img/amok.jpg : Amok trey
+  Marcin Konsek, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh%2C_Amok_trey_(02).jpg
+img/smorrebrod.jpg : Smørrebrød
+  Kritzolina, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Sm%C3%B8rrebr%C3%B8d_in_Copenhagen_01.jpg
+img/bobotie.jpg : Bobotie
+  Olivier Lemoine, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Bobotie_South_Africa.jpg
+img/kochari.jpg : Kochari
+  Dina Said, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg
+img/khaosoi.jpg : Khao soi
+  Chainwit., CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Chiang_Mai_-_Khao_Soi_Khun_Yai_-_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%A2%E0%B8%B2%E0%B8%A2_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_(2026)_-_IMG_04.jpg
+img/nata.jpg : Pastel de nata
+  Bex Walton, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Porto_pastel_de_nata_(51707342809).jpg
+img/poutine.jpg : Poutine
+  Antonydstevens, CC0
+  https://commons.wikimedia.org/wiki/File:Poutine_from_Windsor%2C_ON.jpg
+img/thieb.jpg : Thiéboudienne
+  Kalamuh 045, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Le_plat_de_Thi%C3%A9bou_dieune_01.jpg
+img/ghormeh.jpg : Ghormeh sabzi
+  Amin Majidi, CC0
+  https://commons.wikimedia.org/wiki/File:Ghormeh_Sabzi.JPG
+img/gumbo.jpg : Gumbo
+  pelican, CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Gallier's_Restaurant%2C_New_Orleans_-_Gumbo.jpg
+img/buncha.jpg : Bun cha
+  Valentin Orange, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Bun-cha-hanoi.jpg
+img/pastilla.jpg : Pastilla
+  Weetjesman, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Moroccan_Pastilla.jpg
+img/nogada.jpg : Chiles en nogada
+  Julián Monge-Nájera, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:2017_Chiles_en_Nogada_Mexican_food.jpg
+
+Vu du ciel
+----------
+img/richat.jpg : Structure de Richat, l’Œil du Sahara
+  NASA, Domaine public
+  https://commons.wikimedia.org/wiki/File:ISS-42_Richat_Structure%2C_Eye_of_the_Sahara.jpg
+img/betsiboka.jpg : Estuaire de la Betsiboka
+  NASA, Domaine public
+  https://commons.wikimedia.org/wiki/File:Betsiboka_estuary.jpg
+img/palm.jpg : Palm Jumeirah, Dubaï
+  NASA/Tim Kopra, Domaine public
+  https://commons.wikimedia.org/wiki/File:ISS-47_Palm_Jumeirah%2C_Dubai.jpg
+img/uyuni.jpg : Salar d’Uyuni
+  Agence spatiale européenne / CNES, Attribution
+  https://commons.wikimedia.org/wiki/File:Le_Salar_d'Uyuni_en_Bolivie_vu_par_le_satellite_Sentinel_2.jpg
+img/lena.jpg : Delta de la Léna
+  Landsat, Domaine public
+  https://commons.wikimedia.org/wiki/File:Lena_River_Delta_-_Landsat_2000.jpg
+img/nil.jpg : Delta du Nil, la nuit
+  Équipage de l’expédition 25, ISS, Domaine public
+  https://commons.wikimedia.org/wiki/File:Nile_River_Delta_at_Night.JPG
+img/venise.jpg : Lagune de Venise
+  Union européenne, Copernicus Sentinel-2, Attribution
+  https://commons.wikimedia.org/wiki/File:Venice_Lagoon%2C_Italy.jpg
+img/manicouagan.jpg : Réservoir de Manicouagan
+  NASA, Domaine public
+  https://commons.wikimedia.org/wiki/File:ISS-30_Manicouagan_Reservoir_in_Quebec%2C_Canada.jpg
+img/natron.jpg : Lac Natron
+  Union européenne, Copernicus Sentinel-2, Attribution
+  https://commons.wikimedia.org/wiki/File:Lake_Natron%E2%80%99s_vibrant_red_water_(Copernicus_2024-04-13).jpg
+img/gange.jpg : Delta du Gange
+  Agence spatiale européenne, Attribution
+  https://commons.wikimedia.org/wiki/File:Ganges_Delta_ESA22274217.jpeg
+img/maupiti.jpg : Maupiti
+  ISS/NASA/Thomas Pesquet, Domaine public
+  https://commons.wikimedia.org/wiki/File:Satellite_picture_of_Maupiti.jpg
+img/fuji.jpg : Mont Fuji
+  NASA, Domaine public
+  https://commons.wikimedia.org/wiki/File:ISS-46_Mount_Fuji%2C_Japan.jpg
+img/namib.jpg : Désert du Namib
+  NASA, Domaine public
+  https://commons.wikimedia.org/wiki/File:ISS-47_Namib_Desert%2C_Namibia.jpg
+img/etna.jpg : Etna
+  NASA, Domaine public
+  https://commons.wikimedia.org/wiki/File:ISS-43_Mount_Etna.jpg
+img/recif.jpg : Grande Barrière de corail
+  NASA, Domaine public
+  https://commons.wikimedia.org/wiki/File:ISS-45_StoryOfWater%2C_Great_Barrier_Reef%2C_Australia.jpg
+img/bahamas.jpg : Pointe de Cuba, Grande Inagua et îles Caïques
+  NASA, Domaine public
+  https://commons.wikimedia.org/wiki/File:ISS-58_Cuba%2C_the_Bahamas_and_the_Turks_and_Caicos_Islands.jpg
+
+Motifs
+------
+img/kente.jpg : Kente
+  Warmglow, CC0
+  https://commons.wikimedia.org/wiki/File:Kente_patterns%2C_Tafi%2C_Volta_region.jpg
+img/lowicz.jpg : Wycinanka de Łowicz
+  Auteur inconnu, 1909, Domaine public
+  https://commons.wikimedia.org/wiki/File:Wycinanka_lowicka._1909_(106673594).jpg
+img/suzani.jpg : Suzani de Chakhrisabz
+  Artisan inconnu, Domaine public
+  https://commons.wikimedia.org/wiki/File:Shakhrisyabz_Suzani.jpg
+img/azulejos.jpg : Azulejos de Braga
+  Lessormore, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Azulejos%2C_Braga%2C_Portugal_29.jpg
+img/mola.jpg : Mola guna
+  Daderot, CC0
+  https://commons.wikimedia.org/wiki/File:Bird_in_Mola_blouse%2C_Kuna_peoples%2C_San_Blas_Islands%2C_Panama%2C_20th_century%2C_cotton%2C_polyester_-_Fernbank_Museum_of_Natural_History_-_DSC09997_(cropped).JPG
+img/shipibo.jpg : Kené shipibo
+  Luke Hancock, CC0
+  https://commons.wikimedia.org/wiki/File:Shipibo-art-3.jpg
+img/batik.jpg : Batik parang
+  Alteaven, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Batik_pedalaman_-_parang_klithik.JPG
+img/shyrdak.jpg : Chyrdak
+  pbarry (Flickr), CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Kyrgyz_design_felt_rugs.jpg
+img/iznik.jpg : Carreaux d’Iznik
+  Dosseman, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Istanbul_Rustem_Pasha_229.jpg
+img/huipil.jpg : Huipil ixil
+  Daderot, CC0
+  https://commons.wikimedia.org/wiki/File:Ceremonial_huipil%2C_Ixil_Maya%2C_Nebaj%2C_c._1950s%2C_cotton_and_silk_-_Textile_Museum_of_Canada_-_DSC01345.JPG
+img/bogolan.jpg : Bogolan
+  BluesyPete, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:BogolanMali4.JPG
+img/kalocsa.jpg : Broderie de Kalocsa
+  さえぼー, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Kalocsa_embroidery_1.jpg
+
+
+SONS (audio/*.mp3)
+==================
+Arrangés ou écrits pour le jeu, joués avec des sons échantillonnés :
+- Musyng Kite, CC BY-SA 3.0, et FluidR3 GM, CC BY 3.0, par
+  https://github.com/gleitz/midi-js-soundfonts
+- VCSL, CC0, https://github.com/sgossner/VCSL
+Les extraits sont sous licence CC BY-SA 3.0.
+« Chtchedryk » : Mykola Leontovytch, 1916, domaine public.
+
+
+CARTE (data/w50.json, w110.json, villes.json, carte.js)
+=======================================================
+Natural Earth, domaine public, https://www.naturalearthdata.com
+Retouches : noms simplifiés ; Crimée, Golan et Sahara occidental selon la position de l'ONU.
+
+
+TEXTES DES LANGUES (data/langues.js)
+====================================
+Article 1 de la Déclaration universelle des droits de l'homme, traductions
+réunies par UDHR in Unicode, https://www.unicode.org/udhr/
+
+
+POLICES (fonts/)
+================
+Toutes sous SIL Open Font License 1.1, réduites aux caractères utiles.
+phrases.woff2 est une version réduite et renommée de Gentium Book Plus :
+Copyright (c) 2003-2022 SIL International (http://www.sil.org/), with Reserved
+Font Names "Gentium" and "SIL".
+sofia-sans : Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
+noto-naskh-arabic : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+noto-sans-armenian : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/armenian)
+noto-sans-bengali : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/bengali)
+noto-sans-canadian-aboriginal : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/canadian-aboriginal)
+noto-sans-cherokee : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/cherokee)
+noto-sans-ethiopic : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ethiopic)
+noto-sans-georgian : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/georgian)
+noto-sans-gujarati : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/gujarati)
+noto-sans-gurmukhi : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/gurmukhi)
+noto-sans-khmer : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/khmer)
+noto-sans-lao : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/lao)
+noto-sans-malayalam : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/malayalam)
+noto-sans-mongolian : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/mongolian)
+noto-sans-myanmar : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/myanmar)
+noto-sans-sinhala : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/sinhala)
+noto-sans-tamil : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
+noto-sans-thaana : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thaana)
+noto-sans-thai : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+noto-sans-tifinagh : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tifinagh)
+noto-sans-vai : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/vai)
+noto-sans-yi : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/yi)
+noto-serif-tibetan : Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tibetan)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+BIBLIOTHÈQUES (lib/)
+====================
+d3-geo 3.1.1 : Copyright 2010-2024 Mike Bostock
+d3-array 3.2.4 : Copyright 2010-2023 Mike Bostock ; internmap : Copyright 2021 Mike Bostock
+topojson-client 3.1.0 : Copyright 2012-2019 Michael Bostock
+
+Copyright 2010-2024 Mike Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+This license applies to GeographicLib, versions 1.12 and later.
+
+Copyright 2008-2012 Charles Karney
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
