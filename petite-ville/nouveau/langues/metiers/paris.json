@@ -1,0 +1,141 @@
+{
+ "langue": "fr",
+ "aides": [
+  "en",
+  "es",
+  "tr"
+ ],
+ "langues": [
+  "fr",
+  "en",
+  "es",
+  "tr"
+ ],
+ "noms": {
+  "vigne": "La vigne",
+  "rue": "La rue du Moulin"
+ },
+ "interface": {
+  "fr": {
+   "vers": "Aller à : {x}",
+   "retour": "Retourner sur la place",
+   "ferme": "Chemin fermé",
+   "ferme_vigne": "Le chemin de la vigne est encore fermé. Il ouvrira au chapitre 2.",
+   "ferme_rue": "La rue du Moulin est encore en travaux. Elle ouvrira au chapitre 7, avec l'histoire du levain de Tom.",
+   "ouvert_vigne": "Un nouveau chemin est ouvert ! À gauche de la place, il monte à la vigne de Montmartre.",
+   "ouvert_rue": "Un nouveau chemin est ouvert ! À droite de la place, il mène à la rue du Moulin.",
+   "but_vigne": "Promène-toi dans la vigne, puis reviens sur la place.",
+   "but_rue": "Promène-toi dans la rue du Moulin, puis reviens sur la place.",
+   "ok": "Suite"
+  },
+  "en": {
+   "vers": "Go to {x}",
+   "retour": "Back to the square",
+   "ferme": "Path closed",
+   "ferme_vigne": "The path to the vineyard is still closed. It opens in chapter 2.",
+   "ferme_rue": "Rue du Moulin is still being repaired. It opens in chapter 7, with the story of Tom's sourdough.",
+   "ouvert_vigne": "A new path is open! On the left of the square, it goes up to the Montmartre vineyard.",
+   "ouvert_rue": "A new path is open! On the right of the square, it leads to Rue du Moulin.",
+   "but_vigne": "Explore the vineyard, then go back to the square.",
+   "but_rue": "Explore Rue du Moulin, then go back to the square.",
+   "ok": "Continue"
+  },
+  "es": {
+   "vers": "Ir a {x}",
+   "retour": "Volver a la plaza",
+   "ferme": "Camino cerrado",
+   "ferme_vigne": "El camino de la viña sigue cerrado. Se abre en el capítulo 2.",
+   "ferme_rue": "La rue du Moulin sigue en obras. Se abre en el capítulo 7, con la historia de la masa madre de Tom.",
+   "ouvert_vigne": "¡Hay un camino nuevo! A la izquierda de la plaza, sube a la viña de Montmartre.",
+   "ouvert_rue": "¡Hay un camino nuevo! A la derecha de la plaza, lleva a la rue du Moulin.",
+   "but_vigne": "Pasea por la viña y luego vuelve a la plaza.",
+   "but_rue": "Pasea por la rue du Moulin y luego vuelve a la plaza.",
+   "ok": "Continuar"
+  },
+  "tr": {
+   "vers": "Git: {x}",
+   "retour": "Meydana dön",
+   "ferme": "Yol kapalı",
+   "ferme_vigne": "Bağ yolu hâlâ kapalı. 2. bölümde açılacak.",
+   "ferme_rue": "Rue du Moulin hâlâ tamirde. 7. bölümde, Tom'un ekşi mayasının hikâyesiyle açılacak.",
+   "ouvert_vigne": "Yeni bir yol açıldı! Meydanın solundan Montmartre bağına çıkıyor.",
+   "ouvert_rue": "Yeni bir yol açıldı! Meydanın sağından Rue du Moulin'e gidiyor.",
+   "but_vigne": "Bağda gez, sonra meydana dön.",
+   "but_rue": "Rue du Moulin'de gez, sonra meydana dön.",
+   "ok": "Devam"
+  }
+ },
+ "gens": {
+  "nour": {
+   "nom": "Nour",
+   "modele": "rosa",
+   "h": 1.56,
+   "vari": {
+    "de": [
+     -30,
+     40
+    ],
+    "vers": 140,
+    "vif": 0.5
+   }
+  }
+ },
+ "bavardages": {
+  "sam": [
+   [
+    "Bienvenue à la vigne ! Elle est petite, mais elle est célèbre.",
+    "Welcome to the vineyard! It's small, but it's famous.",
+    "¡Le doy la bienvenida a la viña! Es pequeña, pero es famosa.",
+    "Bağa hoş geldin! Küçük ama ünlü."
+   ],
+   [
+    "En octobre, on coupe le raisin, et tout le quartier vient.",
+    "In October, we pick the grapes, and the whole neighbourhood comes.",
+    "En octubre cortamos la uva, y viene todo el barrio.",
+    "Ekimde üzümleri kesiyoruz, bütün mahalle geliyor."
+   ],
+   [
+    "Regardez là-haut : c'est le Sacré-Cœur.",
+    "Look up there: that's the Sacré-Cœur.",
+    "Mire allá arriba: es el Sacré-Cœur.",
+    "Yukarıya bakın: orası Sacré-Cœur."
+   ]
+  ],
+  "nour": [
+   [
+    "Bonjour ! Le pain est encore chaud.",
+    "Hello! The bread is still warm.",
+    "¡Buenos días! El pan todavía está caliente.",
+    "Merhaba! Ekmek hâlâ sıcak."
+   ],
+   [
+    "Le moulin ne tourne plus, mais moi, je fais toujours du pain.",
+    "The windmill doesn't turn any more, but I still make bread.",
+    "El molino ya no gira, pero yo sigo haciendo pan.",
+    "Değirmen artık dönmüyor, ama ben hâlâ ekmek yapıyorum."
+   ]
+  ],
+  "*": [
+   [
+    "Bonjour ! Belle journée, non ?",
+    "Hello! Nice day, isn't it?",
+    "¡Hola! Bonito día, ¿no?",
+    "Merhaba! Güzel bir gün, değil mi?"
+   ]
+  ]
+ },
+ "au_revoir": [
+  [
+   "Merci ! À bientôt !",
+   "Thank you! See you soon!",
+   "¡Gracias! ¡Hasta pronto!",
+   "Teşekkürler! Görüşürüz!"
+  ],
+  [
+   "Bonne journée !",
+   "Have a nice day!",
+   "¡Que tenga buen día!",
+   "İyi günler!"
+  ]
+ ]
+}

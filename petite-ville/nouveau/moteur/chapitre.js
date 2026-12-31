@@ -57,7 +57,7 @@ export function demarrer(c, jeu, q) {
 }
 /* coupe la conversation ou la narration en cours (changement de ville, de langue, touche Échap) */
 export function arreter() { tour++; if (rompre) { const r = rompre; rompre = null; r(ARRET); } $('#recit')?.remove(); recit = false; AP.fermer(); }
-export const attendu = AP.attendu, traduire = () => { AP.traduire(); reglage(); }, actif = () => !!C, occupe = () => recit || AP.ouvert(), fini = () => C.etape >= C.h.etapes.length, etape = () => C.h.etapes[C.etape];
+export const attendu = AP.attendu, traduire = () => { AP.traduire(); reglage(); }, actif = () => !!C, occupe = () => recit || AP.ouvert(), fini = () => C.etape >= C.h.etapes.length, etape = () => C.h.etapes[C.etape], connait = id => !!C?.t.bavardages[id];
 export const but = () => fini() ? UI[J.E.aide].libre.replace('{c}', C.n) : trad(etape().but), cible = () => fini() || recit ? null : J.M.hab.find(p => p.id === (ici() ? etape().qui : 'passage-' + (J.E.quartier || ou())));
 export const mots = () => C.h.mots.map(m => [m.lit ? m.mot + ' ' + m.lit : m.mot, C.t.langue === J.E.aide ? '' : trad(m)]), titreMots = () => UI[J.E.aide].mots.replace('{c}', C.n);
 /* ce que l'histoire retient ; « 10.promesse » : un choix fait au chapitre 10 */
@@ -110,11 +110,12 @@ const ligne = (q, qui, toujours) => { const a = C.t.aides, i = a.indexOf(J.E.aid
 const enregistree = (t, qui) => C.t.voix[qui + '|' + t] || Object.entries(C.t.voix).find(([c]) => c.slice(c.indexOf('|') + 1) === t)?.[1];
 /* « c » : un chapitre d'avant, pour une phrase à revoir */
 const replique = (k, toujours, c = C) => { const r = c.t.repliques[k]; if (!r) throw new Error('réplique ' + k); const q = r.niveaux[niveau] ?? r.niveaux[0]; return { k, qui: r.qui, textes: ligne(q, r.qui, toujours), voix: C.t.voix[r.qui + '|' + q[0]] }; };
+let commande = []; /* ce que le joueur vient de dire, tant que personne n'a répondu : un plateau d'objets le garde sous les yeux */
 let dite = ['', '']; /* la dernière réplique, pour la remettre à l'écran après une erreur */
-function dire(qui, textes, voix, k) { dite = textes; const p = J.M.hab.find(q => q.id === qui) || J.dlg.p; if (p !== J.dlg.p) J.tourner(p); p.parle = .6 + textes[0].length * .05; J.voix(voix); if (p.c.felin) bruit('miaou'); J.bulle(textes); AP.entendre(k, textes); }
+function dire(qui, textes, voix, k) { dite = textes; commande = []; const p = J.M.hab.find(q => q.id === qui) || J.dlg.p; if (p !== J.dlg.p) J.tourner(p); p.parle = .6 + textes[0].length * .05; J.voix(voix); if (p.c.felin) bruit('miaou'); J.bulle(textes); AP.entendre(k, textes); }
 const proposer = (l, parlee = true) => attendre(ok => { J.reponses(l.map((t, i) => [t, () => { if (parlee) J.moi.parle = .8; $('#reponses').replaceChildren(); setTimeout(() => ok(i), parlee ? 450 : 0); }]), parlee); if (parlee) AP.reponses(); });
 /* une réplique du joueur : à lire et à toucher, ou à retrouver lui-même ; « Voir la phrase » la redonne comme d'habitude */
-const repondre = async r => { if (!AP.rappel(r.k, r.textes) || await attendre(ok => AP.composer(r.k, r.textes, ok)) === 'voir') await proposer([r.textes]); AP.vue(r.k, r.textes[0]); };
+const repondre = async r => { if (!AP.rappel(r.k, r.textes) || await attendre(ok => AP.composer(r.k, r.textes, ok)) === 'voir') await proposer([r.textes]); AP.vue(r.k, r.textes[0]); commande.push(r.textes); };
 const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre || s?.carnet || s?.barre || s?.reste !== undefined || s?.demande;
 
 /* maison.js donne ici de quoi photographier le vrai meuble, dans les villes qui ont les leurs */
@@ -131,8 +132,8 @@ async function jouer(pas, e, apres) {
     else if (s.noir !== undefined) J.noir(s.noir);
     else if (s.place || s.tient || s.dresse !== undefined) { deplacer(s.place); porter(s.tient); if (s.dresse !== undefined) dresser(s.dresse); }
     else if (s.revoir) await AP.reviser(true);
-    else if (s.choix) { const o = s.choix.map(b => typeof b[0] === 'string' ? replique(b[0]).textes : [trad(b[0].aide), '']), k = await proposer(o, s.choix.some(b => typeof b[0] === 'string')); if (typeof s.choix[k][0] === 'string') AP.vue(s.choix[k][0], o[k][0]); await jouer(s.choix[k].slice(1), e, puis); }
-    else if (s.dis) { let l = melange([s.dis, ...s.pieges]); for (;;) { const choix = proposer(l.map(q => replique(q).textes)); if (s.ardoise) $('#reponses').prepend(ardoise(s.ardoise)); const k = await choix; if (l[k] === s.dis) { AP.vue(s.dis, replique(s.dis).textes[0]); break; } const faux = l[k], r = s.repond?.[faux]; l = l.filter(q => q !== faux); if (r) { const v = replique(r); dire(v.qui, v.textes, v.voix, r); } secouer($('#bulle')); } }
+    else if (s.choix) { const o = s.choix.map(b => typeof b[0] === 'string' ? replique(b[0]).textes : [trad(b[0].aide), '']), k = await proposer(o, s.choix.some(b => typeof b[0] === 'string')); if (typeof s.choix[k][0] === 'string') { AP.vue(s.choix[k][0], o[k][0]); commande.push(o[k]); } await jouer(s.choix[k].slice(1), e, puis); }
+    else if (s.dis) { let l = melange([s.dis, ...s.pieges]); for (;;) { const choix = proposer(l.map(q => replique(q).textes)); if (s.ardoise) $('#reponses').prepend(ardoise(s.ardoise)); const k = await choix; if (l[k] === s.dis) { AP.vue(s.dis, replique(s.dis).textes[0]); commande.push(replique(s.dis).textes); break; } const faux = l[k], r = s.repond?.[faux]; l = l.filter(q => q !== faux); if (r) { const v = replique(r); dire(v.qui, v.textes, v.voix, r); } secouer($('#bulle')); } }
     else if (s.touche || s.panier || s.ordre) await toucher(s);
     else if (s.carnet) await relier(s);
     else if (s.barre || s.reste !== undefined) await calendrier(s);
@@ -209,6 +210,9 @@ const prononciation = (o, tous) => C.t.selit !== '*' ? '' : C.t.langue === 'ja' 
 function toucher(s) {
   const boite = el('div', { className: 'plateau' }), voulu = s.panier || {}, mis = {}, rate = corriger(s, boite); let rang = 0;
   if (s.montre) boite.append(el('div', { className: 'montre', innerHTML: dessin(s.montre) }));
+  /* la demande reste visible : la phrase du joueur (« redit » en reprend d'autres, dites plus tôt), sinon celle de l'habitant, dans la bulle */
+  const phrases = s.redit ? s.redit.map(k => replique(k).textes) : commande.slice(-2); commande = []; if (phrases.length) boite.append(el('p', { className: 'commande' }, el('b', { textContent: phrases.map(t => t[0]).join(' '), lang: C.t.langue }), ...(phrases.some(t => t[2]) ? [el('em', { textContent: phrases.map(t => t[2]).join(' ') })] : []), ...(phrases.some(t => t[1]) ? [el('small', { textContent: phrases.map(t => t[1]).join(' '), lang: J.E.aide })] : [])));
+  else if (dite[0] && !$('#bulle').classList.contains('la')) $('#bulle').classList.add('la');
   return attendre(ok => {
     const fin = () => { $('#reponses').replaceChildren(); ok(); }, l = el('div', { className: 'objets' }), objets = s.ordre ? melange(s.ordre) : s.parmi;
     for (const o of objets) {
@@ -219,7 +223,8 @@ function toucher(s) {
         else { mis[o] = ((mis[o] || 0) + 1) % Math.max(6, (voulu[o] || 0) + 3); b.dataset.nombre = mis[o] || ''; }
       };
     }
-    boite.append(l); if (s.panier) boite.append(el('button', { type: 'button', className: 'pret', lang: J.E.aide, textContent: UI[J.E.aide].pret, onclick: () => { if (objets.every(o => (mis[o] || 0) === (voulu[o] || 0))) return fin(); for (const b of l.children) { mis[b.dataset.objet] = 0; b.dataset.nombre = ''; } rate(l); } }));
+    boite.append(l); if (s.panier) boite.append(el('button', { type: 'button', className: 'pret', lang: J.E.aide, textContent: UI[J.E.aide].pret, onclick: () => { if (objets.every(o => (mis[o] || 0) === (voulu[o] || 0))) return fin(); /* ce qui est juste reste ; ce qui ne va pas repart de zéro et le montre */
+      const mauvais = [...l.children].filter(b => (mis[b.dataset.objet] || 0) !== (voulu[b.dataset.objet] || 0)); for (const b of mauvais) { mis[b.dataset.objet] = 0; b.dataset.nombre = ''; secouer(b); } const c = boite.querySelector('.commande'); rate(c || $('#bulle')); } }));
     $('#reponses').replaceChildren(boite); J.attendre();
   });
 }

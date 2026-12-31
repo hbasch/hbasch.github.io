@@ -25,7 +25,7 @@
   .rep{padding-block:.45rem .5rem;font-size:1.05rem}
   #micro{grid-template-columns:auto 1fr;align-items:center;justify-items:start}#micro button{padding:.45rem 1.1rem .5rem .9rem;font-size:1rem}#micro p{font-size:.75rem;padding:.2rem .6rem;text-align:left}
   .ardoise{grid-template-columns:repeat(2,auto auto);margin:0;padding:.35rem .8rem;gap:.1rem .7rem;font-size:1.05rem}.ardoise svg{width:1.5rem;height:1.5rem}
-  .montre{width:3.6rem;height:3.6rem}.objet{height:4rem;min-width:4rem}.plateau{gap:.5rem}
+  .montre{width:3.6rem;height:3.6rem}.objet{height:4rem;min-width:4rem}.plateau{gap:.5rem}.commande{padding:.2rem .8rem .25rem}.commande b{font-size:1rem}.commande small,.commande em{font-size:.8rem}
   .parle #quitter{top:calc(.7rem + env(safe-area-inset-top));right:calc(1rem + env(safe-area-inset-right))}
   /* la croix occupe le coin : les réponses s'arrêtent dessous */
   .parle #reponses{max-height:calc(100dvh - 5.2rem)}

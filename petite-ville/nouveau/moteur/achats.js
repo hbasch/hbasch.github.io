@@ -56,7 +56,8 @@ export const phrase = (k, a = {}) => [rendre(k, a, langue()), E.aide === langue(
 export const mot = (o, sansArticle) => { const l = langue(), t = q => X.objets[o][q][sansArticle ? 0 : 1]; return [t(l), E.aide === l ? '' : t(E.aide), lit() ? t(lit()) : '']; };
 export const motCouleur = c => [X.couleurs[c][langue()], E.aide === langue() ? '' : X.couleurs[c][E.aide], signes() ? X.couleurs[c][lit()] : ''];
 /* pour l'album et la fiche de la maison : la langue apprise puis les langues d'aide de la ville */
-export const pourMaison = aides => { const l = [langue(), ...aides]; return Object.fromEntries(Object.keys(CATALOGUE).filter(o => CATALOGUE[o].va === 'maison').map(o => [o, { mot: l.map(q => X.objets[o][q][1]), phrases: [0, 1].map(() => l.map(q => rendre('combien', { o }, q))) }])); };
+/* pour la maison : « le coussin », comme les autres meubles (Maya demande « où est le coussin ? »), puis la prononciation, après les langues d'aide */
+export const pourMaison = aides => { const p = signes() ? langue() + '_lit' : langue() === 'sv' ? 'lit' : null, l = [langue(), ...aides, ...(p ? [p] : [])]; return Object.fromEntries(Object.keys(CATALOGUE).filter(o => CATALOGUE[o].va === 'maison').map(o => [o, { mot: l.map(q => X.objets[o][q][0]), phrases: [0, 1].map(() => l.map(q => rendre('combien', { o }, q))) }])); };
 
 /* ---------- la petite image d'un objet, prise sur le vrai modèle (aussi pour les meubles, voir maison.js) ---------- */
 export function cliche(D, f, teinte, { face, dessus } = {}) {

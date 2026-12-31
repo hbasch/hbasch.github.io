@@ -1,0 +1,46 @@
+{
+ "langue": "fr",
+ "style": "gouache",
+ "soleil": [
+  -145,
+  40
+ ],
+ "police": "Limelight",
+ "trottoir": 1.9,
+ "air": "petales",
+ "nom": "La rue du Moulin",
+ "facades": [
+  [
+   [
+    -26,
+    6.6
+   ],
+   [
+    26,
+    6.6
+   ]
+  ]
+ ],
+ "depart": [
+  -16.2,
+  -2.6
+ ],
+ "ambiance": {
+  "mousse": 0.6,
+  "humide": 0.8,
+  "fleurs": [
+   "#ffffff",
+   "#f7b9cf",
+   "#f6d860"
+  ]
+ },
+ "habitants": [
+  {
+   "id": "nour",
+   "x": -3.2,
+   "y": 3.6,
+   "cap": 0.1
+  }
+ ],
+ "promeneurs": []
+}

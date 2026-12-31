@@ -121,7 +121,7 @@ function fermer() { if (!dlg) return; const { p } = dlg; H_().arreter(); ME.arre
 function finir() { const L = M.langue; $('#mots').replaceChildren(...CH.mots().map(([m, s]) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = m; a.lang = L.code; b.textContent = s; d.append(a, b); return d; })); $('#fin').classList.add('la'); { const m = M.hab.find(p => p.id === 'maya'); if (m) saluer(m); } CH.boutonRejouer(); $('#encore').focus({ preventScroll: true }); }
 
 /* la musique et les bruits de la place suivent la partie */
-AIR.suivre(() => ({ ville: E.quartier || E.ville, soir: E.soir, dedans: MA.actif(), parle: !!dlg, voix: !!son && !son.paused && !son.ended, ecoute: !!ecoute && document.querySelector('#micro')?.dataset.etat !== 'envoie', x: E.quartier ? 0 : moi?.x || 0, y: moi?.y || 0 }));
+AIR.suivre(() => ({ cite: E.ville, ville: E.quartier || E.ville, soir: E.soir, dedans: MA.actif(), parle: !!dlg, voix: !!son && !son.paused && !son.ended, ecoute: !!ecoute && document.querySelector('#micro')?.dataset.etat !== 'envoie', x: E.quartier ? 0 : moi?.x || 0, y: moi?.y || 0 }));
 
 /* ---------- commandes ---------- */
 const T_ = {}; const FL = { arrowup: 'h', w: 'h', z: 'h', arrowdown: 'b', s: 'b', arrowleft: 'g', a: 'g', q: 'g', arrowright: 'd', d: 'd' };

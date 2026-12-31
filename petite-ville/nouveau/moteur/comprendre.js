@@ -36,12 +36,14 @@ function sonsPareils(dit, phrases, noms, sons) {
   const a = sons(dit, noms), B = phrases.map(p => sons(p, noms)); if (!a.length) return -1; const juste = B.findIndex(b => b.join(' ') === a.join(' ')); if (juste >= 0) return juste;
   const notes = B.map((b, i) => ({ i, n: 2 * commune(a, b) / (a.length + b.length || 1) })).sort((x, y) => y.n - x.n); return notes[0].n >= .6 && (B.length < 2 || notes[0].n - notes[1].n >= .1) ? notes[0].i : -1;
 }
+const MARGE = .05;
 /* renvoie le numéro de la réponse comprise, ou -1 */
 export function comprendre(dit, phrases, l, noms = []) {
   if (l === 'zh') return sonsPareils(dit, phrases, noms, syllabes); if (l === 'ja') return sonsPareils(dit, phrases, noms, mores);
   const legers = new Set([...LEGERS[l].split(' '), ...noms.map(plat)]), leger = m => m.length < 2 || legers.has(m), B = phrases.map(p => mots(p, l)); let a = mots(dit, l);
   for (const b of B) for (let k = 0; k + 1 < b.length; k++) a = a.flatMap(m => m === b[k] + b[k + 1] ? [b[k], b[k + 1]] : [m]); /* « goodnight » pour « good night » */
   if (!a.length) return -1; const juste = B.findIndex(b => b.join(' ') === a.join(' ')); if (juste >= 0) return juste; /* mot pour mot : l'ordre et les prénoms comptent (« prima la pentola, poi la ricetta », « è stato Leo ») */
-  const notes = B.map((b, i) => { const forts = b.filter(m => !leger(m)), vises = forts.length ? forts : b; return { i, n: vises.filter(m => a.some(q => pareil(q, m))).length / vises.length }; }).sort((x, y) => y.n - x.n);
-  return notes[0].n >= (B.length > 1 ? .6 : .5) && (B.length < 2 || notes[0].n - notes[1].n >= .15) ? notes[0].i : -1;
+  /* deux comptes : la part de la réponse qui a été dite, et la part de ce qui a été dit que la réponse explique. Sans le second, « Tres tomates. » et « ¡Buenos días! Tres tomates rojos, por favor. » faisaient jeu égal dès qu'un mot était mal entendu, et la bonne phrase était refusée */
+  const dits = a.filter(m => !leger(m)), notes = B.map((b, i) => { const forts = b.filter(m => !leger(m)), vises = forts.length ? forts : b, n = vises.filter(m => a.some(q => pareil(q, m))).length / vises.length, p = dits.length ? dits.filter(q => b.some(m => pareil(q, m))).length / dits.length : 1; return { i, n, f: n && p ? 2 * n * p / (n + p) : 0 }; }).filter(x => x.n >= (B.length > 1 ? .6 : .5)).sort((x, y) => y.f - x.f || y.n - x.n);
+  return notes.length && (notes.length < 2 || notes[0].f - notes[1].f >= MARGE) ? notes[0].i : -1;
 }

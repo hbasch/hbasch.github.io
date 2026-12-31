@@ -1,5 +1,5 @@
 {
-"objets": "stands_paris",
+"objets": ["stands_paris", "chemins_paris"],
 "stands": [
 {"o": "Fleurs", "x": -19.11, "y": 1.59, "cap": 0.719},
 {"o": "LIBRAIRIE", "x": -16.54, "y": 1.71, "cap": 0.719, "z": 0},
@@ -7,6 +7,16 @@
 {"o": "Boulangerie Tom", "x": -9.18, "y": 3.66, "cap": 0.221, "z": 0},
 {"o": "GALERIE", "x": 10.7, "y": 5.82, "cap": -0.142},
 {"o": "PHARMACIE", "x": 16.43, "y": 1.35, "cap": -0.575, "z": 0},
-{"o": "Pâtisserie", "x": 18.84, "y": 1.7, "cap": -0.575}
-]
+{"o": "Pâtisserie", "x": 18.84, "y": 1.7, "cap": -0.575},
+{"o": "poteau_vigne", "x": -18.3, "y": -6.7, "z": 0, "r": 0.16},
+{"o": "poteau_rue", "x": 18.2, "y": -6.9, "z": 0, "r": 0.16}
+],
+"passages": [
+{"id": "vigne", "x": -18.2, "y": -5.2, "barriere": [-18.9, -5.2, 1.5708], "chapitre": 2},
+{"id": "rue", "x": 17.8, "y": -5.6, "barriere": [18.5, -5.6, 1.5708], "chapitre": 7}
+],
+"quartiers": {
+"vigne": {"dossier": "paris_vigne", "arrive": [16.2, -2.6], "retour": [-16.2, -5.2], "sortie": [18.2, -2.6], "stands": [{"o": "poteau_place", "x": 17.6, "y": -0.6, "z": 0, "r": 0.16}]},
+"rue": {"dossier": "paris_rue", "arrive": [-16.2, -2.6], "retour": [15.6, -5.6], "sortie": [-18.8, -2.6], "stands": [{"o": "poteau_place2", "x": -18.2, "y": -0.6, "z": 0, "r": 0.16}]}
+}
 }
