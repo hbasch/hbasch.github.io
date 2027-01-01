@@ -22,7 +22,7 @@
   let page, JEU;
   for (let n = 0; n < 4 && !page; n++) {
     JEU = OU[n >> 1];
-    try { const r = await fetch(JEU, { cache: n % 2 ? 'reload' : 'default', signal: AbortSignal.timeout(8000) }); if (r.ok) page = await r.text(); } catch (e) { /* on redemande */ }
+    try { const r = await fetch(JEU, { cache: n % 2 ? 'reload' : 'no-cache', signal: AbortSignal.timeout(8000) }); if (r.ok) page = await r.text(); } catch (e) { /* on redemande */ }
     if (!page) await new Promise(s => setTimeout(s, 500 * (n + 1)));
   }
   if (!page || !/<head>/i.test(page)) { document.getElementById('panne').style.display = 'block'; return; }
